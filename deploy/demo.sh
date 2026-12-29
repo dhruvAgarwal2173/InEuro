@@ -156,7 +156,7 @@ show_status() { # show_status <with_tunnel>
 
 # ------------------------------------------------------------------ --check
 run_checks() {
-  local B="$PUBLIC_URL" failed=0 unseen=0 url token title before live=0
+  local B="$PUBLIC_URL" failed=0 unseen=0 url token title before live=0 sure=1
   ok() { printf '   \033[32mok\033[0m    %s\n' "$*"; }
   bad() { printf '   \033[31mFAIL\033[0m  %s\n' "$*"; failed=$((failed + 1)); }
   # verdict <what> <passed: 0 or 1> [detail]: for the request `get` just made
@@ -171,17 +171,20 @@ run_checks() {
   mkdir -p .run
 
   step "The existing site"
+  # Is the site live? Yes when its API or its own page answers. Not known when Cloudflare stopped the question.
   get "$B/api/healthz"
   says_ok && live=1
-  if ((!live && !BLOCKED)); then
+  if ((!live)); then
     get "$B/en/"
-    is_ours && live=1
+    if is_ours; then live=1; elif ((BLOCKED)); then sure=0; fi
   fi
   get -L "$PORTFOLIO_URL"
   title="$(page_title)"
   verdict "$PORTFOLIO_URL answers" "$(status_is 200)" "wanted 200, got $STATUS"
   if ((BLOCKED)); then
     :
+  elif ((!live && !sure)); then
+    note "Could not tell whether InEuro is live (Cloudflare stopped the request), so the existing site's title was neither noted nor compared: \"$title\""
   elif ((!live)); then
     # Not live yet: remember what the existing site looks like now.
     if [[ "$STATUS" == 200 && -n "$title" ]]; then
@@ -206,6 +209,10 @@ run_checks() {
   verdict "the microphone is allowed for the site's own pages" "$([[ "$(header permissions-policy)" == *"microphone=(self)"* ]] && echo 1 || echo 0)" "no Permissions-Policy with microphone=(self)"
   get "$B/en/privacy/"
   verdict "the privacy page answers, with a contact address" "$([[ "$STATUS" == 200 ]] && grep -q 'href="mailto:' "$TMP/body" && echo 1 || echo 0)" "status $STATUS"
+  # the same made-up endings deploy/build-site.sh refuses: a trial build must never be the one that is live
+  if ((!BLOCKED)) && grep -qi 'href="mailto:[^"]*\(@example\.\(com\|org\|net\)\|\.\(invalid\|test\|example\|localhost\)\)"' "$TMP/body"; then
+    bad "the privacy page shows a made-up contact address: a trial build is live. Build with your own address and deploy again (docs/DEPLOY.md, step 5)"
+  fi
   get "$B/catalog/deals/eu-tariff.json"
   verdict "the product list that search uses without the API is there" "$(status_is 200)" "wanted 200, got $STATUS"
   get "$B/no-such-page/"

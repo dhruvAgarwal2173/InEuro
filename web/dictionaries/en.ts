@@ -20,7 +20,7 @@ const en = {
   privacy: {
     link: "Privacy",
     title: "What this site keeps about you",
-    intro: "InEuro has no accounts. We never ask for your name, phone number, email, PAN or IEC, and we do not keep what you type or say: your words are sent to be answered and are not stored.",
+    intro: "InEuro has no accounts. We never ask for your name, phone number, email or PAN, and we do not keep what you type or say: your words are sent to be answered and are not stored. The one exception is the export number (IEC) check: if you use it, your IEC and firm name are sent to the DGFT website to be looked up, and we do not keep them.",
     keptLead: "We do keep a small record of each browser that uses the site:",
     example: "For example:",
     kept: [
@@ -50,11 +50,12 @@ const en = {
     whoTitle: "Who else handles it",
     who: [
       { who: "Cloudflare", what: "Every request, including your address.", why: "It delivers the site and protects it." },
-      { who: "Sarvam AI", what: "The sentences you send and the recordings you make with voice input. Not your address, cookie or device.", why: "It turns speech into text and reads the sentence." },
+      { who: "Sarvam AI", what: "The sentences you send and the recordings you make with voice input. In the product search on a trade deal's page, a product name that our own list cannot match is sent as well. Not your address, cookie or device.", why: "It turns speech into text, reads the sentence and matches product names." },
+      { who: "DGFT", what: "Your IEC and firm name, only when you use the export number (IEC) check.", why: "Its website looks them up." },
     ],
     where: "The record itself is kept in a database on our own computer, in India.",
     longTitle: "How long",
-    long: "90 days. After that the record of your browser is deleted, and your address and visitor number are removed from the page-view and usage records. What remains is counts that point to nobody: “a phone in India opened this page”, “₹0.12 of voice on this date”. The cookie expires after the same 90 days.",
+    long: "90 days. The record of your browser is deleted 90 days after your last visit. Your address and visitor number are removed from each page-view and usage record 90 days after it was made. What remains is counts that point to nobody: “a phone in India opened this page”, “₹0.12 of voice on this date”. The cookie expires 90 days after it is set.",
     choicesTitle: "Your choices",
     dnt: { title: "Do Not Track and Global Privacy Control.", text: "If your browser sends either signal, we record no page views or device details for you at all. If you use voice or sentence search we still set the cookie and count your address against the limits, and nothing else." },
     see: { title: "See what we hold.", link: "Open the record for this browser" },

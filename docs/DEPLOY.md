@@ -45,18 +45,20 @@ These are the only commands that touch the Cloudflare account. Run them in this 
 2. `cloudflared tunnel create ineuro-api`. Prints the tunnel's id and the path of its credentials file. Then `cp deploy/tunnel/config.yml.example deploy/tunnel/config.yml` and put both in it.
 3. `cloudflared tunnel route dns ineuro-api ineuro-api.dhruvagarwal.in`. Makes the tunnel's public name.
 4. `deploy/demo.sh`. Starts the API and connects the tunnel. Leave it running; the rest goes in a second terminal.
-5. `cd deploy/worker && bunx wrangler@latest deploy`. Puts the Worker and the built site on `www.dhruvagarwal.in/sarvam/ineuro`. (`bunx wrangler@latest login` first if it asks; Wrangler must be 4.148.0 or newer.)
+5. `deploy/build-site.sh --check && cd deploy/worker && bunx wrangler@latest deploy`. Puts the Worker and the built site on `www.dhruvagarwal.in/sarvam/ineuro`. The check comes first every time: it stops here if `deploy/worker/site` is missing, incomplete, or was built with a made-up contact address. (`bunx wrangler@latest login` first if it asks; Wrangler must be 4.148.0 or newer.)
 6. `../serve-api.sh --print-proxy-secret | bunx wrangler@latest secret put PROXY_SECRET`. Gives the Worker the secret the API expects. It is piped, never shown. Then `cd ../..`.
 7. `deploy/demo.sh --check`. Changes nothing; it is the proof. See below.
 
-Until step 6 the pages are up but search, voice and plans say "not running right now".
+Between steps 5 and 6 the pages are up, but the Worker has no secret yet and answers every API call with 500 `worker_misconfigured`: sentence search, voice and the plan say they cannot be reached, and product search uses the published list. (That answer is covered by the Worker's tests; the pages were not tried against it.)
+
+To try a build out before you have an address to print, `ALLOW_TEST_CONTACT=1 CONTACT_EMAIL=trial@ineuro.invalid deploy/build-site.sh` makes one, says it is a trial, and `deploy/build-site.sh --check` (the first half of step 5) refuses it. Never run `wrangler deploy` without that check in front: Wrangler uploads whatever is in `deploy/worker/site`.
 
 ### Check
 
 `deploy/demo.sh --check` asks, and says ok or FAIL for each:
 
 - the existing site at `https://www.dhruvagarwal.in/` still answers, with the title it had before;
-- `/sarvam/ineuro` is sent on to `/sarvam/ineuro/`; `/sarvam/ineuro/en/` is InEuro's page and allows the microphone; the privacy page and the product list are there; a page that does not exist says 404;
+- `/sarvam/ineuro` is sent on to `/sarvam/ineuro/`; `/sarvam/ineuro/en/` is InEuro's page and allows the microphone; the privacy page is there and its contact address is not a made-up one; the product list is there; a page that does not exist says 404;
 - through the Worker: the API's health check says ok, the settings carry the visitor budget, `/api/admin/…` says 404, and a POST made by another website is refused;
 - the tunnel's own address answers the health check, refuses a caller without the secret (403) and never passes `/admin` on (404);
 - from this computer, with the admin token: the three budget caps and today's spending are readable.
@@ -126,6 +128,10 @@ The admin routes answer only on the laptop (`localhost:8090`). They are blocked 
 ### Visitor data
 
 Kept for 90 days (`visitor_retention_days`), then removed by the API itself every six hours. What is kept and why: [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md).
+
+**The API removes old data only while it runs.** The privacy page promises 90 days, so once the demo is over either start `deploy/demo.sh --local` now and then (it applies the retention period a minute after it starts), or delete what is held: `DELETE /admin/visitors?addr=…` for one visitor, or empty `usage.visitor`, `usage.ledger` and `analytics.event` in the database.
+
+**`wrangler tail` shows visitors' addresses.** `bunx wrangler@latest tail ineuro` prints every API request as it happens, with the visitor's network address and the whole address line (a typed product name included). It is the right tool for finding a fault; stop it afterwards and do not keep its output in a file (`.run/` is not committed, but a file there is still a record the privacy page does not mention).
 
 ```
 curl -s -H "Authorization: Bearer $T" "$A/visitors/export?visitor=<id>"      # everything about one visitor
@@ -222,7 +228,7 @@ Notes:
 | Output | a static export with `trailingSlash: true`, copied to `deploy/worker/site` by `deploy/build-site.sh` |
 | `NEXT_PUBLIC_BASE_PATH=/sarvam/ineuro` | `web/next.config.ts` uses it as `basePath`, so every page, script, font, icon and `next/link` sits under it |
 | `NEXT_PUBLIC_API_URL=/sarvam/ineuro/api` | read by `web/lib/api.ts` |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | printed on the privacy page; `build-site.sh` takes it from `CONTACT_EMAIL` and stops without it |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | printed on the privacy page; `build-site.sh` takes it from `CONTACT_EMAIL` and stops without it, or with a made-up one (`example.com`, or ending in `.invalid`, `.test`, `.example`, `.localhost`). `ALLOW_TEST_CONTACT=1` lets a trial build through; `--check` still refuses that folder |
 | Addresses written by hand | go through `base()` in `web/lib/paths.ts`: the first page's forward to a language, the language menu's links, the catalogue files that search falls back to, the plan's address to share, "Back to my plan". `inside()` reads `location.pathname` back as a path of the site |
 | Unset (local development) | everything is at `/`, as before |
 
@@ -334,7 +340,9 @@ These could not be confirmed on an official page, or depend on how the existing 
 8. **A request the visitor abandons is charged** as if it had succeeded (the estimate, since no answer came back). Sarvam may or may not bill a call that is cut off; compare with its dashboard as in 6.
 9. **The worst day.** Someone who changes address and clears the cookie is stopped only by the site-wide cap: at the default that is ₹200 a day until you notice, and the paid features are off for everyone else for the rest of that day. For a demo consider a lower `budget_site_daily_credits`.
 
-10. **Cloudflare's bot protection on the zone.** See [Check](#check): it stopped `curl` from this laptop on 29 Dec 2026. Whether it also stops the Worker's call to the tunnel's hostname can only be seen after deploying.
+10. **The address without `www`.** The Worker's two routes are on `www.dhruvagarwal.in` only. `https://dhruvagarwal.in/sarvam/ineuro/` is answered by the existing site (its own "not found" page, or its forward to `www` if it has one). If people will type it without `www`, add a redirect rule in the Cloudflare dashboard from `dhruvagarwal.in/sarvam/ineuro*` to the `www` address; do not add routes for it, because a browser keeps the saved plan and the visitor cookie per address.
+
+11. **Cloudflare's bot protection on the zone.** See [Check](#check): it stopped `curl` from this laptop on 29 Dec 2026. Whether it also stops the Worker's call to the tunnel's hostname can only be seen after deploying.
 
 ## What is not done yet
 

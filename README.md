@@ -33,7 +33,7 @@ Also inside:
 |---|---|
 | Saaras v4 (speech-to-text) | Voice intake in mixed Indian languages, with language detection |
 | sarvam-105b (chat) | Reads a spoken or typed sentence into structured facts: products, state, export status |
-| embeddinggemma-2 (embeddings) | Product search by meaning across 12,600 tariff descriptions |
+| Embeddings API (serving Google's open EmbeddingGemma model, `embeddinggemma-2`) | Product search by meaning across 12,600 tariff descriptions |
 | Sarvam Translate v1, Mayura v1 (translation) | Site text, scheme and guide content, and answers in the owner's language |
 | Text-to-speech | Reads answers aloud |
 

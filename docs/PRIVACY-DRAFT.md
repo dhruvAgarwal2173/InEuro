@@ -10,7 +10,7 @@ Part 1 is now the website's privacy page, `/{lang}/privacy/`, and Part 2 its fir
 
 ### What this site keeps about you
 
-InEuro has no accounts. We never ask for your name, phone number, email, PAN or IEC, and we do not keep what you type or say: your words are sent to be answered and are not stored.
+InEuro has no accounts. We never ask for your name, phone number, email or PAN, and we do not keep what you type or say: your words are sent to be answered and are not stored. The one exception is the export number (IEC) check: if you use it, your IEC and firm name are sent to the DGFT website to be looked up, and we do not keep them.
 
 We do keep a small record of each browser that uses the site:
 
@@ -40,12 +40,13 @@ We do not use it for advertising, we do not sell it, and we do not give it to an
 | Who | What they handle | Why |
 |---|---|---|
 | Cloudflare | Every request, including your address | Delivers the site and protects it |
-| Sarvam AI | The words you type and the recordings you make with voice input. Not your address, cookie or device | Turns speech into text, understands the sentence, translates, reads aloud |
+| Sarvam AI | The sentences you send and the recordings you make with voice input. In the product search on a trade deal's page, a product name that our own list cannot match is sent as well. Not your address, cookie or device | Turns speech into text, understands the sentence, matches product names |
+| DGFT | Your IEC and firm name, only when you use the export number (IEC) check | Its website looks them up |
 | [Fly.io and Neon, if the site moves off our own computer] | The database, which holds everything listed above. Stored in [Singapore] | Hosting |
 
 ### How long
 
-[90] days. After that the record of your browser is deleted, and your address and visitor number are removed from the page-view and usage records. What remains is counts that point to nobody: "a phone in India opened this page", "₹0.12 of voice on this date". The cookie expires after the same [90] days.
+[90] days. The record of your browser is deleted [90] days after your last visit. Your address and visitor number are removed from each page-view and usage record [90] days after it was made. What remains is counts that point to nobody: "a phone in India opened this page", "₹0.12 of voice on this date". The cookie expires [90] days after it is set.
 
 ### Your choices
 
@@ -93,8 +94,9 @@ The website would then send `"consent": true` or `false` with its analytics, and
 |---|---|
 | Only the listed fields are stored | `server/db/migrations/0017_visitor_budget.sql`; [SCHEMA.md](SCHEMA.md), "Visitors and spending" |
 | Words and recordings are never stored | `server/internal/budget` (a ledger row has no field for them; a test fails if one is added) |
-| Nothing personal is written to logs | `server/internal/visitor` logs counts and error codes only; the Worker's request logging is off (`deploy/worker/wrangler.jsonc`) |
-| Removed after the retention period | `visitor.Service.Purge`, run by the API one minute after start and every six hours |
+| Nothing personal is written to logs | `server/internal/visitor` logs counts and error codes only; the Worker's request logging is off (`deploy/worker/wrangler.jsonc`). `wrangler tail` is the exception: it prints every API request with the visitor's address and the full address line (a typed product name included). Use it to find a fault, never into a file that is kept |
+| Removed after the retention period | `visitor.Service.Purge`, run by the API one minute after start and every six hours. **Only while the API runs:** a laptop that is switched off removes nothing until the API is next started, so start it (or empty the `usage` schema and `analytics.event`) once the demo is over |
+| Words typed are not kept | Not in the database and not in a log. One thing holds them in memory only: a product phrase sent for meaning-search is remembered with its vector until the API restarts, so the same phrase is not paid for twice (`intake.EmbedPhrase`, at most 5,000 phrases). An IEC and firm name are passed on to DGFT and forgotten (`internal/iec`) |
 | Do Not Track / Global Privacy Control | `/e` stores nothing; paid routes store the cookie id and address only (`visitor.MayDescribe`) |
 | Export and delete | `GET /admin/visitors/export`, `DELETE /admin/visitors`, by visitor number or address ([DEPLOY.md](DEPLOY.md)) |
 | Not in backups of the catalogue | the `usage` schema and `analytics.event` are outside `infra/snapshot.sh` |

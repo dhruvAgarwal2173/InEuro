@@ -2,11 +2,14 @@
 # Builds the website for https://www.dhruvagarwal.in/sarvam/ineuro/ and prepares the folder the
 # Cloudflare Worker serves (deploy/worker/site). It deploys nothing and contacts nothing.
 #
-#   CONTACT_EMAIL=you@example.com deploy/build-site.sh    build, check, prepare
+#   CONTACT_EMAIL=you@your-domain deploy/build-site.sh   build, check, prepare
 #   deploy/build-site.sh --check                          only check the prepared folder again
 #
 # CONTACT_EMAIL is the address printed on the site's privacy page, where a visitor writes to
-# have their record deleted. The build stops without it.
+# have their record deleted. The build stops without it, and with a made-up one (example.com,
+# or ending in .invalid, .test, .example or .localhost). To try the build out with a made-up
+# address, add ALLOW_TEST_CONTACT=1; `--check` then still refuses the folder, so run it before
+# every deploy (docs/DEPLOY.md does).
 #
 # The site is built with three values, which the website's code honours (web/lib/paths.ts):
 #   NEXT_PUBLIC_BASE_PATH=/sarvam/ineuro        every page, file and link sits under this path
@@ -34,7 +37,7 @@ CHECK_ONLY=0
 case "${1:-}" in
   "") ;;
   --check) CHECK_ONLY=1 ;;
-  -h | --help) sed -n '2,19p' "$SELF" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -h | --help) sed -n '2,21p' "$SELF" | sed 's/^# \{0,1\}//'; exit 0 ;;
   *) echo "Unknown option: $1 (try --help)" >&2; exit 2 ;;
 esac
 
@@ -43,6 +46,9 @@ note() { printf '   %s\n' "$*"; }
 die() { printf '\033[31m   x %s\033[0m\n' "$*" >&2; exit 1; }
 
 command -v node >/dev/null || die "Please install Node.js 20 or newer (it writes the headers file and runs the Worker's tests)."
+
+# The end of a made-up address (a grep pattern): example.com and its kin, and the endings kept for tests.
+MADE_UP='\(@example\.\(com\|org\|net\)\|\.\(invalid\|test\|example\|localhost\)\)'
 
 # check <folder>: is this a complete site, built for $BASE_PATH, that Cloudflare will take?
 check() {
@@ -69,8 +75,9 @@ check() {
   if grep -q 'data-no-contact' "$out/en/privacy/index.html" || ! grep -q 'href="mailto:[^"@]\+@[^"@]\+\.[^"@]\+"' "$out/en/privacy/index.html"; then
     die "The privacy page has no contact address. Build with CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
   fi
-  if grep -q 'href="mailto:[^"]*@example\.\(com\|org\|net\)"' "$out/en/privacy/index.html"; then
-    die "The privacy page's contact address is an example.com address. Build again with your own: CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
+  # ...and not a made-up one. A build tried out with a test address must never be the one that goes live.
+  if [[ -z "${ALLOW_TEST_CONTACT:-}" ]] && grep -qi "href=\"mailto:[^\"]*$MADE_UP\"" "$out/en/privacy/index.html"; then
+    die "The privacy page's contact address is a made-up one (example.com, or ending in .invalid, .test, .example or .localhost). Build again with your own: CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
   fi
 
   files=$(find "$out" -type f | wc -l)
@@ -98,11 +105,19 @@ CONTACT_EMAIL="${CONTACT_EMAIL:-}"
 [[ "$CONTACT_EMAIL" =~ ^[^[:space:]@\"\<\>]+@[^[:space:]@\"\<\>]+\.[^[:space:]@\"\<\>]+$ ]] ||
   die "The privacy page needs a contact address, where a visitor writes to have their record deleted. Run:
        CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
+# Said now, not after a build of some minutes.
+if [[ -z "${ALLOW_TEST_CONTACT:-}" ]] && printf '%s\n' "$CONTACT_EMAIL" | grep -qi "$MADE_UP\$"; then
+  die "CONTACT_EMAIL is a made-up address (example.com, or ending in .invalid, .test, .example or .localhost). Give your own: visitors write to it to have their record deleted.
+       (To try the build out anyway: ALLOW_TEST_CONTACT=1. deploy/build-site.sh --check then still refuses that folder.)"
+fi
 [[ -d web/public/catalog/en ]] || die "web/public/catalog is missing. Run ./run.sh --setup once: it writes the catalogue files the site is built from."
 
 step "Copying web/ to $BUILD_DIR"
 mkdir -p "$BUILD_DIR"
 [[ "$(cd "$BUILD_DIR" && pwd -P)" != "$(cd web && pwd -P)" ]] || die "BUILD_DIR must not be web/ itself."
+# The copy below deletes whatever in BUILD_DIR is not in web/. So it must be empty, or an earlier copy.
+[[ -z "$(ls -A "$BUILD_DIR")" || -f "$BUILD_DIR/next.config.ts" ]] ||
+  die "BUILD_DIR ($BUILD_DIR) has other files in it, and this step would delete them. Give an empty folder, or leave BUILD_DIR unset."
 # Everything except what a build or an install makes. node_modules and .next/cache in the copy
 # are kept from the last run, so the next build is quick.
 if command -v rsync >/dev/null; then
@@ -143,4 +158,8 @@ note "ok: $SITE, with $SITE/_headers"
 step "Testing the Worker's routing"
 (cd deploy/worker && node --test test/*.test.js >/dev/null) && note "ok" || die "The Worker's tests fail: cd deploy/worker && node --test test/*.test.js"
 
-printf '\n   Ready. Nothing has been deployed. Next: docs/DEPLOY.md, "Commands that go live".\n'
+if printf '%s\n' "$CONTACT_EMAIL" | grep -qi "$MADE_UP\$"; then
+  printf '\n\033[33m   ! A trial build: the privacy page shows the made-up address %s. Do not deploy this folder.\n     deploy/build-site.sh --check refuses it. Build again with your own address before going live.\033[0m\n' "$CONTACT_EMAIL"
+else
+  printf '\n   Ready. Nothing has been deployed. Next: docs/DEPLOY.md, "Commands that go live".\n'
+fi
