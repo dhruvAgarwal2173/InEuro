@@ -1,0 +1,74 @@
+# Local setup
+
+## What you need
+
+| Tool | Why |
+|---|---|
+| Docker, running | PostgreSQL 16 with pgvector, on port 54329 |
+| Go 1.26+ | the API and the data worker |
+| Bun | the website |
+| make | runs the single steps |
+
+Optional: `pdftotext` (package `poppler-utils`), only for `./run.sh --refresh`.
+
+## Start
+
+```
+git clone git@github.com:dhruvAgarwal2173/InEuro.git
+cd InEuro
+./run.sh
+```
+
+- Website: http://localhost:3000
+- API: http://localhost:8080
+- Stop with Ctrl-C. The database keeps running; `make down` stops it.
+
+The script asks no questions. A first run loads the saved data in `infra/snapshot/catalog.sql.gz`, so nothing is downloaded from official sites. A second run skips what is already done.
+
+## The Sarvam key
+
+Search by sentence, voice input and translated answers call Sarvam and need a key. Put it in `.env` at the project root:
+
+```
+SARVAM_API_KEY=your-key
+```
+
+`.env` is never committed. Without a key the site still works: product lookup by code, trade name and words, the export plan, schemes, deals and guides.
+
+## Options
+
+| Command | What it does |
+|---|---|
+| `./run.sh --lan` | Also opens the site to phones on the same Wi-Fi, over https so the microphone works. The phone warns about the certificate once: choose Advanced, then Proceed. |
+| `./run.sh --refresh` | Downloads the official data again: India's tariff schedule, the RoDTEP list, the EU deal schedule and EU import figures. Needs `pdftotext`. |
+| `./run.sh --spend` | Sends about 12,600 product descriptions to Sarvam to be embedded, which turns on search by meaning. **This uses paid credits.** |
+| `./run.sh --setup` | Sets up only; does not start the API or the website. |
+
+## Single steps
+
+`run.sh` calls these; run them by hand when you change one part.
+
+| Command | What it does |
+|---|---|
+| `make up` / `make down` | start or stop the database |
+| `make migrate` | apply database migrations |
+| `make seed` | load schemes, guides, deals and plan steps from `data/seed` |
+| `make export` | write the catalogue JSON the website reads |
+| `make api` / `make web` | start the API or the website alone |
+| `make test` | Go tests |
+| `make mocktest` | search, plan and lookup against the real tables with a stand-in for Sarvam; uses no credits |
+| `make snapshot` | save the local data to `infra/snapshot/catalog.sql.gz` |
+| `make settings` | show the settings an administrator can change |
+| `cd web && bun test` | tests for the flow state machine |
+| `cd web && bun run typecheck` | type check |
+
+Translation (`make translate`, `make translate-catalog`) costs credits; each shows the character count and stops unless run with `CONFIRM=yes`.
+
+## Trouble
+
+- **"Port 3000 (or 8080) is already in use"**: an earlier run is still going. Stop it and run again.
+- **"Docker is installed but not running"**: start Docker.
+- **Search says it cannot reach the service**: the key is missing or the Sarvam account has no credits. The typed product list still works.
+- **Logs**: `.run/api.log`, `.run/web.log`, `.run/watch.log`.
+
+All values in `infra/dev.env` are throwaway local ones. Do not reuse them on a hosted server.
