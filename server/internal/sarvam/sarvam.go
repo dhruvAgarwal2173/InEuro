@@ -100,6 +100,14 @@ func (c *Client) Transcribe(ctx context.Context, audio []byte, contentType strin
 	return t, c.do(req, &t)
 }
 
+type usageKey struct{}
+
+// WithUsage makes ChatJSON calls under this context report the tokens the service says a call
+// used (what it was sent, what it wrote). The spending budget charges by these numbers.
+func WithUsage(ctx context.Context, report func(input, output int)) context.Context {
+	return context.WithValue(ctx, usageKey{}, report)
+}
+
 type Message struct {
 	Role    string `json:"role"`
 	Content string `json:"content"`
@@ -129,9 +137,17 @@ func (c *Client) ChatJSON(ctx context.Context, model string, messages []Message,
 			} `json:"message"`
 			FinishReason string `json:"finish_reason"`
 		} `json:"choices"`
+		Usage struct {
+			PromptTokens     int `json:"prompt_tokens"`
+			CompletionTokens int `json:"completion_tokens"`
+		} `json:"usage"`
 	}
 	if err := c.do(req, &resp); err != nil {
 		return err
+	}
+	// the service answered, so it has billed these tokens, whether or not the answer can be used
+	if report, ok := ctx.Value(usageKey{}).(func(input, output int)); ok && report != nil {
+		report(resp.Usage.PromptTokens, resp.Usage.CompletionTokens)
 	}
 	if len(resp.Choices) == 0 || strings.TrimSpace(resp.Choices[0].Message.Content) == "" {
 		return fmt.Errorf("sarvam: empty answer")

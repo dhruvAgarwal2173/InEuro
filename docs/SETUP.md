@@ -58,7 +58,8 @@ SARVAM_API_KEY=your-key
 | `make test` | Go tests |
 | `make mocktest` | search, plan and lookup against the real tables with a stand-in for Sarvam; uses no credits |
 | `make snapshot` | save the local data to `infra/snapshot/catalog.sql.gz` |
-| `make settings` | show the settings an administrator can change |
+| `make settings` | show the settings an administrator can change (voice timings, spending caps, prices, retention) |
+| `make budget` | today's spending on Sarvam against the caps |
 | `cd web && bun test` | tests for the flow state machine |
 | `cd web && bun run typecheck` | type check |
 
@@ -69,6 +70,7 @@ Translation (`make translate`, `make translate-catalog`) costs credits; each sho
 - **"Port 3000 (or 8080) is already in use"**: an earlier run is still going. Stop it and run again.
 - **"Docker is installed but not running"**: start Docker.
 - **Search says it cannot reach the service**: the key is missing or the Sarvam account has no credits. The typed product list still works.
+- **Paid features answer 402**: a spending cap is reached (5 credits per browser, 50 per address a day, 200 for the site a day). `make budget` shows the totals; `make setting KEY=budget_address_daily_credits VALUE=0` turns a cap off locally.
 - **Logs**: `.run/api.log`, `.run/web.log`, `.run/watch.log`.
 
 All values in `infra/dev.env` are throwaway local ones. Do not reuse them on a hosted server.

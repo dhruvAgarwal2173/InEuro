@@ -32,6 +32,7 @@ Needs Docker, Go, Bun and make. Then open http://localhost:3000.
 
 - **[Local setup](docs/SETUP.md)**: requirements, the Sarvam key, options, single steps, trouble.
 - **[Technical overview](docs/ARCHITECTURE.md)**: the parts, how search and the plan work, data sources, API, privacy.
+- **[Deploy](docs/DEPLOY.md)**: put it on the internet (Cloudflare Worker, laptop and tunnel, later Fly.io and Neon), the spending budget, visitor data.
 
 ## Layout
 
@@ -40,6 +41,7 @@ web/        static Next.js site
 server/     Go: cmd/api (public API), cmd/ingest (data worker), cmd/migrate
 data/seed/  curated schemes, guides, deals, plan steps and trade names
 infra/      docker-compose, local env, saved data snapshot
+deploy/     Cloudflare Worker, tunnel and Fly.io settings, build and run scripts for the public site
 docs/       setup, technical overview, flow, schema, plan
 evals/      template for search test cases
 ```

@@ -1,0 +1,11 @@
+# The prepared copy of the built website (made by build-site.sh)
+worker/site/
+worker/.wrangler/
+worker/node_modules/
+# Wrangler's local secrets files, should anyone make one
+worker/.dev.vars*
+worker/.env*
+# Secrets for the public API on this machine (made by serve-api.sh)
+.env
+# The filled-in tunnel settings (config.yml.example is the template)
+tunnel/config.yml

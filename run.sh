@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts the whole app on this machine, from nothing: database, data, API and website.
+# Starts InEuro on this machine, from nothing: database, data, API and website.
 #
 #   ./run.sh            set up whatever is missing, then start the API and the website
 #   ./run.sh --refresh  also download the official data again (tariff schedule, RoDTEP list)
@@ -187,6 +187,7 @@ fi
 setsid make -s watch >.run/watch.log 2>&1 &
 pids+=($!)
 
+step "InEuro is running"
 if ((LAN)); then
   printf '\n\033[1m   Website        http://localhost:3000\033[0m   (this computer)\n'
   printf '\033[1m   On the Wi-Fi   %s\033[0m   (phones and other computers on the same network)\n' "$LAN_URL"

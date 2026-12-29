@@ -27,7 +27,7 @@ flowchart LR
 | Website | `web/` | Next.js 16 static export, React 19, Tailwind 4, Bun. Pages are plain files; scheme, deal and guide text is read from JSON under `web/public/catalog/<lang>/`. |
 | API | `server/cmd/api` | Go (chi, pgx). Answers the few things that need the database or Sarvam. Holds no user accounts. |
 | Data worker | `server/cmd/ingest` | Loads curated seed data, downloads and reads official files, builds the product table, writes the catalogue JSON. Runs on a schedule (`make watch`). |
-| Database | Docker | PostgreSQL 16 with pgvector. Schemas: `catalog` (published data), `app` (settings), `analytics` (page events). |
+| Database | Docker | PostgreSQL 16 with pgvector. Schemas: `catalog` (published data), `app` (settings), `analytics` (page events), `usage` (visitors and what the paid features cost). |
 | Migrations | `server/db/migrations` | goose, applied by `server/cmd/migrate`. |
 
 ## What happens when someone uses it
@@ -60,6 +60,8 @@ For a sentence, the chat model reads out the products, the state and export stat
 | Spoken follow-up ("Tamil Nadu", "not yet") | one speech-to-text call; matched in code |
 | `./run.sh --spend`, `make translate*` | bulk embedding or translation, on request only |
 
+Every paid call a visitor causes goes through a spending budget (`server/internal/budget`): 5 credits per visitor, 50 per network address a day, 200 for the whole site a day (1 credit = ₹1; all three are settings). The cost of each call is estimated from a price table, checked before the call and written to a ledger after it. At a cap the paid routes answer HTTP 402 and the typed product lookup keeps working. Details: [SCHEMA.md](SCHEMA.md), "Visitors and spending".
+
 ## Data and where it comes from
 
 | Data | Source | Loaded by |
@@ -78,23 +80,41 @@ Table-by-table detail is in [SCHEMA.md](SCHEMA.md). Source links are in [RESOURC
 |---|---|
 | `POST /v1/intake` | read a sentence: products, state, export status |
 | `POST /v1/intake/voice` | speech to text |
+| `POST /v1/intake/translate`, `/v1/intake/speak` | an answer in the visitor's language; an answer read aloud |
 | `GET /v1/deals/{deal}/lookup?q=` | find products in a deal's tariff schedule |
 | `POST /v1/plan` | facts for a plan; no model call |
 | `POST /v1/iec/start`, `/again`, `/check` | look up an IEC through DGFT's public form |
 | `GET /v1/schemes`, `/v1/schemes/{slug}` | scheme data |
-| `GET /v1/settings` | settings the page needs, such as voice timings |
-| `/admin/*` | reviewer and settings endpoints, behind `ADMIN_TOKEN` |
+| `GET /v1/settings` | settings the page needs, such as voice timings and the visitor's allowance |
+| `GET /v1/privacy/me` | what is held about the browser that asks, and how much of its allowance it has used |
+| `POST /e` | usage events from the page |
+| `GET /healthz`, `/livez` | health: with and without a database check |
+| `/admin/*` | reviewer, settings, budget totals and visitor-data endpoints, behind `ADMIN_TOKEN`; never reachable through the public address |
+
+The four `/v1/intake*` routes spend credits and answer HTTP 402 when a spending cap is reached.
 
 ## Privacy
 
-- No accounts. The profile stays in the browser.
-- Typed and spoken text is sent to the API to be answered and is not stored.
-- Analytics records page paths and button names, never what was typed.
+- No accounts. The profile (products, state, plan) stays in the browser.
+- Typed and spoken text is sent to the API to be answered and is **not stored**. It goes to Sarvam to be processed.
+- **A visitor is recorded.** The API sets one signed cookie (`ineuro_vid`, HttpOnly) and stores, per browser: the cookie id, the network address, the User-Agent and what it says (phone/tablet/desktop, OS, browser), `Accept-Language`, the country, region, city and network Cloudflare reports, and the screen size, memory, connection type and time zone the page sends. This is personal data under India's DPDP Act and the EU's GDPR.
+- **Why:** to cap what each visitor, each address and the whole site can spend on paid calls, and to see how the site is used. Each analytics event and each ledger row carries the cookie id, the address and the device type. The ledger holds the route and the estimated cost, never text or audio.
+- **Analytics** records page paths and button names, never what was typed. A browser that sends Do Not Track or Global Privacy Control is not recorded by analytics at all; on a paid route only its cookie id and address are kept, because the budget needs them.
+- **Kept for 90 days** (`visitor_retention_days`). The API then deletes the visitor's record and blanks the cookie id and address on events and ledger rows, leaving counts.
+- **Nothing personal is logged**, shared or put in the catalogue snapshot. An administrator can export or delete one visitor's data by cookie id or address.
 - The IEC check passes the person's entry to DGFT's public form and keeps nothing.
+
+The rules are enforced in `server/internal/visitor`. Tables: [SCHEMA.md](SCHEMA.md), "Visitors and spending". Draft wording for visitors, and the points a lawyer must confirm (consent for analytics in particular): [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md).
+
+## Deployment
+
+One Cloudflare Worker on `www.dhruvagarwal.in/sarvam/ineuro` serves the static site and passes `/sarvam/ineuro/api/*` to the API, so the browser sees a single address. For the demo the API and database run on a laptop behind a Cloudflare Tunnel; moving to Fly.io and Neon changes one Worker setting. Behind the Worker the API reads the visitor's address from the Worker's headers (`TRUST_PROXY`) and refuses requests without the Worker's secret (`PROXY_SECRET`); with `TRUST_PROXY` set it does not start unless that secret, the cookie key (`VISITOR_SECRET`) and a long `ADMIN_TOKEN` are all there. The Worker refuses a POST made from another website and passes on only the visitor cookie. Steps: [DEPLOY.md](DEPLOY.md). Files: `deploy/`.
 
 ## Further reading
 
 - [FLOW.md](FLOW.md): the flow state machine and the plan contract
+- [DEPLOY.md](DEPLOY.md): putting it on the internet, the spending budget, visitor data
+- [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md): draft privacy notice and the points for a lawyer
 - [SCHEMA.md](SCHEMA.md): database tables and how search reads them
 - [PLAN.md](PLAN.md): the original product plan
 - [TASKS.md](TASKS.md): open work

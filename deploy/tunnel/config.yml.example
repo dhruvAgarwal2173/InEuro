@@ -1,0 +1,20 @@
+# Cloudflare Tunnel for the demo: gives the API on this computer the address
+# https://ineuro-api.dhruvagarwal.in, which only the Worker is meant to call.
+#
+# Copy to deploy/tunnel/config.yml (not committed), fill in the two <...> values that
+# `cloudflared tunnel create ineuro-api` printed, then:
+#
+#   cloudflared tunnel --config deploy/tunnel/config.yml run
+#
+# Steps and commands in full: docs/DEPLOY.md.
+tunnel: <TUNNEL-UUID>
+credentials-file: /home/<you>/.cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  # Only what the website uses is let through to the API: /healthz, /e and /v1/...
+  # /admin and anything else never leaves this computer. (The Worker refuses those paths too,
+  # and the API itself refuses /admin on any request that arrived through Cloudflare.)
+  - hostname: ineuro-api.dhruvagarwal.in
+    path: ^/(healthz|e|v1/.+)$
+    service: http://localhost:8090   # deploy/serve-api.sh
+  - service: http_status:404

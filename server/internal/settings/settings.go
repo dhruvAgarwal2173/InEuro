@@ -21,9 +21,13 @@ type Setting struct {
 	Min     int    `json:"min"`
 	Max     int    `json:"max"`
 	Off     bool   `json:"zero_turns_it_off"` // 0 is allowed as well and switches the feature off
+	// Private settings are for the administrator only: GET /v1/settings leaves them out.
+	Private bool `json:"private,omitempty"`
 }
 
-// All lists every setting. Everything here is safe to show to any visitor's browser.
+// All lists every setting. Those not marked Private are served to every visitor's browser.
+// Other packages add their own with Register (the spending caps and prices: internal/budget;
+// what is kept about visitors and for how long: internal/visitor).
 var All = []Setting{
 	{
 		Key:     "voice_silence_ms",
@@ -35,6 +39,16 @@ var All = []Setting{
 		About:   "Voice input: if nobody has spoken this many milliseconds after recording starts, it stops and nothing is sent. 0 turns this off.",
 		Default: 8000, Min: 3000, Max: 25000, Off: true,
 	},
+}
+
+// Register adds settings owned by another package. Call it from that package's init only.
+func Register(more ...Setting) {
+	for _, m := range more {
+		if _, taken := find(m.Key); taken {
+			panic("settings: " + m.Key + " is registered twice")
+		}
+		All = append(All, m)
+	}
 }
 
 func find(key string) (Setting, bool) {
@@ -73,6 +87,7 @@ type Store struct {
 func New(pool *pgxpool.Pool) *Store { return &Store{pool: pool} }
 
 // Values returns every setting with its current value (the default where none is stored).
+// The map is shared: read it, do not change it.
 func (s *Store) Values(ctx context.Context) map[string]int {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -98,6 +113,18 @@ func (s *Store) Values(ctx context.Context) map[string]int {
 	}
 	s.vals, s.at = vals, time.Now() // on an error the defaults are served and tried again shortly
 	return vals
+}
+
+// Public returns the settings a visitor's browser may see.
+func (s *Store) Public(ctx context.Context) map[string]int {
+	vals := s.Values(ctx)
+	out := make(map[string]int, len(vals))
+	for _, d := range All {
+		if !d.Private {
+			out[d.Key] = vals[d.Key]
+		}
+	}
+	return out
 }
 
 // Set stores a value after checking it.

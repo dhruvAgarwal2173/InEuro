@@ -1,6 +1,9 @@
-// Package events receives anonymous usage events from the web app.
-// It stores no user id, no IP address and no free text: every field is validated
-// against a fixed shape, and anything unexpected is dropped rather than stored.
+// Package events receives usage events from the web app.
+// It stores no free text: every field is validated against a fixed shape, and anything
+// unexpected is dropped rather than stored. Beside each event it stores which visitor sent it
+// (the cookie id), their network address, the kind of device and the country, as
+// internal/visitor decides: none of them for a browser that asks not to be tracked, when the
+// page says the visitor did not agree, or when the administrator has switched it off.
 package events
 
 import (
@@ -12,6 +15,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
+
+	"sarvam-hackathon26/server/internal/visitor"
 )
 
 // Names is the complete set of events the app may send. Adding an event means adding it here.
@@ -46,6 +51,10 @@ type Batch struct {
 	Device string  `json:"device"`
 	Conn   string  `json:"conn"`
 	Events []Event `json:"events"`
+	// Client is what only the browser knows about the device: screen and window size, memory, time zone.
+	Client *visitor.Hints `json:"client,omitempty"`
+	// Consent, when the page sends false, stores the events with nothing that identifies the visitor.
+	Consent *bool `json:"consent,omitempty"`
 }
 
 type Event struct {
@@ -123,10 +132,12 @@ type copier interface {
 }
 
 // Handler accepts POST /e. The body is JSON sent as text/plain by navigator.sendBeacon.
-func Handler(db copier) http.HandlerFunc {
+// who, when given, says which visitor sent the batch (visitor.Service.Analytics); it may set the
+// visitor cookie, and it returns an empty Tag when the events are to be stored without one.
+func Handler(db copier, who func(http.ResponseWriter, *http.Request, Batch) visitor.Tag) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		// Honour the browser's privacy signals even if the page sent the event anyway.
-		if r.Header.Get("Sec-GPC") == "1" || r.Header.Get("DNT") == "1" {
+		if !visitor.MayDescribe(r) {
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
@@ -141,11 +152,22 @@ func Handler(db copier) http.HandlerFunc {
 			return
 		}
 		if len(rows) > 0 {
+			var tag visitor.Tag
+			if who != nil {
+				tag = who(w, r, b)
+			}
+			var id, addr any // NULL when the events are stored without the visitor
+			if tag.Visitor != "" {
+				id = tag.Visitor
+				if tag.Addr.IsValid() {
+					addr = tag.Addr
+				}
+			}
 			src := pgx.CopyFromSlice(len(rows), func(i int) ([]any, error) {
 				x := rows[i]
-				return []any{x.SID, x.Lang, x.App, x.Device, x.Conn, x.Name, x.Screen, x.Step, x.TS, x.DurMS, x.Props}, nil
+				return []any{x.SID, x.Lang, x.App, x.Device, x.Conn, x.Name, x.Screen, x.Step, x.TS, x.DurMS, x.Props, id, addr, tag.Device, tag.Country}, nil
 			})
-			cols := []string{"sid", "lang", "app", "device", "conn", "name", "screen", "step", "ts", "dur_ms", "props"}
+			cols := []string{"sid", "lang", "app", "device", "conn", "name", "screen", "step", "ts", "dur_ms", "props", "visitor", "addr", "device_class", "country"}
 			if _, err := db.CopyFrom(r.Context(), pgx.Identifier{"analytics", "event"}, cols, src); err != nil {
 				http.Error(w, "unavailable", http.StatusServiceUnavailable)
 				return

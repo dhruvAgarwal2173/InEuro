@@ -1,4 +1,4 @@
-# MVP plan: trade-deal guide for Indian SMBs
+# MVP plan: InEuro, a trade-deal guide for Indian SMBs
 
 Status: draft 4, 27 Dec 2026. Built so far: local stack, database, ingest change detection for DGFT, catalogue seed, API, analytics intake, web shell. Sources for every fact are in [RESOURCES.md](RESOURCES.md).
 

@@ -5,7 +5,7 @@ export
 
 COMPOSE = docker compose -f infra/docker-compose.yml
 
-.PHONY: snapshot deal-tariff settings setting lan watch mocktest translate translate-catalog review-sheet review-apply tariff products up down migrate seed ingest lookups export worksheet api test web
+.PHONY: snapshot deal-tariff settings setting budget lan watch mocktest translate translate-catalog review-sheet review-apply tariff products up down migrate seed ingest lookups export worksheet api test web
 
 up:        ## start the local database
 	$(COMPOSE) up -d --wait db
@@ -45,11 +45,13 @@ api:
 	cd server && go run ./cmd/api
 test:
 	cd server && go test ./...
-mocktest:  ## the search, the plan and the lookup against the real tables with a stand-in for Sarvam: no credits used
-	cd server && go test ./internal/intake ./internal/plan ./cmd/api -run 'Mock' -count=1 -v
+mocktest:  ## the search, the plan, the lookup, the spending budget and visitor data against the real tables with a stand-in for Sarvam: no credits used
+	cd server && go test ./internal/intake ./internal/plan ./internal/budget ./internal/visitor ./internal/events ./cmd/api -run 'Mock' -count=1 -v
 settings:  ## show the settings an administrator can change (the API must be running)
 	@curl -fsS -H "Authorization: Bearer $(ADMIN_TOKEN)" http://localhost:$(PORT)/admin/settings
-setting:   ## change one: make setting KEY=voice_silence_ms VALUE=2500   (0 turns voice auto-stop off)
+budget:    ## today's spending on the language service against the caps; nobody is named (the API must be running)
+	@curl -fsS -H "Authorization: Bearer $(ADMIN_TOKEN)" http://localhost:$(PORT)/admin/budget; echo
+setting:   ## change one: make setting KEY=voice_silence_ms VALUE=2500   (0 turns voice auto-stop off); make setting KEY=budget_visitor_credits VALUE=10
 	@curl -sS -X PUT -H "Authorization: Bearer $(ADMIN_TOKEN)" -H "Content-Type: application/json" -d '{"value": $(VALUE)}' http://localhost:$(PORT)/admin/settings/$(KEY); echo
 lan:       ## the one address for phones on the same Wi-Fi: this computer's address, port 3000, https (started by ./run.sh --lan, which sets LAN_HOST)
 	cd server && LAN_CERT_DIR=../.run go run ./cmd/lan

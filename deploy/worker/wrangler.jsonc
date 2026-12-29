@@ -1,0 +1,51 @@
+// The one Worker in front of https://www.dhruvagarwal.in/sarvam/ineuro/.
+// Deploy from this folder: bunx wrangler@latest deploy      (steps: docs/DEPLOY.md)
+// Needs Wrangler 4.148.0 or newer (assets.base_path).
+{
+  "name": "ineuro",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-29",
+
+  // Only the two routes below. No *.workers.dev address and no preview addresses: they would
+  // serve the site outside its path and give a second way in.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // Exactly /sarvam/ineuro and everything under it, and nothing else on the site.
+  // (One pattern "…/sarvam/ineuro*" would also catch /sarvam/ineuro-anything.)
+  // www.dhruvagarwal.in must be a proxied (orange cloud) DNS record, which it already is.
+  "routes": [
+    { "pattern": "www.dhruvagarwal.in/sarvam/ineuro", "zone_name": "dhruvagarwal.in" },
+    { "pattern": "www.dhruvagarwal.in/sarvam/ineuro/*", "zone_name": "dhruvagarwal.in" }
+  ],
+
+  // The static website. ./site is made by deploy/build-site.sh: a copy of web/out plus a
+  // _headers file. Files sit at the top of ./site; base_path serves them under /sarvam/ineuro.
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "base_path": "/sarvam/ineuro",
+    // Next.js is built with trailingSlash: /en/ is en/index.html; /en is sent on to /en/.
+    "html_handling": "auto-trailing-slash",
+    // an address with no file gets the site's own 404 page (404.html), with status 404
+    "not_found_handling": "404-page",
+    // The Worker's code runs only for the API and for the address without its final slash.
+    // Pages and files are served straight from Cloudflare, free and uncounted; only API calls
+    // count against the free plan's 100,000 Worker requests a day.
+    "run_worker_first": ["/sarvam/ineuro", "/sarvam/ineuro/api", "/sarvam/ineuro/api/*"]
+  },
+
+  "vars": {
+    "BASE_PATH": "/sarvam/ineuro",
+    // WHERE THE API IS. The only line to change when the API moves:
+    //   demo (laptop through Cloudflare Tunnel):  https://ineuro-api.dhruvagarwal.in
+    //   later (Fly.io):                           https://ineuro-api.fly.dev
+    "API_ORIGIN": "https://ineuro-api.dhruvagarwal.in"
+  }
+
+  // One secret, set once and never written here:  bunx wrangler@latest secret put PROXY_SECRET
+  // (the same value the API has in PROXY_SECRET; it proves a request came through this Worker).
+  //
+  // Logging ("observability") is left off on purpose: Cloudflare's request logs would hold
+  // visitors' addresses, which this project keeps in one place only (docs/PRIVACY-DRAFT.md).
+}

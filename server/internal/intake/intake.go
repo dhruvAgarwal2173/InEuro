@@ -1075,6 +1075,16 @@ type Handlers struct {
 	Schemes func(ctx context.Context) ([]catalog.Scheme, error)
 	// Gains looks up what the trade deals do for the owner's own products; may be nil
 	Gains func(ctx context.Context, products []Product) []catalog.DealGain
+	// Refuse, when set, answers a request whose paid call was stopped by the spending budget
+	// (err is, or wraps, that refusal) and reports true. See internal/budget.
+	Refuse func(w http.ResponseWriter, err error) bool
+	// Stopped, when set, returns the budget's refusal if any paid call in this request was stopped.
+	Stopped func(ctx context.Context) error
+}
+
+// refused answers with the spending budget's refusal when that is why err happened.
+func (h Handlers) refused(w http.ResponseWriter, err error) bool {
+	return h.Refuse != nil && err != nil && h.Refuse(w, err)
 }
 
 func (h Handlers) Text(w http.ResponseWriter, r *http.Request) {
@@ -1102,9 +1112,16 @@ func (h Handlers) Text(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	res, err := Understand(ctx, h.Lang, schemes, h.Find, in, h.Named)
+	if h.refused(w, err) {
+		return
+	}
 	if err != nil {
 		slog.Error("intake: understand", "err", err) // the error carries no user text
 		http.Error(w, "language service unavailable", http.StatusBadGateway)
+		return
+	}
+	// Products the budget did not let us look up are not "not found": say the allowance is used up.
+	if res.ProductsUnchecked && h.Stopped != nil && h.refused(w, h.Stopped(ctx)) {
 		return
 	}
 	if h.Gains != nil {
@@ -1131,6 +1148,9 @@ func (h Handlers) Voice(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 25*time.Second)
 	defer cancel()
 	t, err := h.Lang.Transcribe(ctx, audio, ct)
+	if h.refused(w, err) {
+		return
+	}
 	if err != nil {
 		slog.Error("intake: transcribe", "err", err)
 		http.Error(w, "language service unavailable", http.StatusBadGateway)
@@ -1182,7 +1202,13 @@ func (h Handlers) Translate(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-	writeJSON(w, Localise(ctx, h.Lang, code+"-IN", clip(in.Understood, 600), clip(in.Question, 300), picked, in.Texts))
+	local := Localise(ctx, h.Lang, code+"-IN", clip(in.Understood, 600), clip(in.Question, 300), picked, in.Texts)
+	// A translation the budget stopped part-way would come back partly in English and look
+	// finished. Say so instead; the page already shows the English answer.
+	if h.Stopped != nil && h.refused(w, h.Stopped(ctx)) {
+		return
+	}
+	writeJSON(w, local)
 }
 
 // Speak serves POST /v1/intake/speak: a short answer read aloud. Returns MP3 audio.
@@ -1208,6 +1234,9 @@ func (h Handlers) Speak(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 25*time.Second)
 	defer cancel()
 	audio, err := h.Lang.Speak(ctx, text, code+"-IN")
+	if h.refused(w, err) {
+		return
+	}
 	if err != nil {
 		slog.Error("intake: speak", "err", err)
 		http.Error(w, "language service unavailable", http.StatusBadGateway)

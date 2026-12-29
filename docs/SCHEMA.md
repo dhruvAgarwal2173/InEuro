@@ -4,15 +4,17 @@ Written for a program (for example a future MCP server) that has to answer quest
 database without reading the application code. It says what each table means, how tables join,
 which values are allowed, and which queries answer the common questions.
 
-Checked against the live local database on 28 Dec 2026 (migrations 0001 to 0013). The migrations in
+Checked against the live local database on 28 Dec 2026 (migrations 0001 to 0013); the sections on
+visitors, spending and settings on 29 Dec 2026 (migration 0017). The migrations in
 `server/db/migrations/` are the source of truth; update this file when you add one.
 
 ## Basics
 
 - PostgreSQL 16 with the `vector` extension (pgvector).
-- Two schemas: `catalog` (the content) and `analytics` (anonymous usage events).
-- Roles: `role_ingest` reads and writes `catalog`. `role_api` reads `catalog` and writes `analytics`.
-  **A read-only tool should connect as a login that has `role_api` rights on `catalog` and nothing on `analytics`.**
+- Four schemas: `catalog` (the content), `app` (settings an administrator can change), `analytics` (usage events) and `usage` (visitors and what the paid features cost; migration 0017).
+- **`analytics` and `usage` hold personal data** (a network address, a cookie id, a device description). `catalog` and `app` hold none.
+- Roles: `role_ingest` reads and writes `catalog`. `role_api` reads `catalog` and writes `app.setting`, `analytics` and `usage`.
+  **A read-only tool should connect as a login that has `role_api` rights on `catalog` and nothing on `analytics` or `usage`.**
 - Codes are text, never numbers: HS codes keep their leading zeros (`08011100`).
 - Language codes look like `hi-IN`. Scheme ids (`slug`) look like `rodtep`.
 - Catalogue content is written in English. Translations of it are stored in `catalog.translation` and published per language by the export step.
@@ -33,7 +35,10 @@ hs_heading                                          (international names for 4 a
 
 guide, journey                                      (step-by-step guides and the two user paths)
 action                                              (the steps a plan can show; POST /v1/plan returns their ids)
-analytics.event                                     (usage events; no personal data)
+analytics.event                                     (usage events; names the visitor and address for 90 days)
+usage.visitor ──< usage.ledger                      (browsers seen, and what each paid request cost; PERSONAL DATA)
+usage.visitor ──< analytics.event                   (by the visitor id; no foreign key, rows outlive the visitor)
+app.setting                                         (values an administrator can change, including the spending caps)
 ```
 
 ## Schemes
@@ -249,10 +254,116 @@ Loaded from `data/seed/deals.yaml`; every row must carry its sources and the dat
 Nothing reaches the public site from these tables until a person approves it.
 
 ## analytics.event
-Anonymous usage events: `received_at`, `sid` (random, lives only as long as the browser tab), `lang`, `app`,
-`device`, `conn`, `name`, `screen` (path only), `step`, `ts`, `dur_ms`, `props`. No IP address, no user id,
-no typed or spoken text. Event names and property keys are limited to a fixed list in
-`server/internal/events/events.go`. **Do not expose this table through a public tool.**
+Usage events: `received_at`, `sid` (random, lives only as long as the browser tab), `lang`, `app`,
+`device`, `conn`, `name`, `screen` (path only), `step`, `ts`, `dur_ms`, `props`. No typed or spoken text.
+Event names and property keys are limited to a fixed list in `server/internal/events/events.go`.
+
+Since migration 0017 each event also says who sent it:
+
+| Column | Type | Meaning |
+|---|---|---|
+| visitor | text, null | `usage.visitor.id`, the id in the visitor's cookie |
+| addr | inet, null | The visitor's network address |
+| device_class | text | `phone`, `tablet`, `desktop`, `bot`, `unknown`, read from the User-Agent by the API. (`device` is what the page reported from the window width) |
+| country | text | Two letters, from Cloudflare; empty on a local run |
+
+All four are empty when the page reported that the visitor did not agree (`"consent": false`), when the setting `analytics_visitor_data` is `0`, or when it is `2` and the page did not report agreement. A browser that sends Do Not Track or Global Privacy Control has no events stored at all. `visitor` and `addr` are set to NULL once the event is older than `visitor_retention_days`; the rest of the row stays as a count.
+
+**Personal data. Do not expose this table through a public tool.**
+
+## Visitors and spending (schema `usage`, migration 0017)
+
+Written by `server/internal/visitor` and `server/internal/budget`. **Personal data: never expose these tables through a public tool, and never copy them into a snapshot** (`infra/snapshot.sh` saves `catalog` and `app` only). What a visitor is told about this is drafted in [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md).
+
+### usage.visitor
+One row per browser that used a paid feature or sent analytics. It holds the **latest** address and device description; earlier ones are overwritten, not kept. Deleted when `last_seen` is older than `visitor_retention_days`.
+
+| Column | Type | Meaning |
+|---|---|---|
+| id | text, PK | 22 random characters; the value inside the signed cookie `ineuro_vid` |
+| first_seen, last_seen | timestamptz | |
+| addr | inet | The visitor's address as received: the socket's on a local run, the one the Cloudflare Worker reports when `TRUST_PROXY` is set |
+| no_track | boolean | The browser sent Do Not Track or Global Privacy Control. Every column below is then empty: only the id and address are kept, for the budget |
+| user_agent | text | The browser's User-Agent, at most 300 characters |
+| device_class, os, browser | text | Read from `user_agent` in code (`visitor.ParseUA`): `phone` / `tablet` / `desktop` / `bot` / `unknown`; `Android`, `iOS`, `Windows`…; `Chrome`, `Safari`… |
+| accept_language | text | The browser's `Accept-Language` header |
+| country, region, city | text | Where Cloudflare places the address. Empty on a local run |
+| asn, network | bigint, text | The number and name of the internet provider the address belongs to |
+| screen_w, screen_h, viewport_w, viewport_h | int, null | Sent by the website's tracker (`client` in the `/e` body) |
+| device_memory | real, null | `navigator.deviceMemory`, in GB |
+| conn | text | `slow-2g`, `2g`, `3g`, `4g` or empty |
+| timezone | text | An IANA name such as `Asia/Kolkata` |
+
+Nothing else is collected about a device. There are no coordinates and no postal code.
+
+### usage.ledger
+One row per paid request that cost something. **Never any text or audio.**
+
+| Column | Type | Meaning |
+|---|---|---|
+| at | timestamptz | When the request ended |
+| day | date | The day **in India (IST)**; the daily caps count by it |
+| visitor | text, null | `usage.visitor.id`. NULL for a request without a cookie (only the lookup's meaning-search), and after the retention period |
+| addr | inet, null | The visitor's address. NULL after the retention period |
+| addr_key | text, null | What the per-address cap counts by: the IPv4 address, or the /64 network of an IPv6 address (one phone or home line holds a whole /64). NULL after the retention period |
+| route | text | `intake` (sentence search), `voice`, `translate`, `speak`, `lookup` (the product lookup's paid search by meaning) |
+| device_class | text | As in `usage.visitor`; empty for a browser that asked not to be tracked |
+| microcredits | bigint | Estimated cost in millionths of a Sarvam credit. 1 credit = ₹1, so 1,000,000 = ₹1 |
+
+The cost is an estimate made in code from what was sent (audio seconds, characters, tokens) and the price table in `server/internal/budget/prices.go`. Sarvam's invoice is the truth.
+
+### The caps and the other settings (app.setting)
+
+`app.setting` holds `key` → whole number. Defaults live in code; a row exists only for a value an administrator changed (`PUT /admin/settings/{key}`). `0` turns a cap off.
+
+| Key | Default | Meaning | Served by `GET /v1/settings` |
+|---|---|---|---|
+| budget_visitor_credits | 5 | Credits one visitor may use in total. "In total" means over the rows that still name them, so over the retention period | yes |
+| budget_address_daily_credits | 50 | Credits one address (`addr_key`) may use in a day | no |
+| budget_site_daily_credits | 200 | Credits the whole site may use in a day | no |
+| visitor_retention_days | 90 | Days before a visitor is deleted and `visitor`, `addr`, `addr_key` are blanked on events and ledger rows. Also the cookie's lifetime. 1 to 400 | no |
+| analytics_visitor_data | 1 | `1`: events name the visitor unless the page reports a refusal. `2`: only when the page reports agreement. `0`: never | yes |
+| price_stt_minute | 490 | Price estimates, in **thousandths** of a credit: a minute of speech to text | no |
+| price_chat_input_mtok | 10000 | …a million tokens sent to the chat model | no |
+| price_chat_output_mtok | 25000 | …a million tokens written by it | no |
+| price_translate_kchar | 2000 | …a thousand characters translated | no |
+| price_tts_kchar | 3000 | …a thousand characters read aloud | no |
+| price_embed_mtok | 2000 | …a million tokens embedded | no |
+| voice_silence_ms, voice_no_speech_ms | 2000, 8000 | Voice input timings (migration 0014) | yes |
+
+### How a cap is checked
+
+A request to a paid route is refused before it starts when a cap is already reached: the visitor's own first, then the address's, then the site's. Inside the request each call to Sarvam first holds its estimated cost against all three; a call that would pass a cap is not made. A call counts when it succeeded, and also when the visitor closed the connection while it was running (Sarvam had been sent the work by then, and hanging up must not be a way to spend for nothing); a call that failed or ran out of time does not. The ledger row is written when the request ends. Holds live in the API's memory, so the count is exact for one running API.
+
+A refusal is **HTTP 402** with this body (the website shows `message` or its own words for `scope`):
+
+```json
+{"error":{"code":"budget_exhausted","scope":"visitor","message":"This browser has used up its free allowance for voice, sentence search, translation and read-aloud. Typing a product name still works.","retry_at":null}}
+```
+
+`scope` is `visitor`, `address` or `site`. `retry_at` is the next midnight in India (RFC 3339, UTC) for `address` and `site`, and `null` for `visitor`. Routes that cost nothing (`/v1/plan`, `/v1/schemes`, `/v1/settings`, `/v1/iec`, and the lookup, whose paid step is skipped instead) are never refused. Full contract for the website: [DEPLOY.md](DEPLOY.md), "For the website team".
+
+### Queries
+
+Today's spending by route (what `GET /admin/budget` shows):
+```sql
+SELECT route, count(*) AS requests, round(sum(microcredits) / 1e6, 4) AS credits
+FROM usage.ledger WHERE day = (now() AT TIME ZONE 'Asia/Kolkata')::date GROUP BY 1 ORDER BY 3 DESC;
+```
+
+Spending per day, by kind of device (no personal data in the answer):
+```sql
+SELECT day, device_class, count(*) AS requests, round(sum(microcredits) / 1e6, 2) AS credits
+FROM usage.ledger GROUP BY 1, 2 ORDER BY 1 DESC, 4 DESC;
+```
+
+Visitors by country and device over the last week:
+```sql
+SELECT country, device_class, count(*) FROM usage.visitor
+WHERE last_seen > now() - interval '7 days' AND NOT no_track GROUP BY 1, 2 ORDER BY 3 DESC;
+```
+
+Everything held about one visitor, and deleting it: use `GET /admin/visitors/export` and `DELETE /admin/visitors` rather than SQL, so the three tables are handled together.
 
 ## Queries that answer common questions
 
@@ -322,6 +433,7 @@ ORDER BY i.item_date DESC;
 3. Strip `team_questions` from any `content` before it leaves the server.
 4. Say "may qualify". The tables record what a scheme covers, not whether a given business is eligible.
 5. `scheme.status = 'expired'` or a past `valid_to` means the scheme no longer applies.
+6. Never read `usage.*` or `analytics.event` for a public answer: they hold addresses, cookie ids and device descriptions. Totals without names come from `GET /admin/budget` and `GET /admin/analytics/summary`.
 
 
 ## catalog.deal_tariff (migration 0015)

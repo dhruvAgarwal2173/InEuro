@@ -1,0 +1,60 @@
+# The API on Fly.io, for when the site must stay up without the laptop.
+# Not used for the demo. Steps: docs/DEPLOY.md, "Later: Fly.io + Neon".
+#
+# Deploy from the project root (the Dockerfile needs the whole project as its build context):
+#
+#   fly deploy . --config deploy/fly/fly.toml --dockerfile infra/Dockerfile --build-target api
+#
+# Region: Singapore. Fly's list of regions for new apps (read 29 Dec 2026) is fra, iad, lhr,
+# nrt, sin, sjc; Mumbai (bom) is not on it. Check with `fly platform regions`: if bom is
+# offered again, use it. Neon's nearest region is Singapore as well, so API and database sit together.
+app = "ineuro-api"
+primary_region = "sin"
+
+[env]
+  PORT = "8080"
+  # Requests arrive from the Cloudflare Worker: the visitor's address is in its headers,
+  # and anything without the Worker's secret (PROXY_SECRET, below) is refused.
+  TRUST_PROXY = "cloudflare"
+  ALIAS_REVIEW = "skip"
+  # ALLOWED_ORIGINS is left unset: the site and the API share one address.
+
+# Secrets, set once with `fly secrets set` (never written here):
+#   API_DATABASE_URL   Neon, the api_user login, the DIRECT host (not -pooler), sslmode=require
+#   SARVAM_API_KEY
+#   PROXY_SECRET       the same value as the Worker's
+#   VISITOR_SECRET     signs visitor cookies
+#   ADMIN_TOKEN        /admin answers only through `fly proxy`, and needs this as well
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # ONE machine, always on. Always on: a stopped machine takes 2 seconds or more to wake, which
+  # is the "free tier is slow" people complain of. One: the spending budget holds what running
+  # requests have reserved in memory, which is exact for a single API (server/internal/budget).
+  # shared-cpu-1x with 512 MB running all month is about $3.69 (cheapest regions; Singapore's
+  # price was not readable, check `fly platform vm-sizes`), inside the $5 a month of usage the
+  # Free plan includes once a card is added.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 100
+    hard_limit = 200
+
+  # The image has no shell, so the check is HTTP. /livez needs no proxy secret and does not
+  # touch the database. Do NOT point this at /healthz: that pings the database every time, and
+  # a ping every 30 seconds would keep Neon's free compute awake all month (about 180 CU-hours
+  # against the 100 it includes).
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/livez"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

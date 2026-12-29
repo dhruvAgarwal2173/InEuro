@@ -16,7 +16,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func Routes(pool *pgxpool.Pool, token string, st *settings.Store) http.Handler {
+// Routes serves the administrator's endpoints. more adds routes owned by other packages (the
+// spending budget, visitor data) behind the same token.
+func Routes(pool *pgxpool.Pool, token string, st *settings.Store, more ...func(chi.Router)) http.Handler {
 	r := chi.NewRouter()
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
@@ -150,6 +152,9 @@ func Routes(pool *pgxpool.Pool, token string, st *settings.Store) http.Handler {
 		}
 		writeJSON(w, map[string]any{"rows": out})
 	})
+	for _, add := range more {
+		add(r)
+	}
 	return r
 }
 
