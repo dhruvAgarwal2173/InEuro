@@ -4,21 +4,22 @@ Plan: [docs/PLAN.md](docs/PLAN.md) · Sources: [docs/RESOURCES.md](docs/RESOURCE
 
 ## Run locally
 
-Needs Docker, Go, Bun and `pdftotext` (poppler-utils). All values in `infra/dev.env` are throwaway local ones.
+Needs Docker (running), Go, Bun and make.
 
 ```
-make up        # start Postgres (port 54329)
-make migrate   # create the schema
-make seed      # load the curated schemes and sources from data/seed
-make ingest    # one refresh run: checks the official pages that are due
-make lookups   # download and load reference lists (RoDTEP Appendix 4R); needs pdftotext (poppler-utils)
-make export    # write the catalogue JSON the website is built from
-make api       # API on http://localhost:8080
-make web       # website on http://localhost:3000 (first: cd web && bun install)
-make test
+./run.sh
 ```
 
-The 4-hourly refresh is `make ingest` on a schedule; locally, run it by hand or from cron.
+That starts the database, loads the data, and opens the API on http://localhost:8080 and the website on http://localhost:3000. It asks no questions, and a second run skips what is already done. Stop with Ctrl-C.
+
+- **Search by sentence and voice** need a Sarvam key: put `SARVAM_API_KEY=...` in `.env` and run again. Without it the site, the product lookup, the plan and the guides still work.
+- **First run** loads a saved copy of the data (`infra/snapshot/catalog.sql.gz`), so nothing is downloaded from the official sites.
+- `./run.sh --lan` also opens the site to phones on the same Wi-Fi.
+- `./run.sh --refresh` downloads the official data again (needs `pdftotext`, package poppler-utils).
+- `./run.sh --spend` sends the product descriptions to Sarvam so search can match by meaning. This uses paid credits.
+- `./run.sh --help` lists the rest. Single steps are in the `Makefile` (`make test`, `make snapshot`, ...).
+
+All values in `infra/dev.env` are throwaway local ones.
 
 ## Layout
 

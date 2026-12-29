@@ -5,7 +5,7 @@ export
 
 COMPOSE = docker compose -f infra/docker-compose.yml
 
-.PHONY: deal-tariff settings setting lan watch mocktest translate translate-catalog review-sheet review-apply tariff products up down migrate seed ingest lookups export worksheet api test web
+.PHONY: snapshot deal-tariff settings setting lan watch mocktest translate translate-catalog review-sheet review-apply tariff products up down migrate seed ingest lookups export worksheet api test web
 
 up:        ## start the local database
 	$(COMPOSE) up -d --wait db
@@ -27,6 +27,8 @@ products:  ## build the product table, link products to schemes, embed them (run
 	cd server && go run ./cmd/ingest products
 deal-tariff: ## download a trade deal's tariff schedule and the market's import figures (needs pdftotext): make deal-tariff DEAL=eu
 	cd server && go run ./cmd/ingest deal-tariff $(or $(DEAL),eu)
+snapshot:  ## save the catalogue data to infra/snapshot/catalog.sql.gz, which a fresh ./run.sh loads instead of downloading everything
+	infra/snapshot.sh save
 export:    ## write the published catalogue for the website build
 	cd server && go run ./cmd/ingest export ../web/public/catalog
 translate: ## write the site's fixed text in each Indian language (only new or changed sentences are sent). Costs credits: shows the character count and stops unless CONFIRM=yes

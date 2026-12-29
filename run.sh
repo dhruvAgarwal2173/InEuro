@@ -4,11 +4,13 @@
 #   ./run.sh            set up whatever is missing, then start the API and the website
 #   ./run.sh --refresh  also download the official data again (tariff schedule, RoDTEP list)
 #   ./run.sh --setup    set up only; do not start the API or the website
-#   ./run.sh --spend    allow paid calls to the language service during setup without asking
+#   ./run.sh --spend    also send product descriptions to the language service (paid credits),
+#                       which turns on product search by meaning
 #   ./run.sh --lan      also let phones and computers on the same Wi-Fi open the app
 #
-# Nothing here spends language-service credits without asking first. Translation is never run
-# by this script (see `make translate` and `make translate-catalog`).
+# It asks no questions. Nothing here spends language-service credits unless you pass --spend.
+# Translation is never run by this script (see `make translate` and `make translate-catalog`).
+# A first run loads the data from infra/snapshot/catalog.sql.gz, so nothing has to be downloaded.
 #
 # Safe to run again: steps whose result is already there are skipped.
 # Stop with Ctrl-C. The database keeps running; `make down` stops it.
@@ -25,7 +27,7 @@ for arg in "$@"; do
     --setup) START=0 ;;
     --spend) SPEND=1 ;;
     --lan) LAN=1 ;;
-    -h | --help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h | --help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
@@ -42,7 +44,7 @@ for tool in docker go bun make; do command -v "$tool" >/dev/null || missing+=("$
 ((${#missing[@]} == 0)) || die "Please install: ${missing[*]}"
 docker info >/dev/null 2>&1 || die "Docker is installed but not running. Start it and run this again."
 HAVE_PDFTOTEXT=1
-command -v pdftotext >/dev/null || { HAVE_PDFTOTEXT=0; warn "pdftotext not found (package poppler-utils): the RoDTEP product list will be skipped."; }
+command -v pdftotext >/dev/null || HAVE_PDFTOTEXT=0 # only needed to read the official PDFs again
 note "ok"
 
 # ---------------------------------------------------------------- 2. the language-service key
@@ -67,6 +69,12 @@ count() { # count <table>: rows in a catalogue table
 }
 
 # ---------------------------------------------------------------- 4. data
+SNAPSHOT=infra/snapshot/catalog.sql.gz
+if ((!REFRESH)) && [[ -f "$SNAPSHOT" && "$(count scheme)" == 0 ]]; then
+  step "Loading the saved data (schemes, tariff lines, products, trade figures)"
+  infra/snapshot.sh restore && note "ok" || warn "Could not load $SNAPSHOT. The data will be downloaded from the official sites instead."
+fi
+
 step "Loading schemes and guides"
 make -s seed 2>&1 | tail -n 1
 
@@ -83,24 +91,19 @@ if ((HAVE_PDFTOTEXT)); then
   else
     note "EU tariff schedule already loaded ($(count deal_tariff) lines)"
   fi
+elif ((REFRESH)) || [[ "$(count rodtep_rate)" == 0 || "$(count deal_tariff)" == 0 ]]; then
+  warn "pdftotext not found (package poppler-utils), so the official PDFs cannot be read: the RoDTEP list and the EU tariff schedule were not refreshed."
 fi
 
-# Building the product table sends each new or changed product description to the language
-# service to be embedded, which is charged. A first run sends about 12,700 of them, so ask first.
-EMBED=()
-if ((HAVE_KEY)); then
-  pending="$(count "product where embedding is null")"
-  [[ "$(count tariff_line)" == 0 ]] && pending="about 12,700"
-  ((REFRESH)) && [[ "$pending" == 0 ]] && pending="any that changed"
-  if [[ "$pending" != 0 ]]; then
-    warn "Product search needs $pending product descriptions sent to the language service. This uses paid credits."
-    answer=n
-    if ((SPEND)); then answer=y; elif [[ -t 0 ]]; then read -r -p "   Send them now? [y/N] " answer; fi
-    if [[ "$answer" != [yY]* ]]; then
-      note "Skipped. Products are stored without it; run ./run.sh --spend when you want product search by meaning."
-      EMBED=(SARVAM_API_KEY=)
-    fi
-  fi
+# Building the product table can send each new or changed product description to the language
+# service to be embedded, which is charged (a first run sends about 12,600). Only with --spend.
+EMBED=(SARVAM_API_KEY=)
+if ((HAVE_KEY && SPEND)); then
+  EMBED=()
+  warn "--spend: new or changed product descriptions are sent to the language service. This uses paid credits."
+elif [[ "$(count "product where embedding is not null")" == 0 ]]; then
+  note "Product search works by product code, trade name and words. Search by meaning is off until"
+  note "you run ./run.sh --spend, which sends the product descriptions to the language service (paid)."
 fi
 
 if ((REFRESH)) || [[ "$(count tariff_line)" == 0 ]]; then
