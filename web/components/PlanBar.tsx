@@ -59,6 +59,14 @@ export default function PlanBar({ lang, t }: { lang: string; t: { bar: string; b
           {t.bar}
           {count && <span className="truncate font-normal text-muted">{t.barProgress.replace("{done}", String(count.done)).replace("{total}", String(count.total))}</span>}
         </Link>
+        {/* the same count, drawn: one pip for each step. Only where there is room: on a phone the words have the row */}
+        {count && (
+          <span aria-hidden="true" className="ml-auto hidden shrink-0 gap-1 pl-2 min-[30rem]:flex">
+            {Array.from({ length: count.total }, (_, i) => (
+              <i key={i} className={`h-1.5 w-[1.125rem] rounded-full ${i < count.done ? "bg-ok-solid" : "bg-edge/45"}`} />
+            ))}
+          </span>
+        )}
       </div>
     </nav>
   );

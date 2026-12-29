@@ -1,8 +1,10 @@
 # Privacy notice: draft
 
-**Status: a draft for the owner and a lawyer to check. Not legal advice, and not published anywhere.**
+**Status: a draft for the owner and a lawyer to check. Not legal advice.**
 It describes what the code does as of migration 0017. If the code changes, change this.
-`[square brackets]` are blanks to fill in.
+
+Part 1 is now the website's privacy page, `/{lang}/privacy/`, and Part 2 its first-visit notice. The words visitors see are in `web/dictionaries/en.ts` (`privacy`, `notice`); they follow this file, in shorter rows, and nothing there has been checked by a lawyer yet. They go public when the site is deployed.
+`[square brackets]` are blanks. On the page they are filled like this: the contact address is `CONTACT_EMAIL`, given when the site is built; complaints go to the same address; 90 days is the `visitor_retention_days` setting; 7 days to delete is this draft's figure; the hosting row is left out while the database is on the owner's computer.
 
 ## Part 1. Wording for the privacy page
 
@@ -22,13 +24,13 @@ We do keep a small record of each browser that uses the site:
 | Screen and window size, device memory, connection type, time zone | 412 × 915, 4 GB, 4g, Asia/Kolkata | Your browser, when you allow analytics |
 | When we first and last saw this browser | | |
 | Which pages you opened and which buttons you pressed | "opened the RoDTEP page", never what you typed | The site |
-| How much of the free allowance you have used | "voice, ₹0.12, 29 Dec" | Counted by us. Never the words or the recording |
+| How much of the allowance for voice and sentence search you have used | "voice, ₹0.12, 29 Dec" | Counted by us. Never the words or the recording |
 
 We do not build a fingerprint of your device beyond this list, and we do not combine this with data from anywhere else.
 
 ### Why we keep it
 
-1. **To keep the free features from being overused.** Voice input, sentence search, translation and read-aloud cost us money each time. Each browser, each network address and the whole site have a limit. The cookie and the address are how we count. Without them we could not offer these features at all.
+1. **To keep voice and sentence search from being overused.** Each use of voice input or sentence search costs us money. (The API can also translate and read aloud; the website does not use those today.) Each browser, each network address and the whole site have a limit. The cookie and the address are how we count. Without them we could not offer these features at all.
 2. **To understand how the site is used**, so we can fix what confuses people: which pages are opened, on what kind of device and connection, in which language, from which part of the country.
 
 We do not use it for advertising, we do not sell it, and we do not give it to anyone else.
@@ -59,13 +61,13 @@ The site is for businesses and is not meant for anyone under 18.
 
 ## Part 2. The one line shown on first visit
 
-> This site sets one cookie and notes your device type and network address, to stop the free voice and search features being overused and to see how the site is used. [Details]
+> This site sets one cookie and notes your device type and network address, to keep voice and sentence search from being overused and to see how the site is used. [Details]
 
 If the lawyer says analytics needs agreement first (see below), the line becomes a choice, for example:
 
-> We use one cookie to keep the free voice and search features from being overused. May we also record how you use the site (pages opened, device type, network address) to improve it? [Yes] [No] [Details]
+> We use one cookie to keep voice and sentence search from being overused. May we also record how you use the site (pages opened, device type, network address) to improve it? [Yes] [No] [Details]
 
-The website then sends `"consent": true` or `false` with its analytics, and the administrator sets `analytics_visitor_data` to `2` (store only with a yes). Both already work in the API.
+The website would then send `"consent": true` or `false` with its analytics, and the administrator set `analytics_visitor_data` to `2` (store only with a yes). Both already work in the API. The website does not ask today: its notice is the first form above, with an "OK" that only closes it.
 
 ## Part 3. What a lawyer should confirm
 

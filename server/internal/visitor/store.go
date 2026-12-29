@@ -100,7 +100,7 @@ func (s *Service) Identify(w http.ResponseWriter, r *http.Request, issue bool) s
 }
 
 // Hints are the few facts about the device that only the browser knows. The website's tracker
-// sends them with its events (see docs/DEPLOY.md, "For the website team"). Anything out of
+// sends them with its events (see docs/DEPLOY.md, "What the tracker sends"). Anything out of
 // range is dropped.
 type Hints struct {
 	ScreenW   int     `json:"screen_w"`   // screen.width, CSS pixels

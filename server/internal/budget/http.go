@@ -24,9 +24,9 @@ type Refusal struct {
 }
 
 var messages = map[string]string{
-	"visitor": "This browser has used up its free allowance for voice, sentence search, translation and read-aloud. Typing a product name still works.",
-	"address": "Your network has used up today's free allowance for voice, sentence search, translation and read-aloud. Typing a product name still works. The allowance starts again tomorrow.",
-	"site":    "The site has used up today's free allowance for voice, sentence search, translation and read-aloud. Typing a product name still works. The allowance starts again tomorrow.",
+	"visitor": "This browser has used up its allowance for voice, sentence search, translation and read-aloud. Typing a product name still works.",
+	"address": "Your network has used up today's allowance for voice, sentence search, translation and read-aloud. Typing a product name still works. The allowance starts again tomorrow.",
+	"site":    "The site has used up today's allowance for voice, sentence search, translation and read-aloud. Typing a product name still works. The allowance starts again tomorrow.",
 }
 
 // Refuse answers a request with the budget refusal if err is one, and reports whether it did.

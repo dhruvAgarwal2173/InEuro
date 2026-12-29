@@ -1,43 +1,100 @@
+/* InEuro's colours, type and shared shapes. European indigo carries structure (links, icons, the product box,
+   the plan's one filled panel); marigold is kept for the one main button on a screen, the plan's two numbers
+   and the dot in the logo. Every colour, shadow and wash has a day value and a night value here: there is no
+   dark: utility anywhere in the code. */
 @import "tailwindcss";
 
 :root {
   color-scheme: light dark;
-  --bg: #faf6ef;
-  --surface: #ffffff;
-  --soft: #f3e7d8;
-  --ink: #2b211a;
-  --muted: #63554a;
-  --line: #e0d3c2;
-  --accent: #9c3d1b;
-  --accent-ink: #ffffff;
-  --ok: #1f5c3a;
-  --ok-bg: #e1f0e5;
-  --warn: #6f4300;
-  --warn-bg: #fbe9c0;
-  --off: #574c44;
-  --off-bg: #ebe3d9;
-  --info: #1d4a73;
-  --info-bg: #e0ebf6;
+  --bg: #f3f4fa;            /* page: cool paper */
+  --surface: #ffffff;       /* cards, the box, menus */
+  --soft: #e9ebf6;          /* tinted panels: answers summary, the catch, plan bar, disabled Send */
+  --ink: #15183a;
+  --muted: #50546e;
+  --line: #dcdfee;          /* dividers and the 1px card edge */
+  --accent: #2a3aa8;        /* European indigo: links, "Change", icons, emphasis borders, chosen things */
+  --accent-ink: #ffffff;    /* label on an indigo fill */
+  --ok: #17603a;
+  --ok-bg: #def1e3;
+  --warn: #9b2c12;          /* vermilion, so it never reads as the marigold button */
+  --warn-bg: #fde4d8;
+  --off: #4d4f63;
+  --off-bg: #e6e7ee;
+  --info: #0a5364;          /* teal, so "announced" never reads as a link */
+  --info-bg: #d6eef4;
+
+  --edge: #74788f;          /* boundary of inputs, chips and tick boxes (3:1 or more) */
+  --cta: #f5a81d;           /* marigold. The one primary button on a screen. Nothing else */
+  --cta-ink: #1b1640;       /* its label */
+  --cta-lip: #a86200;       /* its outline and the 3px lip under it */
+  --tint: #e0e5ff;          /* indigo tint: mic, number discs, chosen chip, Call and Email */
+  --tint-ink: #23308f;   
+  --brand: #1b2168;         /* the plan's insight panel */
+  --brand-2: #2c37a3;       /* where its gradient starts */
+  --on-brand: #ffffff;   
+  --on-brand-muted: #d2d6f3;
+  --num: #ffc247;           /* the two numbers and the share bar */
+  --brand-track: #3f49ad;   /* track of the share bar */
+  --ok-solid: #1f7a4a;      /* ticked box, progress meter */
+  --focus: #2a3aa8;         /* focus ring */
+  --box-edge: #2a3aa8;      /* 2px border of the product box and of the next step */
+  --mark: #1b2168;          /* logo tile */
+  --wordmark-in: #c05a00;   /* the "In" of the wordmark. Large shapes only, never small text */
+
+  --wash-bharat: rgb(245 168 29 / 0.16);   /* two soft washes behind the top of the page */
+  --wash-europe: rgb(42 58 168 / 0.1);
+  --sh-card: 0 1px 0 rgb(21 24 58 / 0.04), 0 8px 20px -12px rgb(21 24 58 / 0.22);
+  --sh-box: 0 1px 0 rgb(21 24 58 / 0.05), 0 20px 36px -18px rgb(42 58 168 / 0.5); 
+  --sh-hero: 0 22px 40px -22px rgb(27 33 104 / 0.65);                             
+  --hero-edge: transparent;                                                        
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #191411;
-    --surface: #241d18;
-    --soft: #2f261f;
-    --ink: #f4ebe2;
-    --muted: #c9bbae;
-    --line: #45392f;
-    --accent: #f2a67e;
-    --accent-ink: #22140c;
-    --ok: #a3dbb8;
-    --ok-bg: #1b3326;
-    --warn: #f3cf7a;
-    --warn-bg: #3b2e10;
-    --off: #d2c6bb;
-    --off-bg: #352c26;
-    --info: #a9cdf0;
-    --info-bg: #1a2d40;
+    --bg: #0b0e1e;          /* indigo night, not the light theme turned over */
+    --surface: #1a1f3f;
+    --soft: #242b54;
+    --ink: #f4f1ea;
+    --muted: #b5b9d6;
+    --line: #323968;
+    --accent: #aebcff;
+    --accent-ink: #101535;
+    --ok: #9fe0b8;
+    --ok-bg: #143324;
+    --warn: #ffb59c;
+    --warn-bg: #43190f;
+    --off: #c9cbdc;
+    --off-bg: #2a2d44;
+    --info: #9addee;
+    --info-bg: #0c3340;
+
+    --edge: #7a82b6;
+    --cta: #f7b02e;
+    --cta-ink: #1b1640;
+    --cta-lip: #b97a0a;
+    --tint: #272f66;
+    --tint-ink: #cfd6ff;
+    --brand: #232c86;
+    --brand-2: #141a55;
+    --on-brand: #ffffff;
+    --on-brand-muted: #d2d6f3;
+    --num: #ffc247;
+    --brand-track: #4551bd;
+    --ok-solid: #35a868;
+    --focus: #ffc247;       /* marigold at night: 8:1 or more on page, card and panel */
+    --box-edge: #7584ea;
+    --mark: #2f3bb0;
+    --wordmark-in: #ffc247;
+
+    --wash-bharat: rgb(247 176 46 / 0.1);
+    --wash-europe: rgb(84 100 230 / 0.26);
+    --sh-card: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 10px 24px -14px rgb(0 0 0 / 0.85);
+    --sh-box: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 6px rgb(108 123 224 / 0.14), 0 22px 40px -18px rgb(0 0 0 / 0.9);
+    --sh-hero: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 22px 44px -20px rgb(0 0 0 / 0.9);
+    --hero-edge: rgb(174 188 255 / 0.28);
+    /* a dark tick on the brighter night green: 5.2:1, against 3.0:1 for white */
+    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306281a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");
   }
 }
 
@@ -58,8 +115,26 @@
   --color-off-bg: var(--off-bg);
   --color-info: var(--info);
   --color-info-bg: var(--info-bg);
-  /* System fonts only: Indian scripts fall back to the phone's own fonts. */
+  --color-edge: var(--edge);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
+  --color-cta-lip: var(--cta-lip);
+  --color-tint: var(--tint);
+  --color-tint-ink: var(--tint-ink);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-on-brand-muted: var(--on-brand-muted);
+  --color-num: var(--num);
+  --color-ok-solid: var(--ok-solid);
+  --color-focus: var(--focus);
+  --color-box-edge: var(--box-edge);
+  --shadow-card: var(--sh-card);
+  --shadow-box: var(--sh-box);
+  --shadow-hero: var(--sh-hero);
+  /* System fonts only for reading and for every Indian script. */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  /* One display face, Latin only, for English headings and the plan's two numbers. --font-anek comes from next/font in the layout. */
+  --font-display: var(--font-anek, system-ui), system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
 }
 
 html {
@@ -67,7 +142,11 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(34rem 17rem at 108% -5rem, var(--wash-europe), transparent 70%),
+    radial-gradient(26rem 15rem at -12% -6rem, var(--wash-bharat), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
@@ -75,15 +154,243 @@ body {
   overflow-wrap: break-word;
 }
 
+/* The ring follows the shape of the control: no forced radius any more. */
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 /* A heading that the page moves focus to is not something the person tabbed to: no ring round it. */
 [tabindex="-1"]:focus-visible {
   outline: none;
+}
+
+@layer base {
+  /* English headings take the display face with no class edits; utilities still set their sizes.
+     Only page titles and section headings: the small label-like h2s (text-lg, text-base, text-sm) stay in the system font. */
+  :is(h1, h2:is(.text-2xl, .text-xl)) {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* The one primary button on a screen. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 1rem;
+    background: var(--cta);
+    color: var(--cta-ink);
+    font-weight: 600;
+    line-height: 1.25;
+    box-shadow: inset 0 0 0 1.5px var(--cta-lip), 0 3px 0 var(--cta-lip);
+    transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+  }
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 0 0 1.5px var(--cta-lip), 0 0 0 var(--cta-lip);
+  }
+  /* "Not yet", not "broken": full opacity, quiet colours, no lip. */
+  .btn:disabled:not(.btn-hold),
+  .btn[aria-disabled="true"] {
+    background: var(--soft);
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1.5px var(--line);
+    transform: none;
+    cursor: default;
+  }
+  /* A main button that only waits for the page for a moment keeps its colour, so it does not flash grey first. */
+  .btn-hold:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+  /* Every other button. */
+  .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 1rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.25;
+    box-shadow: inset 0 0 0 1.5px var(--edge), 0 3px 0 var(--line);
+    transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+  }
+  .btn-quiet:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 0 0 1.5px var(--edge), 0 0 0 var(--line);
+  }
+  /* A raised card. */
+  .card {
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--sh-card);
+  }
+  /* Call and Email on the plan. */
+  .act {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: 0 1rem 0 0.75rem;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--tint-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  /* The plan's insight: the only filled indigo panel in the product. Inside it the page's own names point at the
+     panel's colours, so text-muted, border-line and the focus ring keep working with no extra classes. */
+  .insight {
+    --ink: var(--on-brand);
+    --muted: var(--on-brand-muted);
+    --accent: var(--on-brand);
+    --focus: var(--num);
+    --line: rgb(255 255 255 / 0.34);
+    position: relative;
+    overflow: hidden;
+    padding: 1.375rem 1.25rem 1.25rem;
+    border: 1px solid var(--hero-edge);
+    border-radius: 1.5rem;
+    background: linear-gradient(155deg, var(--brand-2), var(--brand) 62%);
+    box-shadow: var(--sh-hero);
+    color: var(--on-brand);
+  }
+  .insight-say {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-wrap: wrap;
+    color: var(--on-brand-muted);
+  }
+  /* keeps the first line of words clear of the route in the corner; the figures below it use the full width */
+  .insight-say::before {
+    content: "";
+    float: right;
+    width: 3.75rem;
+    height: 1.25rem;
+  }
+  /* no figure to enlarge ("We have no trade figures for this product."): the sentence itself is the headline */
+  .insight-say:not(:has(.num)) {
+    font-size: 1.4375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--on-brand);
+  }
+  /* The figures inside the one translated sentence become lines of their own, whatever the word order. */
+  .num {
+    display: block;
+    margin: 0.25rem 0 0.125rem;
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 16vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--num);
+  }
+  .insight-say > span ~ span .num {
+    margin-top: 1.25rem;
+  }
+  .insight-arc {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+    width: 4.625rem;
+    height: 2.5rem;
+  }
+  .share-bar {
+    display: block;
+    height: 0.75rem;
+    margin-top: 0.625rem;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: var(--brand-track);
+  }
+  .share-bar > i {
+    display: block;
+    height: 100%;
+    min-width: 0.75rem;
+    border-radius: 0.375rem;
+    background: var(--num);
+    transform-origin: left;
+    animation: grow 0.6s ease-out both;
+  }
+  .insight-duty {
+    margin-top: 1.125rem;
+    padding-top: 1rem;
+    border-top: 2px dotted var(--line);
+    line-height: 1.5;
+  }
+  /* Three-part meter under "Your next 3 steps". */
+  .meter {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .meter > i {
+    height: 0.375rem;
+    border-radius: 0.1875rem;
+    background: var(--line);
+    transition: background-color 0.3s ease-out;
+  }
+  .meter > i[data-on] {
+    background: var(--ok-solid);
+  }
+  /* The tick box stays a real checkbox; only its drawing changes. */
+  .tick {
+    appearance: none;
+    -webkit-appearance: none;
+    margin-inline: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 2px var(--edge);
+    cursor: pointer;
+  }
+  .tick:checked {
+    background: var(--ok-solid) var(--tick) center / 1.25rem no-repeat;
+    box-shadow: none;
+    animation: pop 0.22s ease-out;
+  }
+  .tick:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+  @media (min-width: 40rem) {
+    .insight {
+      padding: 1.75rem 1.75rem 1.5rem;
+    }
+    .num {
+      font-size: 4.25rem;
+    }
+  }
+}
+
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes pop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.12); }
+  100% { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -95,6 +402,56 @@ body {
   .animate-pulse,
   .animate-spin {
     animation: none !important;
+  }
+  /* the blanket rule above covers transitions only: every keyframe animation and every press movement is named here */
+  .share-bar > i,
+  .tick:checked {
+    animation: none;
+  }
+  .btn:active,
+  .btn-quiet:active,
+  [class*="active:"]:active {
+    transform: none !important;
+  }
+  /* the press utilities (active:translate-y-0.5, active:scale-95) do not use transform: they set translate and scale
+     from these variables. Written as variables because the build folds "translate: none" into the transform above. */
+  [class*="active:"]:active {
+    --tw-translate-x: 0 !important;
+    --tw-translate-y: 0 !important;
+    --tw-scale-x: 100% !important;
+    --tw-scale-y: 100% !important;
+  }
+  /* a scale written as a plain number (active:scale-[0.985]) has no variable to reset */
+  [class*="active:scale-["]:active {
+    scale: none !important;
+  }
+}
+
+/* Forced colours (Windows high contrast): shadows and fills are dropped there, and several controls are drawn
+   with nothing else. Each one gets a real border, and what is chosen or ticked keeps a visible fill. */
+@media (forced-colors: active) {
+  .btn,
+  .btn-quiet,
+  .act {
+    border: 1.5px solid ButtonText;
+  }
+  .tick {
+    border: 2px solid ButtonText;
+  }
+  .tick:checked,
+  .meter > i[data-on],
+  .share-bar > i {
+    forced-color-adjust: none;
+  }
+  .meter > i,
+  .share-bar {
+    border: 1px solid CanvasText;
+  }
+  [aria-pressed="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
   }
 }
 
@@ -112,6 +469,12 @@ html:not([data-plan]) :is([data-plan-bar], [data-resume]) {
   display: none;
 }
 
+/* The first-visit notice is in the static page too. The same kind of inline script marks <html> before the
+   first paint on a device that has already been shown it (components/Notice.tsx), and it then takes no room. */
+html[data-noticed] [data-notice] {
+  display: none;
+}
+
 /* The question in the search box changes language: each one eases in. */
 @keyframes prompt-in {
   from { opacity: 0; transform: translateY(0.4em); }
@@ -123,6 +486,12 @@ html:not([data-plan]) :is([data-plan-bar], [data-resume]) {
 }
 
 /* Indic scripts carry marks above and below the line and have no capital letters:
-   give them more line height, and no tightened or widened letter spacing. */
+   give them more line height, no tightened or widened letter spacing, and the phone's own font for whole headings
+   (a Latin display word inside an Indic heading would change face mid-line). Only the figures keep the display face;
+   digits it does not cover fall to the phone's font glyph by glyph. */
 html:not(:lang(en)) body { line-height: 1.75; }
-html:not(:lang(en)) :is(h1, h2, h3, summary) { line-height: 1.45; letter-spacing: 0; }
+html:not(:lang(en)) :is(h1, h2, h3, summary, .num, .font-display) { line-height: 1.45; letter-spacing: 0; }
+html:not(:lang(en)) :is(h1, h2:is(.text-2xl, .text-xl), .font-display):not(.num) { font-family: var(--font-sans); font-weight: 700; }
+html:not(:lang(en)) .num { font-size: 2.5rem; line-height: 1.3; }
+/* a button label that wraps: 1.25 is too tight for Telugu and Malayalam, whose letters are taller than the line */
+html:not(:lang(en)) :is(.btn, .btn-quiet, .act) { line-height: 1.45; }

@@ -192,6 +192,13 @@ describe("a conversation started with the microphone", () => {
     expect([typed.at, typed.ctx.voice, typed.ctx.problem]).toEqual(["sending", false, null]);
     const down = run([{ type: "MIC" }, { type: "CLIP" }, { type: "VOICE_FAIL" }], home());
     expect([down.at, down.ctx.problem]).toEqual(["unheard", "voice_down"]);
+    // the API's 402: the same row, and the message says whose allowance is used up. Nothing opens by itself.
+    const used = run([{ type: "MIC" }, { type: "CLIP" }, { type: "VOICE_FAIL", spent: "visitor" }], home());
+    expect([used.at, used.ctx.problem, used.ctx.auto]).toEqual(["unheard", "spent_visitor", false]);
+    expect(effect(used)).toBeNull();
+    expect(run([{ type: "CLOSE" }], used).ctx.problem).toBeNull();
+    const pickedAfter = run([{ type: "PICK", product: { name: "T-shirts of cotton", hs6: "610910" } }], used); // typing a product still works
+    expect([pickedAfter.at, pickedAfter.ctx.problem]).toEqual(["asking", null]);
   });
 
   test("the intake could not use the sentence: back at the box, nothing listened for", () => {

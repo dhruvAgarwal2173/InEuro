@@ -265,12 +265,21 @@ test("a clear answer when the laptop is offline", async () => {
 });
 
 test("without its secret or its API address the Worker passes nothing on", async () => {
-  for (const broken of [{ PROXY_SECRET: undefined }, { PROXY_SECRET: "" }, { API_ORIGIN: undefined }, { API_ORIGIN: "not a url" }, { API_ORIGIN: "http://ineuro-api.dhruvagarwal.in" }]) {
+  for (const broken of [{ PROXY_SECRET: undefined }, { PROXY_SECRET: "" }, { API_ORIGIN: undefined }, { API_ORIGIN: "not a url" }, { API_ORIGIN: "http://ineuro-api.dhruvagarwal.in" }, { API_ORIGIN: "http://127.0.0.1.example.org" }, { API_ORIGIN: "ftp://localhost" }]) {
     const up = upstream();
     const res = await handle(request("/sarvam/ineuro/api/v1/settings"), env(broken), up);
     assert.equal(res.status, 500);
     assert.equal((await res.json()).error.code, "worker_misconfigured");
     assert.equal(up.calls.length, 0);
+  }
+});
+
+test("plain http is accepted only for an API on this computer, for a rehearsal with wrangler dev", async () => {
+  for (const origin of ["http://127.0.0.1:8091", "http://localhost:8091"]) {
+    const up = upstream();
+    const res = await handle(request("/sarvam/ineuro/api/v1/settings"), env({ API_ORIGIN: origin }), up);
+    assert.equal(res.status, 200);
+    assert.equal(up.calls[0].input, origin + "/v1/settings");
   }
 });
 

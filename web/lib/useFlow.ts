@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import { apiBase } from "./api";
-import { effect, initial, planRequest, prepares, readIntake, shareQuery, transition, type At, type Event, type Flow, type Page } from "./flow";
+import { effect, initial, planRequest, prepares, readIntake, readSpent, shareQuery, transition, type At, type Event, type Flow, type Page } from "./flow";
+import { base, inside } from "./paths";
 import { fetchPlan, peek, visit, warm, whenIdle } from "./planCache";
 import { summary, type PlanResponse } from "./planApi";
 import { readProfile, setProfile } from "./profile";
@@ -17,6 +18,10 @@ const REFRESH_AFTER_MS = 60 * 1000; // a plan drawn from memory older than this 
 const GOTO_WAIT_MS = 1500; // the longest the home page holds still while the plan is fetched
 const VOICE_TIMEOUT_MS = 20000;
 const INTAKE_TIMEOUT_MS = 30000;
+
+// A paid route that answers 402 says whose allowance is used up (docs/DEPLOY.md). The page says so in
+// plain words and asks nothing again by itself; every other failure stays "cannot ... right now".
+const spent = async (res: Response) => (res.status === 402 ? readSpent(402, await res.json().catch(() => null)) : undefined);
 
 type Step = { now: Flow; was: Flow };
 const step = (s: Step, e: Event | { type: "@again" }): Step => {
@@ -97,7 +102,7 @@ export function useFlow(
     if (page === "home") router.prefetch(`/${lang}/plan/`); // the next page, fetched ahead while the questions are answered
     if (page !== "plan") return;
     // Back or Forward between two plan addresses keeps this page: read the address again.
-    const moved = () => location.pathname === `/${lang}/plan/` && again();
+    const moved = () => inside(location.pathname) === `/${lang}/plan/` && again();
     addEventListener("popstate", moved);
     return () => removeEventListener("popstate", moved);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -119,7 +124,7 @@ export function useFlow(
     if (flow.at === from) return; // `again()` can land in the state it left
     if (flow.at === "to_plan" && from !== "start") track("profile_confirmed");
     if (flow.at === "plan_ready") track("results_viewed");
-    if (flow.at === "plan_ready" || flow.at === "plan_hold") history.replaceState(null, "", `/${lang}/plan/?${shareQuery(flow.ctx.draft)}`);
+    if (flow.at === "plan_ready" || flow.at === "plan_hold") history.replaceState(null, "", base(`/${lang}/plan/?${shareQuery(flow.ctx.draft)}`)); // the address people copy: under the base path
     if (flow.at === "unheard" && flow.ctx.problem === "not_heard") track("voice_no_speech");
     if ((flow.at === "unheard" && flow.ctx.problem === "voice_down") || flow.at === "mic_off") track("voice_failed");
     if (flow.at === "listening" && from === "unheard") track("voice_retried");
@@ -226,11 +231,12 @@ export function useFlow(
             if (res.ok) {
               const heard = await res.json();
               next = { type: "HEARD", text: typeof heard?.text === "string" ? heard.text : "", spokenIn: typeof heard?.language === "string" ? heard.language : "" };
-            }
+            } else next = { type: "VOICE_FAIL", spent: await spent(res) };
           }
         } else {
           const res = await fetch(`${apiBase()}/v1/intake`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(todo.body), signal: stop.signal });
           if (res.ok) next = { type: "INTAKE_OK", facts: readIntake(await res.json()) };
+          else next = { type: "INTAKE_FAIL", spent: await spent(res) };
         }
       } catch {}
       clearTimeout(late);

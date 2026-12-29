@@ -10,10 +10,11 @@ import type { Status } from "@/lib/catalog";
 import { track } from "@/lib/track";
 
 import { apiBase } from "@/lib/api";
+import { KEYS, base } from "@/lib/paths";
 import { defaultTimes, listen as watchVoice, type VoiceTimes } from "@/lib/listen";
 const MAX_SECONDS = 30; // the longest clip the speech service takes in one go
 const MAX_CHARS = 1200;
-const SAVED = "intake"; // kept for this browser tab only
+const SAVED = KEYS.intake; // kept for this browser tab only
 
 
 // Each language's own name for itself, shown on the button that switches to it.
@@ -473,9 +474,9 @@ export default function BusinessSearch({ lang, t, site, iec, locale, gains }: { 
     if (target === lang) return;
     try {
       sessionStorage.setItem(SAVED, JSON.stringify({ turns: turns.filter((x) => x.res), pref: choice, chosen }));
-      localStorage.setItem("lang", target);
+      localStorage.setItem(KEYS.lang, target);
     } catch {}
-    window.location.assign(`/${target}/`);
+    window.location.assign(base(`/${target}/`));
   }
   // A choice is remembered by product name, so it carries over when a later turn finds the same lines.
   const key = (name: string) => name.trim().toLowerCase().replace(/s$/, "");

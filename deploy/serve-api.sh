@@ -17,7 +17,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 die() { printf '\033[31m   x %s\033[0m\n' "$*" >&2; exit 1; }
-SECRETS=deploy/.env
+SECRETS="${DEPLOY_ENV:-deploy/.env}"   # DEPLOY_ENV: another secrets file, for trying this script out without touching the real one
 
 if [[ ! -f "$SECRETS" ]]; then
   command -v openssl >/dev/null || die "Please install openssl (it makes the secrets)."

@@ -9,7 +9,9 @@ export type At =
   | "listening" | "transcribing" | "unheard" | "mic_off" // the microphone, on top of start or asking
   | "plan_empty" | "plan_loading" | "plan_ready" | "plan_error" | "plan_hold";
 export type Page = "home" | "plan";
-export type Problem = "too_short" | "not_business" | "no_product" | "intake_down" | "not_heard" | "not_matched" | "voice_down" | "mic_off";
+/** Whose allowance for the paid routes is used up (the API's 402: docs/DEPLOY.md). */
+export type Spent = "visitor" | "address" | "site";
+export type Problem = "too_short" | "not_business" | "no_product" | "intake_down" | "not_heard" | "not_matched" | "voice_down" | "mic_off" | `spent_${Spent}`;
 /** What a spoken answer can answer. The unclear-product choice and the last check are only ever tapped. */
 export type Ask = "product" | "state" | "exports";
 /** One thing heard, with the question it answered. Memory only. Never stored. */
@@ -72,7 +74,7 @@ export type Event =
   | { type: "PICK"; product: SavedProduct }
   | { type: "SEND"; text: string; spokenIn?: string }
   | { type: "INTAKE_OK"; facts: IntakeFacts }
-  | { type: "INTAKE_FAIL" }
+  | { type: "INTAKE_FAIL"; spent?: Spent } // `spent`: the API refused because an allowance is used up
   | { type: "NO_BUSINESS" }
   | { type: "CHOOSE"; choice: number | null }
   | { type: "SET_STATE"; state: string }
@@ -92,7 +94,7 @@ export type Event =
   | { type: "QUIET" }
   | { type: "CLIP" }
   | { type: "HEARD"; text: string; spokenIn: string }
-  | { type: "VOICE_FAIL" }
+  | { type: "VOICE_FAIL"; spent?: Spent }
   | { type: "CLOSE" }
   | { type: "EDIT"; question: Ask | null };
 
@@ -485,7 +487,7 @@ const CHANGES: Record<number, (ctx: Context, event: Event) => Context> = {
   12: (ctx) => ({ ...ctx, problem: "not_business" }),
   13: (ctx, e) => (e.type !== "INTAKE_OK" ? ctx : { ...ctx, draft: merged(ctx.draft, e.facts), problem: "no_product" }),
   14: intakeOk,
-  15: (ctx) => ({ ...ctx, problem: "intake_down" }),
+  15: (ctx, e) => ({ ...ctx, problem: spentBy(e) ?? "intake_down" }),
   16: (ctx, e) => ({ ...ctx, draft: answered(ctx.draft, e), problem: "no_product" }),
   17: answerAndCommit,
   18: answer,
@@ -531,7 +533,7 @@ const CHANGES: Record<number, (ctx: Context, event: Event) => Context> = {
   52: (ctx, e) => ({ ...answer({ ...ctx, turns: heard(ctx, e, true) }, heardAs(ctx, e)!), auto: false }),
   53: (ctx, e) => ({ ...ctx, turns: heard(ctx, e, false), auto: false, problem: "not_matched" }),
   54: (ctx, e) => (e.type !== "HEARD" ? ctx : { ...ctx, turns: heard(ctx, e, true), text: e.text.trim().slice(0, 1200), spokenIn: e.spokenIn, auto: false, problem: null }),
-  55: (ctx) => ({ ...ctx, auto: false, problem: "voice_down" }),
+  55: (ctx, e) => ({ ...ctx, auto: false, problem: spentBy(e) ?? "voice_down" }),
   56: closed,
   57: closed,
   58: (ctx) => ({ ...ctx, auto: false, problem: null }),
@@ -543,6 +545,24 @@ const CHANGES: Record<number, (ctx: Context, event: Event) => Context> = {
   64: (ctx, e) => (e.type !== "PICK" ? ctx : { ...ctx, ...typed, draft: { ...withoutBusinessStage(ctx.draft), products: [e.product], pending: [] }, problem: null }),
   65: (ctx, e) => (e.type !== "SEND" ? ctx : { ...ctx, ...typed, text: e.text.trim(), spokenIn: e.spokenIn ?? "", problem: null }),
 };
+
+const SPENT: readonly Spent[] = ["visitor", "address", "site"];
+/** The problem a failed request leaves when the API said an allowance is used up, else null. */
+const spentBy = (e: Event): Problem | null => ((e.type === "INTAKE_FAIL" || e.type === "VOICE_FAIL") && e.spent && SPENT.includes(e.spent) ? `spent_${e.spent}` : null);
+/** Whose allowance a problem says is used up, or null for any other problem. Pure. */
+export function spentScope(problem: Problem | null): Spent | null {
+  const scope = problem?.startsWith("spent_") ? (problem.slice(6) as Spent) : null;
+  return scope && SPENT.includes(scope) ? scope : null;
+}
+/**
+ * Reads the API's "allowance used up" answer: status 402 with `{"error":{"code":"budget_exhausted","scope":...}}`.
+ * Anything else (another status, another code, a scope this page does not know) is an ordinary failure: undefined. Pure.
+ */
+export function readSpent(status: number, body: unknown): Spent | undefined {
+  if (status !== 402) return undefined;
+  const error = (body as { error?: { code?: unknown; scope?: unknown } } | null)?.error;
+  return error && error.code === "budget_exhausted" && SPENT.includes(error.scope as Spent) ? (error.scope as Spent) : undefined;
+}
 
 /** Typed mode: nothing is listened for, and nothing heard is kept. */
 const typed = { voice: false, auto: false, editing: null, turns: [] as Turn[] };
@@ -557,7 +577,7 @@ function planOk(ctx: Context, e: Event): Context {
 }
 /** The microphone is closed and the state under it is back, with no message left over. */
 function closed(ctx: Context): Context {
-  const mic: Problem[] = ["not_heard", "not_matched", "voice_down", "mic_off"];
+  const mic: Problem[] = ["not_heard", "not_matched", "voice_down", "mic_off", "spent_visitor", "spent_address", "spent_site"];
   return { ...ctx, auto: false, problem: ctx.problem && mic.includes(ctx.problem) ? null : ctx.problem };
 }
 

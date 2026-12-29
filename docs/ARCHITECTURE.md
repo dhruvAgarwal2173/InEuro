@@ -95,7 +95,7 @@ The four `/v1/intake*` routes spend credits and answer HTTP 402 when a spending 
 
 ## Privacy
 
-- No accounts. The profile (products, state, plan) stays in the browser.
+- No accounts. The profile (products, state, plan) stays in the browser, in `localStorage` under `ineuro:profile`. Every key the site keeps there starts with `ineuro:`, because the public site shares its address with another site.
 - Typed and spoken text is sent to the API to be answered and is **not stored**. It goes to Sarvam to be processed.
 - **A visitor is recorded.** The API sets one signed cookie (`ineuro_vid`, HttpOnly) and stores, per browser: the cookie id, the network address, the User-Agent and what it says (phone/tablet/desktop, OS, browser), `Accept-Language`, the country, region, city and network Cloudflare reports, and the screen size, memory, connection type and time zone the page sends. This is personal data under India's DPDP Act and the EU's GDPR.
 - **Why:** to cap what each visitor, each address and the whole site can spend on paid calls, and to see how the site is used. Each analytics event and each ledger row carries the cookie id, the address and the device type. The ledger holds the route and the estimated cost, never text or audio.
@@ -103,12 +103,14 @@ The four `/v1/intake*` routes spend credits and answer HTTP 402 when a spending 
 - **Kept for 90 days** (`visitor_retention_days`). The API then deletes the visitor's record and blanks the cookie id and address on events and ledger rows, leaving counts.
 - **Nothing personal is logged**, shared or put in the catalogue snapshot. An administrator can export or delete one visitor's data by cookie id or address.
 - The IEC check passes the person's entry to DGFT's public form and keeps nothing.
+- **Visitors are told.** A one-line notice under the header on a first visit says that the site sets one cookie and notes the device type and network address, and links to the privacy page, `/{lang}/privacy/`, which is also linked from every footer. The page says what is kept, why, who else handles it, for how long, and how to see or delete it (a link to `GET /v1/privacy/me`, and a contact address given when the site is built). The notice asks nothing; whether analytics needs a yes first is one of the lawyer's points.
+- The website's tracker sends six device fields and no more (`clientFields` in `web/lib/track.ts`): screen and window size, device memory, time zone.
 
-The rules are enforced in `server/internal/visitor`. Tables: [SCHEMA.md](SCHEMA.md), "Visitors and spending". Draft wording for visitors, and the points a lawyer must confirm (consent for analytics in particular): [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md).
+The rules are enforced in `server/internal/visitor`. Tables: [SCHEMA.md](SCHEMA.md), "Visitors and spending". The wording visitors see is in `web/dictionaries/en.ts` (`notice`, `privacy`); where it comes from, and the points a lawyer must confirm (consent for analytics in particular): [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md).
 
 ## Deployment
 
-One Cloudflare Worker on `www.dhruvagarwal.in/sarvam/ineuro` serves the static site and passes `/sarvam/ineuro/api/*` to the API, so the browser sees a single address. For the demo the API and database run on a laptop behind a Cloudflare Tunnel; moving to Fly.io and Neon changes one Worker setting. Behind the Worker the API reads the visitor's address from the Worker's headers (`TRUST_PROXY`) and refuses requests without the Worker's secret (`PROXY_SECRET`); with `TRUST_PROXY` set it does not start unless that secret, the cookie key (`VISITOR_SECRET`) and a long `ADMIN_TOKEN` are all there. The Worker refuses a POST made from another website and passes on only the visitor cookie. Steps: [DEPLOY.md](DEPLOY.md). Files: `deploy/`.
+One Cloudflare Worker on `www.dhruvagarwal.in/sarvam/ineuro` serves the static site and passes `/sarvam/ineuro/api/*` to the API, so the browser sees a single address. For the demo the API and database run on a laptop behind a Cloudflare Tunnel; moving to Fly.io and Neon changes one Worker setting. Behind the Worker the API reads the visitor's address from the Worker's headers (`TRUST_PROXY`) and refuses requests without the Worker's secret (`PROXY_SECRET`); with `TRUST_PROXY` set it does not start unless that secret, the cookie key (`VISITOR_SECRET`) and a long `ADMIN_TOKEN` are all there. The Worker refuses a POST made from another website and passes on only the visitor cookie. The website is built for that path with one setting, `NEXT_PUBLIC_BASE_PATH` (`web/lib/paths.ts`); unset, it sits at `/` as in local development. Steps: [DEPLOY.md](DEPLOY.md). Files: `deploy/` (`demo.sh` runs the demo, `build-site.sh` builds the site).
 
 ## Further reading
 

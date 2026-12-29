@@ -2,12 +2,68 @@
 // translate the values, and register it in lib/i18n.ts.
 const en = {
   locale: "en-IN",
-  appName: "Trade Deals Guide",
+  appName: "InEuro",
   skipToContent: "Skip to main content",
   language: "Change language",
   footer: "An independent guide, not a government website. Confirm details on the official website before you apply.",
   lastUpdated: "Last updated",
   redirect: { title: "Taking you to the guide", link: "Continue to the guide" },
+  // One line under the header on a first visit. It is information, not a question: the site works the same whether it is read or not.
+  notice: {
+    label: "About your data",
+    text: "This site sets one cookie and notes your device type and network address, to keep voice and sentence search from being overused and to see how the site is used.",
+    details: "Details",
+    ok: "OK",
+  },
+  // The privacy page. The wording follows docs/PRIVACY-DRAFT.md, Part 1: if what the API keeps changes, change both.
+  // "90 days" is the API's visitor_retention_days setting; the page must say what the setting is.
+  privacy: {
+    link: "Privacy",
+    title: "What this site keeps about you",
+    intro: "InEuro has no accounts. We never ask for your name, phone number, email, PAN or IEC, and we do not keep what you type or say: your words are sent to be answered and are not stored.",
+    keptLead: "We do keep a small record of each browser that uses the site:",
+    example: "For example:",
+    kept: [
+      { what: "A random visitor number, held in one cookie called ineuro_vid", example: "Ab3xK…", from: "We make it. It says nothing about you. Page scripts cannot read it." },
+      { what: "Your network (IP) address", example: "203.0.113.7", from: "It comes with your connection." },
+      { what: "Your device, as your browser describes it", example: "Android phone, Chrome, and the browser's full identification line", from: "Your browser sends this to every site." },
+      { what: "Your browser's language setting", example: "hi-IN, en", from: "Your browser sends it." },
+      { what: "Roughly where your connection is, and your internet provider", example: "India, Maharashtra, Pune; Reliance Jio", from: "Worked out from the address by Cloudflare, our network provider." },
+      { what: "Screen and window size, device memory, connection type, time zone", example: "412 × 915, 4 GB, 4g, Asia/Kolkata", from: "Your browser gives these to the page." },
+      { what: "When we first and last saw this browser", example: "", from: "" },
+      { what: "Which pages you opened and which buttons you pressed", example: "opened the RoDTEP page", from: "Never what you typed." },
+      { what: "How much of the allowance for voice and sentence search you have used", example: "voice, ₹0.12, 29 Dec", from: "Counted by us. Never the words or the recording." },
+    ],
+    keptNote: "We do not build a fingerprint of your device beyond this list, and we do not combine this with data from anywhere else.",
+    whyTitle: "Why we keep it",
+    why: [
+      {
+        title: "To keep voice and sentence search from being overused.",
+        text: "Each use of voice input or sentence search costs us money. So each browser, each network address and the whole site have a limit. The cookie and the address are how we count. Without them we could not offer these features at all.",
+      },
+      {
+        title: "To understand how the site is used,",
+        text: "so we can fix what confuses people: which pages are opened, on what kind of device and connection, in which language, from which part of the country.",
+      },
+    ],
+    whyNote: "We do not use it for advertising, we do not sell it, and we do not give it to anyone else.",
+    whoTitle: "Who else handles it",
+    who: [
+      { who: "Cloudflare", what: "Every request, including your address.", why: "It delivers the site and protects it." },
+      { who: "Sarvam AI", what: "The sentences you send and the recordings you make with voice input. Not your address, cookie or device.", why: "It turns speech into text and reads the sentence." },
+    ],
+    where: "The record itself is kept in a database on our own computer, in India.",
+    longTitle: "How long",
+    long: "90 days. After that the record of your browser is deleted, and your address and visitor number are removed from the page-view and usage records. What remains is counts that point to nobody: “a phone in India opened this page”, “₹0.12 of voice on this date”. The cookie expires after the same 90 days.",
+    choicesTitle: "Your choices",
+    dnt: { title: "Do Not Track and Global Privacy Control.", text: "If your browser sends either signal, we record no page views or device details for you at all. If you use voice or sentence search we still set the cookie and count your address against the limits, and nothing else." },
+    see: { title: "See what we hold.", link: "Open the record for this browser" },
+    erase: { title: "Have it deleted or corrected, or ask a question.", text: "Write to {email} with the visitor number shown in that record, or the date, time and network address you used. We will delete it within 7 days and confirm." },
+    clear: { title: "Clear the cookie", text: "in your browser at any time. The site keeps working." },
+    complain: { title: "Complain.", text: "Write to the same address. You may also complain to the Data Protection Board of India, or to your data protection authority if you are in the EU." },
+    childrenTitle: "Children",
+    children: "The site is for businesses and is not meant for anyone under 18.",
+  },
   home: {
     title: "See how India's trade deals with Europe can help your business",
     headline: "India's trade deals with Europe can help your business. We show you how.",
@@ -92,6 +148,15 @@ const en = {
       not_business: "Tell us what you make or sell. For example: cotton T-shirts.",
       no_product: "We could not match that to a product. Type one or two words, such as towels, and pick from the list.",
       intake_down: "We cannot read sentences right now. Type one or two words and pick your product from the list.",
+    },
+    // Voice and sentence search cost money each time, so each browser, each network and the whole site have a limit.
+    // Shown when one is reached: who reached it, then what still works (`box` at the product box, `answer` beside a question).
+    spent: {
+      visitor: "You have reached this browser's limit for voice and sentence search.",
+      address: "Voice and sentence search have reached today's limit for your network. They start again tomorrow.",
+      site: "Voice and sentence search have reached today's limit for everyone. They start again tomorrow.",
+      box: "Type one or two words and pick your product from the list.",
+      answer: "Tap your answer below.",
     },
     // What is shown when the microphone gives nothing to use. `box` is said at the product box, `answer` beside a question.
     voice: {

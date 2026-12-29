@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   COMMON_STATES, GUARDS, STATES, TRANSITIONS, asks, complete, effect, hasSubject, initial, parseQuery, planRequest, prepares, progress,
-  readIntake, safeName, savedRequest, shareQuery, transition,
+  readIntake, readSpent, safeName, savedRequest, shareQuery, spentScope, transition,
   type Draft, type Event, type Flow, type IntakeFacts, type IntakeResponse, type Query,
 } from "./flow";
 import { cleanPlan, summary } from "./planApi";
@@ -268,6 +268,24 @@ describe("home: the sentence path", () => {
     expect(f.ctx.problem).toBe("intake_down");
     expect(f.ctx.text).toBe("I make towels");
     expect(run([{ type: "SEND", text: "I make towels" }], f).ctx.problem).toBeNull();
+  });
+
+  // The API's 402 (docs/DEPLOY.md): the same row as any failure, with a problem that says whose allowance is used up.
+  test("failure because an allowance is used up", () => {
+    for (const scope of ["visitor", "address", "site"] as const) {
+      const f = run([{ type: "INTAKE_FAIL", spent: scope }], sending());
+      expect(rowOf(sending(), { type: "INTAKE_FAIL", spent: scope })).toBe(15);
+      expect(f.at).toBe("start");
+      expect(f.ctx.problem).toBe(`spent_${scope}`);
+      expect(spentScope(f.ctx.problem)).toBe(scope);
+      expect(f.ctx.text).toBe("I make towels"); // the sentence stays in the box, and its matches under it
+      expect(effect(f)).toBeNull(); // nothing is asked again by itself
+      // typing a product name still works
+      const picked = transition(f, { type: "PICK", product: tshirt });
+      expect([picked.at, picked.ctx.problem]).toEqual(["asking", null]);
+    }
+    // a scope this page does not know is an ordinary failure
+    expect(run([{ type: "INTAKE_FAIL", spent: "planet" as never }], sending()).ctx.problem).toBe("intake_down");
   });
 
   test("an unclear product: choosing settles it", () => {
@@ -666,6 +684,31 @@ describe("readIntake", () => {
   test("a name that carries a PAN never reaches the facts", () => {
     const f = readIntake(res([{ name: "Lakshmi Exports ABCDE1234F", kind: "own", lines: [line("61091000", "Of cotton", "T-shirts")] }]));
     expect(f.products).toEqual([{ name: "", hs6: "610910", code: "61091000" }]);
+  });
+});
+
+describe("readSpent", () => {
+  const body = (scope: unknown, code: unknown = "budget_exhausted") => ({ error: { code, scope, message: "…", retry_at: null } });
+  test("402 with budget_exhausted names whose allowance", () => {
+    expect(readSpent(402, body("visitor"))).toBe("visitor");
+    expect(readSpent(402, body("address"))).toBe("address");
+    expect(readSpent(402, body("site"))).toBe("site");
+  });
+  test("anything else is an ordinary failure", () => {
+    expect(readSpent(402, body("planet"))).toBeUndefined();
+    expect(readSpent(402, body("visitor", "other"))).toBeUndefined();
+    expect(readSpent(402, null)).toBeUndefined();
+    expect(readSpent(402, "Payment Required")).toBeUndefined();
+    expect(readSpent(403, { error: { code: "cross_site", message: "…" } })).toBeUndefined(); // the Worker's refusal of a cross-site POST
+    expect(readSpent(502, { error: { code: "api_offline", message: "…" } })).toBeUndefined(); // the Worker could not reach the API
+    expect(readSpent(502, body("visitor"))).toBeUndefined();
+    expect(readSpent(429, null)).toBeUndefined();
+  });
+  test("spentScope reads only the three problems", () => {
+    expect(spentScope("spent_site")).toBe("site");
+    expect(spentScope("intake_down")).toBeNull();
+    expect(spentScope("voice_down")).toBeNull();
+    expect(spentScope(null)).toBeNull();
   });
 });
 

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { defaultLang, getDictionary, languages } from "@/lib/i18n";
+import { base, storedJs } from "@/lib/paths";
 
-const target = `/${defaultLang}/`;
+// Written by hand into the page, so the base path is added here: Next.js adds it only to its own links.
+const target = base(`/${defaultLang}/`);
 const t = getDictionary(defaultLang);
 
 export const metadata: Metadata = { title: t.appName, robots: { index: false }, alternates: { canonical: target } };
@@ -13,7 +15,7 @@ export default function Root() {
       {/* Goes to the language chosen earlier on this device, if any; otherwise the refresh below takes over. */}
       <script
         dangerouslySetInnerHTML={{
-          __html: `try{var l=localStorage.getItem("lang");if(${JSON.stringify(languages)}.indexOf(l)>=0)location.replace("/"+l+"/")}catch(e){}`,
+          __html: `try{var l=${storedJs("lang")};if(${JSON.stringify(languages)}.indexOf(l)>=0)location.replace(${JSON.stringify(base("/"))}+l+"/")}catch(e){}`,
         }}
       />
       <meta httpEquiv="refresh" content={`0; url=${target}`} />

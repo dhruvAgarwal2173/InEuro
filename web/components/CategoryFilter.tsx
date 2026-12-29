@@ -23,7 +23,7 @@ export default function CategoryFilter({
 }) {
   const [sel, setSel] = useState("");
   const chip =
-    "min-h-12 shrink-0 rounded-full border px-4 text-base font-medium aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-ink border-line bg-surface text-ink";
+    "min-h-12 shrink-0 rounded-full border-[1.5px] px-4 text-base font-medium aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-ink border-edge bg-surface text-ink";
   return (
     <>
       <div role="group" aria-label={label} className="-mx-5 flex gap-2 overflow-x-auto px-5 py-1">

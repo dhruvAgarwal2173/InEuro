@@ -7,6 +7,7 @@ import StatusBadge from "@/components/StatusBadge";
 import type { Dictionary } from "@/dictionaries/en";
 import type { Status } from "@/lib/catalog";
 import { dutyRange, euros } from "@/lib/money";
+import { base } from "@/lib/paths";
 import type { Insight } from "@/lib/planApi";
 import { track } from "@/lib/track";
 import { useFlow } from "@/lib/useFlow";
@@ -36,10 +37,15 @@ export interface PlanText {
 }
 
 const quiet = "inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4";
-const solid = "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-accent px-5 py-2.5 font-semibold text-accent-ink";
+const solid = "btn";
 const arrow = (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+const icon = (d: string, className: string) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
   </svg>
 );
 const spaced = (c: string) => (c.length > 6 ? `${c.slice(0, 4)} ${c.slice(4, 6)} ${c.slice(6)}` : `${c.slice(0, 4)} ${c.slice(4)}`);
@@ -96,7 +102,7 @@ export default function PlanView({
   const first = draft.products[0];
 
   const title = (
-    <h1 ref={heading} tabIndex={-1} className="text-[1.75rem] font-bold leading-tight tracking-tight sm:text-4xl">
+    <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold leading-tight tracking-tight sm:text-[1.75rem]">
       {P.title}
     </h1>
   );
@@ -134,7 +140,7 @@ export default function PlanView({
   }
 
   const strip = (
-    <div className={`mt-5 flex min-h-[5.75rem] flex-wrap items-center gap-x-2 rounded-2xl bg-soft px-4 py-1 ${ctx.unchecked ? "border-2 border-accent" : ""}`} data-strip data-unchecked={ctx.unchecked ? "" : undefined}>
+    <div className={`card mt-5 flex min-h-[5.75rem] flex-wrap items-center gap-x-2 px-4 py-1 ${ctx.unchecked ? "border-2 border-box-edge" : ""}`} data-strip data-unchecked={ctx.unchecked ? "" : undefined}>
       {/* The plan was opened straight from one sentence, or from a spoken last answer: say so, where a wrong reading can be put right. */}
       {ctx.unchecked && <span className="basis-full pt-2 text-sm font-semibold text-muted">{P.understood}</span>}
       {first && (
@@ -143,7 +149,7 @@ export default function PlanView({
           {draft.products.length > 1 && ` +${draft.products.length - 1}`}
         </span>
       )}
-      <span className="min-w-0 py-2">{[draft.state ? (t.states[draft.state] ?? draft.state) : "", draft.stage ? P.stage[draft.stage] : ""].filter(Boolean).join(" · ")}</span>
+      <span className="min-w-0 py-2 text-[0.9375rem] text-muted">{[draft.state ? (t.states[draft.state] ?? draft.state) : "", draft.stage ? P.stage[draft.stage] : ""].filter(Boolean).join(" · ")}</span>
       {!shared && (
         // followed inside the site, with no page load: the home page reads `change=1` when it starts
         <Link href={`/${lang}/?change=1`} data-cta="plan_change" className={`ml-auto ${quiet}`}>
@@ -155,7 +161,7 @@ export default function PlanView({
   );
 
   const sharedBar = shared && (
-    <div className="mt-4 rounded-2xl border-2 border-accent bg-surface p-4" data-shared>
+    <div className="card mt-4 border-2 border-box-edge p-4" data-shared>
       <p className="font-semibold">{P.sharedNote}</p>
       <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
         <button type="button" onClick={() => send({ type: "ADOPT" })} data-cta="plan_adopt" className={solid}>
@@ -163,11 +169,11 @@ export default function PlanView({
         </button>
         {/* the same page at its bare address: the machine starts again and reads the saved plan */}
         <a
-          href={`/${lang}/plan/`}
+          href={base(`/${lang}/plan/`)}
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             e.preventDefault();
-            history.pushState(null, "", `/${lang}/plan/`);
+            history.pushState(null, "", base(`/${lang}/plan/`));
             again();
           }}
           className={quiet}
@@ -204,12 +210,19 @@ export default function PlanView({
   }
 
   // One step with its tick box. The tick is saved on this device; a shared plan's boxes are off.
-  const step = (a: PlanAction, endsOn?: string) => {
+  // `next` is the first step not yet ticked: it alone carries the page's main button.
+  const step = (a: PlanAction, endsOn: string | undefined, next: boolean) => {
     const done = !shared && !!saved.done[a.id];
     const code = first ? (first.code ?? first.hs6) : "";
     const href = `/${lang}/${a.link.href}/` + (a.link.href === "schemes/rodtep/list" && code ? `?q=${code}` : "");
     return (
-      <li key={a.id} className="rounded-2xl border border-line bg-surface p-4" data-step={a.id}>
+      <li
+        key={a.id}
+        className="card p-4 data-[done]:border-transparent data-[done]:bg-ok-bg data-[done]:shadow-none data-[next]:border-2 data-[next]:border-box-edge data-[next]:p-[15px]"
+        data-step={a.id}
+        data-done={done ? "" : undefined}
+        data-next={next ? "" : undefined}
+      >
         <label className={`flex min-h-11 items-start gap-3 ${shared ? "" : "cursor-pointer"}`}>
           <input
             type="checkbox"
@@ -219,7 +232,7 @@ export default function PlanView({
               if (e.target.checked) track("step_done", { id: a.id });
               send({ type: "TICK", id: a.id, done: e.target.checked, on: today() });
             }}
-            className="mt-1 size-7 shrink-0 accent-accent"
+            className="tick mt-0.5 size-7 shrink-0"
           />
           <span className="min-w-0">
             <span className="block text-lg font-semibold">{a.title}</span>
@@ -229,23 +242,46 @@ export default function PlanView({
         <div className="pl-10">
           {a.text && <p className="mt-1">{a.text}</p>}
           {endsOn && <p className="mt-1 text-sm text-warn">{P.endsOn.replace("{date}", date(endsOn))}</p>}
-          <Link href={href} data-cta="plan_step" className={quiet}>
-            {a.link.label}
-          </Link>
+          {next ? (
+            // as wide as the card's text column and the tick box together
+            <Link href={href} data-cta="plan_step" className="btn -ml-10 mt-3 w-[calc(100%+2.5rem)] justify-between text-left">
+              {a.link.label}
+              {arrow}
+            </Link>
+          ) : (
+            <Link href={href} data-cta="plan_step" className={quiet}>
+              {a.link.label}
+            </Link>
+          )}
         </div>
       </li>
     );
   };
   const known = (ids: string[]) => ids.flatMap((id) => actions.filter((a) => a.id === id));
-  const steps = (list: ReactNode[]) =>
-    list.length > 0 && (
+  const steps = (list: { a: PlanAction; endsOn?: string }[]) => {
+    if (list.length === 0) return null;
+    const ticked = shared ? 0 : list.filter((x) => saved.done[x.a.id]).length;
+    const next = shared ? undefined : list.find((x) => !saved.done[x.a.id])?.a.id;
+    return (
       <section aria-labelledby="plan-steps" className="mt-10" data-steps>
-        <h2 id="plan-steps" className="text-2xl font-bold">
-          {P.stepsTitle.replace("{n}", String(list.length))}
-        </h2>
-        <ol className="mt-4 space-y-3">{list}</ol>
+        <div className="flex flex-wrap items-end justify-between gap-x-3">
+          <h2 id="plan-steps" className="text-2xl font-bold">
+            {P.stepsTitle.replace("{n}", String(list.length))}
+          </h2>
+          {!shared && <p className="text-[0.9375rem] font-semibold text-muted">{P.barProgress.replace("{done}", String(ticked)).replace("{total}", String(list.length))}</p>}
+        </div>
+        {/* one part for each step; the words beside the heading say the same */}
+        {!shared && (
+          <div aria-hidden="true" className="meter mt-2.5">
+            {list.map((x, i) => (
+              <i key={x.a.id} data-on={i < ticked ? "" : undefined} />
+            ))}
+          </div>
+        )}
+        <ol className="mt-4 space-y-3">{list.map((x) => step(x.a, x.endsOn, x.a.id === next))}</ol>
       </section>
     );
+  };
 
   if (at === "plan_loading") {
     return (
@@ -274,7 +310,7 @@ export default function PlanView({
           {P.retry}
         </button>
         {mine.length > 0 && <p className="mt-8">{P.savedSteps}</p>}
-        {steps(mine.map((a) => step(a)))}
+        {steps(mine.map((a) => ({ a })))}
       </div>
     );
   }
@@ -286,7 +322,9 @@ export default function PlanView({
   const insight = (x: Insight, lead: boolean) => {
     const m = x.market;
     const d = x.duty;
-    const big = (v: string) => <strong className="font-bold text-accent">{v}</strong>;
+    // In the lead insight the two figures are the largest thing in the product: each is a line of its own
+    // (globals.css: .num), whatever the word order of the sentence around them.
+    const big = (v: string) => <strong className={lead ? "num" : "font-bold text-accent"}>{v}</strong>;
     const share = `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(m?.share_pct ?? 0)}%`;
     const head = !m ? P.insight.headlineNone : fill(m.from_india >= 1e6 ? P.insight.headline : P.insight.headlineLow, { all: big(euros(m.from_all, locale, t.money)), share: big(share) });
     const duty = d.listed_min !== null && d.listed_max !== null ? dutyRange(d.listed_min, d.listed_max, locale) : d.listed_text;
@@ -296,21 +334,43 @@ export default function PlanView({
       d.outcome === "staged" && d.day_one > 0 ? P.insight.someDayOne : "",
       d.some_other ? P.insight.someOther : "",
     ].filter(Boolean);
-    const Head = lead ? "h2" : "h4";
+    const source = m && (
+      <p className={lead ? "mt-3 px-1 text-[0.8125rem] leading-normal text-muted" : "mt-3 text-sm text-muted"}>
+        {P.insight.caption.replace("{year}", String(m.year)).replace("{date}", date(m.read_on))} {credit?.text}{" "}
+        {lead && credit?.page && (
+          <a href={credit.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            {credit.name}
+          </a>
+        )}
+      </p>
+    );
+    if (!lead)
+      return (
+        <>
+          <h4 className="mt-1 font-semibold">{head}</h4>
+          <p className="mt-1">{says.join(" ")}</p>
+          {source}
+        </>
+      );
     return (
       <>
-        <Head className={lead ? "text-2xl font-semibold leading-snug" : "mt-1 font-semibold"}>{head}</Head>
-        <p className={lead ? "mt-3 text-lg" : "mt-1"}>{says.join(" ")}</p>
-        {m && (
-          <p className="mt-3 text-sm text-muted">
-            {P.insight.caption.replace("{year}", String(m.year)).replace("{date}", date(m.read_on))} {credit?.text}{" "}
-            {lead && credit?.page && (
-              <a href={credit.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                {credit.name}
-              </a>
-            )}
-          </p>
-        )}
+        <div className="insight">
+          {/* the route in the corner: from India, the dot, to Europe, the ring */}
+          <svg aria-hidden="true" viewBox="0 0 92 50" className="insight-arc">
+            <path d="M12 40C22 16 48 8 76 10" fill="none" stroke="rgb(255 255 255 / 0.55)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="0.01 7" />
+            <circle cx="8" cy="43" r="5" fill="var(--num)" />
+            <circle cx="83" cy="10" r="5" fill="none" stroke="#fff" strokeWidth="2.5" />
+          </svg>
+          <h2 className="insight-say">{head}</h2>
+          {/* India's share, drawn: only where there is a share to speak of */}
+          {m && m.from_india >= 1e6 && (
+            <span aria-hidden="true" className="share-bar">
+              <i style={{ width: `${Math.min(100, Math.max(0, m.share_pct))}%` }} />
+            </span>
+          )}
+          {says.length > 0 && <p className="insight-duty">{says.join(" ")}</p>}
+        </div>
+        {source}
       </>
     );
   };
@@ -328,17 +388,18 @@ export default function PlanView({
       {sharedBar}
 
       {plan.insights[0] && (
-        <section className="mt-8" data-insight={plan.insights[0].hs6}>
+        <section className="mt-4" data-insight={plan.insights[0].hs6}>
           {insight(plan.insights[0], true)}
         </section>
       )}
 
       {caveats.length > 0 && (
-        <section aria-labelledby="plan-catch" className="mt-8 rounded-2xl bg-soft p-5" data-catch>
-          <h2 id="plan-catch" className="text-xl font-bold">
+        <section aria-labelledby="plan-catch" className="mt-7 rounded-2xl rounded-l-md border-l-[5px] border-warn bg-soft p-5 pl-4" data-catch>
+          <h2 id="plan-catch" className="flex items-center gap-2 text-xl font-bold">
+            {icon("M12 4l9 15.5H3L12 4zM12 10v4.5M12 17.3v.2", "size-[1.375rem] shrink-0 text-warn")}
             {P.catchTitle}
           </h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5">
+          <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-warn">
             {caveats.map((id) => (
               <li key={id}>{P.caveat[id]}</li>
             ))}
@@ -346,32 +407,38 @@ export default function PlanView({
         </section>
       )}
 
-      {steps(plan.actions.flatMap((a) => known([a.id]).map((k) => step(k, a.ends_on))))}
+      {steps(plan.actions.flatMap((a) => known([a.id]).map((k) => ({ a: k, endsOn: a.ends_on }))))}
 
       {plan.help.length > 0 && (
         <section aria-labelledby="plan-help" className="mt-10" data-help>
           <h2 id="plan-help" className="text-2xl font-bold">
             {P.helpTitle}
           </h2>
-          <ul className="mt-4 space-y-3">
+          <ul className="card mt-4 divide-y divide-line px-4">
             {plan.help.map((h) => {
               const names = h.schemes.map(schemeName).filter(Boolean).join(", ");
               return (
-                <li key={h.phone + h.email} className="rounded-2xl border border-line bg-surface p-4">
+                <li key={h.phone + h.email} className="py-4">
                   <p className="font-semibold">{h.name}</p>
-                  <p className="flex flex-wrap gap-x-5">
+                  <p className="mt-2.5 flex flex-wrap gap-2">
                     {h.phone && (
-                      <a href={`tel:${h.phone.replace(/[^\d+]/g, "")}`} data-cta="plan_call" className={quiet}>
-                        {t.call} {h.phone}
+                      <a href={`tel:${h.phone.replace(/[^\d+]/g, "")}`} data-cta="plan_call" className="act">
+                        {icon("M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z", "size-[1.125rem] shrink-0")}
+                        <span className="min-w-0">
+                          {t.call} {h.phone}
+                        </span>
                       </a>
                     )}
                     {h.email && (
-                      <a href={`mailto:${h.email}`} data-cta="plan_email" className={`${quiet} break-all`}>
-                        {t.email} {h.email}
+                      <a href={`mailto:${h.email}`} data-cta="plan_email" className="act">
+                        {icon("M4 6h16v12H4zM4 7l8 6 8-6", "size-[1.125rem] shrink-0")}
+                        <span className="min-w-0">
+                          {t.email} {h.email}
+                        </span>
                       </a>
                     )}
                   </p>
-                  {names && <p className="text-sm text-muted">{P.helpFor.replace("{scheme}", names)}</p>}
+                  {names && <p className="mt-2 text-[0.8125rem] text-muted">{P.helpFor.replace("{scheme}", names)}</p>}
                 </li>
               );
             })}
@@ -389,7 +456,7 @@ export default function PlanView({
             <h3 className="mt-5 text-lg font-bold">{P.otherProducts}</h3>
             <ul className="mt-3 space-y-3">
               {others.map((x) => (
-                <li key={x.id} className="rounded-2xl border border-line bg-surface p-4" data-insight={x.hs6}>
+                <li key={x.id} className="card p-4" data-insight={x.hs6}>
                   <p className="text-sm text-muted">{nameOf(x.hs6)}</p>
                   {insight(x, false)}
                 </li>
@@ -404,12 +471,15 @@ export default function PlanView({
             <ul className="mt-3 space-y-3">
               {cards.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/${lang}/schemes/${s.slug}/`} onClick={() => track("scheme_opened", { slug: s.slug })} className="block rounded-2xl border border-line bg-surface p-4 hover:border-accent" data-scheme-card={s.slug}>
-                    <StatusBadge status={s.status} label={t.status[s.status]} />
+                  <Link href={`/${lang}/schemes/${s.slug}/`} onClick={() => track("scheme_opened", { slug: s.slug })} className="card block p-4 hover:border-accent" data-scheme-card={s.slug}>
+                    <span className="flex items-center justify-between gap-3">
+                      <StatusBadge status={s.status} label={t.status[s.status]} />
+                      {icon("M9 6l6 6-6 6", "size-5 shrink-0 text-accent")}
+                    </span>
                     <h4 className="mt-2 text-lg font-semibold">{s.name}</h4>
-                    <p className="mt-1 text-muted">{s.summary}</p>
+                    <p className="mt-1 line-clamp-3 text-muted">{s.summary}</p>
                     {s.needs && (
-                      <p className="mt-2 text-sm">
+                      <p className="mt-2.5 border-t border-line pt-2.5 text-[0.9375rem]">
                         <span className="font-semibold">{t.appliesIf}</span> {s.needs}
                       </p>
                     )}

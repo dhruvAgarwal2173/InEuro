@@ -36,13 +36,13 @@ export default async function JourneyPage({ params }: P) {
           {t.back}
         </Link>
       </nav>
-      <h1 className="mt-3 text-[1.75rem] font-bold leading-tight tracking-tight">{j.title}</h1>
+      <h1 className="mt-3 text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.75rem]">{j.title}</h1>
       {j.intro && <p className="mt-3 text-lg text-muted">{j.intro}</p>}
       {/* choosing these steps tells us whether the visitor exports already; an exporter is asked to confirm the IEC */}
       <IecCheck lang={lang} locale={dict.locale} t={dict.iec} place="prompt" says={j.id === "grow" ? "yes" : "no"} />
       <ol className="mt-6 space-y-4">
         {j.steps.map((s, i) => (
-          <li key={s.title} id={`step-${i + 1}`} className="scroll-mt-24 rounded-2xl border border-line bg-surface p-5 target:border-2 target:border-accent">
+          <li key={s.title} id={`step-${i + 1}`} className="card scroll-mt-24 p-5 target:border-2 target:border-box-edge target:p-[19px]">
             <p className="text-base font-semibold text-accent">
               {t.stepWord} {i + 1}
             </p>
@@ -53,7 +53,7 @@ export default async function JourneyPage({ params }: P) {
                 href={/^https?:/.test(s.link.href) ? s.link.href : `/${lang}/${s.link.href}/`}
                 id={j.id}
                 step={i}
-                className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-ink"
+                className="btn-quiet mt-4"
               >
                 {s.link.label}
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

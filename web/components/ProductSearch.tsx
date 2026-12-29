@@ -106,7 +106,7 @@ export default function ProductSearch({
         placeholder={t.placeholder}
         autoComplete="off"
         enterKeyHint="search"
-        className="mt-2 min-h-14 w-full rounded-2xl border-2 border-line bg-surface px-4 text-lg text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+        className="mt-2 min-h-14 w-full rounded-2xl border-2 border-edge bg-surface px-4 text-lg text-ink placeholder:text-muted focus:border-accent"
       />
 
       <div aria-live="polite" className="mt-4 min-h-24">

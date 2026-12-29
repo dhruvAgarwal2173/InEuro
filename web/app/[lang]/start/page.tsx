@@ -19,7 +19,7 @@ export default async function StartPage({ params }: P) {
   const { journeys } = getGuides(lang);
   return (
     <>
-      <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight">{t.title}</h1>
+      <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.75rem]">{t.title}</h1>
       <p className="mt-3 text-lg text-muted">{t.intro}</p>
       <ul className="mt-6 space-y-4">
         {journeys.map((j) => (

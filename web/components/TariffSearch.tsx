@@ -1,5 +1,6 @@
 "use client";
 
+import { plainLabel } from "@/lib/plainLabel";
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/dictionaries/en";
 import { apiBase } from "@/lib/api";
@@ -127,7 +128,7 @@ export default function TariffSearch({ deal, src, id, count, locale, t }: { deal
         placeholder={t.placeholder}
         autoComplete="off"
         enterKeyHint="search"
-        className="mt-2 min-h-14 w-full rounded-2xl border-2 border-line bg-surface px-4 text-lg text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+        className="mt-2 min-h-14 w-full rounded-2xl border-2 border-edge bg-surface px-4 text-lg text-ink placeholder:text-muted focus:border-accent"
       />
       <div aria-live="polite" aria-busy={busy} className="mt-4 min-h-16" data-tariff-results data-by={answer?.by ?? ""}>
         {query.length < 2 ? (
@@ -169,7 +170,7 @@ export default function TariffSearch({ deal, src, id, count, locale, t }: { deal
                         <ul className="mt-2 space-y-2 border-l-2 border-line pl-3">
                           {p.lines.map((l) => (
                             <li key={l.code}>
-                              <span className="block">{l.description}</span>
+                              <span className="block">{plainLabel(l.description, p.lines.map((x) => x.description))}</span>
                               <span className="block text-base">
                                 {duty(l)} {t.today}. <strong className={`font-semibold ${colour(l)}`}>{what(l)}</strong>
                               </span>

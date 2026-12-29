@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ProductSearch from "@/components/ProductSearch";
 import { getLookupMeta, getSchemes } from "@/lib/catalog";
 import { formatDate, getDictionary, languages } from "@/lib/i18n";
+import { base } from "@/lib/paths";
 
 type P = { params: Promise<{ lang: string; slug: string }> };
 
@@ -43,10 +44,10 @@ export default async function LookupPage({ params }: P) {
           {t.back}
         </Link>
       </nav>
-      <h1 className="mt-3 text-[1.75rem] font-bold leading-tight tracking-tight">{meta.title}</h1>
+      <h1 className="mt-3 text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.75rem]">{meta.title}</h1>
       <p className="mt-3 text-lg">{t.intro}</p>
 
-      <ProductSearch src={`/catalog/lookups/${meta.id}.json`} id={meta.id} count={meta.count} locale={dict.locale}
+      <ProductSearch src={base(`/catalog/lookups/${meta.id}.json`)} id={meta.id} count={meta.count} locale={dict.locale}
         t={t}
         garmentsHref={meta.id === "rodtep-4r" && getSchemes(lang).some((x) => x.slug === "rosctl") ? `/${lang}/schemes/rosctl/` : undefined}
       />

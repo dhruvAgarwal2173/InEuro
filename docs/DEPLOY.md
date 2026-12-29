@@ -9,98 +9,81 @@ browser ── https://www.dhruvagarwal.in/sarvam/ineuro/…
               ├─ pages and files  → static assets (deploy/worker/site), no Worker code runs
               └─ /sarvam/ineuro/api/*  → API_ORIGIN, prefix removed, only /healthz /e /v1/*
                         │
-        demo:  Cloudflare Tunnel → this laptop :8090 (deploy/serve-api.sh) → PostgreSQL in Docker
+        demo:  Cloudflare Tunnel → this laptop :8090 (deploy/demo.sh)      → PostgreSQL in Docker
         later: https://ineuro-api.fly.dev (Fly.io, Singapore)              → Neon (Singapore)
 ```
 
 The browser sees one address, so there is no CORS and the microphone works (https). Moving the API from the laptop to Fly.io is one line: `API_ORIGIN` in `deploy/worker/wrangler.jsonc`.
 
-**Not ready yet:** the website cannot be built under a path today. `deploy/build-site.sh` checks this and stops with a message. See [What is not done yet](#what-is-not-done-yet). Everything else below is ready.
-
 ## Demo: laptop + tunnel
 
-You need: the Cloudflare account that holds `dhruvagarwal.in`, and on the laptop Docker, Go, Bun, Node 20+ and make (the same as [SETUP.md](SETUP.md)).
+You need the Cloudflare account that holds `dhruvagarwal.in`, and on the laptop Docker, Go, Bun, Node 20+, make and curl (the same as [SETUP.md](SETUP.md)). `./run.sh --setup` must have run here once, so the database has its data.
 
-1. **Data and database** (once; skip if `./run.sh` has ever run here):
-   ```
-   ./run.sh --setup
-   ```
+Three scripts do the work. None of them deploys anything or changes the Cloudflare account:
 
-2. **Install cloudflared** (Debian/Ubuntu; other systems: Cloudflare's "Downloads" page):
-   ```
-   curl -L -o /tmp/cloudflared.deb https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
-   sudo dpkg -i /tmp/cloudflared.deb
-   ```
+| Script | What it does |
+|---|---|
+| `deploy/demo.sh` | Starts the database, the public API on port 8090 and the tunnel; waits until they answer; says where everything is; keeps the laptop awake; Ctrl-C stops what it started. `--local` leaves the tunnel out, `--status` only looks, `--check` runs the checks below, `--install-cloudflared` downloads Cloudflare's tunnel program to `~/.local/bin` without sudo |
+| `deploy/build-site.sh` | Builds the website under `/sarvam/ineuro` in a copy of `web/` (so `./run.sh` can stay running), checks it, and puts it in `deploy/worker/site`. Prints the file count and size against Cloudflare's limits |
+| `deploy/serve-api.sh` | The public API alone. `demo.sh` runs it; you do not need to |
 
-3. **Create the tunnel** (once). The first command opens a browser: choose `dhruvagarwal.in`.
-   ```
-   cloudflared tunnel login
-   cloudflared tunnel create ineuro-api
-   cloudflared tunnel route dns ineuro-api ineuro-api.dhruvagarwal.in
-   cp deploy/tunnel/config.yml.example deploy/tunnel/config.yml
-   ```
-   Open `deploy/tunnel/config.yml` and fill in the tunnel's UUID and the credentials file path that `create` printed. Then check the file (this reads it and contacts nothing):
-   ```
-   cloudflared tunnel --config deploy/tunnel/config.yml ingress validate
-   cloudflared tunnel --config deploy/tunnel/config.yml ingress rule https://ineuro-api.dhruvagarwal.in/admin/settings   # must match the http_status:404 rule
-   ```
+### Before going live (changes nothing outside this computer)
 
-4. **Start the public API** (leave it running):
-   ```
-   deploy/serve-api.sh
-   ```
-   The first run writes `deploy/.env` with three random secrets (never committed). It listens on port 8090 and does not disturb `./run.sh` on 8080.
+```
+deploy/demo.sh --check                                   # notes the existing site's title, to compare afterwards. Everything else fails: nothing is live yet
+CONTACT_EMAIL=you@your-domain deploy/build-site.sh       # the address goes on the privacy page: where a visitor writes to have their record deleted
+deploy/demo.sh --local                                   # optional: the database and the public API only, to see them start. Ctrl-C stops it
+```
 
-   An API with `TRUST_PROXY` set refuses to start unless `PROXY_SECRET`, `VISITOR_SECRET` and `ADMIN_TOKEN` are all set, at least 24 characters, not a repeated pattern, and the first two different. The script takes care of this; on Fly.io the secrets do (below).
+The first start writes `deploy/.env` with three random secrets (never committed, never shown). An API with `TRUST_PROXY` set refuses to start unless `PROXY_SECRET`, `VISITOR_SECRET` and `ADMIN_TOKEN` are all set, at least 24 characters, not a repeated pattern, and the first two different; the script takes care of this.
 
-5. **Start the tunnel** (leave it running, in a second terminal):
-   ```
-   cloudflared tunnel --config deploy/tunnel/config.yml run
-   ```
-   Check it. The tunnel address must refuse everything except the health check, because only the Worker knows the secret:
-   ```
-   curl -s  https://ineuro-api.dhruvagarwal.in/healthz                                  # ok
-   curl -si https://ineuro-api.dhruvagarwal.in/v1/settings | head -1                    # 403
-   curl -si https://ineuro-api.dhruvagarwal.in/admin/settings | head -1                 # 404
-   ```
+### Commands that go live
 
-6. **Build the website.** Stop `./run.sh` / `make web` first (the script refuses otherwise and says why), then:
-   ```
-   deploy/build-site.sh
-   ```
-   It builds with `NEXT_PUBLIC_BASE_PATH=/sarvam/ineuro` and `NEXT_PUBLIC_API_URL=/sarvam/ineuro/api`, checks the result, copies it to `deploy/worker/site` with a `_headers` file, and runs the Worker's tests. It deploys nothing.
+These are the only commands that touch the Cloudflare account. Run them in this order, from the project folder. 1 to 3 are once only.
 
-7. **Deploy the Worker.** `login` opens a browser. The secret is piped from `deploy/.env` and never shown.
-   ```
-   cd deploy/worker
-   bunx wrangler@latest login
-   bunx wrangler@latest deploy
-   ../serve-api.sh --print-proxy-secret | bunx wrangler@latest secret put PROXY_SECRET
-   cd ../..
-   ```
-   Wrangler must be 4.148.0 or newer (`bunx wrangler@latest --version`).
+1. `cloudflared tunnel login`. Opens a browser: choose `dhruvagarwal.in`. (No `cloudflared`? `deploy/demo.sh --install-cloudflared` first; it lands in `~/.local/bin`.)
+2. `cloudflared tunnel create ineuro-api`. Prints the tunnel's id and the path of its credentials file. Then `cp deploy/tunnel/config.yml.example deploy/tunnel/config.yml` and put both in it.
+3. `cloudflared tunnel route dns ineuro-api ineuro-api.dhruvagarwal.in`. Makes the tunnel's public name.
+4. `deploy/demo.sh`. Starts the API and connects the tunnel. Leave it running; the rest goes in a second terminal.
+5. `cd deploy/worker && bunx wrangler@latest deploy`. Puts the Worker and the built site on `www.dhruvagarwal.in/sarvam/ineuro`. (`bunx wrangler@latest login` first if it asks; Wrangler must be 4.148.0 or newer.)
+6. `../serve-api.sh --print-proxy-secret | bunx wrangler@latest secret put PROXY_SECRET`. Gives the Worker the secret the API expects. It is piped, never shown. Then `cd ../..`.
+7. `deploy/demo.sh --check`. Changes nothing; it is the proof. See below.
 
-8. **Verify.**
-   ```
-   B=https://www.dhruvagarwal.in/sarvam/ineuro
-   curl -si $B | grep -iE '^HTTP|^location'                     # 308, location: /sarvam/ineuro/
-   curl -si $B/en/ | grep -iE '^HTTP|permissions-policy'        # 200, microphone=(self)
-   curl -si $B/no-such-page/ | head -1                          # 404, the site's own 404 page
-   curl -s  $B/api/healthz                                      # ok
-   curl -s  $B/api/v1/settings                                  # {"budget_visitor_credits":5,…}
-   curl -si $B/api/admin/settings | head -1                     # 404: admin is never public
-   curl -si https://www.dhruvagarwal.in/ | head -1              # the existing site, as before
-   ```
-   Then on a phone: open `$B/`, pick a product, open a plan, try the microphone.
+Until step 6 the pages are up but search, voice and plans say "not running right now".
+
+### Check
+
+`deploy/demo.sh --check` asks, and says ok or FAIL for each:
+
+- the existing site at `https://www.dhruvagarwal.in/` still answers, with the title it had before;
+- `/sarvam/ineuro` is sent on to `/sarvam/ineuro/`; `/sarvam/ineuro/en/` is InEuro's page and allows the microphone; the privacy page and the product list are there; a page that does not exist says 404;
+- through the Worker: the API's health check says ok, the settings carry the visitor budget, `/api/admin/…` says 404, and a POST made by another website is refused;
+- the tunnel's own address answers the health check, refuses a caller without the secret (403) and never passes `/admin` on (404);
+- from this computer, with the admin token: the three budget caps and today's spending are readable.
+
+**Cloudflare's bot protection may answer instead of the site.** On 29 Dec 2026 `www.dhruvagarwal.in` answered a plain `curl` from this laptop with Cloudflare's "you have been blocked" page (403), and a `curl` that named itself a browser with a challenge. The script recognises both and marks those checks `??` (not checked) instead of failing them. Then check in a browser, where it matters anyway:
+
+| Open | You should see |
+|---|---|
+| `https://www.dhruvagarwal.in/sarvam/ineuro/` | InEuro, in English or the language last chosen |
+| `https://www.dhruvagarwal.in/sarvam/ineuro/api/healthz` | `ok` |
+| `https://www.dhruvagarwal.in/sarvam/ineuro/api/admin/settings` | `Not found.` |
+| `https://www.dhruvagarwal.in/` | your own site, as before |
+
+Then on a phone: open the site, type a product and pick it, open a plan, try the microphone.
+
+**If the pages work but `/api/healthz` shows a Cloudflare block or challenge page**, the same protection is stopping the Worker's own call to `ineuro-api.dhruvagarwal.in`. That could not be tried before deploying. The settings to look at are under Security in the Cloudflare dashboard for `dhruvagarwal.in` (Bot Fight Mode, and any rule that blocks or challenges all traffic); the tunnel's hostname needs to be let through.
 
 ### What must stay running
 
 | What | How | If it stops |
 |---|---|---|
-| The laptop, awake and online | `systemd-inhibit --what=sleep:idle:handle-lid-switch deploy/serve-api.sh` keeps it awake while the API runs | pages still load; search, voice and plans show "not running right now" |
-| PostgreSQL | Docker; `serve-api.sh` starts it | same |
-| The public API | `deploy/serve-api.sh` | same |
-| The tunnel | `cloudflared tunnel --config deploy/tunnel/config.yml run` | same |
+| The laptop, awake and online | `deploy/demo.sh` keeps it awake while it runs, lid closed too (`systemd-inhibit`); it says so if it cannot | pages still load; search, voice and plans show "not running right now" |
+| PostgreSQL | Docker; `deploy/demo.sh` starts it | same |
+| The public API | `deploy/demo.sh` (it runs `deploy/serve-api.sh`) | same |
+| The tunnel | `deploy/demo.sh` (it runs `cloudflared tunnel --config deploy/tunnel/config.yml run`) | same |
+
+`deploy/demo.sh --status` says which of these are up. If something it started stops by itself, it stops the rest and says so: start it again.
 
 `./run.sh` is not needed for the public site. The Worker and the pages need nothing from the laptop.
 
@@ -160,12 +143,12 @@ A visitor finds their own id at `/sarvam/ineuro/api/v1/privacy/me`.
 ```
 cd deploy/worker && bunx wrangler@latest delete      # removes the Worker and its two routes; the path returns to the existing site
 ```
-Then Ctrl-C the tunnel and `serve-api.sh`. To remove the tunnel for good: `cloudflared tunnel delete ineuro-api`, and delete the `ineuro-api` DNS record in the Cloudflare dashboard.
+Then Ctrl-C `deploy/demo.sh`. To remove the tunnel for good: `cloudflared tunnel delete ineuro-api`, and delete the `ineuro-api` DNS record in the Cloudflare dashboard.
 
 ### Rollback
 
 - **A bad Worker or site deploy:** `cd deploy/worker && bunx wrangler@latest rollback` returns to the previous version (site files included).
-- **A bad API build:** `git checkout <good commit>`, then restart `deploy/serve-api.sh`.
+- **A bad API build:** `git checkout <good commit>`, then restart `deploy/demo.sh`.
 - **The database:** migration 0017 only adds (a `usage` schema, four columns on `analytics.event`). An older API runs unchanged against it.
 - **The budget blocks real users:** raise a cap or set it to `0` (commands above). No restart.
 
@@ -214,7 +197,9 @@ Neither has an India region today: both go in Singapore, which adds roughly 60 t
    ```
    Reusing `deploy/.env` keeps visitors' cookies valid across the move (what they spent so far stays in the laptop's database). If the name `ineuro-api` is taken on Fly, pick another and use it in `fly.toml` and in `API_ORIGIN`.
 
-6. **Point the Worker at it:** in `deploy/worker/wrangler.jsonc` set `"API_ORIGIN": "https://ineuro-api.fly.dev"`, then `cd deploy/worker && bunx wrangler@latest deploy`. Verify as in step 8 above, then stop the tunnel.
+6. **Point the Worker at it:** in `deploy/worker/wrangler.jsonc` set `"API_ORIGIN": "https://ineuro-api.fly.dev"`, then `cd deploy/worker && bunx wrangler@latest deploy`. Check as above (`deploy/demo.sh --check`; its tunnel and admin lines no longer apply), then stop `deploy/demo.sh`.
+
+   **Change the privacy page first.** It says the record is "kept in a database on our own computer, in India" (`privacy.where` in `web/dictionaries/en.ts`). On Fly.io and Neon that is no longer true: name them and Singapore there, and build the site again.
 
 7. **Admin on Fly** goes through a private tunnel to the machine, never the public address:
    ```
@@ -228,19 +213,22 @@ Notes:
 - The data worker (`make watch`) is not hosted. Run `make ingest INGEST_DATABASE_URL="$INGEST_URL"` from the laptop when the catalogue should be refreshed.
 - Existing visitor data on the laptop is not moved. To move it, dump the `usage` schema and `analytics.event` yourself; they hold personal data.
 
-## For the website team
+## How the website fits
 
 ### What the Worker expects from the website build
 
 | | |
 |---|---|
-| Output | `web/out`, a static export with `trailingSlash: true` (as today) |
-| `NEXT_PUBLIC_BASE_PATH=/sarvam/ineuro` | `next.config.ts` must use it as `basePath`. Every page, script, font and link then sits under it |
-| `NEXT_PUBLIC_API_URL=/sarvam/ineuro/api` | already read by `web/lib/api.ts` |
-| Needs the prefix by hand | the language redirect in `app/(root)/page.tsx` (`location.replace("/"+l+"/")` and the `<meta refresh>`), every `fetch("/catalog/…")`, and any plain `<a href="/…">` not made with `next/link` |
-| Unset (local development) | both empty: everything works as today |
+| Output | a static export with `trailingSlash: true`, copied to `deploy/worker/site` by `deploy/build-site.sh` |
+| `NEXT_PUBLIC_BASE_PATH=/sarvam/ineuro` | `web/next.config.ts` uses it as `basePath`, so every page, script, font, icon and `next/link` sits under it |
+| `NEXT_PUBLIC_API_URL=/sarvam/ineuro/api` | read by `web/lib/api.ts` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | printed on the privacy page; `build-site.sh` takes it from `CONTACT_EMAIL` and stops without it |
+| Addresses written by hand | go through `base()` in `web/lib/paths.ts`: the first page's forward to a language, the language menu's links, the catalogue files that search falls back to, the plan's address to share, "Back to my plan". `inside()` reads `location.pathname` back as a path of the site |
+| Unset (local development) | everything is at `/`, as before |
 
-`deploy/build-site.sh --check` tells you whether an existing `web/out` passes.
+`deploy/build-site.sh` fails the build if any page links to or loads from an address outside the base path. `deploy/build-site.sh --check` checks `deploy/worker/site` again.
+
+**Storage.** On the public address the site shares `localStorage` and `sessionStorage` with the rest of `www.dhruvagarwal.in`, so its keys carry a prefix: `ineuro:profile`, `ineuro:lang`, `ineuro:notice`, `ineuro:journey`. A plan saved on a developer's machine under the old plain `profile` key is copied across the first time; under a base path a plain key is never read, because there it belongs to the other site.
 
 The Worker passes only the `ineuro_vid` cookie on to the API; the rest of `www.dhruvagarwal.in`'s cookies never leave Cloudflare.
 
@@ -257,7 +245,7 @@ Retry-After: 23580                     (only for "address" and "site")
 
 {"error":{"code":"budget_exhausted",
           "scope":"visitor",
-          "message":"This browser has used up its free allowance for voice, sentence search, translation and read-aloud. Typing a product name still works.",
+          "message":"This browser has used up its allowance for voice, sentence search, translation and read-aloud. Typing a product name still works.",
           "retry_at":null}}
 ```
 
@@ -265,27 +253,29 @@ Retry-After: 23580                     (only for "address" and "site")
 |---|---|
 | `error.code` | always `budget_exhausted` |
 | `error.scope` | `visitor` (this browser's own allowance), `address` (their network's allowance for today), `site` (the whole site's allowance for today) |
-| `error.message` | plain English, safe to show as it is; translate from `scope` for other languages |
+| `error.message` | plain English, for anyone calling the API directly. The website does not show it: it has its own wording for each `scope` |
 | `error.retry_at` | RFC 3339 time the allowance starts again (the next midnight in India) for `address` and `site`; `null` for `visitor` |
 
-A voice clip is charged by its size, because compressed audio does not say how long it is: it is counted at 24 kbit/s, up to 30 seconds (₹0.245). A browser's recorder left at its default (often 64 to 128 kbit/s) therefore has almost every clip counted as the full 30 seconds. Creating the recorder with `audioBitsPerSecond: 24000` (try it for transcription quality first) makes the count close to the real length and the upload a quarter of the size on a slow connection.
+**What the website does with it.** The site calls two paid routes, `/v1/intake` (a sentence) and `/v1/intake/voice`. On a 402 the flow takes the same row as any failure (rows 15 and 55 of [FLOW.md](FLOW.md)) with a `problem` of `spent_visitor`, `spent_address` or `spent_site`, and the page says so where the person is looking: under the product box, or beside the spoken question. For example: "You have reached this browser's limit for voice and sentence search. Type one or two words and pick your product from the list." Nothing is sent again by itself, and typing a product name, the plan and every other page work as before. The words are in `web/dictionaries/en.ts` under `intake.spent` (English only for now).
 
-Show a plain message and keep the typed product picker working: the lookup (`GET /v1/deals/{deal}/lookup`), `POST /v1/plan`, schemes, settings and the IEC check are never refused for budget. `POST /v1/intake` can also answer 402 part-way (the sentence was read but the products could not be looked up); treat it the same.
+A voice clip is charged by its size, because compressed audio does not say how long it is: it is counted at 24 kbit/s, up to 30 seconds (₹0.245). A browser's recorder left at its default (often 64 to 128 kbit/s) therefore has almost every clip counted as the full 30 seconds. Creating the recorder with `audioBitsPerSecond: 24000` in `web/lib/recorder.ts` would make the count close to the real length and the upload a quarter of the size; it is not done, because it has to be tried against the real speech service first.
 
-Other statuses, so they are not confused with it:
+The lookup (`GET /v1/deals/{deal}/lookup`), `POST /v1/plan`, schemes, settings and the IEC check are never refused for budget. `POST /v1/intake` can also answer 402 part-way (the sentence was read but the products could not be looked up); the website treats it the same.
 
-| Status | Body | Meaning |
-|---|---|---|
-| 402 | JSON, `budget_exhausted` | the allowance is used up |
-| 403 | JSON, `error.code` = `cross_site` | the Worker refuses a POST that a page on another website made the browser send. The site's own pages never see it |
-| 429 | text `too many requests` | too fast; try again in a minute |
-| 502 | text `language service unavailable` | Sarvam failed |
-| 502 | JSON, `error.code` = `api_offline` | the Worker could not reach the API (laptop off) |
-| 503 | text | no Sarvam key, or the database is down |
+Other statuses, and what the website shows for them:
 
-`GET /v1/settings` now also carries `budget_visitor_credits` (to say "5 free uses" without hard-coding it) and `analytics_visitor_data`.
+| Status | Body | Meaning | The website |
+|---|---|---|---|
+| 402 | JSON, `budget_exhausted` | the allowance is used up | the message above |
+| 403 | JSON, `error.code` = `cross_site` | the Worker refuses a POST that a page on another website made the browser send. The site's own pages never see it | as "cannot right now" |
+| 429 | text `too many requests` | too fast; try again in a minute | as "cannot right now" |
+| 502 | text `language service unavailable` | Sarvam failed | as "cannot right now" |
+| 502 | JSON, `error.code` = `api_offline` | the Worker could not reach the API (laptop off) | "We cannot read sentences right now…"; product search falls back to the published list; the plan page says it cannot load and offers "Try again" |
+| 503 | text | no Sarvam key, or the database is down | as "cannot right now" |
 
-`GET /v1/privacy/me` returns what is held about this browser, for a "your data" link:
+`GET /v1/settings` also carries `budget_visitor_credits` and `analytics_visitor_data`.
+
+`GET /v1/privacy/me` returns what is held about this browser. The privacy page links to it ("Open the record for this browser"):
 ```
 {"visitor":"Ab3…22 chars","retention_days":90,"budget":{"credits":5,"used":1.3425},
  "stored":{"first_seen":"…","last_seen":"…","addr":"203.0.113.7","device_class":"phone","os":"Android","browser":"Chrome",
@@ -294,14 +284,13 @@ Other statuses, so they are not confused with it:
 ```
 `visitor` and `stored` are `null` for a browser with no cookie yet. It never sets a cookie.
 
-### What the tracker should send
+### What the tracker sends
 
-`web/lib/track.ts` posts batches to `/e`. Two optional fields are new; a batch without them is accepted as before.
+`web/lib/track.ts` posts batches to `/e`:
 
 ```
 {"sid":"…","lang":"hi","app":"0.1.0","device":"mobile","conn":"4g",
  "client":{"screen_w":412,"screen_h":915,"viewport_w":412,"viewport_h":780,"memory_gb":4,"tz":"Asia/Kolkata"},
- "consent":true,
  "events":[…]}
 ```
 
@@ -309,46 +298,49 @@ Other statuses, so they are not confused with it:
 |---|---|---|
 | `client.screen_w`, `screen_h` | `screen.width`, `screen.height` | 1 to 20000 |
 | `client.viewport_w`, `viewport_h` | `innerWidth`, `innerHeight` | 1 to 20000 |
-| `client.memory_gb` | `navigator.deviceMemory` (leave out where undefined) | 0.25 to 64 |
+| `client.memory_gb` | `navigator.deviceMemory` (left out where the browser has none) | 0.25 to 64 |
 | `client.tz` | `Intl.DateTimeFormat().resolvedOptions().timeZone` | an IANA name such as `Asia/Kolkata` |
-| `conn` (already sent) | `navigator.connection.effectiveType` | `slow-2g`, `2g`, `3g`, `4g` or empty |
-| `consent` | the visitor's choice, once the site asks | `true`, `false`, or leave out |
+| `conn` | `navigator.connection.effectiveType` | `slow-2g`, `2g`, `3g`, `4g` or empty |
+| `lang` | the language of the page | a site language |
+| `consent` | not sent: the site does not ask | `true`, `false`, or left out |
 
-Send nothing else about the device: no canvas, fonts, plugins, battery or audio fingerprint. The API drops anything not listed.
+Nothing else about the device is sent: no canvas, fonts, plugins, battery or audio fingerprint (`clientFields` in `track.ts`, with a test). The API drops anything not listed. Each event's `screen` is the page's path without the base path (`/en/plan/`), the same locally and on the public site.
 
 The API adds the rest itself: the visitor cookie, the address, the User-Agent and what it says (phone/tablet/desktop, OS, browser), `Accept-Language`, and the country, region, city and network that Cloudflare reports.
 
-What `consent` does: `false` stores the events with nothing that identifies the visitor and sets no cookie. Left out, the administrator's setting decides (`analytics_visitor_data`: today `1`, store unless refused; `2`, store only with `consent: true`). A browser that sends Do Not Track or Global Privacy Control is never recorded by `/e`; the tracker already sends nothing for those.
+What `consent` does, for when the site asks: `false` stores the events with nothing that identifies the visitor and sets no cookie. Left out, the administrator's setting decides (`analytics_visitor_data`: today `1`, store unless refused; `2`, store only with `consent: true`). A browser that sends Do Not Track or Global Privacy Control sends nothing from the tracker at all, and `/e` would not record it if it did.
 
-The comment at the top of `track.ts` ("No cookies, no storage, no identifiers") is no longer true of the whole system: the API sets one cookie, `ineuro_vid` (HttpOnly, so scripts cannot read it).
+### The notice on first visit, and the privacy page
 
-### The notice on first visit
+One line under the header, in the static page, with a link to the privacy page and an "OK" (`web/components/Notice.tsx`):
 
-One line, shown once, with a link to the privacy page:
+> This site sets one cookie and notes your device type and network address, to keep voice and sentence search from being overused and to see how the site is used. Details
 
-> This site sets one cookie and notes your device type and network address, to stop the free voice and search features being overused and to see how the site is used. [Details](privacy)
+It is information, not a question: nothing waits for it, and the site works the same with it open. Closing it, opening the privacy page or leaving the site marks it as shown (`ineuro:notice` in `localStorage`), and a device that has seen it never paints it again, so nothing on the page moves.
 
-Wording for the privacy page itself is drafted in [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md). Both need the owner's and a lawyer's check before they go up.
+The privacy page is `/{lang}/privacy/`, linked from every page's footer. Its words are in `web/dictionaries/en.ts` under `privacy`, taken from [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md), Part 1, in English for every language until translations resume. **It needs the owner's and a lawyer's check**: the open questions are in Part 3 of the draft, and it states two figures as fact, 90 days of retention (the `visitor_retention_days` setting) and deletion within 7 days of a request.
 
 ## Check after the first deploy
 
 These could not be confirmed on an official page, or depend on how the existing site is served:
 
-1. **The route in front of the existing site.** What serves `www.dhruvagarwal.in` could not be seen from outside. If it is a Cloudflare Pages custom domain, a Worker route on a path under it is a common pattern but is not documented. Step 8's last line (the existing site still answers) and its first lines (the new path answers) are the test.
-2. **`assets.base_path`** is new: Cloudflare's changelog of 11 Nov 2026 ("Serve a Worker's static assets from a URL path") gives Wrangler 4.148.0 as the first version and says paths in `_headers` and `run_worker_first` are written with the full public path, as they are here. It does not say how the 404 page or the address without its final slash behave under a prefix: step 8's first three lines are the test.
-3. **The tunnel's `path:` rule** in `config.yml` is a regular expression, as Cloudflare's configuration-file page describes; whether it must match the whole path is not stated, so it is written with `^` and `$`. Step 3's two `ingress` commands check it. If `cloudflared` rejects the file, delete that line: the Worker and the API still keep `/admin` private (step 5's third check must still say 404).
-4. **Admin stays private** relies on Cloudflare adding `CF-Connecting-IP` / `X-Forwarded-For` to every request it forwards. Step 5's third check proves it.
+1. **The route in front of the existing site.** `www.dhruvagarwal.in` is a Cloudflare Pages project. A Worker route on a path under a Pages custom domain is a common pattern but is not documented. `deploy/demo.sh --check` is the test: the existing site still answers with its old title, and the new path answers.
+2. **`assets.base_path`** is new: Cloudflare's changelog of 11 Nov 2026 ("Serve a Worker's static assets from a URL path") gives Wrangler 4.148.0 as the first version and says paths in `_headers` and `run_worker_first` are written with the full public path, as they are here. It does not say how the 404 page or the address without its final slash behave under a prefix: the first lines of "The site under…" in `deploy/demo.sh --check` are the test. The same shape was tried on this computer with `wrangler dev` and behaved: 308 to the slash, the site's own 404 page with status 404.
+3. **The tunnel's `path:` rule** in `config.yml` is a regular expression, as Cloudflare's configuration-file page describes; whether it must match the whole path is not stated, so it is written with `^` and `$`. `deploy/demo.sh` runs `cloudflared tunnel ingress validate` on the file before it starts, and `cloudflared tunnel --config deploy/tunnel/config.yml ingress rule https://ineuro-api.dhruvagarwal.in/admin/settings` must name the `http_status:404` rule. If `cloudflared` rejects the file, delete that line: the Worker and the API still keep `/admin` private.
+4. **Admin stays private** relies on Cloudflare adding `CF-Connecting-IP` / `X-Forwarded-For` to every request it forwards. The tunnel lines of `deploy/demo.sh --check` prove it.
 5. **Tunnel on the free plan** is reported free (Zero Trust Free); the sign-up screen will say.
 6. **Sarvam prices** are estimates read on 29 Dec 2026. Compare `/admin/budget` with Sarvam's dashboard after a day and correct the `price_*` settings if they differ. Whether the chat model's reasoning tokens are billed as output is not stated; the API charges the token counts Sarvam returns.
 7. **Voice length is estimated high.** Compressed audio is counted at 24 kbit/s, so a clip may be charged up to a few times its real length (never more than 30 seconds, ₹0.245). A recording made below 24 kbit/s on purpose is counted short, by up to four times; the per-address and site caps still apply.
 8. **A request the visitor abandons is charged** as if it had succeeded (the estimate, since no answer came back). Sarvam may or may not bill a call that is cut off; compare with its dashboard as in 6.
 9. **The worst day.** Someone who changes address and clears the cookie is stopped only by the site-wide cap: at the default that is ₹200 a day until you notice, and the paid features are off for everyone else for the rest of that day. For a demo consider a lower `budget_site_daily_credits`.
 
+10. **Cloudflare's bot protection on the zone.** See [Check](#check): it stopped `curl` from this laptop on 29 Dec 2026. Whether it also stops the Worker's call to the tunnel's hostname can only be seen after deploying.
+
 ## What is not done yet
 
-- **The base path in the website.** Owned by another change (after the restyle). Until it lands, step 6 stops with a clear message and nothing can go live. The contract is in [For the website team](#for-the-website-team).
-- **The website does not handle 402 yet**, send the `client` fields, or show the first-visit notice. All three are specified above.
-- **A privacy page.** Draft wording only, in [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md); it needs a contact address and a lawyer's check.
-- **Translations.** Nine of the eleven languages are still in progress; the 402 message is English only.
-- **Read-aloud model.** `bulbul:v3` at ₹3 per 1,000 characters is used because the code names no model. `bulbul:v4-flash` is ₹2; switching is a one-line change in `server/internal/sarvam/sarvam.go` plus `price_tts_kchar`, not made here because it changes the voice.
+- **A lawyer's check of the notice and the privacy page**, and the owner's: [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md), Part 3. The page is in the build; whether analytics needs a yes first is an open question there.
+- **Translations.** Nine of the eleven languages are still in progress. The budget message, the notice and the privacy page are English in every language.
+- **A page for "not found".** An address with no page gets Next.js's plain English 404 page (status 404), with no link back.
+- **Voice clips are counted long** until the recorder's bit rate is set (above).
+- **Read-aloud model.** `bulbul:v3` at ₹3 per 1,000 characters is used because the code names no model. `bulbul:v4-flash` is ₹2; switching is a one-line change in `server/internal/sarvam/sarvam.go` plus `price_tts_kchar`, not made here because it changes the voice. The website does not use read-aloud today.
 - **Hosting the data worker** (`make watch`) anywhere but the laptop.

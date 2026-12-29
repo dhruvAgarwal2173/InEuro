@@ -60,10 +60,14 @@ SARVAM_API_KEY=your-key
 | `make snapshot` | save the local data to `infra/snapshot/catalog.sql.gz` |
 | `make settings` | show the settings an administrator can change (voice timings, spending caps, prices, retention) |
 | `make budget` | today's spending on Sarvam against the caps |
-| `cd web && bun test` | tests for the flow state machine |
+| `cd web && bun test` | tests for the flow state machine, the site's paths and storage keys, and what the tracker sends |
 | `cd web && bun run typecheck` | type check |
 
 Translation (`make translate`, `make translate-catalog`) costs credits; each shows the character count and stops unless run with `CONFIRM=yes`.
+
+## The public site
+
+Not part of local setup: [DEPLOY.md](DEPLOY.md). In short, `deploy/demo.sh` serves the API from this computer through a Cloudflare Tunnel (port 8090, beside `./run.sh`'s 8080), and `CONTACT_EMAIL=you@your-domain deploy/build-site.sh` builds the website for its public path in a copy of `web/`, so `./run.sh` can stay running. Never run `bun run build` in `web/` while `./run.sh` is up: the two share `web/.next`.
 
 ## Trouble
 
@@ -71,6 +75,7 @@ Translation (`make translate`, `make translate-catalog`) costs credits; each sho
 - **"Docker is installed but not running"**: start Docker.
 - **Search says it cannot reach the service**: the key is missing or the Sarvam account has no credits. The typed product list still works.
 - **Paid features answer 402**: a spending cap is reached (5 credits per browser, 50 per address a day, 200 for the site a day). `make budget` shows the totals; `make setting KEY=budget_address_daily_credits VALUE=0` turns a cap off locally.
-- **Logs**: `.run/api.log`, `.run/web.log`, `.run/watch.log`.
+- **The plan saved in the browser is gone after an update**: the site now keeps it under `ineuro:profile` (it was `profile`). The old one is copied across the first time a page opens; if the browser's storage was cleared in between, answer the three questions again.
+- **Logs**: `.run/api.log`, `.run/web.log`, `.run/watch.log`; for the public API and tunnel, `.run/demo-api.log` and `.run/demo-tunnel.log`.
 
 All values in `infra/dev.env` are throwaway local ones. Do not reuse them on a hosted server.

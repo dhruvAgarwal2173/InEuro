@@ -134,7 +134,7 @@ A Figma prototype has one frame per row of this table, named by the state id.
 | `PICK` | A match under the box is tapped | `product` |
 | `SEND` | Send is pressed, or a spoken sentence was written down | `text`, `spokenIn?` |
 | `INTAKE_OK` | `/v1/intake` answered 200 | `facts` (see `readIntake`) |
-| `INTAKE_FAIL` | `/v1/intake` failed, for any reason | nothing |
+| `INTAKE_FAIL` | `/v1/intake` failed, for any reason | `spent?`: `visitor`, `address` or `site` when the API answered 402 because that allowance is used up (2.9) |
 | `NO_BUSINESS` | The chip is tapped | nothing |
 | `CHOOSE` | A "which is closest" choice is tapped | `choice`: its index, or `null` for "None of these" |
 | `SET_STATE` | A state is picked in the state box | `state`, a two-letter code |
@@ -148,7 +148,7 @@ A Figma prototype has one frame per row of this table, named by the state id.
 | `QUIET` | Listening ended and nobody spoke. Nothing was sent anywhere | nothing |
 | `CLIP` | A recording with speech in it ended (a pause, "Stop and send", or the time limit). The hook holds the audio | nothing |
 | `HEARD` | `/v1/intake/voice` answered 200 | `text`, `spokenIn` |
-| `VOICE_FAIL` | `/v1/intake/voice` failed, for any reason | nothing |
+| `VOICE_FAIL` | `/v1/intake/voice` failed, for any reason | `spent?`, as on `INTAKE_FAIL` |
 | `CLOSE` | "Cancel"; the page was hidden; a listen the machine opened by itself could not start; the state box was tapped while the microphone was open (the person chose to type) | nothing |
 | `CONTINUE` | "Continue" on the banner | nothing |
 | `START_AGAIN` | "Start again" on the banner | nothing |
@@ -329,7 +329,7 @@ For an event, the first row that matches the state, the event and the guard wins
 | 12 | `sending` | `INTAKE_OK` | `notBusiness` | `start` | `problem` ← `not_business`. `text` kept |
 | 13 | `sending` | `INTAKE_OK` | `factsEmpty` | `start` | `problem` ← `no_product`. State and stage from the facts merged into `draft`. `text` kept |
 | 14 | `sending` | `INTAKE_OK` | `mustAsk & silent` | `asking` | Products and pending ← facts. State and stage from the facts merged into `draft`. `text` cleared. `editing` cleared |
-| 15 | `sending` | `INTAKE_FAIL` | `always` | `start` | `problem` ← `intake_down`. `text` kept |
+| 15 | `sending` | `INTAKE_FAIL` | `always` | `start` | `problem` ← `intake_down`, or `spent_<scope>` when the event carries `spent`. `text` kept |
 | 16 | `asking` | `CHOOSE` | `canChoose & leavesNone` | `start` | First pending choice dropped. `problem` ← `no_product` |
 | 17 | `asking` | `CHOOSE` | `canChoose & completes` | `to_plan` | First pending choice settled. Commit |
 | 18 | `asking` | `CHOOSE` | `canChoose` | `asking` | First pending choice settled, or dropped for "None of these" |
@@ -369,7 +369,7 @@ For an event, the first row that matches the state, the event and the guard wins
 | 52 | `transcribing` | `HEARD` | `hearsExports` | `asking` | `draft.stage` ← `exporting` or `not_exporting`. Turn added. `editing` cleared. `auto` ← false |
 | 53 | `transcribing` | `HEARD` | `answering` | `unheard` | `problem` ← `not_matched`. Turn added, marked not understood. `auto` ← false |
 | 54 | `transcribing` | `HEARD` | `always` | `sending` | `text`, `spokenIn` ← event. Turn added. `problem` cleared. `auto` ← false |
-| 55 | `transcribing` | `VOICE_FAIL` | `always` | `unheard` | `problem` ← `voice_down`. `auto` ← false |
+| 55 | `transcribing` | `VOICE_FAIL` | `always` | `unheard` | `problem` ← `voice_down`, or `spent_<scope>` when the event carries `spent`. `auto` ← false |
 | 56 | `transcribing` | `CLOSE` | `answering` | `asking` | `auto` ← false. A microphone `problem` cleared |
 | 57 | `transcribing` | `CLOSE` | `always` | `start` | The same |
 | 58 | `unheard` | `MIC` | `always` | `listening` | `problem` cleared. `auto` ← false |
@@ -430,9 +430,9 @@ The hook `web/lib/useFlow.ts` is the only code that touches storage, the network
 
 | State entered | Effect |
 |---|---|
-| `sending` | `{type: "intake"}`: `POST /v1/intake` with `{text, language: spokenIn, reply: "en", owner_language: "", asked: "", history: []}`. Then `INTAKE_OK` with `readIntake(json)`, or `INTAKE_FAIL`. Client timeout 30 s |
+| `sending` | `{type: "intake"}`: `POST /v1/intake` with `{text, language: spokenIn, reply: "en", owner_language: "", asked: "", history: []}`. Then `INTAKE_OK` with `readIntake(json)`, or `INTAKE_FAIL` (with `spent` from `readSpent` on a 402). Client timeout 30 s |
 | `listening` | `{type: "listen", ask, auto, maxMs}`: open the microphone for one answer through `lib/recorder.ts`, with the start tone, the pause that ends a recording and the nobody-spoke check of `lib/listen.ts` (times from `/v1/settings`, read once per page). `maxMs` is 30 s for the product and 10 s for a follow-up. It ends with `CLIP` (the hook keeps the audio), `QUIET` or `MIC_OFF`. On leaving the state for any other reason the recorder and the microphone are stopped and the audio is dropped |
-| `transcribing` | `{type: "voice"}`: `POST /v1/intake/voice` with the audio just recorded. Then `HEARD`, or `VOICE_FAIL`. Client timeout 20 s |
+| `transcribing` | `{type: "voice"}`: `POST /v1/intake/voice` with the audio just recorded. Then `HEARD`, or `VOICE_FAIL` (with `spent` on a 402). Client timeout 20 s |
 | `to_plan` | `{type: "goto", path: "plan/"}`: get the plan answer into memory (below), then `router.push("/{lang}/plan/")`. The move happens as soon as the answer is there, and after 1.5 s at the latest. No wait for `no_business` |
 | `plan_loading` | `{type: "plan", body}`: the plan answer for `planRequest(ctx)`. If it is already in memory, `PLAN_OK` is sent before the first paint. Otherwise the running request is joined, or one is started. Then `PLAN_OK`, or `PLAN_FAIL`. Client timeout 15 s |
 | any other | none |
@@ -476,7 +476,7 @@ The full answer is never written to storage. A page opened cold (a bookmark, a r
 The machine never writes `iec` or `checked`. `IecCheck` owns those two keys.
 Nothing typed or spoken is ever written: not `text`, not `turns`, not the audio. See 3.1 for what a product name may be.
 
-**On `plan_ready` and `plan_hold`** it sets the address to `/{lang}/plan/?` + `shareQuery(draft)` with `history.replaceState`, so copying the address shares the plan. The page is reached at the bare `/{lang}/plan/`, which is the address the browser fetched ahead, and reads the plan from what was just saved.
+**On `plan_ready` and `plan_hold`** it sets the address to `/{lang}/plan/?` + `shareQuery(draft)` with `history.replaceState`, so copying the address shares the plan. On the public site that address sits under the site's base path (`base()` in `web/lib/paths.ts`; Next.js adds the base path to its own links and router moves, never to an address written by hand). The page is reached at the bare `/{lang}/plan/`, which is the address the browser fetched ahead, and reads the plan from what was just saved.
 
 **Starting again on the same page.** `useFlow` also returns `again()`: the machine goes back to `boot` and `INIT` is sent with the address as it is now. The plan page uses it for "Back to my plan" and when the browser's Back or Forward changes the address without leaving `/plan`. It is not an event and has no row.
 
@@ -502,7 +502,8 @@ Nothing typed or spoken is ever written: not `text`, not `turns`, not the audio.
 |---|---|---|
 | The match lookup (network, 404, 429, 5xx) | `start` (no event) | Matches from the published list `/catalog/deals/eu-tariff.json`, the way `TariffSearch` does it. If that fails too: "The list is not loading. Check your connection." |
 | No match for the words | `start` (no event) | "Nothing matches that yet…" (see 6.4) |
-| `/v1/intake` fails (503 no key, 502, 429, network, timeout) | `start`, `intake_down` | The message, the sentence back in the box, and the matches for it |
+| `/v1/intake` fails (503 no key, 502, 429, network, timeout; also the Worker's 502 `api_offline` and 403 `cross_site`) | `start`, `intake_down` | The message, the sentence back in the box, and the matches for it |
+| `/v1/intake` answers 402 `budget_exhausted` (an allowance for the paid routes is used up: this browser's, this network's for today, or the whole site's for today) | `start`, `spent_visitor`, `spent_address` or `spent_site` | Who reached the limit, and that typing one or two words and picking from the list still works. The sentence stays in the box with its matches. Nothing is sent again by itself |
 | `/v1/intake` says it is not a business | `start`, `not_business` | The message. The chip stays visible |
 | `/v1/intake` finds no product, or "None of these" leaves none | `start`, `no_product` | The message and the box |
 | Text shorter than 3 characters | `start`, `too_short` | The message |
@@ -511,6 +512,7 @@ Nothing typed or spoken is ever written: not `text`, not `turns`, not the audio.
 | Nobody spoke | `unheard`, `not_heard` | The message and the mic button. Nothing was sent |
 | The words do not answer the question | `unheard`, `not_matched` | "We heard “…”", the choices, the mic button. Never a guess |
 | `/v1/intake/voice` fails (503 no key, 502, 429, network, timeout) | `unheard`, `voice_down` | The message, and the box or the choices |
+| `/v1/intake/voice` answers 402 `budget_exhausted` | `unheard`, `spent_<scope>` | The same message as for a sentence: at the box it ends with typing and picking, beside a question with "Tap your answer below" |
 | `/v1/plan` answers 400 | `plan_empty` | Link to home |
 | `/v1/plan` fails any other way | `plan_error` | Strip, message, "Try again". For an own plan with saved steps: the steps with working tick boxes. No insight |
 | Storage is blocked | as normal | Writes fail silently. The plan still opens, because the address carries it. No banner on home |
@@ -657,7 +659,7 @@ Not done, on purpose:
 
 ### 3.1 `web/lib/profile.ts` (profile v2)
 
-Stored in `localStorage` under the existing key `profile`.
+Stored in `localStorage` under the key `ineuro:profile` (`KEYS.profile` in `web/lib/paths.ts`). The public site shares its address, and so its storage, with another site, so every key of ours carries the prefix `ineuro:`. A profile saved under the old plain key `profile` is copied across unchanged the first time it is read, and only where the site has the address to itself (no base path).
 
 ```ts
 export type Stage = "exporting" | "not_exporting" | "no_business";
@@ -696,7 +698,7 @@ export const EMPTY: ProfileV2 = { v: 2, products: [], done: {} };
 /** Pure. Turns whatever is stored into a valid ProfileV2. Never throws. */
 export function migrate(raw: unknown): ProfileV2;
 
-export function readProfile(): ProfileV2;                    // migrate(JSON.parse(localStorage.profile))
+export function readProfile(): ProfileV2;                    // migrate(JSON.parse(stored("profile"))): the key "ineuro:profile"
 export function setProfile(change: Partial<ProfileV2>): void; // shallow merge, as today; always writes v: 2
 export function useProfile(): ProfileV2;                      // as today
 ```
@@ -726,7 +728,9 @@ export type At =
   | "listening" | "transcribing" | "unheard" | "mic_off"   // the microphone, on top of start or asking
   | "plan_empty" | "plan_loading" | "plan_ready" | "plan_error" | "plan_hold";
 export type Page = "home" | "plan";
-export type Problem = "too_short" | "not_business" | "no_product" | "intake_down" | "not_heard" | "not_matched" | "voice_down" | "mic_off";
+/** Whose allowance for the paid routes is used up (the API's 402: docs/DEPLOY.md). */
+export type Spent = "visitor" | "address" | "site";
+export type Problem = "too_short" | "not_business" | "no_product" | "intake_down" | "not_heard" | "not_matched" | "voice_down" | "mic_off" | `spent_${Spent}`;
 /** What a spoken answer can answer. The unclear-product choice and the last check are only ever tapped. */
 export type Ask = "product" | "state" | "exports";
 /** One thing heard, with the question it answered. Memory only. Never stored. */
@@ -789,7 +793,7 @@ export type Event =
   | { type: "PICK"; product: SavedProduct }
   | { type: "SEND"; text: string; spokenIn?: string }
   | { type: "INTAKE_OK"; facts: IntakeFacts }
-  | { type: "INTAKE_FAIL" }
+  | { type: "INTAKE_FAIL"; spent?: Spent }
   | { type: "NO_BUSINESS" }
   | { type: "CHOOSE"; choice: number | null }
   | { type: "SET_STATE"; state: string }
@@ -809,7 +813,7 @@ export type Event =
   | { type: "QUIET" }
   | { type: "CLIP" }
   | { type: "HEARD"; text: string; spokenIn: string }
-  | { type: "VOICE_FAIL" }
+  | { type: "VOICE_FAIL"; spent?: Spent }
   | { type: "CLOSE" }
   | { type: "EDIT"; question: "state" | "exports" | null };
 
@@ -1338,6 +1342,14 @@ intake: {
     no_product: "We could not match that to a product. Type one or two words, such as towels, and pick from the list.",
     intake_down: "We cannot read sentences right now. Type one or two words and pick your product from the list.",
   },
+  // an allowance for voice and sentence search is used up: who reached it, then what still works
+  spent: {
+    visitor: "You have reached this browser's limit for voice and sentence search.",
+    address: "Voice and sentence search have reached today's limit for your network. They start again tomorrow.",
+    site: "Voice and sentence search have reached today's limit for everyone. They start again tomorrow.",
+    box: "Type one or two words and pick your product from the list.",
+    answer: "Tap your answer below.",
+  },
   voice: {
     notHeardAnswer: "We did not hear an answer. Tap the microphone and say it, or tap your answer below.",
     notMatchedState: "We heard “{words}”. We could not find a state in that. Pick your state below, or tap the microphone and say only its name.",
@@ -1425,6 +1437,7 @@ Which message is shown when the microphone gives nothing to use:
 | `not_matched` | (cannot happen) | `voice.notMatchedState` or `voice.notMatchedYesNo`, with the words heard |
 | `voice_down` | `voice.downBox` | `voice.downAnswer` |
 | `mic_off` | `home.search.micBlocked` | `voice.micOffAnswer` |
+| `spent_visitor`, `spent_address`, `spent_site` (from a sentence or from speech) | `spent.<scope>` then `spent.box` | `spent.<scope>` then `spent.answer` |
 
 The turn log is a `role="log"` box above "what we understood", about four lines high, scrollable, with the newest turn in view. Each turn is the question that was asked (from the dictionary) and what was heard, set to the right with `dir="auto"`; a turn the code could not read carries "Not understood". It is shown only in a conversation by voice.
 
@@ -1574,7 +1587,7 @@ There is no file both sides edit.
 4. Tick one step and reload: it is still ticked. Home shows "Your plan: 1 of 3 steps done" and "Continue". The plan bar shows on `/en/schemes/` and not on home or `/plan`.
 5. Sentence path, `/v1/intake` stubbed with a state and an export answer, nothing saved: the plan opens with no further tap, its strip says "This is what we understood", and exactly one request went to `/v1/intake`. With a state only: the export question alone is drawn, and one tap opens the plan. With a plan already saved: the three facts and "Show my plan", and the saved plan is untouched until the tap.
 6. An unclear product stub (lines under two six-digit codes) shows "Which is closest to your towels?" with at most four choices and "None of these".
-7. `/v1/intake` answering 503 shows the `intake_down` message, keeps the sentence in the box and shows matches.
+7. `/v1/intake` answering 503 shows the `intake_down` message, keeps the sentence in the box and shows matches. Answering 402 `budget_exhausted` it shows the `spent_<scope>` message in the same place, sends nothing again by itself, and a typed product can still be picked; the same for `/v1/intake/voice`.
 8. The chip, then "Skip": the address is `/en/plan/?stage=no_business`, the holding screen shows with a link to `/en/deals/eu/gains/`, and no request went to `/v1/intake` or `/v1/plan`.
 9. A shared address in a fresh browser shows the plan and saves it. With a different plan already saved it shows the shared note, disabled tick boxes, "Use this as my plan" and "Back to my plan", and the saved profile is unchanged until "Use this as my plan".
 10. `/v1/plan` failing shows `plan_error` with "Try again". With a saved plan the saved steps show and can be ticked. A 400 shows the empty screen.
@@ -1690,3 +1703,10 @@ These go beyond the brief, or settle something it left open.
 - `asks` reads `editing` before `pending`: tapping "Change" on the state or exports answer while "Which is closest" is open now opens that question. Before, the button vanished and nothing opened.
 - "Change" on the product no longer goes back to the empty box (row 26, `BACK`). It sends `EDIT` with question `product`: the product box opens under the summary, the other answers stay in view, and "Keep <product>" closes it. Rows 64 and 65 let a pick or a sentence replace the product from there. `BACK` stays in the table but the page no longer sends it.
 - The "Which is closest" choices are worded for a reader: "Of cotton" reads "Made of cotton", "Of other textile materials" reads "Made of another fabric, such as polyester or a blend".
+
+**29 Dec 2026, deployment under a path**
+
+- The public site is served under `/sarvam/ineuro` (docs/DEPLOY.md). `web/lib/paths.ts` is the one place that knows: `base()` for the few addresses written by hand (the address to share in 2.7, "Back to my plan", the language links, the catalogue files, the first page's forward to a language), `inside()` for reading `location.pathname`. Unset, nothing changes.
+- Storage keys carry the prefix `ineuro:` (3.1). `lang` and `profile` saved under the old names are copied across once, where the site has the address to itself.
+- An allowance used up (the API's 402) is a `problem` value, `spent_visitor`, `spent_address` or `spent_site`, set by the same rows 15 and 55 that set `intake_down` and `voice_down` (2.2, 2.9, 6.4). No row, guard or state was added. `CLOSE` clears it like any microphone problem.
+- A first-visit notice (`web/components/Notice.tsx`) and a privacy page (`/{lang}/privacy/`) are outside the machine. The notice is in the static page and is hidden before the first paint on a device that has seen it, the same way as the plan bar (2.13).

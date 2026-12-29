@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { STATES } from "./flow";
+import { KEYS, stored } from "./paths";
 
 // What the visitor has told us about their business, shared by every page.
 // Kept in this browser only (localStorage): it is never sent to the server, and it holds
@@ -79,14 +80,14 @@ export function migrate(raw: unknown): ProfileV2 {
   return out;
 }
 
-const KEY = "profile";
+const KEY = KEYS.profile;
 let current: ProfileV2 | undefined;
 const listeners = new Set<() => void>();
 
 export function readProfile(): ProfileV2 {
   if (current) return current;
   try {
-    current = migrate(JSON.parse(localStorage.getItem(KEY) || "null"));
+    current = migrate(JSON.parse(stored("profile") || "null")); // also brings over a plan saved under the old key name
   } catch {
     current = EMPTY;
   }

@@ -1,31 +1,40 @@
 #!/usr/bin/env bash
 # Builds the website for https://www.dhruvagarwal.in/sarvam/ineuro/ and prepares the folder the
-# Cloudflare Worker serves (deploy/worker/site). It deploys nothing.
+# Cloudflare Worker serves (deploy/worker/site). It deploys nothing and contacts nothing.
 #
-#   deploy/build-site.sh            build, check, prepare
-#   deploy/build-site.sh --check    only check an existing web/out and prepare the folder again
+#   CONTACT_EMAIL=you@example.com deploy/build-site.sh    build, check, prepare
+#   deploy/build-site.sh --check                          only check the prepared folder again
 #
-# The site is built with two values, which the website's code must honour:
+# CONTACT_EMAIL is the address printed on the site's privacy page, where a visitor writes to
+# have their record deleted. The build stops without it.
+#
+# The site is built with three values, which the website's code honours (web/lib/paths.ts):
 #   NEXT_PUBLIC_BASE_PATH=/sarvam/ineuro        every page, file and link sits under this path
 #   NEXT_PUBLIC_API_URL=/sarvam/ineuro/api      the browser reaches the API on the same address
+#   NEXT_PUBLIC_CONTACT_EMAIL                   from CONTACT_EMAIL
 #
-# It refuses to run while this project's development website (`./run.sh`, `make web`) is running.
-# `next build` and `next dev` share web/.next and web/out: building underneath a running
-# development server can leave it serving half-replaced files until it is restarted, and that
-# server was started without the two values above. Stop it first (Ctrl-C in ./run.sh), build,
-# then start it again. FORCE=1 skips this check.
+# The build is made in a copy of web/ (.run/site-build, or BUILD_DIR), never in web/ itself:
+# `next build` and `next dev` share web/.next, so building there would break a running
+# ./run.sh. You can leave ./run.sh running while this works.
 set -euo pipefail
 SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$0")/.."
+ROOT="$PWD"
 
 BASE_PATH="${BASE_PATH:-/sarvam/ineuro}"
+BASE_PATH="/${BASE_PATH#/}"
+BASE_PATH="${BASE_PATH%/}"
+BUILD_DIR="${BUILD_DIR:-$ROOT/.run/site-build}"
 SITE=deploy/worker/site
+# Cloudflare's limits for a Worker's static files on the free plan.
+MAX_FILES=20000
+MAX_FILE_MIB=25
+
 CHECK_ONLY=0
 case "${1:-}" in
   "") ;;
   --check) CHECK_ONLY=1 ;;
-  --is-dev-running) : ;; # handled below, after the functions
-  -h | --help) sed -n '2,16p' "$SELF" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -h | --help) sed -n '2,19p' "$SELF" | sed 's/^# \{0,1\}//'; exit 0 ;;
   *) echo "Unknown option: $1 (try --help)" >&2; exit 2 ;;
 esac
 
@@ -33,65 +42,105 @@ step() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
 note() { printf '   %s\n' "$*"; }
 die() { printf '\033[31m   x %s\033[0m\n' "$*" >&2; exit 1; }
 
-# dev_server prints something when this project's development website is running.
-dev_server() {
-  local web_dir pid cwd
-  web_dir="$(cd web && pwd -P)"
-  if [[ -d /proc/self ]]; then
-    for pid in $(pgrep -f next 2>/dev/null || true); do
-      cwd="$(readlink "/proc/$pid/cwd" 2>/dev/null || true)"
-      if [[ "$cwd" == "$web_dir" ]] && tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null | grep -Eq 'next(-server| dev)'; then
-        echo "process $pid"
-        return
-      fi
-    done
-  elif (exec 3<>/dev/tcp/127.0.0.1/3000) 2>/dev/null; then
-    echo "something is listening on port 3000" # no /proc here to look closer
+command -v node >/dev/null || die "Please install Node.js 20 or newer (it writes the headers file and runs the Worker's tests)."
+
+# check <folder>: is this a complete site, built for $BASE_PATH, that Cloudflare will take?
+check() {
+  local out="$1" stray files big total largest
+  [[ -f "$out/index.html" && -f "$out/en/index.html" && -f "$out/en/plan/index.html" && -f "$out/en/privacy/index.html" && -f "$out/404.html" ]] ||
+    die "$out is not a complete build (index.html, en/index.html, en/plan/index.html, en/privacy/index.html and 404.html are expected)."
+  # Every page asks for its scripts, styles and fonts under the base path.
+  grep -q "\"$BASE_PATH/_next/" "$out/en/index.html" ||
+    die "The built pages do not use $BASE_PATH ($out/en/index.html asks for /_next/... at the root). Was NEXT_PUBLIC_BASE_PATH lost on the way to the build?"
+  # No page links to, or loads from, an address outside the base path. (Addresses of other
+  # websites start with https:// and are not matched; "#..." and "tel:" are not paths.)
+  stray=$(grep -rhoE --include='*.html' '(href|src|action)="/[^"]*"' "$out" | { grep -v "=\"$BASE_PATH/" || true; } | sort -u | head -n 5 || true)
+  [[ -z "$stray" ]] || die "Some pages point outside $BASE_PATH, where the other site would answer: $(echo "$stray" | tr '\n' ' ')
+     A link or file address written by hand needs base() from web/lib/paths.ts."
+  # The address with nothing after it sends the visitor on to a language, inside the base path.
+  grep -q "url=$BASE_PATH/en/" "$out/index.html" && grep -qF "location.replace(\"$BASE_PATH/\"" "$out/index.html" ||
+    die "$out/index.html does not forward to $BASE_PATH/en/ (web/app/(root)/page.tsx)."
+  # The product list that search falls back to when the API cannot be reached.
+  [[ -f "$out/catalog/deals/eu-tariff.json" ]] && grep -q "$BASE_PATH/catalog/deals/eu-tariff.json" "$out/en/index.html" ||
+    die "The home page does not load its product list from $BASE_PATH/catalog/ (web/app/[lang]/page.tsx)."
+  # The browser calls the API on the same address, and shares plans with the address under the base path.
+  grep -rqF "$BASE_PATH/api" "$out/_next/static" || die "The built scripts do not call $BASE_PATH/api. NEXT_PUBLIC_API_URL was not picked up by the build."
+  # The privacy page names a real contact.
+  if grep -q 'data-no-contact' "$out/en/privacy/index.html" || ! grep -q 'href="mailto:[^"@]\+@[^"@]\+\.[^"@]\+"' "$out/en/privacy/index.html"; then
+    die "The privacy page has no contact address. Build with CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
   fi
+  if grep -q 'href="mailto:[^"]*@example\.\(com\|org\|net\)"' "$out/en/privacy/index.html"; then
+    die "The privacy page's contact address is an example.com address. Build again with your own: CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
+  fi
+
+  files=$(find "$out" -type f | wc -l)
+  total=$(du -sm "$out" | cut -f1)
+  largest=$(find "$out" -type f -printf '%s %P\n' | sort -rn | head -n 1 || true)
+  big=$(find "$out" -type f -size "+${MAX_FILE_MIB}M" -printf '%P ' | head -c 300 || true)
+  note "files:        $files of the $MAX_FILES Cloudflare takes"
+  note "total size:   $total MiB"
+  note "largest file: $(( ${largest%% *} / 1024 )) KiB of the $((MAX_FILE_MIB * 1024)) KiB a file may be (${largest#* })"
+  ((files <= MAX_FILES)) || die "The build has $files files; Cloudflare's free plan takes $MAX_FILES per Worker."
+  [[ -z "$big" ]] || die "Files over $MAX_FILE_MIB MiB cannot be served as static assets: $big"
 }
 
-if [[ "${1:-}" == "--is-dev-running" ]]; then # prints what the build would refuse over, and stops
-  dev_server
+if ((CHECK_ONLY)); then
+  step "Checking $SITE"
+  [[ -d "$SITE" ]] || die "$SITE does not exist yet. Build it first: CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
+  check "$SITE"
+  [[ -f "$SITE/_headers" ]] || die "$SITE/_headers is missing. Run deploy/build-site.sh again."
+  note "ok"
   exit 0
 fi
 
-command -v node >/dev/null || die "Please install Node.js 20 or newer (it writes the headers file and runs the Worker's tests)."
+command -v bun >/dev/null || die "Please install bun (https://bun.sh)."
+CONTACT_EMAIL="${CONTACT_EMAIL:-}"
+[[ "$CONTACT_EMAIL" =~ ^[^[:space:]@\"\<\>]+@[^[:space:]@\"\<\>]+\.[^[:space:]@\"\<\>]+$ ]] ||
+  die "The privacy page needs a contact address, where a visitor writes to have their record deleted. Run:
+       CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
+[[ -d web/public/catalog/en ]] || die "web/public/catalog is missing. Run ./run.sh --setup once: it writes the catalogue files the site is built from."
 
-if ((!CHECK_ONLY)); then
-  command -v bun >/dev/null || die "Please install bun."
-  # Is a development server of THIS project running? (a Next.js process whose folder is web/)
-  if [[ "${FORCE:-0}" != 1 ]]; then
-    dev_pid="$(dev_server)"
-    [[ -z "$dev_pid" ]] || die "The development website is running from web/ ($dev_pid). It shares web/.next and web/out with the build. Stop it (Ctrl-C in ./run.sh, or stop 'make web'), run this again, then start it again. FORCE=1 builds anyway."
-  fi
-  [[ -d web/public/catalog/en ]] || die "web/public/catalog is missing. Run ./run.sh --setup once: it writes the catalogue files the site is built from."
-  [[ -d web/node_modules ]] || (cd web && bun install)
-
-  step "Building the website under $BASE_PATH"
-  (cd web && NEXT_PUBLIC_BASE_PATH="$BASE_PATH" NEXT_PUBLIC_API_URL="$BASE_PATH/api" bun run build)
+step "Copying web/ to $BUILD_DIR"
+mkdir -p "$BUILD_DIR"
+[[ "$(cd "$BUILD_DIR" && pwd -P)" != "$(cd web && pwd -P)" ]] || die "BUILD_DIR must not be web/ itself."
+# Everything except what a build or an install makes. node_modules and .next/cache in the copy
+# are kept from the last run, so the next build is quick.
+if command -v rsync >/dev/null; then
+  rsync -a --delete --exclude=/node_modules --exclude=/.next --exclude=/out --exclude=/tsconfig.tsbuildinfo web/ "$BUILD_DIR/"
+else
+  find "$BUILD_DIR" -mindepth 1 -maxdepth 1 ! -name node_modules ! -name .next -exec rm -rf {} +
+  tar -C web --exclude=./node_modules --exclude=./.next --exclude=./out --exclude=./tsconfig.tsbuildinfo -cf - . | tar -C "$BUILD_DIR" -xf -
 fi
+rm -rf "$BUILD_DIR/out"
+# The packages: a real copy (Next.js does not follow a link out of its folder), made again only
+# when bun.lock has changed. Hard links where the disk allows, so it takes seconds and no room.
+lock_sum="$(cksum <web/bun.lock)"
+if [[ ! -d "$BUILD_DIR/node_modules" || "$(cat "$BUILD_DIR/node_modules/.lock-sum" 2>/dev/null)" != "$lock_sum" ]]; then
+  rm -rf "$BUILD_DIR/node_modules"
+  if [[ -d web/node_modules ]]; then
+    cp -al web/node_modules "$BUILD_DIR/node_modules" 2>/dev/null || { rm -rf "$BUILD_DIR/node_modules"; cp -a web/node_modules "$BUILD_DIR/node_modules"; }
+  else
+    (cd "$BUILD_DIR" && bun install --frozen-lockfile)
+  fi
+  echo "$lock_sum" >"$BUILD_DIR/node_modules/.lock-sum"
+  note "packages copied"
+fi
+note "ok"
+
+step "Building the website under $BASE_PATH"
+(cd "$BUILD_DIR" && NEXT_PUBLIC_BASE_PATH="$BASE_PATH" NEXT_PUBLIC_API_URL="$BASE_PATH/api" NEXT_PUBLIC_CONTACT_EMAIL="$CONTACT_EMAIL" bun run build)
 
 step "Checking the build"
-[[ -f web/out/index.html && -f web/out/en/index.html && -f web/out/404.html ]] || die "web/out is not a complete build (index.html, en/index.html and 404.html are expected)."
-# The pages must ask for their files under the base path, or they will load nothing there.
-if ! grep -q "\"$BASE_PATH/_next/" web/out/en/index.html; then
-  die "The built pages do not use $BASE_PATH (web/out/en/index.html asks for /_next/... at the root). The website does not support a base path yet: next.config.ts needs basePath from NEXT_PUBLIC_BASE_PATH, and links, catalogue fetches and the language redirect need the prefix. See docs/DEPLOY.md, 'What the Worker expects from the website build'."
-fi
-grep -rq "$BASE_PATH/api" web/out/_next/static || die "The built scripts do not call $BASE_PATH/api. NEXT_PUBLIC_API_URL was not picked up by the build."
-files=$(find web/out -type f | wc -l)
-big=$(find web/out -type f -size +25M | head -n 3)
-((files <= 20000)) || die "The build has $files files; Cloudflare's free plan takes 20,000 per Worker."
-[[ -z "$big" ]] || die "Files over 25 MiB cannot be served as static assets: $big"
-note "ok: $files files"
+check "$BUILD_DIR/out"
 
 step "Preparing $SITE"
 rm -rf "$SITE"
 mkdir -p "$SITE"
-cp -a web/out/. "$SITE/"
+cp -a "$BUILD_DIR/out/." "$SITE/"
 node deploy/worker/scripts/write-headers.mjs "$SITE" "$BASE_PATH"
-note "ok: $(du -sh "$SITE" | cut -f1), with $SITE/_headers"
+note "ok: $SITE, with $SITE/_headers"
 
 step "Testing the Worker's routing"
 (cd deploy/worker && node --test test/*.test.js >/dev/null) && note "ok" || die "The Worker's tests fail: cd deploy/worker && node --test test/*.test.js"
 
-printf '\n   Ready. Nothing has been deployed. Next: docs/DEPLOY.md, step "Deploy the Worker".\n'
+printf '\n   Ready. Nothing has been deployed. Next: docs/DEPLOY.md, "Commands that go live".\n'

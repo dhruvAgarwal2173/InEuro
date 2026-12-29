@@ -22,6 +22,23 @@ Also inside:
 - **Voice**: start by speaking and the rest becomes a short conversation.
 - **Languages**: English, with Hindi and Bengali catalogue text; nine more in progress.
 
+## Demo
+
+- Live: https://www.dhruvagarwal.in/sarvam/ineuro/ (no login)
+- Video: [docs/demo.mp4](docs/demo.mp4)
+
+## Sarvam products used
+
+| Product or model | What it does here |
+|---|---|
+| Saaras v4 (speech-to-text) | Voice intake in mixed Indian languages, with language detection |
+| sarvam-105b (chat) | Reads a spoken or typed sentence into structured facts: products, state, export status |
+| embeddinggemma-2 (embeddings) | Product search by meaning across 12,600 tariff descriptions |
+| Sarvam Translate v1, Mayura v1 (translation) | Site text, scheme and guide content, and answers in the owner's language |
+| Text-to-speech | Reads answers aloud |
+
+The key is read from `.env` (`SARVAM_API_KEY`), which is never committed.
+
 ## Run it
 
 ```
@@ -32,7 +49,7 @@ Needs Docker, Go, Bun and make. Then open http://localhost:3000.
 
 - **[Local setup](docs/SETUP.md)**: requirements, the Sarvam key, options, single steps, trouble.
 - **[Technical overview](docs/ARCHITECTURE.md)**: the parts, how search and the plan work, data sources, API, privacy.
-- **[Deploy](docs/DEPLOY.md)**: put it on the internet (Cloudflare Worker, laptop and tunnel, later Fly.io and Neon), the spending budget, visitor data.
+- **[Deploy](docs/DEPLOY.md)**: put it on the internet (Cloudflare Worker, laptop and tunnel, later Fly.io and Neon), the spending budget, visitor data. The demo is one command, `deploy/demo.sh`; the site is built with `deploy/build-site.sh`.
 
 ## Layout
 

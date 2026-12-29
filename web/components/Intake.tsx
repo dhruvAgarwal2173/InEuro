@@ -4,15 +4,17 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import ProductPicker, { type PickerText } from "@/components/ProductPicker";
 import StatePicker from "@/components/StatePicker";
 import type { Dictionary } from "@/dictionaries/en";
-import { answering, asks, hasSubject, progress, type At } from "@/lib/flow";
+import { answering, asks, hasSubject, progress, spentScope, type At } from "@/lib/flow";
+import { plainLabel } from "@/lib/plainLabel";
 import { track } from "@/lib/track";
 import { useFlow } from "@/lib/useFlow";
 
-const chip = "inline-flex min-h-12 items-center rounded-full border-2 px-4 font-semibold";
-const chipOff = "border-line bg-surface text-ink hover:border-accent";
-const chipOn = "border-accent bg-accent text-accent-ink";
+const chip = "inline-flex min-h-12 items-center gap-2 rounded-full border-[1.5px] px-[1.125rem] font-semibold transition-transform duration-75 active:translate-y-0.5";
+const chipOff = "border-edge bg-surface text-ink shadow-[0_2px_0_var(--line)] hover:border-accent";
+// chosen is the indigo tint, never marigold: choosing an answer is not the screen's main action
+const chipOn = "border-accent bg-tint text-tint-ink ring-1 ring-inset ring-accent";
 const quiet = "min-h-11 min-w-11 font-semibold text-accent underline underline-offset-4";
-const solid = "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-accent px-5 py-2.5 font-semibold text-accent-ink";
+const solid = "btn";
 const micIcon = (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="9" y="3" width="6" height="11" rx="3" />
@@ -33,16 +35,6 @@ export interface IntakeVoiceText extends Omit<PickerText, keyof Dictionary["inta
 // A fact that is already known is shown, never asked: the screen is "what we understood" and the one
 // open question (docs/FLOW.md 2.10). If the person started with the microphone, that question is
 // also listened for, with the choices to tap always on screen.
-// Tariff wording for a choice, said the way a person would: "Of cotton" is "Made of cotton".
-function plain(label: string): string {
-  const m = /^of\s+(.+)$/i.exec(label.trim());
-  if (!m) return label;
-  const what = m[1].trim();
-  if (/^other textile materials$/i.test(what)) return "Made of another fabric, such as polyester or a blend";
-  if (/^other /i.test(what)) return `Made of ${what.replace(/^other /i, "another kind of ").replace(/materials$/i, "material")}`;
-  return `Made of ${what}`;
-}
-
 export default function Intake({
   lang,
   t,
@@ -67,6 +59,9 @@ export default function Intake({
   const base = held ? was : flow;
   const onQuestions = OVER_QUESTIONS.includes(base.at) && answering(base.ctx.draft);
   const ask = asks(base.ctx);
+  // An allowance for voice and sentence search is used up (the API's 402). Said where the person is looking;
+  // typing a product name and every tap still work, and nothing is asked again behind their back.
+  const spent = spentScope(ctx.problem);
 
   const box = useRef<HTMLTextAreaElement>(null);
   const head = useRef<HTMLHeadingElement>(null);
@@ -154,8 +149,9 @@ export default function Intake({
     const editing = base.ctx.editing;
     const spoken = ctx.voice && (ask === "state" || ask === "exports");
     const heard = ctx.turns[ctx.turns.length - 1]?.heard ?? "";
-    const micMessage =
-      ctx.problem === "not_heard"
+    const micMessage = spent
+      ? `${t.spent[spent]} ${t.spent.answer}`
+      : ctx.problem === "not_heard"
         ? t.voice.notHeardAnswer
         : ctx.problem === "not_matched"
           ? (ask === "state" ? t.voice.notMatchedState : t.voice.notMatchedYesNo).replace("{words}", heard)
@@ -260,8 +256,8 @@ export default function Intake({
           <ul className="mt-3 space-y-2">
             {pending.choices.map((c, i) => (
               <li key={c.hs6}>
-                <button type="button" onClick={() => send({ type: "CHOOSE", choice: i })} className="block min-h-14 w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 text-left hover:border-accent">
-                  <span className="block font-semibold">{plain(c.label)}</span>
+                <button type="button" onClick={() => send({ type: "CHOOSE", choice: i })} className="block min-h-14 w-full rounded-2xl border-[1.5px] border-edge bg-surface px-4 py-3 text-left shadow-[0_2px_0_var(--line)] hover:border-accent">
+                  <span className="block font-semibold">{plainLabel(c.label, pending.choices.map((x) => x.label))}</span>
                   {c.under && c.under !== c.label && <span className="block text-sm text-muted">{c.under}</span>}
                 </button>
               </li>
@@ -397,15 +393,16 @@ export default function Intake({
   // boot, start, sending, and the microphone over them: the box.
   // On a first visit this is the static page: the box is drawn but waits until the saved answers are read.
   const count = progress(base.ctx.saved);
-  const boxMessage =
-    ctx.problem === "not_heard"
+  const boxMessage = spent
+    ? `${t.spent[spent]} ${t.spent.box}`
+    : ctx.problem === "not_heard"
       ? voice.notHeard
       : ctx.problem === "voice_down"
         ? t.voice.downBox
         : ctx.problem === "mic_off"
           ? voice.micBlocked
-          : ctx.problem && ctx.problem !== "not_matched"
-            ? t.problem[ctx.problem]
+          : ctx.problem && ctx.problem in t.problem
+            ? t.problem[ctx.problem as keyof typeof t.problem]
             : "";
   const free = at === "start" || at === "unheard" || at === "mic_off"; // the person can type, pick or tap the chip
   return (
@@ -414,10 +411,10 @@ export default function Intake({
           has already marked <html> when a plan is saved, and the stylesheet shows or hides this from that mark. */}
       {/* On the way to the plan the screen is held as it was: a plan saved a moment ago must not bring the banner in. */}
       {(at === "boot" || hasSubject(base.ctx.saved)) && (
-        <section aria-label={t.resumePlain} className="resume mb-6 rounded-2xl border-2 border-accent bg-surface p-4" data-resume>
+        <section aria-label={t.resumePlain} className="resume card mb-6 border-2 border-box-edge p-4" data-resume>
           <p className="font-semibold">{at === "boot" ? "\u00a0" : count ? t.resume.replace("{done}", String(count.done)).replace("{total}", String(count.total)) : t.resumePlain}</p>
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
-            <button type="button" disabled={!free} onClick={() => send({ type: "CONTINUE" })} data-cta="home_continue" className={`${solid} disabled:opacity-70`}>
+            <button type="button" disabled={!free} onClick={() => send({ type: "CONTINUE" })} data-cta="home_continue" className={`${solid} btn-hold`}>
               {t.continue}
             </button>
             <button type="button" disabled={!free} onClick={() => send({ type: "START_AGAIN" })} className={quiet}>

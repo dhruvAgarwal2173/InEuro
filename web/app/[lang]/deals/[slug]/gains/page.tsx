@@ -61,7 +61,7 @@ export default async function GainsPage({ params }: P) {
           {deal.title}
         </Link>
       </nav>
-      <h1 className="mt-3 text-[1.75rem] font-bold leading-tight tracking-tight">{t.title}</h1>
+      <h1 className="mt-3 text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.75rem]">{t.title}</h1>
       <p className="mt-3 text-lg text-muted">{t.intro}</p>
       {deal.status === "signed" && <p className="mt-4 rounded-2xl bg-warn-bg p-4 font-medium text-warn">{t.notYet}</p>}
 

@@ -28,7 +28,7 @@ export default async function GuidePage({ params }: P) {
   const tone = g.verification === "primary" ? "bg-ok-bg text-ok" : g.verification === "secondary" ? "bg-warn-bg text-warn" : "bg-off-bg text-off";
   return (
     <article>
-      <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight">{g.title}</h1>
+      <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.75rem]">{g.title}</h1>
       {g.summary && <p className="mt-4 text-lg">{g.summary}</p>}
 
       <GuideView guide={g.guide} english={getGuides("en").guides.find((x) => x.slug === slug)?.guide} lang={lang} t={dict.schemes} />

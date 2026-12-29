@@ -32,7 +32,7 @@ export default async function DealPage({ params }: P) {
   return (
     <article>
       <DealStatus deal={d} t={t} />
-      <h1 className="mt-3 text-[1.75rem] font-bold leading-tight tracking-tight">{d.title}</h1>
+      <h1 className="mt-3 text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.75rem]">{d.title}</h1>
       <p className="mt-1 text-muted">
         {d.short}
         {d.official_name && <span className="block text-sm">{d.official_name}</span>}
@@ -40,11 +40,11 @@ export default async function DealPage({ params }: P) {
       {!d.glance && d.summary && <p className="mt-5 text-lg">{d.summary}</p>}
 
       {d.glance && (
-        <section aria-labelledby="glance" className="mt-6 rounded-2xl border-2 border-accent bg-surface p-5" data-glance>
-          <h2 id="glance" className="text-base font-bold text-accent">
+        <section aria-labelledby="glance" className="card mt-6 p-5" data-glance>
+          <h2 id="glance" className="text-xl font-bold">
             {s.glanceTitle}
           </h2>
-          <dl className="mt-3 space-y-4">
+          <dl className="mt-2 divide-y divide-line [&>div]:py-3">
             {(
               [
                 [s.gets, d.glance.gets],

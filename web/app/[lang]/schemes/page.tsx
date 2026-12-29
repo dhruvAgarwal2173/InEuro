@@ -28,7 +28,7 @@ export default async function Schemes({ params }: P) {
 
   return (
     <>
-      <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight">{t.title}</h1>
+      <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.75rem]">{t.title}</h1>
       <p className="mt-3 text-muted">{t.intro}</p>
 
       {groups.length === 0 ? (
@@ -43,7 +43,7 @@ export default async function Schemes({ params }: P) {
               <ol className="mt-3 space-y-3">
                 {first.map((s, i) => (
                   <li key={s.slug} className="flex gap-3">
-                    <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface font-bold text-accent">
+                    <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-tint font-display font-extrabold text-tint-ink">
                       {i + 1}
                     </span>
                     <span className="min-w-0">
@@ -71,15 +71,18 @@ export default async function Schemes({ params }: P) {
                   {g.items.map((s) => {
                     const date = formatDate(s.valid_to, dict.locale);
                     return (
-                      <li key={s.slug} className="relative rounded-2xl border border-line bg-surface p-5 focus-within:border-accent">
-                        <h3 className="text-lg font-semibold leading-snug">
+                      <li key={s.slug} className="card relative p-5 focus-within:border-accent">
+                        <h3 className="flex items-start justify-between gap-3 text-lg font-semibold leading-snug">
                           <Link
                             href={`/${lang}/schemes/${s.slug}/`}
                             prefetch={false}
-                            className="after:absolute after:inset-0 after:rounded-2xl"
+                            className="min-w-0 after:absolute after:inset-0 after:rounded-2xl"
                           >
                             {s.name}
                           </Link>
+                          <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M9 6l6 6-6 6" />
+                          </svg>
                         </h3>
                         {(s.glance?.gets || s.summary) && <p className="mt-2">{s.glance?.gets || s.summary}</p>}
                         {/* a badge on every card says nothing: shown only when the scheme is not simply open */}

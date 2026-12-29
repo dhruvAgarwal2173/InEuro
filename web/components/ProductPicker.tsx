@@ -225,7 +225,7 @@ export default function ProductPicker({
           if (idle) onSend(text);
         }}
         onClick={() => boxRef.current?.focus()}
-        className="cursor-text rounded-3xl border border-line bg-surface p-3 shadow-[0_2px_16px_rgb(0_0_0/0.07)] focus-within:border-accent"
+        className="cursor-text rounded-3xl border-2 border-box-edge bg-surface p-[11px] shadow-box focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus"
       >
         <div className="relative">
           <textarea
@@ -325,7 +325,7 @@ export default function ProductPicker({
                 onMic();
               }}
               aria-label={t.speak}
-              className="flex size-12 shrink-0 items-center justify-center rounded-full text-ink hover:bg-soft disabled:opacity-40"
+              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-tint text-tint-ink ring-[1.5px] ring-inset ring-accent transition-transform duration-75 active:scale-95 disabled:opacity-60"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="9" y="3" width="6" height="11" rx="3" />
@@ -333,7 +333,7 @@ export default function ProductPicker({
               </svg>
             </button>
           )}
-          <button type="submit" disabled={!idle || text.trim() === ""} data-cta="home_send" className="flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-ink disabled:opacity-40">
+          <button type="submit" disabled={!idle || text.trim() === ""} data-cta="home_send" className="btn shrink-0 rounded-full px-6">
             {busy && <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />}
             {t.send}
           </button>
@@ -370,12 +370,17 @@ export default function ProductPicker({
                       onStart();
                       onPick({ name: safeName(nameOf(p)), hs6: p.hs6 });
                     }}
-                    className="block min-h-14 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-left hover:border-accent"
+                    className="card flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left transition-transform duration-75 active:scale-[0.985]"
                   >
-                    <span className="block font-semibold">{nameOf(p) || spaced(p.hs6)}</span>
-                    <span className="block text-sm text-muted">
-                      {t.code}: <span className="font-mono tracking-wide">{spaced(p.hs6)}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold">{nameOf(p) || spaced(p.hs6)}</span>
+                      <span className="block text-sm text-muted">
+                        {t.code}: <span className="font-mono tracking-wide">{spaced(p.hs6)}</span>
+                      </span>
                     </span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9 6l6 6-6 6" />
+                    </svg>
                   </button>
                 </li>
               ))}

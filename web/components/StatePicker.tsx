@@ -92,7 +92,7 @@ export default function StatePicker({
             setActive(-1);
           }
         }}
-        className="block min-h-12 w-full scroll-mt-3 rounded-2xl border-2 border-line bg-surface px-4 text-lg text-ink placeholder:text-muted focus:border-accent"
+        className="block min-h-12 w-full scroll-mt-3 rounded-2xl border-[1.5px] border-edge bg-surface px-4 text-lg text-ink placeholder:text-muted focus:border-accent"
       />
 
       <p className="mt-3 min-h-6 text-sm text-muted" data-state-note>
@@ -114,7 +114,7 @@ export default function StatePicker({
             // the press must not take focus from the box: a phone would close its keyboard and move the list under the finger
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => onPick(code)}
-            className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 bg-surface px-4 py-2 font-semibold hover:border-accent ${i === at ? "border-accent" : "border-line"}`}
+            className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-2xl border-[1.5px] px-4 py-2 font-semibold hover:border-accent ${i === at ? "border-accent bg-tint text-tint-ink" : "border-edge bg-surface"}`}
           >
             <span>{name(code)}</span>
             {code === current && (

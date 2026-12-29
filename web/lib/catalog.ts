@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { defaultLang } from "./i18n";
+import { base } from "./paths";
 
 export const CATEGORIES = [
   "tax-refund",
@@ -387,7 +388,7 @@ export function getDealTariff(deal: string): DealTariffMeta | null {
   const str = (v: unknown) => (typeof v === "string" ? v : "");
   return {
     deal,
-    src: `/catalog/deals/${deal}-tariff.json`,
+    src: base(`/catalog/deals/${deal}-tariff.json`),
     count: Array.isArray(raw.rows) ? raw.rows.length : 0,
     counts: Object.fromEntries(Object.entries(raw.counts ?? {}).map(([k, v]) => [k, num(v)])),
     top: (Array.isArray(raw.top) ? raw.top : [])

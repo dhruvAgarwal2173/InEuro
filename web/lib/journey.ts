@@ -1,11 +1,13 @@
 // Remembers which set of steps the visitor is following, so every page can offer
 // "back to your steps" and "next". Kept for the browser tab only (sessionStorage).
+import { KEYS } from "./paths";
+
 export interface Place {
   id: string; // journey id
   step: number; // index of the step the visitor opened
 }
 
-const KEY = "journey";
+const KEY = KEYS.journey;
 let place: Place | null | undefined;
 
 export function getPlace(): Place | null {

@@ -12,12 +12,15 @@ if (!existsSync(page)) {
   process.exit(2);
 }
 const html = readFileSync(page, "utf8");
+// A site built under a base path names its files with it ("/sarvam/ineuro/_next/..."); on disk they sit at the top of out/.
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+const onDisk = (p) => (basePath && p.startsWith(basePath + "/") ? p.slice(basePath.length) : p);
 const files = new Set();
 // <script src>, <link rel=preload/modulepreload href>, and chunk paths named in inline scripts
 for (const m of html.matchAll(/["'(\\]((?:\/|static\/)[^"'()\\\s<>]*?\.js)(?:\?[^"'\\\s<>]*)?["'\\)]/g)) {
   let p = m[1];
   if (!p.startsWith("/")) p = "/_next/" + p;
-  files.add(decodeURI(p));
+  files.add(onDisk(decodeURI(p)));
 }
 
 // Scripts marked nomodule are legacy polyfills: browsers that support ES modules
@@ -26,7 +29,7 @@ for (const m of html.matchAll(/["'(\\]((?:\/|static\/)[^"'()\\\s<>]*?\.js)(?:\?[
 const legacy = new Set();
 for (const m of html.matchAll(/<script\b[^>]*\bnomodule\b[^>]*>/gi)) {
   const src = /src="([^"?]+)/.exec(m[0]);
-  if (src) legacy.add(decodeURI(src[1]));
+  if (src) legacy.add(onDisk(decodeURI(src[1])));
 }
 
 let total = 0;

@@ -172,7 +172,10 @@ export async function handle(request, env, deps) {
   } catch {
     origin = null;
   }
-  if (!origin || origin.protocol !== "https:" || !env.PROXY_SECRET) {
+  // https always, so the secret never travels in the clear. The one exception is this computer itself,
+  // for trying the Worker out with `wrangler dev` against a local API; a deployed Worker cannot reach it.
+  const local = origin && origin.protocol === "http:" && (origin.hostname === "127.0.0.1" || origin.hostname === "localhost");
+  if (!origin || !(origin.protocol === "https:" || local) || !env.PROXY_SECRET) {
     return json(500, "worker_misconfigured", "The site is not set up completely: API_ORIGIN (an https address) and the PROXY_SECRET secret are both needed.");
   }
   if (request.method === "POST" && crossSite(request)) return json(403, "cross_site", "This can only be used from the site's own pages.");

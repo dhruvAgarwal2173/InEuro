@@ -62,6 +62,8 @@ export default async function SchemePage({ params }: P) {
   if (!s) notFound();
   const date = formatDate(s.valid_to, dict.locale);
   const checked = formatDate(s.verified_at, dict.locale);
+  // "Remission of Duties … (RoDTEP)": the name is the title, and what stands in brackets a quiet line under it
+  const named = /^(.+?) \((.+)\)$/.exec(s.name);
 
   return (
     <article data-scheme={s.slug}>
@@ -74,12 +76,20 @@ export default async function SchemePage({ params }: P) {
         </Link>
       </nav>
 
-      <h1 className="mt-3 text-[1.75rem] font-bold leading-tight tracking-tight">{s.name}</h1>
+      <h1 className="mt-3 text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.75rem]">
+        {named ? named[1] : s.name}
+        {named && <span className="mt-2 block font-sans text-base font-normal leading-normal tracking-normal text-muted">{named[2]}</span>}
+      </h1>
       {/* A closing date is the fact a reader can least afford to miss, so it gets the loudest line on the page. */}
       {date && s.status !== "active" ? (
-        <p className={`mt-4 rounded-2xl p-4 ${s.status === "expired" ? "bg-off-bg text-off" : "bg-warn-bg text-warn"}`} data-deadline>
+        <p className={`mt-4 grid grid-cols-[2.75rem_1fr] items-center gap-x-3 rounded-2xl px-4 py-3.5 ${s.status === "expired" ? "bg-off-bg text-off" : "bg-warn-bg text-warn"}`} data-deadline>
+          <span aria-hidden="true" className="row-span-2 flex size-11 items-center justify-center rounded-full ring-2 ring-inset ring-current">
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 7v5l3.5 2" />
+            </svg>
+          </span>
           <span className="block text-base font-semibold">{dict.status[s.status]}</span>
-          <span className="block text-xl font-bold">
+          <span className="block font-display text-[1.4375rem] font-extrabold leading-tight">
             {s.status === "expired" ? t.endedOn : t.endsOn} {date}
           </span>
         </p>
@@ -97,11 +107,11 @@ export default async function SchemePage({ params }: P) {
       {s.summary && !s.glance && <p className="mt-5 text-lg">{s.summary}</p>}
 
       {s.glance && (
-        <section aria-labelledby="glance" className="mt-6 rounded-2xl border-2 border-accent bg-surface p-5" data-glance>
-          <h2 id="glance" className="text-base font-bold text-accent">
+        <section aria-labelledby="glance" className="card mt-6 p-5" data-glance>
+          <h2 id="glance" className="text-xl font-bold">
             {t.glanceTitle}
           </h2>
-          <dl className="mt-3 space-y-4">
+          <dl className="mt-2 divide-y divide-line [&>div]:py-3">
             {(
               [
                 [t.gets, s.glance.gets],
@@ -186,7 +196,7 @@ export default async function SchemePage({ params }: P) {
             target="_blank"
             rel="noopener noreferrer"
             data-cta="scheme_portal"
-            className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-accent px-6 py-3 text-center text-lg font-semibold text-accent-ink sm:inline-flex sm:w-auto"
+            className="btn min-h-14 w-full px-6 text-center text-lg sm:w-auto"
           >
             {t.portal}
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
