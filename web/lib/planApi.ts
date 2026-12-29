@@ -1,0 +1,62 @@
+// The answer of POST /v1/plan (docs/FLOW.md, section 4.1). Facts and ids only: every sentence
+// shown with them comes from the dictionary, and step text comes from the published catalogue.
+import type { PlanSummary } from "./flow";
+
+export type Outcome = "free_now" | "staged" | "partial" | "quota" | "excluded" | "already_zero" | "no_line";
+
+export interface Insight {
+  id: string; // "<deal>:<hs6>"
+  deal: string; // "eu"
+  hs6: string;
+  market: { from_all: number; from_india: number; share_pct: number; year: number; currency: "EUR"; read_on: string } | null;
+  duty: {
+    outcome: Outcome;
+    listed_min: number | null;
+    listed_max: number | null;
+    listed_text: string;
+    free_year: number;
+    lines: number;
+    day_one: number;
+    some_other: boolean;
+  };
+}
+
+export interface PlanResponse {
+  as_of: string;
+  deal: { id: string; title: string; status: "in_force" | "signed"; since: string; checked: string };
+  products: { code: string; hs6: string; name: string; heading: string }[];
+  insights: Insight[];
+  actions: { id: string; scheme?: string; ends_on?: string }[];
+  schemes: { slug: string; status: "active" | "expiring" | "expired" | "announced"; valid_to: string | null; for_product: boolean }[];
+  help: { name: string; phone: string; email: string; schemes: string[] }[];
+  caveats: string[];
+}
+
+const list = <T>(v: T[] | null | undefined): T[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+
+/** A plan answer with every list present, or null when it is not a plan at all. Pure. */
+export function cleanPlan(raw: unknown): PlanResponse | null {
+  const r = raw as Partial<PlanResponse> | null;
+  if (!r || typeof r !== "object" || typeof r.as_of !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.as_of)) return null;
+  const d: Partial<PlanResponse["deal"]> = r.deal && typeof r.deal === "object" ? r.deal : {};
+  const str = (v: unknown) => (typeof v === "string" ? v : "");
+  return {
+    as_of: r.as_of,
+    deal: { id: str(d.id), title: str(d.title), status: d.status === "in_force" ? "in_force" : "signed", since: str(d.since), checked: str(d.checked) },
+    products: list(r.products).filter((p) => /^\d{6}$/.test(p.hs6)),
+    insights: list(r.insights).filter((i) => i.duty && typeof i.duty === "object" && typeof i.hs6 === "string"),
+    actions: list(r.actions).filter((a) => typeof a.id === "string" && /^[a-z0-9-]+$/.test(a.id)).slice(0, 6),
+    schemes: list(r.schemes).filter((s) => typeof s.slug === "string"),
+    help: list(r.help).map((h) => ({ name: str(h.name), phone: str(h.phone), email: str(h.email), schemes: Array.isArray(h.schemes) ? h.schemes.filter((x) => typeof x === "string") : [] })),
+    caveats: Array.isArray(r.caveats) ? r.caveats.filter((x) => typeof x === "string") : [],
+  };
+}
+
+/** What the flow machine keeps of a plan: its date, its step ids and the product names. Pure. */
+export function summary(plan: PlanResponse): PlanSummary {
+  return {
+    asOf: plan.as_of,
+    actions: plan.actions.map((a) => a.id),
+    names: Object.fromEntries(plan.products.filter((p) => p.name).map((p) => [p.hs6, p.name])),
+  };
+}

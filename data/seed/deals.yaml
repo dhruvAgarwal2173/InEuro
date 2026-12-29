@@ -1,0 +1,292 @@
+# India's trade deals with Europe, written for a small business owner.
+# Every statement here was read on the official page listed under sources and checked a second
+# time on 28 Dec 2026. Figures are the governments' own; "up to" figures are sector maximums.
+# status: in_force (can be used today) | signed (cannot be used yet) | guide (a how-to, not a deal)
+# since: the date the status began, as text for the page.
+# Change this file and run `make seed` then `make export`.
+deals:
+  - slug: uk
+    title: India–UK trade deal
+    short: United Kingdom
+    official_name: Comprehensive Economic and Trade Agreement (CETA)
+    status: in_force
+    since: 15 Jul 2026
+    summary: In force since 15 July 2026. About 99% of Indian product lines now enter the UK at zero duty, from day one.
+    glance:
+      gets: Zero UK import duty on about 99% of Indian product lines. Your UK buyer pays less for your goods than before.
+      who: Any Indian exporter of goods made or substantially processed in India. Textiles, leather, footwear, marine products, processed food, engineering goods, toys and sports goods gain the most.
+      first_step: Look up your product in the UK tariff and find the line "Tariff preference – India".
+      key_points:
+        - The zero duty is not automatic. Your UK buyer must claim it, using a proof of origin that you provide.
+        - You can declare origin yourself on Trade Connect. DGFT charges no fee for this route.
+        - UK product and food safety rules still apply in full.
+    sections:
+      - title: What changed for your product
+        intro: These are the UK duties that fell to zero. They are the highest rate in each group, so your own product may have paid less before.
+        points:
+          - text: "Textiles and clothing: up to 12% before, now 0% on 1,143 product lines. Garments, home textiles, carpets and handicrafts are named."
+          - text: "Leather and footwear: up to 16% before, now 0%. Leather shoes, sports shoes, safety shoes, handbags and purses are named."
+          - text: "Marine products: now 0%. Shrimp paid 4.2% to 8.5% before."
+          - text: "Processed food: up to 70% before, now 0% on 985 product lines. Farm products: 0% on 1,437 lines."
+          - text: "Engineering goods and auto parts: up to 18% before, now 0% on 1,659 product lines."
+          - text: "Chemicals: up to 8% before, now 0% on 1,206 product lines."
+          - text: "Toys and sports goods: duty removed on footballs, cricket equipment and non-electronic toys."
+          - text: "Example from the UK tariff: a cotton T-shirt paid 12%. From 15 July 2026 the rate for India is 0%."
+      - title: What your goods must meet
+        intro: The zero duty is only for goods that count as made in India.
+        points:
+          - text: Goods grown, caught or mined in India qualify. So do goods made in India only from Indian or UK materials.
+          - text: Goods made with imported materials qualify only if they meet the rule written for that product in the agreement (Annex 3A).
+          - text: A small share of outside materials is allowed. For most factory goods (customs chapters 25 to 98) it is up to 12.5% of the product's value.
+          - text: If the goods pass through another country on the way, they must stay under customs control there and nothing may be done to them.
+      - title: Keep in mind
+        points:
+          - text: "The UK kept these out of the deal: sugar, milled rice, pork, chicken and eggs. They get no duty cut."
+          - text: "Steel has yearly quotas since 1 July 2026. Steel sent outside the quota pays 50% duty."
+          - text: From 1 January 2027 the UK charges a carbon levy on iron and steel, aluminium, cement, fertiliser and hydrogen. Your UK buyer pays it and will ask you for emissions figures.
+          - text: Many Indian goods already had a lower UK rate under an older scheme for developing countries (DCTS). That scheme ends for India on 15 July 2028. Compare both rates in the UK tariff; the real saving can be smaller than the headline figure.
+          - text: If the buyer did not claim the zero duty at import, it can be claimed back for up to one year.
+          - text: Shipments worth 1,000 pounds or less need no proof of origin in the UK.
+    steps:
+      - title: Find your product's UK duty
+        text: Open the UK tariff and search for your product. Look for the line "Tariff preference – India". If it shows 0.00%, the deal covers your product.
+        link: { label: Open the UK tariff, href: "https://www.gov.uk/trade-tariff" }
+      - title: Check that your goods count as made in India
+        text: Read the origin points above. If you use imported materials, find your product's rule in Annex 3A of the agreement, or ask the DGFT helpdesk.
+        link: { label: Read the agreement text, href: "https://www.gov.uk/government/collections/comprehensive-economic-and-trade-agreement-between-the-united-kingdom-of-great-britain-and-northern-ireland-and-india" }
+      - title: Get your proof of origin
+        text: Create a certificate of origin on Trade Connect and send it to your UK buyer with the invoice. The steps are the same for every deal.
+        link: { label: See the steps, href: deals/claim-lower-duty }
+    sources:
+      - { title: "Ministry of Commerce and Industry, 17 Jun 2026: India–UK CETA to enter into force on 15 July 2026", url: "https://www.commerce.gov.in/files/d-m-y/1.pdf" }
+      - { title: "Press Information Bureau, 15 Jul 2026: India–UK CETA Comes into Effect", url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026715921801.pdf" }
+      - { title: "UK Government: Tariffs and customs for imports from and exports to India", url: "https://www.business.gov.uk/export-from-uk/markets/india/trade-agreement/tariffs-and-customs-for-imports-from-and-exports-to-india/" }
+      - { title: "UK–India CETA, Chapter 3: Rules of Origin", url: "https://assets.publishing.service.gov.uk/media/687e58acae8555bab409a070/uk_india_ceta_chapter_3_rules_of_origin.pdf" }
+      - { title: "UK Government: UK–India trade deal, conclusion summary", url: "https://www.gov.uk/government/publications/uk-india-trade-deal-conclusion-summary/uk-india-trade-deal-conclusion-summary" }
+      - { title: "UK Government: India's graduation from the Developing Countries Trading Scheme", url: "https://www.gov.uk/government/publications/country-graduation-from-the-developing-countries-trading-scheme-india/country-graduation-from-the-developing-countries-trading-scheme-india" }
+      - { title: "UK Government: steel trade measure from 1 July 2026", url: "https://www.gov.uk/government/publications/uks-steel-trade-measure-from-1-july-2026/uks-steel-trade-measure-from-1-july-2026" }
+      - { title: "UK Government: Carbon Border Adjustment Mechanism, policy summary", url: "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary/carbon-border-adjustment-mechanism-cbam-policy-summary" }
+      - { title: "DGFT Trade Notice 11/2026-27, 13 Jul 2026: certificate of origin under India–UK CETA", url: "https://content.dgft.gov.in/Website/dgftprod/b6f82c21-f67b-4bcf-b94f-ddd08d98c4ef/trade%20notice%20(1).pdf" }
+    not_published:
+      - The duty before and after for gems and jewellery as a group. Check your product's code in the UK tariff.
+      - The list of agencies that issue certificates for the UK deal. Trade Connect shows it when you apply.
+    checked: 28 Dec 2026
+
+  - slug: efta
+    title: India–EFTA trade deal
+    short: Switzerland, Norway, Iceland and Liechtenstein
+    official_name: Trade and Economic Partnership Agreement (TEPA)
+    status: in_force
+    since: 1 Oct 2025
+    summary: In force since 1 October 2025. The four countries keep duty at zero on Indian factory goods and seafood, and cut duty on many processed foods.
+    glance:
+      gets: Zero duty on Indian factory goods, fish and seafood in all four countries, and lower or zero duty on many processed foods, coffee and fruit.
+      who: Exporters of machinery, chemicals, textiles, seafood, coffee and processed food. Food and farm benefits differ by country and by product.
+      first_step: Check your product in the tariff of the country you are selling to. For Switzerland this is Tares.
+      key_points:
+        - Your buyer must ask for the lower duty at import and hand over your certificate of origin.
+        - Switzerland already charges no duty on factory goods from any country, so the gain there is mostly on food and farm products.
+        - Packing, labelling, sorting or simple mixing in India does not make a product Indian.
+    sections:
+      - title: What changed for your product
+        intro: The four countries gave concessions on 92.2% of their product lines, covering 99.6% of what India sells them by value.
+        points:
+          - text: "Factory goods and seafood: duty stays at zero in all four countries."
+          - text: "Coffee: zero duty on every coffee line."
+          - text: "Switzerland: duty of up to 127.5 francs per 100 kg on food preparations and up to 272 francs per 100 kg on fresh grapes is removed."
+          - text: "Norway: duty of up to 13.16% on fish and shrimp feed is removed. Several food preparations, condiments and processed fruit and vegetables enter duty-free."
+          - text: "Iceland: duty of up to 10% on frozen and prepared shrimp, prawns, squid and cuttlefish is removed. Duty on chocolate and confectionery is removed."
+          - text: "Chemicals: the government says 95% of India's chemical exports get zero or reduced duty."
+          - text: Farm products have no single offer. Each country gave its own list, so check your product and country.
+      - title: What your goods must meet
+        points:
+          - text: Goods wholly obtained in India qualify. Goods made with imported materials qualify if they meet the rule written for that product.
+          - text: Imported materials worth up to 10% of the product's export price are allowed even if they do not meet that rule.
+          - text: "These do not count as making a product in India: packing or re-packing, labelling, simple mixing, sorting and grading, polishing rice, shelling nuts, simple bottling or simple assembly."
+          - text: Goods must travel directly. In another country on the way they may only be unloaded, reloaded, split or stored, under customs control.
+      - title: Keep in mind
+        points:
+          - text: Switzerland removed duty on factory goods for every country on 1 January 2024. For such goods staying in Switzerland, Swiss customs asks for no proof of origin.
+          - text: Switzerland still charges duty on farm products by weight. You gain only where the deal lists your product.
+          - text: Switzerland stopped its older lower rates for developing countries (GSP) for India on 1 October 2025. Lower duty there now comes only through this deal.
+          - text: The 100 billion dollar figure in the news is an investment target for companies from these countries. It is not a payment to exporters.
+          - text: Indian professional qualifications are not recognised automatically. The deal only allows such agreements to be made later.
+    steps:
+      - title: Find your product's duty in the buyer's country
+        text: For Switzerland and Liechtenstein, open Tares and enter the eight-digit tariff number. For Norway and Iceland, ask your buyer for the rate under the India agreement.
+        link: { label: Open Tares (Swiss customs), href: "https://www.bazg.admin.ch/en/tares-application" }
+      - title: Check that your goods count as made in India
+        text: Read the origin points above. The rule for each product is in the Rules of Origin annex of the agreement.
+        link: { label: Read the agreement text, href: "https://www.efta.int/trade-relations/free-trade-network/india" }
+      - title: Get your certificate of origin
+        text: Create an EFTA–India certificate of origin on Trade Connect and send it to your buyer. It should be issued within 5 working days of export.
+        link: { label: See the steps, href: deals/claim-lower-duty }
+    sources:
+      - { title: "Press Information Bureau, 11 Oct 2025: India–EFTA TEPA backgrounder", url: "https://pib.gov.in/PressReleasePage.aspx?PRID=2177724" }
+      - { title: "Press Information Bureau, 10 Mar 2024: India–EFTA Trade and Economic Partnership Agreement", url: "https://pib.gov.in/PressReleasePage.aspx?PRID=2013169" }
+      - { title: "EFTA Secretariat: India, Trade and Economic Partnership Agreement", url: "https://www.efta.int/trade-relations/free-trade-network/india" }
+      - { title: "EFTA–India TEPA, Annex 2.A: Rules of Origin", url: "https://www.efta.int/sites/default/files/documents/legal-texts/free-trade-relations/india/2.A%20-%20Rules%20of%20Origin.pdf" }
+      - { title: "DGFT Trade Notice 13/2025-26, 30 Sep 2025: certificate of origin under India–EFTA TEPA", url: "https://content.dgft.gov.in/Website/dgftprod/08f5d28b-7565-4efd-b7e1-0efa037908e0/Trade%20Notice%2013_%20IND-EFTA%20TEPA%2030092025%20signed.pdf" }
+      - { title: "Swiss State Secretariat for Economic Affairs: abolition of industrial tariffs", url: "https://www.seco.admin.ch/en/industrial-tariffs-abolition" }
+      - { title: "Swiss customs: abolition of industrial tariffs from 1 January 2024", url: "https://www.bazg.admin.ch/en/abolition-industrial-tariffs-january-2024" }
+    not_published:
+      - Duty before and after for each product in each country. Official summaries give examples only.
+      - The fee for a certificate issued by an agency. The self-declared route has no DGFT fee.
+      - Official tariff lookups for Norway and Iceland were not checked.
+    checked: 28 Dec 2026
+
+  - slug: eu
+    title: India–EU trade deal
+    short: European Union (27 countries)
+    official_name: India–EU Free Trade Agreement
+    status: signed
+    since: 16 Dec 2026
+    summary: Signed on 16 December 2026, but not in force. No lower duty can be claimed yet. The EU aims to start applying it around the summer of 2027.
+    glance:
+      gets: Nothing changes today. Once the deal starts, the EU says it will remove duty on 91.4% of what it buys from India by value, and partly cut duty on another 7.7%.
+      who: Exporters to any of the 27 EU countries. Textiles, clothing, leather, footwear, toys and sports goods are set to go to zero duty on the first day.
+      first_step: Check what your product pays in the EU today, so you can plan prices for when the deal starts.
+      key_points:
+        - The start date is not fixed. "Around the summer of 2027" is the EU's aim, and the European Parliament must still vote.
+        - Until then you pay the normal EU duty, or the lower GSP rate if your product still has one.
+        - The EU carbon charge and EU product rules apply now, and the deal does not remove them.
+    sections:
+      - title: What happens next
+        points:
+          - text: "Talks ended on 27 January 2026. The agreement was signed in Brussels on 16 December 2026."
+          - text: "Still needed: a vote in the European Parliament, a decision by the EU Council, and India's own approval."
+          - text: The deal can start provisionally on the first day of the month after both sides confirm they are ready. The date will be published in the EU Official Journal.
+          - text: Separate agreements on investment protection and on protected product names (such as Darjeeling) are still being negotiated.
+      - title: What is planned for your product
+        intro: These are India's Commerce Ministry figures for when the deal starts. Nothing here applies today.
+        points:
+          - text: "Textiles and clothing: EU duty of up to 12% today. Zero on all lines from the first day."
+          - text: "Leather and footwear: up to 17% today. Zero on all lines from the first day."
+          - text: "Toys and sports goods: zero on all lines from the first day."
+          - text: "Marine products: up to 26% today. Most of the trade is freed in stages, not on the first day."
+          - text: "Chemicals, plastics and rubber: part freed on the first day, the rest in stages."
+          - text: "Engineering goods: up to 22% today. About 72% of lines go to zero on the first day."
+          - text: Where duty falls in stages, it drops in equal yearly steps over 3, 5 or 7 years.
+          - text: "No duty cut from the EU on: sugar, ethanol, rice, soft wheat, beef, poultry, milk powders, bananas and honey. Table grapes and cucumbers are limited by quota."
+          - text: "Cars, steel and some shrimp products get the lower rate only within a quota."
+      - title: What you face in the EU today
+        points:
+          - text: You pay the EU's normal duty, or a lower GSP rate if your product still has one. Only about 38% of India's exports to the EU qualify for GSP.
+          - text: "In 2026 India has no GSP rate for: chemicals, plastics, rubber, textiles, stone, ceramics and glass, pearls and precious metals, iron and steel, other base metals, machinery and electrical equipment, and vehicles."
+          - text: "From 1 July 2027 GSP also ends for Indian vegetables, fruits and nuts, raw hides and skins, and leather articles. If the trade deal has not started by then, these goods pay the full normal duty in between."
+          - text: "The EU carbon charge (CBAM) has applied since 1 January 2026 to cement, iron and steel, aluminium, fertilisers, electricity and hydrogen. Your EU buyer pays it and will ask you for the emissions of your goods."
+          - text: "The EU deforestation rule starts on 30 December 2026 for larger firms and 30 June 2027 for small ones. It covers coffee, natural rubber, wood, cocoa, soy, palm oil and cattle. Leather was taken out of it in July 2026."
+      - title: How you will claim the lower duty once it starts
+        points:
+          - text: The proof is a "Statement on Origin" that you fill in yourself, in English, on a fixed form, and send with the invoice.
+          - text: It will be made through DGFT's online certificate of origin platform, so that EU customs can check its number.
+          - text: Your EU buyer claims the lower duty at import and must hold your statement at that moment.
+          - text: A statement is valid for 12 months. Keep it and your records for at least five years.
+    steps:
+      - title: Find what your product pays in the EU today
+        text: Open Access2Markets, choose "My Trade Assistant", enter your product and India as the country you are exporting from.
+        link: { label: Open Access2Markets, href: "https://trade.ec.europa.eu/access-to-markets/en/home" }
+      - title: If your product is steel, aluminium, cement or fertiliser
+        text: Start recording the emissions from making your goods. Your EU buyer needs these figures now.
+        link: { label: Read the EU's guide for non-EU producers, href: "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" }
+      - title: Set up what you will need on day one
+        text: Open your Trade Connect login and register your digital signature now. The same account will be used for the EU statement on origin.
+        link: { label: See the steps, href: deals/claim-lower-duty }
+    sources:
+      - { title: "European Commission, 16 Dec 2026: EU and India sign Free Trade Agreement", url: "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2838" }
+      - { title: "European Commission: questions and answers on the EU–India Free Trade Agreement", url: "https://europa.eu/newsroom/ecpc-failover/pdf/qanda-26-185_en.pdf" }
+      - { title: "European Commission: EU–India Free Trade Agreement, chapter-by-chapter summary", url: "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/memo-eu-india-free-trade-agreement-chapter-chapter-summary_en" }
+      - { title: "European Commission: text of the EU–India agreements", url: "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/text-agreements_en" }
+      - { title: "Department of Commerce: factsheet on the India–EU trade deal, 27 Jan 2026", url: "https://www.commerce.gov.in/wp-content/uploads/2026/01/Factsheet-on-India-EU-trade-deal-27.1.2026.pdf" }
+      - { title: "Commission Implementing Regulation (EU) 2026/2719: GSP suspension for India from 2027", url: "https://eur-lex.europa.eu/eli/reg_impl/2026/2719/oj/eng" }
+      - { title: "European Commission: Carbon Border Adjustment Mechanism", url: "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" }
+      - { title: "European Commission: Deforestation Regulation implementation", url: "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en" }
+    # The deal's own tariff schedule, loaded by `make deal-tariff`, and the EU's import figures shown beside it.
+    tariff:
+      title: "EU–India Free Trade Agreement, Appendix 2-A-1: Tariff schedule of the European Union"
+      url: "https://circabc.europa.eu/rest/download/3831571b-6b61-4c42-a6e2-1b0a4832d651"
+      notes_title: "EU–India Free Trade Agreement, Annex 2-A: Schedules of tariff commitments"
+      notes_url: "https://circabc.europa.eu/rest/download/8d8b5028-64d0-4ff3-af74-b87990dd3afa"
+      min_lines: 9600
+      trade:
+        title: "Eurostat, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409)"
+        url: "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409"
+        page: "https://ec.europa.eu/eurostat/databrowser/view/DS-045409/default/table"
+        reporter: EU27_2020
+        all: EXT_EU27_2020
+        year: 2025
+        unit: EUR
+        credit: "Source: Eurostat, dataset DS-045409. Totals by product group are our own sums; Eurostat is not responsible for them."
+    not_published:
+      - The date the deal starts. Only an aim of "around the summer of 2027" has been stated.
+      - The date of the European Parliament's vote.
+      - Whether small shipments will need a Statement on Origin. Each side has yet to set the limit.
+    checked: 28 Dec 2026
+
+  - slug: claim-lower-duty
+    title: How to claim the lower duty
+    short: Certificate of origin, step by step
+    official_name: ""
+    status: guide
+    since: ""
+    summary: The lower duty is given only when your buyer shows customs a proof that the goods were made in India. You create that proof online on Trade Connect.
+    glance:
+      gets: A certificate of origin with a QR code that your buyer's customs office can check online.
+      who: Any exporter with an IEC. For the UK and EFTA deals you can declare origin yourself, or have an authorised agency issue the certificate.
+      first_step: Log in to Trade Connect with your DGFT login, and link your IEC if it is not linked yet.
+      key_points:
+        - Your buyer claims the lower duty, not you. Send the certificate before or with the shipment.
+        - DGFT charges no fee for the self-declared route.
+        - Keep the certificate and all supporting records for at least five years. DGFT may ask to see them.
+    sections:
+      - title: Before you start
+        points:
+          - text: An IEC, linked to your login on Trade Connect.
+          - text: A Digital Signature Certificate (DSC) linked to your IEC. The name on it must match your Trade Connect profile exactly.
+          - text: A scanned copy of your signature in ink.
+          - text: Your invoice, and the six-digit HS code of each product.
+          - text: Proof of where your materials came from, such as supplier invoices or declarations.
+      - title: After you send it
+        points:
+          - text: A certificate is valid for 12 months.
+          - text: For EFTA countries it should be issued within 5 working days of export. Later than that, it is marked "ISSUED RETROSPECTIVELY" and is allowed only in exceptional cases.
+          - text: If the buyer's customs office has a question, the DGFT regional office for your branch handles it.
+          - text: If the lower duty was not claimed at import into the UK, the buyer can claim it back for up to one year.
+          - text: Anyone can check your certificate by scanning its QR code, or with "Verify certificate" on Trade Connect.
+      - title: For the EU, until the deal starts
+        points:
+          - text: The EU deal cannot be used yet. Where your product still has a GSP rate, you declare origin yourself as a registered exporter (REX).
+          - text: For shipments worth less than 6,000 euro, a statement on origin can be made without registering.
+    steps:
+      - title: Log in to Trade Connect
+        text: Use the same email and password as on the DGFT website. No new account is needed. A first-time user registers as "Importer/Exporter".
+        link: { label: Open Trade Connect, href: "https://www.trade.gov.in" }
+      - title: Register your digital signature
+        text: Under "My Dashboard", register your DSC token or Aadhaar e-sign. You need it to submit the application.
+        link: { label: How to create a DGFT account, href: guides/dgft-account }
+      - title: Open the Certificate of Origin service and choose the agreement
+        text: 'For the UK choose "India UK CETA (Self-Declaration)" or "India-UK CETA (Agency Issued)". For Switzerland, Norway, Iceland or Liechtenstein choose "India EFTA TEPA (Self-Declaration)" or "India EFTA TEPA (Agency Issued)".'
+        link: { label: Open the Certificate of Origin service, href: "https://www.trade.gov.in/pages/certificate-of-origin" }
+      - title: Fill in the goods and submit
+        text: Choose your branch address, enter each product with its HS code and description, upload your scanned signature and submit. A self-declared application is approved by the system at once.
+        link: null
+      - title: Download both copies
+        text: 'Click "Generate Self-Declared CoO". You get an electronic copy, and a physical copy to print and sign by hand. Both carry a QR code.'
+        link: null
+      - title: Send it to your buyer with the invoice
+        text: The buyer gives it to customs when the goods arrive and asks for the rate under the India agreement.
+        link: null
+    sources:
+      - { title: "DGFT Trade Notice 11/2026-27, 13 Jul 2026: certificate of origin under India–UK CETA", url: "https://content.dgft.gov.in/Website/dgftprod/b6f82c21-f67b-4bcf-b94f-ddd08d98c4ef/trade%20notice%20(1).pdf" }
+      - { title: "DGFT Trade Notice 13/2025-26, 30 Sep 2025: certificate of origin under India–EFTA TEPA", url: "https://content.dgft.gov.in/Website/dgftprod/08f5d28b-7565-4efd-b7e1-0efa037908e0/Trade%20Notice%2013_%20IND-EFTA%20TEPA%2030092025%20signed.pdf" }
+      - { title: "DGFT Handbook of Procedures, Chapter 2", url: "https://content.dgft.gov.in/Website/HBP_07_2026_Chapter_02.pdf" }
+      - { title: "Trade Connect: user guide for exporters", url: "https://content.trade.gov.in/Manual/UserGuide4Exporters_1.pdf" }
+      - { title: "UK–India CETA, Chapter 3: Rules of Origin", url: "https://assets.publishing.service.gov.uk/media/687e58acae8555bab409a070/uk_india_ceta_chapter_3_rules_of_origin.pdf" }
+      - { title: "EFTA–India TEPA, Annex 2.A: Rules of Origin", url: "https://www.efta.int/sites/default/files/documents/legal-texts/free-trade-relations/india/2.A%20-%20Rules%20of%20Origin.pdf" }
+      - { title: "European Commission, Access2Markets: REX system", url: "https://trade.ec.europa.eu/access-to-markets/en/content/rex-system" }
+    not_published:
+      - Which agencies issue certificates for the UK and EFTA deals. The list appears inside the application on Trade Connect.
+      - The fee for a certificate issued by an agency.
+      - The Indian office and steps for REX registration could not be confirmed on an official Indian page.
+    contact: { name: DGFT Certificate of Origin helpdesk, phone: "011-23061495, 011-23061499", email: coo-dgft@gov.in }
+    checked: 28 Dec 2026

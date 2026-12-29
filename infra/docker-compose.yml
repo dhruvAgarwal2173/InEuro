@@ -1,0 +1,41 @@
+# Local stack. `docker compose up -d db` is enough for development (services run with `go run`).
+name: sarvam-hackathon26
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: owner
+      POSTGRES_PASSWORD: dev_owner
+      POSTGRES_DB: app
+    ports: ["127.0.0.1:54329:5432"]
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U owner -d app"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    profiles: [containers]
+    build: {context: .., dockerfile: infra/Dockerfile, target: api}
+    environment:
+      API_DATABASE_URL: postgres://api_user:dev_api@db:5432/app?sslmode=disable
+      ADMIN_TOKEN: dev-admin-token
+      ALLOWED_ORIGINS: http://localhost:3000
+      PORT: "8080"
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: {db: {condition: service_healthy}}
+
+  # Run once per schedule tick: docker compose --profile containers run --rm ingest run
+  ingest:
+    profiles: [containers]
+    build: {context: .., dockerfile: infra/Dockerfile, target: ingest}
+    environment:
+      INGEST_DATABASE_URL: postgres://ingest_user:dev_ingest@db:5432/app?sslmode=disable
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}   # to embed new or changed products; without it they are stored but not searchable by meaning
+    depends_on: {db: {condition: service_healthy}}
+
+volumes:
+  dbdata:

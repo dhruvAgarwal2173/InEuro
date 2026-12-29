@@ -1,0 +1,2054 @@
+# Names business owners use for their goods that the official tariff wording does not contain,
+# and where India's tariff puts those goods. Search adds the lines under each target to the
+# shortlist when an owner uses one of these names; a line is still only shown if it is chosen.
+#
+#   term:     the name, lower-case, in English letters
+#   also:     other spellings and names for the same goods
+#   targets:  where it is classified: 4, 6 or 8 digits, in quotes, most likely first
+#   note:     the reason, so a reviewer can check it
+#   reviewed: set to true once a person has checked the entry
+#
+# Drafted and cross-checked against the stored tariff on 28 Dec 2026; none has been reviewed by a
+# customs specialist yet. ALIAS_REVIEW=require (infra/dev.env) makes search use reviewed entries only.
+# After editing run `make seed`. A target that matches no product is reported and left out.
+aliases:
+
+  # ---- Food and farm goods
+  - term: "haldi"
+    also: ["haldi powder", "manjal", "halad", "pasupu", "arishina"]
+    targets: ["091030"]
+    note: "Turmeric (curcuma) is subheading 0910 30: fresh 09103010, dried 09103020, powder 09103030."
+    reviewed: false
+  - term: "jeera"
+    also: ["jira", "zeera", "jeeragam", "jeera powder", "shahi jeera", "kala jeera"]
+    targets: ["090931", "09093200"]
+    note: "Cumin seed whole is 0909 31 (black and other than black); crushed or ground is 09093200."
+    reviewed: false
+  - term: "dhania"
+    also: ["dhaniya", "dhana", "dhania powder", "kothamalli seeds"]
+    targets: ["090921", "09092200"]
+    note: "Coriander seed whole is 0909 21; crushed or ground is 09092200."
+    reviewed: false
+  - term: "mirch"
+    also: ["mirchi", "lal mirch", "red chilli", "red chilly", "chilli powder", "mirch powder", "milagai", "hari mirch"]
+    targets: ["09042110", "09042211", "09042219", "07096010"]
+    note: "Dried chilli whole 09042110 (genus Capsicum), Chilly Powder 09042211, other crushed 09042219; fresh green chilly 07096010."
+    reviewed: false
+  - term: "elaichi"
+    also: ["elaychi", "ilaichi", "elakkai", "choti elaichi", "badi elaichi", "cardamom"]
+    targets: ["090831", "090832"]
+    note: "Cardamoms whole are 0908 31 (large, small Alleppey green etc.); powder, seeds and husk are 0908 32."
+    reviewed: false
+  - term: "hing"
+    also: ["heeng", "hingu", "perungayam", "asafoetida", "asafetida"]
+    targets: ["13019013"]
+    note: "Tariff names it: 13019013 Natural gums: Asafoetida; plain word search on 'hing' returns hinges instead."
+    reviewed: false
+  - term: "methi"
+    also: ["methi dana", "methi seeds", "methi powder", "vendhayam", "menthulu"]
+    targets: ["09109912", "09109924"]
+    note: "Fenugreek seed is 09109912 and fenugreek powder 09109924."
+    reviewed: false
+  - term: "ajwain"
+    also: ["ajowan", "ajwan", "carom seeds", "omam", "vamu"]
+    targets: ["09109914"]
+    note: "Tariff names it: 09109914 Seed: Ajwain; word search ranks an oil line (15159030) first."
+    reviewed: false
+  - term: "saunf"
+    also: ["sonf", "sounf", "variyali", "sombu", "fennel seeds"]
+    targets: ["09096139", "09096131", "09096230"]
+    note: "Fennel seed whole is 09096131/09096139 (caraway or fennel); crushed or ground is 09096230."
+    reviewed: false
+  - term: "kalonji"
+    also: ["kalaunji", "nigella seeds", "black seed", "mangrela", "karunjeeragam"]
+    targets: ["09109919", "09109929", "09109990"]
+    note: "Nigella is not named in the tariff; as a spice it falls in the residual lines 09109919 Seed: Other, 09109929 Powder: Other or 09109990 Other."
+    reviewed: false
+  - term: "adrak"
+    also: ["adarak", "sonth", "saunth", "sunth", "dry ginger", "inji", "sukku"]
+    targets: ["091011", "091012"]
+    note: "Ginger neither crushed nor ground is 0910 11 (fresh, dried); crushed or ground is 0910 12 (09101210 Powder)."
+    reviewed: false
+  - term: "lahsun"
+    also: ["lehsun", "lasun", "lasan", "poondu", "garlic powder"]
+    targets: ["07032000", "07129020", "07129030", "07129040"]
+    note: "Fresh garlic 07032000; dehydrated garlic powder 07129020, flakes 07129030, dried garlic 07129040."
+    reviewed: false
+  - term: "pyaz"
+    also: ["pyaaz", "kanda", "dungri", "vengayam", "dehydrated onion"]
+    targets: ["070310", "07122000"]
+    note: "Fresh onions and shallots are 0703 10; dried or dehydrated onions are 07122000."
+    reviewed: false
+  - term: "kali mirch"
+    also: ["kalimirch", "kaali mirch", "miri", "milagu", "black pepper powder"]
+    targets: ["090411", "09041200"]
+    note: "Pepper of genus Piper whole is 0904 11 (black pepper garbled/ungarbled); crushed or ground is 09041200."
+    reviewed: false
+  - term: "laung"
+    also: ["lavang", "lavangam", "krambu", "cloves", "clove"]
+    targets: ["0907"]
+    note: "Cloves are heading 0907: whole 0907 10 (4 lines), crushed or ground 09072000."
+    reviewed: false
+  - term: "dalchini"
+    also: ["dalchini powder", "pattai", "cinnamon sticks", "cassia bark"]
+    targets: ["0906"]
+    note: "Cinnamon and cassia are heading 0906: bark 09061110, cassia 09061910, crushed or ground 09062000."
+    reviewed: false
+  - term: "jaiphal"
+    also: ["jayphal", "jathikai", "javitri", "javantri", "nutmeg", "mace"]
+    targets: ["090811", "09081200", "09082100", "09082200"]
+    note: "Nutmeg is 0908 11 (whole) and 09081200 (ground); mace (javitri) is 09082100 and 09082200."
+    reviewed: false
+  - term: "kesar"
+    also: ["zafran", "kumkuma puvvu", "kashmiri kesar", "saffron"]
+    targets: ["091020"]
+    note: "Saffron is 0910 20: stigma 09102010, stamen 09102020, other 09102090."
+    reviewed: false
+  - term: "garam masala"
+    also: ["masala powder", "curry powder", "sambar powder", "chaat masala", "spice mix", "spice blend", "kitchen king"]
+    targets: ["09109100", "21039040"]
+    note: "Mixtures of spices are 09109100; blends with salt or other seasoning ingredients are 21039040 mixed condiments and mixed seasoning."
+    reviewed: false
+  - term: "achar"
+    also: ["achaar", "aachar", "pickle", "pickles", "mango pickle", "lime pickle", "oorugai", "avakaya", "loncha"]
+    targets: ["20019000", "20059900", "20089999"]
+    note: "Pickles with vinegar or acetic acid are 20019000; without vinegar, vegetable pickles in oil or brine are 20059900 and fruit pickles (mango, lime) are 20089999."
+    reviewed: false
+  - term: "chutney"
+    also: ["chatni", "mango chutney", "imli chutney"]
+    targets: ["21039090", "20019000"]
+    note: "Chutney is a sauce or mixed condiment: 21039090 Other under 2103 90; a vinegar-preserved fruit chutney can be 20019000."
+    reviewed: false
+  - term: "papad"
+    also: ["papadum", "poppadom", "pappad", "appalam", "papar", "papadam"]
+    targets: ["19059040"]
+    note: "Tariff names it: 19059040 Papad."
+    reviewed: false
+  - term: "namkeen"
+    also: ["namkin", "bhujia", "chivda", "farsan", "gathiya", "aloo bhujia", "savoury snacks"]
+    targets: ["21069099", "19059030", "20081993"]
+    note: "Namkeen is not named; declared as other food preparations 21069099, extruded or expanded savoury products 19059030, or other roasted and fried vegetable products 20081993."
+    reviewed: false
+  - term: "potato chips"
+    also: ["aloo chips", "potato wafers", "potato crisps"]
+    targets: ["20052000"]
+    note: "Fried potato chips are prepared potatoes, not frozen: 20052000 Potatoes under heading 2005."
+    reviewed: false
+  - term: "mithai"
+    also: ["mithaai", "sweets", "indian sweets", "sweetmeats", "ladoo", "laddu", "barfi", "burfi", "halwa", "peda"]
+    targets: ["21069099", "17049090"]
+    note: "Indian sweetmeats are not named; they go to other food preparations 21069099, or to other sugar confectionery 17049090 when mainly sugar-based."
+    reviewed: false
+  - term: "soan papdi"
+    also: ["sohan papdi", "son papdi", "patisa", "chikki", "gajak", "gazak", "rewri"]
+    targets: ["17049090", "21069099"]
+    note: "Sugar-based sweets such as soan papdi and chikki fall under sugar confectionery other 17049090; 21069099 is the alternative for food preparations."
+    reviewed: false
+  - term: "murabba"
+    also: ["murabbo", "amla murabba", "petha", "candied fruit", "amla candy"]
+    targets: ["20060000"]
+    note: "Fruit and vegetables preserved by sugar (drained, glace or crystallised) are 20060000."
+    reviewed: false
+  - term: "gur"
+    also: ["gud", "gurh", "jaggery", "jaggery powder", "vellam", "bellam"]
+    targets: ["17011410", "17011310", "17029010"]
+    note: "Tariff names it: Cane jaggery 17011410 and 17011310; palm jaggery is 17029010 Palmyra sugar."
+    reviewed: false
+  - term: "desi ghee"
+    also: ["ghee", "cow ghee", "gir cow ghee", "a2 ghee", "buffalo ghee"]
+    targets: ["04059020"]
+    note: "Tariff names it: 04059020 Ghee; the two-word query 'desi ghee' finds nothing by word search."
+    reviewed: false
+  - term: "paneer"
+    also: ["panir", "cottage cheese", "chhena", "chenna"]
+    targets: ["04061090"]
+    note: "Paneer is fresh (unripened) cheese, subheading 0406 10; 04061090 Other (04061010 is mozzarella)."
+    reviewed: false
+  - term: "dahi"
+    also: ["curd", "thayir", "perugu", "yoghurt", "lassi", "chaas", "chhaas", "buttermilk"]
+    targets: ["04032000", "04039090", "04039010"]
+    note: "Heading 0403: Yogurt 04032000, other curdled or fermented milk (curd, lassi) 04039090, Butter milk (chaas) 04039010."
+    reviewed: false
+  - term: "makhana"
+    also: ["makhane", "phool makhana", "fox nut", "foxnut", "fox nuts", "lotus seed", "gorgon nut"]
+    targets: ["20081921", "20081929", "20081922"]
+    note: "Tariff names it: Makhana popped 20081921, flour and powder 20081922, other 20081929."
+    reviewed: false
+  - term: "jowar"
+    also: ["jawar", "juar", "jwari", "jola", "cholam", "jonna", "sorghum"]
+    targets: ["10082110", "10082910", "1007"]
+    note: "Tariff spells it 'Jawar' (10082110 seed, 10082910 other); grain sorghum also has its own heading 1007."
+    reviewed: false
+  - term: "ragi"
+    also: ["nachni", "nachani", "mandua", "finger millet", "kezhvaragu"]
+    targets: ["10082930", "10082130"]
+    note: "Tariff names it: Ragi 10082930 (other than seed) and 10082130 (seed)."
+    reviewed: false
+  - term: "bajra"
+    also: ["bajri", "pearl millet", "kambu", "sajje", "sajjalu"]
+    targets: ["10082920", "10082120"]
+    note: "Tariff names it: Bajra 10082920 (other than seed) and 10082120 (seed)."
+    reviewed: false
+  - term: "rajgira"
+    also: ["rajgara", "ramdana", "chaulai", "amaranth seed"]
+    targets: ["10082991", "10082191"]
+    note: "Tariff names it: Amaranth 10082991 (other than seed) and 10082191 (seed)."
+    reviewed: false
+  - term: "kuttu"
+    also: ["kuttu atta", "buckwheat", "buckwheat flour"]
+    targets: ["100810", "11029090"]
+    note: "Buckwheat grain is 1008 10; buckwheat flour is other cereal flour 11029090."
+    reviewed: false
+  - term: "chawal"
+    also: ["chaval", "rice", "non basmati rice", "sona masoori", "ponni rice", "arisi", "biyyam"]
+    targets: ["100630", "10062000", "10064000"]
+    note: "Milled rice is 1006 30 (basmati 10063020, parboiled 10063019, other 10063099); brown rice 10062000; broken rice 10064000."
+    reviewed: false
+  - term: "atta"
+    also: ["aata", "gehu ka atta", "chakki atta", "maida", "wheat flour", "godhumai maavu"]
+    targets: ["11010000"]
+    note: "Tariff has one line for wheat or meslin flour: 11010000; word search on 'wheat flour' returns rice flour first."
+    reviewed: false
+  - term: "besan"
+    also: ["gram flour", "chickpea flour", "chana flour", "kadalai maavu", "senaga pindi"]
+    targets: ["11061090"]
+    note: "Flour of dried leguminous vegetables is 1106 10; besan is 11061090 Others (11061010 is guar meal)."
+    reviewed: false
+  - term: "sooji"
+    also: ["suji", "rava", "rawa", "semolina", "ravva"]
+    targets: ["110311"]
+    note: "Groats and meal of wheat are 1103 11 (11031110 Groat, 11031120 Meal)."
+    reviewed: false
+  - term: "dalia"
+    also: ["daliya", "broken wheat", "cracked wheat"]
+    targets: ["11031110", "11042900"]
+    note: "Broken wheat is wheat groats 11031110; kibbled or otherwise worked grains of other cereals are 11042900."
+    reviewed: false
+  - term: "singhara atta"
+    also: ["singhada atta", "singoda flour", "water chestnut flour", "shingada"]
+    targets: ["11063020", "08134020"]
+    note: "Tariff names it: 11063020 flour 'Of singoda'; whole dried water nut is 08134020 Singoda whole."
+    reviewed: false
+  - term: "dal"
+    also: ["daal", "dhal", "pulses", "paruppu", "pappu"]
+    targets: ["0713"]
+    note: "All dried, shelled pulses whether or not skinned or split are heading 0713; word search on 'dal' finds nothing."
+    reviewed: false
+  - term: "chana dal"
+    also: ["chana", "desi chana", "kala chana", "bengal gram", "kabuli chana", "chole", "chickpeas"]
+    targets: ["07132020", "07132010", "07132090"]
+    note: "Chickpeas are 0713 20: Bengal gram (desi chana) 07132020, Kabuli chana 07132010."
+    reviewed: false
+  - term: "urad"
+    also: ["urad dal", "udad", "urid", "black gram", "ulundu", "minumulu"]
+    targets: ["07133110"]
+    note: "Urad is Vigna mungo: 07133110 Beans of the species Vigna mungo (L.) Hepper."
+    reviewed: false
+  - term: "moong"
+    also: ["mung", "moong dal", "mung dal", "green gram", "pasi paruppu", "pesalu"]
+    targets: ["07133190"]
+    note: "Moong is Vigna radiata: 07133190 Beans of the species Vigna radiata (L.) Wilczek."
+    reviewed: false
+  - term: "toor dal"
+    also: ["tuvar", "toor", "arhar", "arhar dal", "thuvaram paruppu", "kandi pappu"]
+    targets: ["07136000"]
+    note: "Toor/arhar is pigeon pea: 07136000 Pigeon peas (Cajanus cajan)."
+    reviewed: false
+  - term: "masoor"
+    also: ["masur", "masoor dal", "red lentils", "malka"]
+    targets: ["07134000"]
+    note: "Masoor is lentil: 07134000 Lentils."
+    reviewed: false
+  - term: "rajma"
+    also: ["rajmah", "red kidney beans", "lobia", "chawli", "black eyed peas"]
+    targets: ["07133300", "07133500"]
+    note: "Rajma is 07133300 Kidney beans; lobia/chawli is 07133500 Cow peas (Vigna unguiculata)."
+    reviewed: false
+  - term: "chai"
+    also: ["chai patti", "chaipatti", "tea leaves", "ctc tea", "assam tea", "darjeeling tea", "masala chai"]
+    targets: ["090230", "090240"]
+    note: "Black tea is 0902 30 (packs up to 3 kg, 4 lines) and 0902 40 (bulk leaf, dust, tea bags 09024040; 7 lines)."
+    reviewed: false
+  - term: "shahad"
+    also: ["shehad", "madhu", "madh", "thaen", "honey", "raw honey"]
+    targets: ["04090000"]
+    note: "Tariff names it: 04090000 Natural Honey; word search on 'honey' ranks artificial honey 17029030 first."
+    reviewed: false
+  - term: "moringa"
+    also: ["moringa powder", "moringa leaves", "sahjan", "drumstick", "drumstick leaves", "murungai", "munaga"]
+    targets: ["12119029", "07099990"]
+    note: "Dried moringa leaves and leaf powder go to medicinal plant leaves, other 12119029; fresh drumstick pods are other fresh vegetables 07099990."
+    reviewed: false
+  - term: "amla"
+    also: ["aamla", "amla powder", "dried amla", "indian gooseberry", "nellikai", "usiri"]
+    targets: ["08109090", "08134090", "11063090", "20060000"]
+    note: "Amla is not named: fresh 08109090, dried 08134090, fruit powder 11063090, sugar-preserved (murabba, candy) 20060000."
+    reviewed: false
+  - term: "imli"
+    also: ["imlee", "amli", "chintapandu", "tamarind", "tamarind paste"]
+    targets: ["08134010", "08109020", "11063010"]
+    note: "Tariff names it: Tamarind dried 08134010, fresh 08109020, tamarind flour/powder 11063010."
+    reviewed: false
+  - term: "amchur"
+    also: ["amchoor", "aamchur", "dry mango powder", "mango powder"]
+    targets: ["11063030"]
+    note: "Tariff names it: 11063030 Mango flour (flour and powder of fruit, heading 1106)."
+    reviewed: false
+  - term: "mango"
+    also: ["mangoes", "alphonso", "hapus", "kesar mango", "mamidi", "maambazham"]
+    targets: ["080450"]
+    note: "Fresh mangoes are 0804 50 with variety lines (Alphonso 08045021, Kesar 08045026, other 08045029); dried slices 08045030."
+    reviewed: false
+  - term: "mango pulp"
+    also: ["aamras", "aam ras", "mango puree", "alphonso pulp", "totapuri pulp"]
+    targets: ["08045040", "20079910"]
+    note: "Tariff names it: 08045040 Mango pulp; cooked or sweetened mango puree and jam is 20079910 Mango."
+    reviewed: false
+  - term: "nariyal"
+    also: ["narial", "nariyel", "coconut", "thengai", "kobbari", "copra", "khopra", "desiccated coconut"]
+    targets: ["080112", "080119", "12030000", "08011100"]
+    note: "Coconuts are 0801 12 (in inner shell) and 0801 19 (other); copra is 12030000; desiccated coconut is 08011100."
+    reviewed: false
+  - term: "coconut oil"
+    also: ["nariyal tel", "virgin coconut oil", "copra oil", "thengai ennai"]
+    targets: ["151319", "15131100"]
+    note: "Coconut (copra) oil: crude 15131100, refined or other 15131900."
+    reviewed: false
+  - term: "coco peat"
+    also: ["cocopeat", "coco pith", "coir pith", "coco coir", "coir peat", "coco peat blocks"]
+    targets: ["53050040"]
+    note: "Tariff names it: 53050040 Coir pith."
+    reviewed: false
+  - term: "coir"
+    also: ["coir fibre", "coir fiber", "coir rope", "coir mat", "coir doormat", "coconut fibre", "nariyal rassi"]
+    targets: ["53050010", "53050030", "56079010", "570220"]
+    note: "Coir fibre is 53050010/53050030; coir rope 56079010; woven coir matting and rugs 57022010/57022020."
+    reviewed: false
+  - term: "kaju"
+    also: ["kajoo", "cashew", "cashew nut", "kaju tukda", "munthiri", "jeedipappu"]
+    targets: ["080132", "08013100", "20081910"]
+    note: "Cashew kernels are 0801 32 (whole 08013220, broken 08013210); in shell 08013100; roasted or salted 20081910."
+    reviewed: false
+  - term: "moongfali"
+    also: ["mungfali", "mungphali", "peanut", "peanuts", "groundnut", "singdana", "shengdana", "verkadalai", "peanut butter"]
+    targets: ["120242", "120241", "20081100"]
+    note: "Raw groundnuts are 1202 42 (shelled kernels) and 1202 41 (in shell); roasted nuts and peanut butter are 20081100; 'peanut' finds nothing by word search."
+    reviewed: false
+  - term: "til"
+    also: ["til seeds", "sesame", "sesame seeds", "ellu", "nuvvulu", "gingelly"]
+    targets: ["120740"]
+    note: "Tariff calls it 'Sesamum seed' 1207 40 (12074010 seed quality, 12074090 other); word search on 'sesame' returns only the oil lines."
+    reviewed: false
+  - term: "til oil"
+    also: ["til ka tel", "sesame oil", "gingelly oil", "nallennai"]
+    targets: ["151550"]
+    note: "Sesame oil is 1515 50: crude 15155010, edible grade 15155091."
+    reviewed: false
+  - term: "sarson"
+    also: ["sarso", "mustard seed", "kadugu", "sarson ka tel", "mustard oil", "kachi ghani"]
+    targets: ["120750", "15149120", "15149920"]
+    note: "Mustard seed is 1207 50; mustard oil is 15149120 and refined edible mustard oil 15149920; word search on 'mustard oil' ranks attar lines first."
+    reviewed: false
+  - term: "groundnut oil"
+    also: ["peanut oil", "mungfali tel", "moongfali ka tel", "kadalai ennai", "filtered groundnut oil"]
+    targets: ["1508"]
+    note: "Ground-nut oil is heading 1508 (crude 15081000, edible grade 15089091); word search returns only the hydrogenated lines under 1516."
+    reviewed: false
+  - term: "ready to eat"
+    also: ["ready meals", "ready to eat curry", "heat and eat", "retort food", "dal makhani pack"]
+    targets: ["21069099", "20059900", "19049000"]
+    note: "Ready meals are not named: mixed preparations 21069099, vegetable-based curries 20059900, rice or cereal-based dishes 19049000."
+    reviewed: false
+  - term: "instant mix"
+    also: ["gulab jamun mix", "idli mix", "dosa mix", "dhokla mix", "upma mix"]
+    targets: ["19019090", "19012000", "21069099"]
+    note: "Flour-based mixes are food preparations of flour 19019090 or mixes for bakers' wares 19012000; other mixes go to 21069099."
+    reviewed: false
+  - term: "jhinga"
+    also: ["jheenga", "prawn", "prawns", "frozen prawns", "frozen shrimp", "chemmeen", "royyalu", "eral", "kolambi"]
+    targets: ["030617", "030636", "160521", "160529"]
+    note: "Frozen shrimps and prawns are 0306 17 (vannamei 03061720, black tiger 03061740); fresh or chilled 0306 36; cooked or prepared 1605 21/29."
+    reviewed: false
+  - term: "poha"
+    also: ["pauwa", "pawa", "chivda poha", "chura", "aval", "atukulu", "flattened rice", "beaten rice", "rice flakes"]
+    targets: ["19041020", "11041900"]
+    note: "Tariff lists 19041020 'Paws, Mudi and the like' (flattened and puffed rice); plain flaked grains of other cereals are 11041900."
+    reviewed: false
+  - term: "murmura"
+    also: ["mamra", "kurmura", "puffed rice", "pori"]
+    targets: ["19041020"]
+    note: "Puffed rice is 19041020 'Paws, Mudi and the like' under foods obtained by swelling or roasting cereals."
+    reviewed: false
+  - term: "sevai"
+    also: ["seviyan", "sewai", "semiya", "vermicelli", "shavige", "sevaiyan", "noodles"]
+    targets: ["190219", "190230"]
+    note: "Vermicelli is uncooked pasta without eggs 19021900; roasted, dried or instant noodles are other pasta 1902 30 (19023010 Dried)."
+    reviewed: false
+  - term: "sabudana"
+    also: ["sabu dana", "sago pearls", "tapioca pearls", "javvarisi", "saggubiyyam"]
+    targets: ["19030000", "11081910"]
+    note: "Sabudana pearls are 19030000 tapioca and substitutes in flakes, grains, pearls; sago starch is 11081910."
+    reviewed: false
+  - term: "isabgol"
+    also: ["isabgul", "ispaghula", "psyllium husk", "sat isabgol"]
+    targets: ["12119032", "12119013"]
+    note: "Tariff spells it 'isobgul': psyllium husk 12119032, psyllium seed 12119013."
+    reviewed: false
+  - term: "soya chunks"
+    also: ["soya badi", "soya wadi", "soya nuggets", "meal maker", "soya granules", "textured soy protein"]
+    targets: ["21061000"]
+    note: "Soya chunks are textured protein substances: 21061000 Protein concentrates and textured protein substances."
+    reviewed: false
+  - term: "supari"
+    also: ["areca nut", "arecanut", "betel nut", "adike", "pakku"]
+    targets: ["080280", "21069030"]
+    note: "Raw areca nuts are 0802 80 (whole, split, ground, other); processed supari is 21069030 'Betel nut product known as Supari'."
+    reviewed: false
+  - term: "badam"
+    also: ["baadam", "almond", "almonds", "badam giri"]
+    targets: ["08021200", "08021100"]
+    note: "Almonds are 08021200 shelled and 08021100 in shell."
+    reviewed: false
+  - term: "kishmish"
+    also: ["kismis", "kismish", "raisins", "munakka", "dry grapes"]
+    targets: ["08062010"]
+    note: "Tariff names it: 08062010 Raisins (dried grapes)."
+    reviewed: false
+  - term: "guar gum"
+    also: ["guargum", "guar gum powder", "gawar gum", "guar meal", "guar seed"]
+    targets: ["13023239", "13023231", "11061010", "07133910"]
+    note: "Tariff writes 'Guargum' as one word (13023239 other, 13023231 chemically treated); guar meal is 11061010 and guar seed 07133910."
+    reviewed: false
+  - term: "akhrot"
+    also: ["akhrot giri", "walnut", "walnuts"]
+    targets: ["08023200", "08023100"]
+    note: "Walnuts are 08023200 shelled and 08023100 in shell; word search on 'walnut' ranks a timber line first."
+    reviewed: false
+  - term: "khajoor"
+    also: ["khajur", "dates", "chhuhara", "chuara", "kharek", "pind khajur"]
+    targets: ["080410"]
+    note: "Dates are 0804 10: fresh 08041010, soft 08041020, hard (chhohara or kharek) 08041030, other 08041090."
+    reviewed: false
+  - term: "pan patta"
+    also: ["paan leaves", "betel leaf", "vetrilai", "tamalapaku"]
+    targets: ["14049040"]
+    note: "Tariff names it: 14049040 Betel leaves."
+    reviewed: false
+  - term: "namak"
+    also: ["sendha namak", "saindhav", "kala namak", "uppu", "lavan", "pink salt"]
+    targets: ["25010020", "25010010", "25010090"]
+    note: "Heading 2501: Rock Salt (sendha) 25010020, Common Salt including iodised 25010010, other 25010090."
+    reviewed: false
+  - term: "bhindi"
+    also: ["bhinda", "okra", "lady finger", "ladies finger", "vendakkai", "bendakaya"]
+    targets: ["07099930"]
+    note: "Tariff names it: 07099930 Okra/lady finger (Bhindi); word search on 'okra' and 'lady finger' returns nothing."
+    reviewed: false
+  - term: "alsi"
+    also: ["flaxseed", "flax seed", "flax seeds", "javas", "agase", "linseed"]
+    targets: ["1204"]
+    note: "Tariff calls it Linseed, heading 1204 (12040010 seed quality, 12040090 other); 'flaxseed' finds nothing and 'flax' finds only the textile fibre."
+    reviewed: false
+  - term: "pista"
+    also: ["pistachio", "pistachios", "pista giri"]
+    targets: ["08025200", "08025100"]
+    note: "Pistachios are 08025200 shelled and 08025100 in shell."
+    reviewed: false
+  - term: "makka"
+    also: ["makai", "makki", "bhutta", "maize", "makki ka atta", "corn flour"]
+    targets: ["100590", "11022000"]
+    note: "Maize grain other than seed is 1005 90 (dent, flint, popcorn, other); maize (corn) flour is 11022000."
+    reviewed: false
+  - term: "gehun"
+    also: ["gehu", "gehoon", "ghau", "godhumai", "wheat grain"]
+    targets: ["10019910", "10011900"]
+    note: "Wheat grain is 10019910 Wheat (other than seed); durum wheat is 10011900."
+    reviewed: false
+  - term: "chini"
+    also: ["cheeni", "shakkar", "sakkarai", "white sugar", "refined sugar"]
+    targets: ["17019990", "17019910"]
+    note: "Refined cane sugar is 17019990 Other; sugar cubes 17019910. Word search on 'sugar' ranks chemically pure sugars first."
+    reviewed: false
+
+  # ---- Textiles and clothing
+  - term: "sari"
+    also: ["saris", "saadi", "sarees", "silk saree", "banarasi saree", "kanjeevaram saree", "pattu saree", "polyester saree"]
+    targets: ["50072010", "540754", "540752", "520852"]
+    note: "Tariff names sarees as fabric: 50072010 silk Sarees; 54075430/54075240 Polyester sarees (printed/dyed); 52085220 cotton printed Saree. Word search misses 'sari'/'sadi'."
+    reviewed: false
+  - term: "cotton saree"
+    also: ["cotton sari", "handloom saree", "zari border saree", "tant saree"]
+    targets: ["520852", "520832", "520842", "520859"]
+    note: "Cotton sarees by finish: printed 52085220, dyed 52083220, yarn-dyed 52084220, zari bordered 52085910/52085920 (handloom)."
+    reviewed: false
+  - term: "lehenga"
+    also: ["lehnga", "lehanga", "lehenga choli", "ghagra", "ghagra choli", "chaniya choli"]
+    targets: ["620423", "620429", "620453", "621143"]
+    note: "Woven women's set: ensembles 620423 (synthetic) / 620429 (silk, other); skirt alone 620453 (synthetic); otherwise other garments 621143."
+    reviewed: false
+  - term: "kurti"
+    also: ["kurtis", "kurtie", "ladies kurta", "kurta set", "tunic", "anarkali"]
+    targets: ["621142", "621143", "6206", "6106"]
+    note: "Tariff names 'Kurta or Salwar' at 62114211/19 (cotton); man-made 621143; if treated as a blouse: woven 6206, knitted 6106."
+    reviewed: false
+  - term: "salwar kameez"
+    also: ["salwar suit", "salwar kurta", "churidar", "churidar suit", "punjabi suit", "ladies suit", "shalwar kameez"]
+    targets: ["621142", "621143", "621149", "620423"]
+    note: "Tariff: 62114211/19 'Kurta or Salwar with or without Dupatta' (cotton); man-made 621143; silk/other 621149; ensembles 620423."
+    reviewed: false
+  - term: "mens kurta"
+    also: ["kurta pajama", "kurta pyjama", "gents kurta", "pathani", "pathani suit", "kurta for men"]
+    targets: ["621132", "621133", "621139", "6205"]
+    note: "Men's woven kurta: other garments 621132 cotton, 621133 man-made, 621139 other/handloom; shirt-style goes to 6205. Word search for 'kurta' only returns women's 621142."
+    reviewed: false
+  - term: "dupatta"
+    also: ["dupattas", "chunni", "chunri", "chunari", "odhni", "odhani", "orhni"]
+    targets: ["6214", "611710"]
+    note: "Sold alone it is a shawl/veil: woven 6214 (62149031-39 name 'odhani, cotton'); knitted 611710."
+    reviewed: false
+  - term: "scarf"
+    also: ["scarves", "stole", "stoles", "hijab", "head scarf", "neck scarf"]
+    targets: ["6214", "611710"]
+    note: "Shawls, scarves, mufflers, veils: woven 6214 (62149049 scarves cotton, 62141010 silk scarves); knitted 611710. 'scarf' returns nothing in word search."
+    reviewed: false
+  - term: "pashmina"
+    also: ["pashmina shawl", "cashmere shawl", "kani shawl", "woolen shawl", "kullu shawl", "kashmiri shawl"]
+    targets: ["621420", "6214"]
+    note: "Shawls of wool or fine animal hair: 62142010 Shawls (621420); other fibres elsewhere in 6214."
+    reviewed: false
+  - term: "veshti"
+    also: ["vesti", "mundu", "dhotar", "dhuti", "pancha", "dhotis"]
+    targets: ["52082110", "52082210", "52082910", "540781"]
+    note: "Tariff names Dhoti as fabric: 52082110 / 52082210 bleached cotton, 52082910 zari bordered dhoti, 54078116/26 polyester dhoti."
+    reviewed: false
+  - term: "lungi"
+    also: ["lungis", "lungee", "lungies", "kaili", "sarong"]
+    targets: ["52083210", "52085210", "520842", "54078460"]
+    note: "Tariff names Lungi: 52083210 dyed cotton, 52085210 printed cotton, 54078460 Lungies (synthetic blend); yarn-dyed check lungis fall in 520842."
+    reviewed: false
+  - term: "sherwani"
+    also: ["achkan", "jodhpuri", "bandhgala"]
+    targets: ["621133", "621139", "620333", "620339"]
+    note: "Men's woven long coat: other garments 621133 (man-made) / 621139 (silk, other), or jackets 620333 (synthetic) / 620339 (silk, other) when cut as a jacket."
+    reviewed: false
+  - term: "nehru jacket"
+    also: ["modi jacket", "sadri", "waistcoat for men"]
+    targets: ["621132", "621133", "621139", "6110"]
+    note: "Sleeveless waistcoat sold separately: woven goes to other garments 6211 (cotton 621132, man-made 621133, other 621139); knitted waistcoats 6110."
+    reviewed: false
+  - term: "choli"
+    also: ["saree blouse", "sari blouse", "readymade blouse", "ladies top"]
+    targets: ["6206", "6106"]
+    note: "Stitched women's blouses: woven 6206 (62063090 cotton, 62064000 man-made, 62061010 silk); knitted 6106. Unstitched blouse pieces are fabric."
+    reviewed: false
+  - term: "tshirt"
+    also: ["t shirt", "tee shirt", "round neck tshirt", "printed tshirt"]
+    targets: ["6109"]
+    note: "T-shirts, singlets and vests, knitted: 61091000 cotton, 61099010 synthetic. 'tshirt' typed as one word returns nothing."
+    reviewed: false
+  - term: "polo tshirt"
+    also: ["polo shirt", "collar tshirt", "collar t shirt"]
+    targets: ["6105", "6106"]
+    note: "Knitted shirt with collar and placket: men's 6105 (61051090 cotton, 61052010 synthetic), women's 6106."
+    reviewed: false
+  - term: "hoodie"
+    also: ["hoodies", "hoody", "sweatshirt", "sweat shirt", "sweater", "swetar", "jumper"]
+    targets: ["6110"]
+    note: "Jerseys, pullovers, cardigans and similar knitted: 61102000 cotton, 61103010 synthetic, 61101120 wool sweaters."
+    reviewed: false
+  - term: "leggings"
+    also: ["legging", "jeggings", "ankle leggings", "churidar leggings"]
+    targets: ["610462", "610463", "610469"]
+    note: "Footless knitted leggings are women's knitted trousers: 61046200 cotton, 61046300 synthetic, 610469 other. Word search returns footwear gaiters instead."
+    reviewed: false
+  - term: "jeans"
+    also: ["denim jeans", "denim pants", "jeans pant"]
+    targets: ["620342", "620462"]
+    note: "Woven cotton trousers: men's 620342 (62034290), women's 620462 (62046290). Word search returns only a denim fabric line."
+    reviewed: false
+  - term: "trouser"
+    also: ["formal pant", "cotton pant", "chinos", "cargo pants"]
+    targets: ["620342", "620343", "620462", "620463"]
+    note: "Woven trousers: men's 620342 cotton / 620343 synthetic; women's 620462 cotton / 620463 synthetic. 'pants' returns one fabric line only."
+    reviewed: false
+  - term: "track pants"
+    also: ["trackpant", "track pant", "joggers", "sports lower"]
+    targets: ["610342", "610343", "610462", "610463"]
+    note: "Knitted trousers: men's 61034200 cotton / 61034300 synthetic; women's 61046200 / 61046300."
+    reviewed: false
+  - term: "palazzo"
+    also: ["plazo", "palazzo pants", "ladies pant", "cigarette pant"]
+    targets: ["620462", "620463", "620469", "610463"]
+    note: "Women's trousers: woven 620462 cotton, 620463 synthetic, 620469 other; knitted synthetic 61046300."
+    reviewed: false
+  - term: "innerwear"
+    also: ["underwear", "undergarments", "inner wear", "chaddi", "boxer", "jatti"]
+    targets: ["610711", "610821", "6207", "6208"]
+    note: "Knitted cotton briefs: men's 61071100, women's 61082100; woven underwear 6207 (men) / 6208 (women)."
+    reviewed: false
+  - term: "banian"
+    also: ["baniyan", "banyan", "ganji", "sando", "vest for men", "undershirt"]
+    targets: ["610910", "61079110", "620791"]
+    note: "Knitted cotton singlets and vests 61091000; tariff also names 61079110 'Gengis (Vests)'; woven cotton undershirts 62079120."
+    reviewed: false
+  - term: "bra"
+    also: ["bras", "brassiere", "sports bra"]
+    targets: ["6212"]
+    note: "Tariff names it: 62121000 Brassieres (heading 6212 covers knitted and woven). 'bra' alone returns nothing."
+    reviewed: false
+  - term: "nighty"
+    also: ["nightie", "nighties", "night gown", "nightgown", "night dress", "night suit", "nightwear"]
+    targets: ["610831", "610832", "620821", "620822"]
+    note: "Women's nightdresses and pyjamas: knitted 61083100 cotton / 610832 man-made; woven 620821 cotton / 62082200 man-made."
+    reviewed: false
+  - term: "inskirt"
+    also: ["saree petticoat", "underskirt"]
+    targets: ["620819", "620811", "610811", "610819"]
+    note: "Slips and petticoats: woven 62081910 cotton, 62081100 man-made; knitted 610811 man-made / 61081920 cotton."
+    reviewed: false
+  - term: "baby clothes"
+    also: ["baby dress", "jhabla", "romper", "onesie", "newborn clothes", "baby set"]
+    targets: ["6111", "6209"]
+    note: "Babies' garments (up to 86 cm): knitted 6111 (61112000 cotton), woven 6209 (62092090 cotton). Older children's wear goes by garment type."
+    reviewed: false
+  - term: "frock"
+    also: ["frocks", "girls frock", "gown", "one piece dress", "ladies dress"]
+    targets: ["620442", "620443", "610442", "610443"]
+    note: "Women's or girls' dresses: woven 620442 cotton / 620443 synthetic; knitted 61044200 / 61044300."
+    reviewed: false
+  - term: "burqa"
+    also: ["burkha", "burka", "abaya"]
+    targets: ["621143", "621142", "621149"]
+    note: "Women's woven outer robe has no named line: other garments 621143 (man-made), 621142 (cotton), 621149 (other)."
+    reviewed: false
+  - term: "apron"
+    also: ["aprons", "kitchen apron", "chef apron", "cotton apron"]
+    targets: ["621142", "621143", "621132", "621133"]
+    note: "Textile aprons are 'other garments' of 6211: women's 621142 cotton / 621143 man-made; men's 621132 / 621133. Word search returns only rubber and leather aprons."
+    reviewed: false
+  - term: "ppe kit"
+    also: ["ppe", "ppe coverall", "surgical gown", "isolation gown"]
+    targets: ["621010", "62104060", "62104070"]
+    note: "Tariff names it: 62101010 / 62104060 'Personal protective garments for surgical/medical use'; 62101020 / 62104070 'Surgical gowns and drapes'."
+    reviewed: false
+  - term: "bed sheet"
+    also: ["bed sheets", "double bed sheet", "single bedsheet", "bedsheet set", "bed cover", "bedspread"]
+    targets: ["630221", "630231", "630419", "630222"]
+    note: "Bed linen 6302: cotton printed 630221, cotton other 63023100, man-made printed 63022200; India also names 63041910 'Bedsheets and bed covers, of cotton'. Two-word 'bed sheet' returns nothing."
+    reviewed: false
+  - term: "pillow cover"
+    also: ["pillow covers", "pillow case", "takiya cover", "pillow cover set"]
+    targets: ["63049231", "63049239", "630221", "630231"]
+    note: "Tariff names 63049231/39 'Pillow cases and pillow slips' (cotton); also sold as cotton bed linen 630221 / 630231."
+    reviewed: false
+  - term: "takiya"
+    also: ["takia", "pillow", "pillows", "cushion", "bolster", "masnad", "gao takiya"]
+    targets: ["940490"]
+    note: "Stuffed pillows and cushions are articles of bedding: 94049000. Word search for 'takia' wrongly lands on cotton sheeting fabric."
+    reviewed: false
+  - term: "razai"
+    also: ["rajai", "jaipuri razai", "jaipuri quilt", "quilt", "godhadi", "godadi"]
+    targets: ["940440"]
+    note: "Tariff names it: 94044010 Quilts (94044040 duvets/comforters, 94044020 bedspreads)."
+    reviewed: false
+  - term: "dohar"
+    also: ["ac dohar", "dohars", "ac blanket", "cotton dohar"]
+    targets: ["630419", "940440", "6301"]
+    note: "Layered cotton bed cover without filling: bedspreads 630419; if wadded/quilted 940440; if sold as a blanket 6301."
+    reviewed: false
+  - term: "gadda"
+    also: ["gadde", "cotton mattress", "rui ka gadda", "mattress"]
+    targets: ["940429", "940421"]
+    note: "Mattresses: cotton-filled and other 94042990, rubberised coir 94042920, spring 94042910; foam rubber/plastic 940421."
+    reviewed: false
+  - term: "kambal"
+    also: ["kambali", "blanket", "blankets", "woolen blanket", "mink blanket", "fleece blanket"]
+    targets: ["6301"]
+    note: "Blankets: 63012000 wool, 63013000 cotton, 63014000 synthetic."
+    reviewed: false
+  - term: "parda"
+    also: ["parde", "purdah", "curtains", "door curtain", "window curtain"]
+    targets: ["6303"]
+    note: "Curtains and drapes: woven 63039100 cotton, 63039200 synthetic; knitted 630312 / 630319."
+    reviewed: false
+  - term: "tauliya"
+    also: ["tauliye", "toliya", "towel", "towels", "bath towel", "terry towel", "hand towel", "turkish towel"]
+    targets: ["630260", "63049250"]
+    note: "Terry towels: toilet and kitchen linen of cotton terry 63026010/90; tariff also names 63049250 'Terry towel'."
+    reviewed: false
+  - term: "gamcha"
+    also: ["gamchha", "gamosa", "angocha", "angochha", "thorthu"]
+    targets: ["630291", "63049260"]
+    note: "Thin woven cotton towel, not terry: toilet linen of cotton 63029110 (handloom) / 63029190; tariff also names 63049260 'Towels, other than terry towel'."
+    reviewed: false
+  - term: "table cover"
+    also: ["table cloth", "tablecloth", "table runner", "table mat", "placemat", "dining table cover"]
+    targets: ["63049241", "63049249", "630251", "630253"]
+    note: "Tariff names 63049241/49 'Table cloth and Table Covers' (cotton); table linen 63025110 cotton handloom, 63025300 man-made."
+    reviewed: false
+  - term: "sofa cover"
+    also: ["chair cover", "diwan set", "fridge cover", "tv cover", "washing machine cover"]
+    targets: ["63049299", "630493", "630491", "63049291"]
+    note: "Other furnishing articles: woven cotton 63049299 (handloom 63049291), woven synthetic 63049300, knitted stretch covers 630491."
+    reviewed: false
+  - term: "pocha"
+    also: ["pochha", "poccha", "floor cloth", "dusting cloth", "kitchen duster", "dish cloth"]
+    targets: ["630710"]
+    note: "Floor-cloths, dish-cloths, dusters and similar cleaning cloths: 63071010 cotton, 63071020 man-made, 63071030 cotton handloom."
+    reviewed: false
+  - term: "machhardani"
+    also: ["machardani", "macchardani", "mosquito net", "bed net"]
+    targets: ["63049270", "63042000"]
+    note: "Tariff names it: 63049270 Mosquito nets (cotton); 63042000 Bed nets (treated warp-knit nets)."
+    reviewed: false
+  - term: "dari"
+    also: ["dhurrie", "dhurry", "durry", "dhurries", "satranji", "jamakkalam", "shatranji"]
+    targets: ["57050024", "57050021", "57050023", "57050022"]
+    note: "Tariff names Durries: 57050024 handloom cotton, 57050021 cotton, 57050023 wool, 57050022 man-made. Only the spelling 'durrie' is found by word search."
+    reviewed: false
+  - term: "kaleen"
+    also: ["qaleen", "galicha", "hand knotted carpet", "handmade carpet", "hand tufted carpet", "kashmiri carpet"]
+    targets: ["5701", "570310", "5703"]
+    note: "Knotted carpets 5701 (57011010 wool hand-made, 57019031 silk hand-made); tufted 5703 (57031010 wool carpets)."
+    reviewed: false
+  - term: "rug"
+    also: ["rugs", "floor rug", "area rug", "cotton rug", "tufted rug"]
+    targets: ["5703", "5705", "5702"]
+    note: "Floor rugs: tufted 5703, woven 5702, other incl. durries and jute rugs 5705. Word search puts blankets ('travelling rugs', 6301) first."
+    reviewed: false
+  - term: "door mat"
+    also: ["doormat", "paydan", "foot mat", "bath mat"]
+    targets: ["57050042", "570220", "57039020", "570339"]
+    note: "57050042 cotton mats incl. bath mats; coir matting/rugs 57022010/20; tufted coir 57039020; tufted polypropylene carpet mats 570339."
+    reviewed: false
+  - term: "chatai"
+    also: ["chattai", "sitalpati", "grass mat", "korai mat", "bamboo mat", "madur"]
+    targets: ["460129", "460121"]
+    note: "Mats of plaited vegetable material: 46012900 (grass, reed, other), 46012100 bamboo."
+    reviewed: false
+  - term: "rumal"
+    also: ["roomal", "hanky", "hankies", "handkerchiefs"]
+    targets: ["6213"]
+    note: "Handkerchiefs: 62132000 cotton, 62139010 man-made."
+    reviewed: false
+  - term: "topi"
+    also: ["baseball cap", "monkey cap", "beanie", "gandhi topi", "sun hat"]
+    targets: ["6505"]
+    note: "Hats and headgear knitted or made up from textile fabric: 65050090. Word search for 'cap' returns bottle caps and closures."
+    reviewed: false
+  - term: "moje"
+    also: ["moza", "mojay", "sock", "ankle socks", "school socks"]
+    targets: ["611595", "611596", "611594"]
+    note: "Socks, knitted: 61159500 cotton, 61159600 synthetic, 61159400 wool."
+    reviewed: false
+  - term: "cloth mask"
+    also: ["cotton mask", "face mask", "surgical mask"]
+    targets: ["63079091"]
+    note: "Tariff names it: 63079091 Textile face masks without replaceable filter, including surgical masks."
+    reviewed: false
+  - term: "tote bag"
+    also: ["tote", "cloth bag", "cotton bag", "canvas bag", "jhola", "thaila", "kapde ka thaila"]
+    targets: ["42022220", "42022230", "63052000"]
+    note: "Tariff names 42022220 'Hand-bags and shopping bags, of cotton' and 42022230 of jute; plain cotton packing sacks are 63052000."
+    reviewed: false
+  - term: "school bag"
+    also: ["backpack", "bagpack", "rucksack", "pitthu bag", "laptop bag", "college bag"]
+    targets: ["42029200", "42021240"]
+    note: "Textile or plastic-sheet outer surface: rucksacks/backpacks 42029200; school satchels 42021240."
+    reviewed: false
+  - term: "gunny bag"
+    also: ["bardana", "gunny sack", "jute sack", "jute bori"]
+    targets: ["630510"]
+    note: "Jute sacks and bags for packing: 63051040 sacking bags, 63051030 hessian bags, 63051020 grain sacks. Word search for 'gunny' returns only rags."
+    reviewed: false
+  - term: "pp woven bag"
+    also: ["pp bag", "plastic bori", "woven sack", "hdpe bag", "cement bag", "jumbo bag", "fibc"]
+    targets: ["63053300", "63053200"]
+    note: "Sacks of polyethylene/polypropylene strip 63053300; jumbo bags are 63053200 Flexible intermediate bulk containers."
+    reviewed: false
+  - term: "tirpal"
+    also: ["tripal", "tarpal", "tadpatri", "taadpatri", "tarpaulins"]
+    targets: ["630612", "630619"]
+    note: "Tarpaulins: 63061200 synthetic fibres; 63061910 jute, 63061990 other (cotton canvas)."
+    reviewed: false
+  - term: "shamiana"
+    also: ["pandal", "tambu", "tent house", "camping tent"]
+    targets: ["630622", "630629"]
+    note: "Tents incl. temporary canopies: 63062200 synthetic, 63062990 other (cotton), 63062910 jute."
+    reviewed: false
+  - term: "rassi"
+    also: ["rassa", "rope", "nylon rope", "cotton rope", "sutli"]
+    targets: ["5607"]
+    note: "Twine, cordage, ropes: 56075040 nylon rope, 56079020 cotton, 56079010 coir, 56074900 polypropylene."
+    reviewed: false
+  - term: "dhaga"
+    also: ["dhaaga", "silai dhaga", "sewing thread", "thread", "reel thread", "embroidery thread"]
+    targets: ["5204", "5401", "5508"]
+    note: "Sewing thread: cotton 5204 (52041140 sewing, 52041130 embroidery), man-made filament 5401, man-made staple 5508."
+    reviewed: false
+  - term: "knitting wool"
+    also: ["wool yarn", "woolen yarn", "knitting yarn", "acrylic wool", "hosiery wool"]
+    targets: ["5109", "5511", "5107", "5106"]
+    note: "Wool yarn for retail sale 5109 (51091010 Hosiery wool); acrylic knitting yarn 5511; wool yarn in bulk 5106 carded / 5107 combed."
+    reviewed: false
+  - term: "zari"
+    also: ["jari", "zari thread", "kasab", "zari border", "badla"]
+    targets: ["560500", "58090010"]
+    note: "Tariff names 56050010 Real zari thread, 56050020 Imitation zari thread, 58090010 Zari borders. Word search puts 83089020 (imitation zari spangles) first."
+    reviewed: false
+  - term: "kinari"
+    also: ["lace border", "saree border", "saree lace", "gota patti"]
+    targets: ["5808", "5804", "58090010", "5806"]
+    note: "Ornamental trimmings and braids 5808 (58089050 saree falls, borders, fringes of cotton); lace 5804; zari borders 58090010; narrow woven ribbons 5806."
+    reviewed: false
+  - term: "chikankari"
+    also: ["chikan kari", "chikenkari", "lucknowi", "lakhnavi", "lucknow chikan", "chikan kurti"]
+    targets: ["62114211", "62114310", "62114291", "5810"]
+    note: "Tariff names 'Embroidered with Lucknow Chikan Craft': kurta/salwar cotton 62114211, man-made 62114310, other cotton garments 62114291; embroidery in the piece 58109110/9220/9910."
+    reviewed: false
+  - term: "zardozi"
+    also: ["zardosi", "aari work", "hand embroidery", "embroidery patch", "embroidered lace", "embroidered fabric"]
+    targets: ["5810"]
+    note: "Embroidery in the piece, in strips or motifs: 5810 (58109210 embroidered badges and motifs, 58101000 without visible ground). Embroidered garments go by garment."
+    reviewed: false
+  - term: "block print fabric"
+    also: ["hand block print", "block print", "bagru", "sanganeri", "ajrakh", "kalamkari", "dabu print"]
+    targets: ["520852", "520851", "63079011", "520951"]
+    note: "Printed cotton fabric: 520852 / 520851 (up to 200 g/m2), 520951 heavier; hand-printed dress material sets 63079011."
+    reviewed: false
+  - term: "dress material"
+    also: ["unstitched suit", "suit piece", "suit material", "unstitched dress material"]
+    targets: ["63079011", "63079013", "63079012", "63079019"]
+    note: "Tariff names 'Dress materials hand printed': 63079011 cotton, 63079013 man-made, 63079012 silk. Plain or machine-printed lengths are classified as fabric by fibre (5208, 5407, 5007)."
+    reviewed: false
+  - term: "ikat"
+    also: ["ikkat", "pochampally", "sambalpuri", "patola", "ikat fabric"]
+    targets: ["520842", "520841", "5007"]
+    note: "Yarn resist-dyed before weaving, so 'of yarns of different colours': cotton 520842 / 520841; silk ikat 5007 (50079010 handloom woven)."
+    reviewed: false
+  - term: "tussar silk"
+    also: ["tussar", "tasar", "tussah", "raw silk fabric", "matka silk", "dupion", "resham kapda", "mulberry silk"]
+    targets: ["5007"]
+    note: "Woven silk fabric: 50072090 other silk fabrics, 50079010 handloom woven, 50071000 noil silk. Word search for 'tussar' returns only silk waste 50030020."
+    reviewed: false
+  - term: "velvet"
+    also: ["makhmal", "velvet fabric", "velvet cloth", "velour"]
+    targets: ["5801", "6001"]
+    note: "Woven pile fabrics 5801 (58012720/58013720 warp pile cut = velvet); knitted pile/velour 6001. 'velvet' returns nothing in word search."
+    reviewed: false
+  - term: "hosiery fabric"
+    also: ["hosiery cloth", "knitted fabric", "single jersey", "rib fabric", "interlock", "lycra fabric"]
+    targets: ["6006", "6004"]
+    note: "Knitted fabric in the piece: 6006 (600622 cotton dyed, 600632 synthetic dyed); with 5 percent or more elastane (lycra) 60041000."
+    reviewed: false
+  - term: "saree fall"
+    also: ["sari fall", "fall piko", "saree falls"]
+    targets: ["58089050", "58089060"]
+    note: "Tariff names it: 58089050 Saree falls, borders, fringes of cotton; 58089060 of man-made fibre."
+    reviewed: false
+  - term: "mens shirt"
+    also: ["formal shirt", "check shirt", "sharat", "shart"]
+    targets: ["6205", "6105"]
+    note: "Men's shirts: woven 6205 (62052090 cotton, 62053090 man-made), knitted 6105. Word search for 'shirt' puts women's knitted blouses 6106 first."
+    reviewed: false
+  - term: "half pant"
+    also: ["halfpant", "bermuda", "bermuda shorts", "nikkar", "nicker", "knicker"]
+    targets: ["620342", "620343", "610342", "610343"]
+    note: "Shorts share the trousers lines ('Trousers, bib and brace overalls, breeches and shorts'): woven 620342 cotton / 620343 synthetic; knitted 61034200 / 61034300. 'half pant' and 'bermuda' return nothing."
+    reviewed: false
+  - term: "pajama"
+    also: ["pajamas", "payjama", "paijama", "night pant", "pyjama set"]
+    targets: ["610721", "620721", "610831", "620821"]
+    note: "Nightshirts and pyjamas: men's knitted 61072100 cotton, woven 620721; women's knitted 61083100, woven 620821. Spelling 'pajama' returns nothing."
+    reviewed: false
+  - term: "coat pant"
+    also: ["mens suit", "suit for men", "three piece suit", "two piece suit", "wedding suit"]
+    targets: ["620311", "620312", "620319"]
+    note: "Men's woven suits: 62031100 wool, 62031200 synthetic, 620319 cotton/other. Word search for 'suit' puts suit-cases and track suits first."
+    reviewed: false
+  - term: "dastane"
+    also: ["dastana", "hand gloves", "woolen gloves", "knitted gloves", "cloth gloves"]
+    targets: ["6116", "6216"]
+    note: "Textile gloves: knitted 6116 (61169200 cotton, 61169100 wool, 61161000 coated), woven 6216. Word search for 'gloves' puts rubber and plastic gloves first."
+    reviewed: false
+  - term: "cloth napkin"
+    also: ["table napkin", "table napkins", "dinner napkin", "cotton napkin"]
+    targets: ["63049221", "63049229", "630251", "630253"]
+    note: "Tariff names 63049221/29 'Napkins' (cotton furnishing); table linen 63025110 / 63025300. Word search for 'napkin' returns sanitary and baby napkins (9619)."
+    reviewed: false
+  - term: "ribbon"
+    also: ["ribbons", "satin ribbon", "fita", "feeta", "riban"]
+    targets: ["580632", "580631", "580639"]
+    note: "Narrow woven fabrics: 58063200 man-made fibres (satin ribbon), 580631 cotton, 580639 other. Word search for 'ribbon' returns typewriter and printer ribbons (9612)."
+    reviewed: false
+  - term: "stockings"
+    also: ["stocking", "pantyhose", "ladies stockings", "skin socks"]
+    targets: ["6115"]
+    note: "Hosiery 6115: 61152100/2200 panty hose and tights, 61153000 women's full or knee-length hosiery. Word search for 'stockings' gives compression hosiery then unrelated lines."
+    reviewed: false
+  - term: "elastic tape"
+    also: ["knicker elastic", "elastic band", "elastic roll"]
+    targets: ["58062000", "60024000", "56041000"]
+    note: "Narrow elastic: woven 58062000 (5 percent or more elastomeric yarn or rubber thread), knitted 60024000; covered rubber thread 56041000. 'elastic' returns nothing."
+    reviewed: false
+
+  # ---- Handicrafts and home goods
+  - term: "diya"
+    also: ["diyas", "diyo", "deepak", "deepam", "vilakku", "panti", "earthen lamp", "clay diya", "oil lamp", "brass diya"]
+    targets: ["94055000", "69120040", "830629", "74198030"]
+    note: "Non-electrical lamp 94055000; plain clay diya also 69120040 Clay articles; brass ones as ornaments 830629 or articles of brass 74198030."
+    reviewed: false
+  - term: "brass lamp"
+    also: ["samai", "kuthu vilakku", "nilavilakku", "pital lamp", "peetal diya", "akhand diya"]
+    targets: ["94055000", "74198030", "830629"]
+    note: "Non-electrical luminaires 94055000; otherwise articles of brass 74198030 or base-metal ornaments 830629."
+    reviewed: false
+  - term: "incense sticks"
+    also: ["agarbathi", "agarbati", "agarbatti sticks", "udbatti", "oodabathi", "incense", "masala agarbatti"]
+    targets: ["33074100"]
+    note: "Tariff names it: 33074100 Agarbatti and other odoriferous preparations which operate by burning."
+    reviewed: false
+  - term: "dhoop"
+    also: ["dhoop batti", "dhoop sticks", "dhoop cones", "sambrani cups", "havan cups", "incense cones"]
+    targets: ["33074100"]
+    note: "Burning room-perfuming preparation, same line as agarbatti: 33074100."
+    reviewed: false
+  - term: "mombatti"
+    also: ["candles", "scented candle", "tealight", "tea light candles", "wax candle", "pillar candle"]
+    targets: ["34060010"]
+    note: "Tariff names it: 34060010 Candles."
+    reviewed: false
+  - term: "candle stand"
+    also: ["candle holder", "candlestick", "tealight holder", "candelabra"]
+    targets: ["94055000", "830629"]
+    note: "Candlesticks are non-electrical lighting fittings 94055000; purely ornamental metal pieces 830629."
+    reviewed: false
+  - term: "murti"
+    also: ["idol", "god idol", "statue", "brass murti", "brass idol", "ganesh murti", "god statue", "moorti"]
+    targets: ["83062910", "68029100", "39264039", "4420"]
+    note: "By material: base-metal statuettes 83062910; marble 68029100; resin/plastic statuettes 39264039; wooden statuettes 4420."
+    reviewed: false
+  - term: "marble murti"
+    also: ["marble idol", "marble statue", "stone murti", "stone idol", "stone statue", "makrana murti"]
+    targets: ["68029100", "68029900"]
+    note: "Carved articles of marble 68029100; of other stone 68029900."
+    reviewed: false
+  - term: "resin idol"
+    also: ["polyresin statue", "resin statue", "fiber murti", "plastic idol", "resin showpiece"]
+    targets: ["39264039", "39264031"]
+    note: "Tariff names plastic statuettes: 39264039 (39264031 if polyurethane foam)."
+    reviewed: false
+  - term: "clay idol"
+    also: ["mitti ki murti", "terracotta idol", "plaster of paris idol", "pop murti", "eco friendly ganesha"]
+    targets: ["6913", "68099000"]
+    note: "Ceramic/terracotta statuettes 6913; plaster idols are articles of plaster 68099000."
+    reviewed: false
+  - term: "dhokra"
+    also: ["dokra", "dhokra art", "bastar art", "bell metal craft", "brass figurine"]
+    targets: ["83062910", "74198030"]
+    note: "Cast brass figurines: base-metal statuettes 83062910, else articles of brass 74198030."
+    reviewed: false
+  - term: "wood carving"
+    also: ["wooden handicraft", "wooden handicrafts", "wooden idol", "wooden statue", "sandalwood carving", "sheesham box", "wooden box", "wooden showpiece", "saharanpur wood craft"]
+    targets: ["4420", "4414"]
+    note: "Wooden statuettes, ornaments, inlaid wood and boxes are heading 4420; wooden frames 4414."
+    reviewed: false
+  - term: "lota"
+    also: ["lotta", "kalash", "kalasha", "chombu", "copper lota", "brass lota"]
+    targets: ["74181021", "74181022", "73239390"]
+    note: "Household utensil: of brass 74181021, of copper 74181022, of stainless steel 73239390."
+    reviewed: false
+  - term: "copper bottle"
+    also: ["tamba bottle", "copper water bottle", "copper jug", "tambe ka lota", "copperware", "copper utensils"]
+    targets: ["74181022"]
+    note: "Tariff names it: 74181022 Utensils of copper."
+    reviewed: false
+  - term: "brassware"
+    also: ["pital", "peetal", "pital ke bartan", "brass utensils", "brass handicraft", "brass decor"]
+    targets: ["74181021", "74198030", "830629"]
+    note: "Brass utensils 74181021; other articles of brass 74198030; brass ornaments 830629."
+    reviewed: false
+  - term: "kansa"
+    also: ["kansa thali", "bronze thali", "bell metal utensils", "kansa utensils", "phool kansa"]
+    targets: ["74181023"]
+    note: "Kansa is a copper-tin alloy: 74181023 Utensils of other copper alloys."
+    reviewed: false
+  - term: "bartan"
+    also: ["steel bartan", "steel utensils", "utensils", "thali", "katori", "patila", "bhagona", "degchi", "steel glass", "stainless steel utensils"]
+    targets: ["73239390", "761510", "741810"]
+    note: "Stainless steel household articles 73239390; aluminium utensils 761510; brass/copper/kansa utensils 741810."
+    reviewed: false
+  - term: "tiffin"
+    also: ["tiffin box", "lunch box", "dabba", "steel dabba", "tiffin carrier"]
+    targets: ["73239390", "39241090", "9617"]
+    note: "Steel tiffin 73239390; plastic 39241090; vacuum-insulated containers 9617."
+    reviewed: false
+  - term: "kadai"
+    also: ["kadhai", "karahi", "kadhayi", "cheena chatti", "iron kadai", "wok"]
+    targets: ["732391", "73239920", "761510", "73239390"]
+    note: "Cast iron 732391 (73239110 Pans); sheet iron/steel 73239920 Other utensils; aluminium 761510; stainless steel 73239390."
+    reviewed: false
+  - term: "tawa"
+    also: ["tava", "tavaa", "dosa tawa", "roti tawa", "iron tawa", "griddle", "non stick tawa"]
+    targets: ["732391", "76151021", "73239920"]
+    note: "Cast iron 732391; non-stick aluminium 76151021; other iron/steel utensils 73239920."
+    reviewed: false
+  - term: "pooja thali"
+    also: ["puja thali", "aarti thali", "pooja plate", "puja plate", "pooja set"]
+    targets: ["74181021", "73239390", "74198030"]
+    note: "Brass thali 74181021; steel 73239390; decorative brass articles 74198030."
+    reviewed: false
+  - term: "ghanti"
+    also: ["pooja bell", "puja bell", "temple bell", "ghanta", "ghungroo", "brass bell"]
+    targets: ["83061000"]
+    note: "Tariff names it: 83061000 Bells, gongs and the like (non-electric, base metal)."
+    reviewed: false
+  - term: "kapoor"
+    also: ["kapur", "karpooram", "karpur", "camphor tablets", "pooja camphor"]
+    targets: ["29142921", "29142922"]
+    note: "Camphor: 29142921 Natural, 29142922 Synthetic."
+    reviewed: false
+  - term: "sindoor"
+    also: ["sindur", "kumkum", "kum kum", "roli", "bindi", "kunku"]
+    targets: ["33049940"]
+    note: "Tariff names it: 33049940 Sindur, Bindi, Kum Kum (word search misses the 'sindoor' spelling)."
+    reviewed: false
+  - term: "matka"
+    also: ["ghada", "kulhad", "kullad", "mitti ke bartan", "earthen pot", "clay pot", "clay cookware", "handi", "surahi"]
+    targets: ["69120040", "6912"]
+    note: "Tariff names 69120040 Clay articles under ceramic household ware 6912."
+    reviewed: false
+  - term: "gamla"
+    also: ["flower pot", "terracotta planter", "clay planter", "ceramic planter", "planter"]
+    targets: ["691490", "6913"]
+    note: "Flower pots are other ceramic articles 691490; purely ornamental ones 6913."
+    reviewed: false
+  - term: "terracotta"
+    also: ["terracotta craft", "terracotta decor", "terracotta showpiece", "pottery", "mitti ka saman", "clay craft"]
+    targets: ["69139000", "69120040", "691490"]
+    note: "Ornamental ceramic 69139000; household clay articles 69120040; other ceramic articles 691490."
+    reviewed: false
+  - term: "blue pottery"
+    also: ["jaipur blue pottery", "khurja pottery", "ceramic handicraft", "studio pottery"]
+    targets: ["69139000", "6912"]
+    note: "Ornamental ceramic articles 69139000; when tableware or household ware, 6912."
+    reviewed: false
+  - term: "crockery"
+    also: ["ceramic cups", "chai cups", "mugs", "ceramic plates", "dinner set", "cup plate", "ceramic tableware", "bone china"]
+    targets: ["69120010", "691110"]
+    note: "Ceramic tableware 69120010; porcelain or bone china tableware 691110."
+    reviewed: false
+  - term: "vase"
+    also: ["flower vase", "guldasta", "guldaan", "phooldaan"]
+    targets: ["6913", "70139900", "830629", "39264049"]
+    note: "By material: ceramic 6913, glass 70139900, metal ornaments 830629, plastic decorative articles 39264049."
+    reviewed: false
+  - term: "belan"
+    also: ["chakla belan", "chakla", "rolling pin", "wooden spatula", "wooden spoon", "wooden kitchenware"]
+    targets: ["441990", "44191900"]
+    note: "Wooden kitchenware 441990 (44199090 Other; 44199010 boards); bamboo kitchenware 44191900."
+    reviewed: false
+  - term: "khilona"
+    also: ["khilone", "toys", "gudiya", "doll", "soft toy", "teddy bear", "kids toys"]
+    targets: ["95030020", "95030010"]
+    note: "Heading 9503 toys: 95030020 Non electronic, 95030010 Electronic."
+    reviewed: false
+  - term: "channapatna toys"
+    also: ["wooden toys", "wooden toy", "lakdi ke khilone", "lacquer toys", "wooden rattle", "etikoppaka toys"]
+    targets: ["95030020"]
+    note: "Wooden toys are non-electronic toys: 95030020."
+    reviewed: false
+  - term: "kathputli"
+    also: ["puppet", "puppets", "rajasthani puppet", "string puppet"]
+    targets: ["95030020"]
+    note: "Puppets are toys of heading 9503; non-electronic 95030020."
+    reviewed: false
+  - term: "charpai"
+    also: ["khatiya", "cot", "manji", "wooden bed", "palang", "diwan"]
+    targets: ["94035010", "940350"]
+    note: "Wooden bedroom furniture 940350; tariff names 94035010 Bed stead."
+    reviewed: false
+  - term: "almirah"
+    also: ["almari", "wardrobe", "cupboard", "steel almirah", "wooden almirah"]
+    targets: ["94032010", "940350", "94036000"]
+    note: "Steel almirah is other metal furniture 94032010; wooden bedroom furniture 940350, other wooden 94036000."
+    reviewed: false
+  - term: "sofa"
+    also: ["sofa set", "couch", "sofa cum bed", "wooden sofa"]
+    targets: ["940161", "940171", "940141"]
+    note: "Upholstered seats with wooden frame 940161, metal frame 940171; convertible into beds 940141."
+    reviewed: false
+  - term: "chair"
+    also: ["kursi", "wooden chair", "plastic chair", "stool", "dining chair"]
+    targets: ["940169", "940161", "940179", "94018000"]
+    note: "Seats of heading 9401: wooden frame 940161/940169, metal frame 940179, other (plastic) 94018000."
+    reviewed: false
+  - term: "cane furniture"
+    also: ["bamboo furniture", "rattan furniture", "bet furniture", "wicker furniture", "mooda", "mudha", "cane chair", "bamboo chair"]
+    targets: ["940153", "940152", "940383", "940382"]
+    note: "Seats of rattan 940153 / bamboo 940152; other furniture of rattan 940383 / bamboo 940382."
+    reviewed: false
+  - term: "tokri"
+    also: ["tokra", "bamboo basket", "cane basket", "wicker basket", "moonj basket", "sabai grass basket", "palm leaf basket"]
+    targets: ["460211", "460212", "460219"]
+    note: "Basketwork: bamboo 46021100, rattan 46021200, palm leaf and other vegetable materials 460219 (46021911 Baskets)."
+    reviewed: false
+  - term: "korai pai"
+    also: ["chick blinds"]
+    targets: ["460121", "460129", "460122"]
+    note: "Mats, matting and screens of vegetable materials: bamboo 46012100, other (grass, korai) 46012900, rattan 46012200."
+    reviewed: false
+  - term: "jhadu"
+    also: ["jharu", "jhaadu", "broom stick", "phool jhadu", "grass broom", "coconut broom"]
+    targets: ["96031000"]
+    note: "96031000 Brooms and brushes of twigs or other vegetable materials bound together."
+    reviewed: false
+  - term: "papier mache"
+    also: ["paper mache", "paper mashe", "kashmiri paper mache", "papier mache box"]
+    targets: ["482370"]
+    note: "Moulded paper pulp articles 482370: 48237030 names paper mache articles other than artware; artware goes to 48237090 Other."
+    reviewed: false
+  - term: "handmade paper"
+    also: ["hand made paper", "khadi paper", "cotton rag paper", "sanganeri paper"]
+    targets: ["480210", "48119011"]
+    note: "Hand-made paper and paperboard 480210; ruled/lined handmade paper 48119011."
+    reviewed: false
+  - term: "diary"
+    also: ["notebook", "handmade diary", "notepad", "handmade notebook"]
+    targets: ["482010", "48202000"]
+    note: "Registers, note books, diaries 482010; exercise books 48202000."
+    reviewed: false
+  - term: "madhubani painting"
+    also: ["madhubani", "mithila painting", "warli painting", "pattachitra", "tanjore painting", "gond painting", "pichwai", "miniature painting", "hand painting", "canvas painting"]
+    targets: ["97019100"]
+    note: "Paintings executed entirely by hand, under 100 years old: 97019100 (not hand-decorated manufactured articles)."
+    reviewed: false
+  - term: "wall hanging"
+    also: ["wall hangings", "embroidered wall hanging", "tapestry", "macrame wall hanging"]
+    targets: ["63049299", "63049291", "5805", "830629"]
+    note: "Textile hanging: other furnishing articles of cotton 63049299 (handloom 63049291); hand-made tapestries 5805; metal wall ornaments 830629."
+    reviewed: false
+  - term: "toran"
+    also: ["bandhanwar", "door hanging", "door toran", "bandarwal"]
+    targets: ["63049299", "63049999", "6702"]
+    note: "Textile door hanging: other furnishing articles 63049299 (cotton) or 63049999 (other textiles); artificial-flower toran 6702."
+    reviewed: false
+  - term: "photo frame"
+    also: ["photo frames", "picture frame", "wooden photo frame", "photoframe"]
+    targets: ["4414", "83063000", "39264049"]
+    note: "Wooden frames 4414; base-metal frames 83063000; plastic decorative household articles 39264049."
+    reviewed: false
+  - term: "lantern"
+    also: ["laltain", "hurricane lamp", "kerosene lantern", "candle lantern", "moroccan lantern"]
+    targets: ["94055000", "940549"]
+    note: "Non-electrical lighting fittings 94055000; electric decorative lanterns 940549."
+    reviewed: false
+  - term: "fairy lights"
+    also: ["diwali lights", "jhalar", "rice lights", "string lights", "led string lights", "decorative lights"]
+    targets: ["940531", "940539"]
+    note: "Lighting strings of a kind used for Christmas trees: LED 940531, other 940539."
+    reviewed: false
+  - term: "table lamp"
+    also: ["night lamp", "bedside lamp", "floor lamp", "desk lamp"]
+    targets: ["940521", "940529"]
+    note: "Electric table, desk, bedside or floor-standing luminaires: 94052100 (LED) / 94052900."
+    reviewed: false
+  - term: "jhumar"
+    also: ["jhoomar", "chandelier", "hanging light", "ceiling light", "wall light"]
+    targets: ["940511", "940519"]
+    note: "Chandeliers and other electric ceiling or wall lighting fittings: 940511 (LED) / 940519."
+    reviewed: false
+  - term: "rakhi"
+    also: ["rakhee", "rakhis", "raksha bandhan rakhi", "rakhi thread"]
+    targets: ["5609", "71179090", "63079099"]
+    note: "No rakhi line; goes by material: thread/yarn articles 5609, bead or imitation-jewellery type 71179090, other made-up textile 63079099."
+    reviewed: false
+  - term: "chudi"
+    also: ["choodi", "churi", "chudiyan", "kangan", "glass bangles", "bangles", "metal bangles", "plastic bangles"]
+    targets: ["70181010", "71171910", "39264019"]
+    note: "Tariff names bangles: glass 70181010, base-metal imitation jewellery 71171910, plastic 39264019."
+    reviewed: false
+  - term: "artificial jewellery"
+    also: ["fashion jewellery", "costume jewellery", "oxidised jewellery", "imitation jewellery", "imitation jewelry", "artificial jewelry", "junk jewellery", "artificial jhumka"]
+    targets: ["711719", "711790"]
+    note: "Imitation jewellery 7117: of base metal 711719; studded with imitation stones 71179010 or other materials 71179090."
+    reviewed: false
+  - term: "potli"
+    also: ["potli bag", "batua", "cloth purse", "embroidered bag"]
+    targets: ["420222", "420232"]
+    note: "Handbags with textile outer surface 420222; small purses carried in pocket or handbag 420232."
+    reviewed: false
+  - term: "shopping bag"
+    targets: ["42022220", "42022230", "420292"]
+    note: "Tariff names hand-bags and shopping bags of cotton 42022220 and of jute 42022230; other textile bags 420292."
+    reviewed: false
+  - term: "christmas decorations"
+    also: ["christmas decoration", "xmas decoration", "christmas ornaments", "christmas tree", "christmas hanging"]
+    targets: ["95051000"]
+    note: "Tariff names it: 95051000 Articles for Christmas festivities (light strings go to 9405 3)."
+    reviewed: false
+  - term: "plastic flowers"
+    also: ["fake flowers", "nakli phool", "artificial plants", "artificial garland", "artificial flowers", "artificial leaves"]
+    targets: ["670210", "670290"]
+    note: "Artificial flowers, foliage and fruit: of plastics 670210, of other materials 670290."
+    reviewed: false
+  - term: "memento"
+    also: ["momento", "trophy", "trophies", "award trophy", "metal trophy"]
+    targets: ["83062920", "83062120"]
+    note: "Base-metal trophies: 83062920 (83062120 if plated with precious metal); acrylic or wooden mementos go by material."
+    reviewed: false
+  - term: "hookah"
+    also: ["hukka", "huqqa", "sheesha", "shisha", "chillum", "smoking pipe"]
+    targets: ["96140000"]
+    note: "96140000 Smoking pipes (including pipe bowls) and parts; word search only finds hookah tobacco."
+    reviewed: false
+  - term: "marble handicraft"
+    also: ["marble inlay", "pietra dura", "marble coaster", "marble box", "stone carving", "soapstone carving", "stone craft"]
+    targets: ["68029100", "68029900"]
+    note: "Carved or otherwise worked articles of marble/alabaster 68029100; of other stone such as soapstone 68029900."
+    reviewed: false
+  - term: "tabla"
+    also: ["dholak", "dhol", "mridangam", "pakhawaj", "damru", "ghatam", "manjira", "kartal", "dafli", "drum set"]
+    targets: ["92060000"]
+    note: "92060000 Percussion musical instruments (drums, cymbals and the like)."
+    reviewed: false
+  - term: "harmonium"
+    also: ["harmoniyam", "harmonium peti", "shruti box"]
+    targets: ["92059090"]
+    note: "Free-reed keyboard instruments fall under wind instruments, other: 92059090."
+    reviewed: false
+  - term: "sitar"
+    also: ["veena", "tanpura", "tambura", "sarod", "ektara", "guitar", "mandolin"]
+    targets: ["92029000"]
+    note: "Plucked string instruments: 92029000 (string instruments other than bowed)."
+    reviewed: false
+  - term: "sarangi"
+    also: ["violin", "esraj", "dilruba"]
+    targets: ["92021000"]
+    note: "String instruments played with a bow: 92021000."
+    reviewed: false
+  - term: "bansuri"
+    also: ["basuri", "bansi", "venu", "murali", "bamboo flute"]
+    targets: ["92059010"]
+    note: "Tariff names it: 92059010 Flutes."
+    reviewed: false
+  - term: "shehnai"
+    also: ["shahnai", "nadaswaram", "nagaswaram", "pungi"]
+    targets: ["92059090"]
+    note: "Reed wind instruments not separately named: 92059090 (wind instruments, other)."
+    reviewed: false
+  - term: "football"
+    also: ["soccer ball", "foot ball", "footballs"]
+    targets: ["95066210"]
+    note: "Tariff names it: 95066210 Football; 'soccer ball' and 'foot ball' miss on word search."
+    reviewed: false
+  - term: "shuttlecock"
+    also: ["shuttle cock", "feather shuttle", "badminton shuttle"]
+    targets: ["95069910"]
+    note: "Tariff names it: 95069910 Badminton shuttle cocks (written as two words, so 'shuttlecock' misses)."
+    reviewed: false
+  - term: "dumbbell"
+    also: ["dumbbells", "dumbells", "gym weights", "gym equipment", "exercise equipment"]
+    targets: ["950691"]
+    note: "Articles and equipment for general physical exercise or gymnastics: 950691."
+    reviewed: false
+  - term: "ludo"
+    also: ["board game", "snakes and ladders", "board games"]
+    targets: ["95049090"]
+    note: "Table or parlour games not separately named (chess and carrom have own lines): 95049090."
+    reviewed: false
+  - term: "patang"
+    also: ["kite", "kites", "paper kite"]
+    targets: ["48239040"]
+    note: "Tariff names it: 48239040 Kites."
+    reviewed: false
+  - term: "cotton quilt"
+    also: ["gudri", "comforter"]
+    targets: ["94044010", "94044040"]
+    note: "Tariff names 94044010 Quilts and 94044040 Duvets (comforters); word search for 'quilt' returns quilted fabric and mattress lines first."
+    reviewed: false
+  - term: "durrie"
+    also: ["daree", "cotton dari", "chindi dari"]
+    targets: ["57050024", "57050021", "57050023", "57050022"]
+    note: "Tariff names durries: 57050024 cotton handloom, 57050021 cotton, 57050023 wool, 57050022 man-made fibres."
+    reviewed: false
+  - term: "kalin"
+    also: ["galeecha", "bhadohi carpet", "woollen carpet"]
+    targets: ["570110", "570190", "570310"]
+    note: "Knotted carpets 5701 (57011010 wool hand-made; 570190 other materials); hand-tufted wool carpets 57031010."
+    reviewed: false
+  - term: "gol takiya"
+    targets: ["94049000"]
+    note: "Filled pillows and cushions are 94049000 (9404 Other); word search for 'pillow' finds only pillow cases."
+    reviewed: false
+  - term: "patakha"
+    also: ["patake", "pataka", "crackers", "fire crackers", "firecrackers", "phuljhadi", "sparklers", "anar", "atishbazi"]
+    targets: ["36041000"]
+    note: "Tariff names it: 36041000 Fireworks; 'crackers' gets no word-search hits."
+    reviewed: false
+  - term: "showpiece"
+    also: ["show piece", "showpieces", "decorative item", "decoration piece", "home decor item"]
+    targets: ["830629", "6913", "4420", "39264049"]
+    note: "By material: metal ornaments 830629, ceramic 6913, wooden ornaments 4420, plastic decorative articles 39264049."
+    reviewed: false
+  - term: "kangha"
+    also: ["kanghi", "kanga", "comb", "hair comb", "wooden comb", "neem comb"]
+    targets: ["96151100", "96151900"]
+    note: "Combs: of hard rubber or plastics 96151100, of other materials (wood, horn, metal) 96151900; word search for 'comb' returns textile lines."
+    reviewed: false
+  - term: "glass beads"
+    also: ["beads", "kanch ke moti", "manka", "seed beads", "plastic beads"]
+    targets: ["70181020", "39264029"]
+    note: "Tariff names beads: glass 70181020, plastic 39264029 (39264021 if polyurethane foam)."
+    reviewed: false
+  - term: "paydaan"
+    targets: ["570220", "57039020", "40169100"]
+    note: "Coir mats: woven 570220 (57022010 matting, 57022020 carpets and rugs), tufted 57039020; rubber mats 40169100."
+    reviewed: false
+  - term: "taash"
+    also: ["tash patti", "playing card", "card deck", "ganjifa"]
+    targets: ["95044000"]
+    note: "Tariff names it: 95044000 Playing cards."
+    reviewed: false
+
+  # ---- Leather, jewellery and personal care
+  - term: "kolhapuri"
+    also: ["kolhapuri chappal", "kolhapuri chappals", "kolhapuri sandal", "kolapuri"]
+    targets: ["64032040"]
+    note: "Tariff names it with a different spelling: 64032040 Kolapuri chappals and similar footwear."
+    reviewed: false
+  - term: "juti"
+    also: ["jutti", "jooti", "mojari", "mojri", "nagra", "punjabi jutti", "khussa"]
+    targets: ["640359", "64032030", "64042000"]
+    note: "Leather upper and leather sole 640359; 64032030 leather soles with embroidered uppers; textile embroidered upper on leather sole 64042000."
+    reviewed: false
+  - term: "chappal"
+    also: ["chappals", "hawai chappal", "slippers", "flip flops", "rubber chappal"]
+    targets: ["640220", "640299", "640399", "64032040"]
+    note: "Rubber/plastic thong (hawai) chappal 640220; other rubber/plastic 640299; leather sandals 640399; kolhapuri type 64032040."
+    reviewed: false
+  - term: "sneakers"
+    also: ["sports shoes", "running shoes", "canvas shoes", "gym shoes", "sneaker"]
+    targets: ["640411", "640219", "640419", "640319"]
+    note: "Sports footwear: textile upper 640411, rubber/plastic upper 640219, leather upper 640319; other canvas shoes 640419."
+    reviewed: false
+  - term: "leather shoes"
+    also: ["formal shoes", "leather boots", "leather footwear", "chamde ke joote"]
+    targets: ["640391", "640399", "640359", "640351"]
+    note: "Leather uppers: rubber/plastic sole 640391 (ankle) and 640399; leather sole 640351 (ankle) and 640359."
+    reviewed: false
+  - term: "safety shoes"
+    also: ["safety boots", "steel toe shoes", "industrial shoes"]
+    targets: ["64034000"]
+    note: "64034000 Other footwear, incorporating a protective metal toe-cap (leather uppers)."
+    reviewed: false
+  - term: "shoe upper"
+    also: ["shoe uppers", "leather uppers", "footwear uppers", "juti upper"]
+    targets: ["640610"]
+    note: "Uppers and parts thereof are 640610 (64061020 leather uppers, 64061010 embroidered textile uppers)."
+    reviewed: false
+  - term: "ladies purse"
+    also: ["ladies bag", "handbag", "hand bag", "leather handbag", "sling bag", "clutch bag", "clutch purse"]
+    targets: ["42022110", "420222", "420229"]
+    note: "Leather: 42022110 Hand-bags for ladies; plastic sheeting or textile surface 420222; other materials 420229."
+    reviewed: false
+  - term: "wallet"
+    also: ["leather wallet", "gents wallet", "money purse", "card holder"]
+    targets: ["42023120", "420232"]
+    note: "Tariff names it: 42023120 Wallets and purses, of leather; non-leather pocket articles 420232."
+    reviewed: false
+  - term: "jute bag"
+    targets: ["42022220", "42022230", "42022210"]
+    note: "Hand-bags and shopping bags: of cotton 42022220, of jute 42022230, of plastic material 42022210."
+    reviewed: false
+  - term: "backpacks"
+    targets: ["42029200", "420212", "42029100"]
+    note: "Rucksacks with textile/plastic outer surface 42029200 (leather 42029100); school satchels and laptop/brief-case type bags 420212 (42021240 Satchels)."
+    reviewed: false
+  - term: "leather belt"
+    also: ["gents belt", "kamar belt", "chamde ka belt"]
+    targets: ["42033000"]
+    note: "42033000 Belts and bandoliers (leather apparel accessories); plain word 'belt' returns conveyor belts first."
+    reviewed: false
+  - term: "dog collar"
+    also: ["dog leash", "dog belt", "pet collar", "horse saddle", "ghode ki kathi", "saddlery"]
+    targets: ["42010000"]
+    note: "42010000 Saddlery and harness for any animal (leads, muzzles, saddle cloths, dog coats), of any material."
+    reviewed: false
+  - term: "finished leather"
+    also: ["chamda", "finished leather hides", "goat leather", "cow leather", "sheep leather"]
+    targets: ["4107", "4113", "4112"]
+    note: "Leather further prepared after tanning: bovine 4107, sheep/lamb 41120000, goat/swine/other 4113; raw or only-tanned hides are 4101-4106."
+    reviewed: false
+  - term: "mangalsutra"
+    also: ["mangal sutra", "thali chain", "gold chain", "gold necklace", "sone ka haar", "tanmaniya"]
+    targets: ["711319", "7117"]
+    note: "Gold jewellery 711319 (71131911 unstudded, 71131913 diamond-studded); imitation versions 7117."
+    reviewed: false
+  - term: "payal"
+    also: ["pajeb", "anklet", "silver anklet", "bichhiya", "toe ring", "chandi ki payal"]
+    targets: ["711311", "7117"]
+    note: "Silver jewellery 711311 (71131141 unstudded); base-metal imitation 7117."
+    reviewed: false
+  - term: "kundan"
+    also: ["kundan jewellery", "polki", "jadau", "meenakari jewellery", "navratna jewellery"]
+    targets: ["711319", "71179010", "711311"]
+    note: "Gold kundan/jadau 711319 (71131913 diamonds/polki, 71131915 other stones, 71131919 glass-set); silver base 711311; imitation 71179010."
+    reviewed: false
+  - term: "one gram gold jewellery"
+    targets: ["7117"]
+    note: "Heading 7117 Imitation jewellery: bangles 71171910, German silver 71171920, studded with imitation stones 71179010."
+    reviewed: false
+  - term: "lab grown diamond"
+    also: ["lab grown diamonds", "cvd diamond", "synthetic diamond", "man made diamond"]
+    targets: ["710491", "710421"]
+    note: "Synthetic diamonds are heading 7104: worked 71049110/20, unworked 71042110/20; natural diamonds are 7102."
+    reviewed: false
+  - term: "heera"
+    also: ["hira", "polished diamond", "cut and polished diamonds", "loose diamonds", "solitaire"]
+    targets: ["71023910", "71023100"]
+    note: "71023910 Diamond, cut or otherwise worked but not mounted or set; rough non-industrial 71023100."
+    reviewed: false
+  - term: "pearls"
+    also: ["pearl mala", "moti mala", "pearl necklace", "cultured pearls"]
+    targets: ["7101", "71161000"]
+    note: "Loose natural/cultured pearls 7101; strung or made-up pearl articles 71161000."
+    reviewed: false
+  - term: "gemstone"
+    also: ["gemstones", "ratna", "rashi ratna", "precious stones", "semi precious stones", "pukhraj"]
+    targets: ["710391", "710399", "710310", "71162000"]
+    note: "Worked stones 710391 (ruby, sapphire, emerald) and 710399 other; rough 710310; articles of stones 71162000."
+    reviewed: false
+  - term: "panna"
+    also: ["emerald stone", "panna stone"]
+    targets: ["71039130"]
+    note: "Tariff names it: 71039130 Emeralds (worked)."
+    reviewed: false
+  - term: "manik"
+    also: ["manikya", "ruby stone", "maanik"]
+    targets: ["71039110"]
+    note: "Tariff names it: 71039110 Ruby (worked)."
+    reviewed: false
+  - term: "neelam"
+    also: ["blue sapphire", "neelam stone"]
+    targets: ["71039120"]
+    note: "Tariff names it: 71039120 Sapphire (worked)."
+    reviewed: false
+  - term: "chandi ke bartan"
+    also: ["silver utensils", "silverware", "silver pooja items", "chandi ka saman", "silver idol", "silver articles"]
+    targets: ["711411", "71142020"]
+    note: "Silversmiths' wares of silver 71141110 (parts 71141120); base metal clad (not merely plated) with silver 71142020."
+    reviewed: false
+  - term: "rudraksh"
+    also: ["rudraksha", "rudraksha beads", "rudraksh seeds"]
+    targets: ["14049070"]
+    note: "Tariff names it: 14049070 Rudraksha seeds (loose seeds/beads)."
+    reviewed: false
+  - term: "mehndi"
+    also: ["mehandi", "mehendi", "henna", "henna powder", "heena", "mehndi cone", "mehndi powder"]
+    targets: ["14049090", "33059040", "33049990"]
+    note: "Plain henna leaf/powder 14049090 (other vegetable products); henna as hair dye 33059040; mehndi cones/paste for skin 33049990."
+    reviewed: false
+  - term: "kajal"
+    also: ["kaajal", "surma", "kohl", "eyeliner", "mascara", "kajal stick"]
+    targets: ["33042000"]
+    note: "33042000 Eye make-up preparations."
+    reviewed: false
+  - term: "tilak"
+    targets: ["33049940"]
+    note: "Tariff names it: 33049940 Sindur, Bindi, Kum Kum."
+    reviewed: false
+  - term: "lipstick"
+    also: ["lipsticks", "lip gloss", "lip colour", "lip liner"]
+    targets: ["33041000"]
+    note: "33041000 Lip make-up preparations; word search on 'lipstick' returns nothing."
+    reviewed: false
+  - term: "ubtan"
+    also: ["face pack", "face mask cosmetic", "sunscreen", "fairness cream", "face serum", "body butter"]
+    targets: ["33049990", "33049950", "33049910"]
+    note: "Skin-care preparations: other 33049990; turmeric preparations 33049950; face creams 33049910."
+    reviewed: false
+  - term: "multani mitti"
+    also: ["multani mati", "fullers earth", "fuller s earth"]
+    targets: ["250840", "33049990"]
+    note: "Raw fuller's earth is an 'other clay' 250840; put up as a retail face pack it is 33049990."
+    reviewed: false
+  - term: "hair colour"
+    also: ["hair color", "hair dye", "herbal hair colour", "kali mehndi", "black henna"]
+    targets: ["33059040"]
+    note: "33059040 Hair dyes (natural, herbal or synthetic)."
+    reviewed: false
+  - term: "handmade soap"
+    also: ["sabun", "saabun", "bathing soap", "herbal soap", "ayurvedic soap", "glycerin soap", "bath soap"]
+    targets: ["34011190", "34011110", "340120"]
+    note: "Toilet soap bars 34011190; medicated toilet soap 34011110; liquid or paste soap 34012000."
+    reviewed: false
+  - term: "face wash"
+    also: ["facewash", "body wash", "shower gel", "hand wash", "liquid handwash"]
+    targets: ["340130", "340120"]
+    note: "Organic surface-active preparations for washing the skin 340130 (34013019 for toilet use); true liquid soap 34012000."
+    reviewed: false
+  - term: "toothpaste"
+    also: ["tooth paste", "manjan", "dant manjan", "tooth powder", "herbal toothpaste"]
+    targets: ["33061020", "33061010"]
+    note: "Dentifrices: in paste 33061020, in powder (manjan) 33061010."
+    reviewed: false
+  - term: "itr"
+    also: ["ittar", "itar", "itra", "attar", "attar perfume", "roll on attar"]
+    targets: ["33019031", "33030040"]
+    note: "Tariff names it: 33019031 Attars of all kinds in fixed oil base; other non-spirit perfumes 33030040."
+    reviewed: false
+  - term: "gulab jal"
+    also: ["gulabjal", "rose water", "gulab jal spray"]
+    targets: ["33030020"]
+    note: "Tariff names it: 33030020 Rose water."
+    reviewed: false
+  - term: "kewra"
+    also: ["kewda", "kewra water", "kewra jal", "keora water"]
+    targets: ["33030030"]
+    note: "Tariff names it with a different spelling: 33030030 Keora water."
+    reviewed: false
+  - term: "scent"
+    also: ["perfume spray", "body spray", "deodorant spray", "body mist"]
+    targets: ["33030050", "33030040", "33072000"]
+    note: "Perfumes containing spirit 33030050; without spirit 33030040; personal deodorants 33072000."
+    reviewed: false
+  - term: "dhup"
+    also: ["dhoop cone", "sambrani", "havan samagri"]
+    targets: ["33074100"]
+    note: "33074100 Agarbatti and other odoriferous preparations which operate by burning (includes those used in religious rites)."
+    reviewed: false
+  - term: "room freshener"
+    also: ["air freshener", "room spray", "car perfume", "reed diffuser", "potpourri"]
+    targets: ["33074900"]
+    note: "33074900 Preparations for perfuming or deodorizing rooms: Other (not operating by burning)."
+    reviewed: false
+  - term: "loban"
+    also: ["lobaan", "luban", "benzoin", "sambrani resin", "frankincense"]
+    targets: ["13019014", "13019015", "13019032"]
+    note: "Loban is gum benzoin: 13019014 Benjamin ras, 13019015 Benjamin cowrie; frankincense/olibanum 13019032."
+    reviewed: false
+  - term: "chandan"
+    also: ["chandan powder", "sandalwood powder", "chandan oil", "sandal oil", "chandan ki lakdi"]
+    targets: ["12119051", "12119050", "33012937", "44039922"]
+    note: "Sandalwood chips and dust 12119050/51; sandalwood oil 33012937; sandalwood logs 44039922."
+    reviewed: false
+  - term: "oud"
+    also: ["oudh", "agar oil", "agarwood oil", "oud oil", "agarwood chips"]
+    targets: ["33013010", "12119054"]
+    note: "Tariff names both: 33013010 Agar oil; 12119054 Agarwood."
+    reviewed: false
+  - term: "nilgiri oil"
+    also: ["nilgiri tel", "eucalyptus oil"]
+    targets: ["33012924"]
+    note: "Tariff names it: 33012924 Eucalyptus oil."
+    reviewed: false
+  - term: "pudina oil"
+    also: ["mentha oil", "peppermint oil", "mint oil", "spearmint oil", "pudina tel"]
+    targets: ["330125", "33012400"]
+    note: "Other mint oils incl. Mentha arvensis and spearmint 330125 (33012510 spearmint, 33012590 other); Mentha piperita 33012400."
+    reviewed: false
+  - term: "aroma oil"
+    also: ["essential oils", "essential oil", "lavender oil", "tea tree oil", "khus oil", "vetiver oil", "jasmine oil", "aromatherapy oil"]
+    targets: ["330129", "330119"]
+    note: "Non-citrus essential oils 330129 (named oils; 33012990 other); other citrus oils 330119 (33011910 citronella)."
+    reviewed: false
+  - term: "chyawanprash"
+    also: ["chyavanprash", "chawanprash", "chyawanprasha", "dabur chyawanprash"]
+    targets: ["30049011"]
+    note: "Ayurvedic medicament put up for retail sale: 30049011 Of Ayurvedic System."
+    reviewed: false
+  - term: "churna"
+    also: ["churan", "triphala", "triphala churna", "ayurvedic powder", "kadha", "kwath", "ayurvedic syrup", "ayurvedic tablets", "ayurvedic balm"]
+    targets: ["30049011", "30039011"]
+    note: "Ayurvedic medicaments: retail packs 30049011, bulk 30039011 (21069070 'Churna for pan' is a pan ingredient, not this)."
+    reviewed: false
+  - term: "homeopathic medicine"
+    also: ["homeopathy", "homeopathic", "homeo medicine", "homoeopathy"]
+    targets: ["30049014", "30039014"]
+    note: "Tariff spells it Homoeopathic: retail packs 30049014, bulk 30039014."
+    reviewed: false
+  - term: "unani medicine"
+    also: ["unani", "yunani dawa", "hakimi dawa", "siddha medicine"]
+    targets: ["30049012", "30049013", "30039012"]
+    note: "Unani system 30049012 (bulk 30039012); Siddha system 30049013."
+    reviewed: false
+  - term: "ashwagandha extract"
+    also: ["ashwagandha powder", "aswagandha", "ashvagandha", "withania extract", "ashwagandha root"]
+    targets: ["13021921", "12119057"]
+    note: "Extract: 13021921 Of Withania somnifera; dried root/plant incl. powdered: 12119057 Ashwagandha."
+    reviewed: false
+  - term: "tulsi"
+    also: ["tulasi", "holy basil", "tulsi leaves", "tulsi extract", "tulsi powder"]
+    targets: ["12119056", "13021926"]
+    note: "Dried plant: 12119056 Basil, hyssop, rosemary, sage; extract: 13021926 Of Ocimum sanctum."
+    reviewed: false
+  - term: "amla extract"
+    targets: ["13021925", "08109090", "08134090"]
+    note: "Extract: 13021925 Of Emblica officinalis; fresh fruit 08109090 other; dried fruit 08134090 other."
+    reviewed: false
+  - term: "brahmi"
+    also: ["brahmi extract", "bacopa", "brahmi powder"]
+    targets: ["13021922", "12119059"]
+    note: "Extract: 13021922 Of Bacopa monnieri; dried whole herb falls in 12119059 other whole plant."
+    reviewed: false
+  - term: "isabgol bhusi"
+    targets: ["12119032", "12119013"]
+    note: "Tariff spells it isobgul: 12119032 Psyllium husk (isobgul husk); 12119013 Psyllium seed."
+    reviewed: false
+  - term: "reetha"
+    also: ["ritha", "aritha", "soapnut", "soap nuts", "reetha powder"]
+    targets: ["14049021", "14049029"]
+    note: "Tariff names it as Soap-nuts: powder 14049021, other 14049029."
+    reviewed: false
+  - term: "guduchi"
+    also: ["giloy", "giloe", "gurjo", "amrutha balli", "giloy powder", "giloy stem"]
+    targets: ["12119058"]
+    note: "Tariff names it: 12119058 Giloy (Tinospora cordifolia)."
+    reviewed: false
+  - term: "sanay"
+    also: ["sonamukhi", "senna leaves", "senna pods", "sanai patti"]
+    targets: ["12119022"]
+    note: "Tariff names it: 12119022 Senna leaves and pods."
+    reviewed: false
+  - term: "herbal extract"
+    also: ["herbal extracts", "plant extract", "botanical extract", "neem extract", "haldi extract", "curcumin extract"]
+    targets: ["130219"]
+    note: "Vegetable saps and extracts 130219, with named plants (neem 13021916, Curcuma longa 13021937) and 13021939/90 other."
+    reviewed: false
+  - term: "herbal tea"
+    also: ["tulsi tea", "ayurvedic tea", "kadha tea", "herbal infusion", "herbal tea bags"]
+    targets: ["21069099", "121190"]
+    note: "Blended herbal infusions without tea leaves 21069099; a single dried herb 121190; anything that is mainly tea is heading 0902."
+    reviewed: false
+  - term: "nutraceutical"
+    also: ["nutraceutical capsules", "health supplement", "food supplement", "dietary supplement", "multivitamin capsules", "protein powder"]
+    targets: ["21069099", "21061000", "300450"]
+    note: "Food supplements 21069099; protein concentrates 21061000; vitamin/mineral preparations sold as medicaments 300450."
+    reviewed: false
+  - term: "empty capsules"
+    also: ["gelatin capsules", "hard gelatin capsules", "capsule shells", "khali capsule"]
+    targets: ["96020030"]
+    note: "Tariff names it: 96020030 Gelatin capsules, empty."
+    reviewed: false
+  - term: "paracetamol"
+    also: ["paracetamol tablets", "crocin", "pain killer tablets", "fever tablets"]
+    targets: ["30049069", "30049063", "30049061"]
+    note: "Plain paracetamol formulations fall in 30049069 (other analgesics/antipyretics); with ibuprofen 30049063; with analgin 30049061."
+    reviewed: false
+  - term: "hand sanitizer"
+    also: ["sanitizer", "sanitiser", "hand rub", "alcohol sanitizer", "hand sanitiser"]
+    targets: ["38089490"]
+    note: "Alcohol-based hand sanitizers are treated as disinfectants: 38089490 Other."
+    reviewed: false
+  - term: "latex gloves"
+    also: ["examination gloves", "medical gloves", "nitrile gloves", "surgical hand gloves"]
+    targets: ["40151200", "40151900"]
+    note: "Rubber gloves for medical, surgical, dental or veterinary use 40151200; other rubber gloves 40151900."
+    reviewed: false
+  - term: "band aid"
+    also: ["bandaid", "adhesive bandage", "medical tape", "surgical tape", "crepe bandage", "bandage"]
+    targets: ["300510", "30059040", "30059060"]
+    note: "Adhesive dressings 300510 (30051010 adhesive gauze, 30051020 adhesive tape); 30059040 Bandages; 30059060 Micro pores surgical tapes."
+    reviewed: false
+  - term: "baby diaper"
+    also: ["diapers", "nappy", "baby nappies", "diaper pants"]
+    targets: ["96190030", "96190040"]
+    note: "96190030 Napkins and napkin liners for babies; adult/clinical diapers 96190040."
+    reviewed: false
+  - term: "yoga mat"
+    also: ["yoga mats", "exercise mat", "gym mat", "yoga chatai"]
+    targets: ["95069190", "39269099", "40169100", "57050042"]
+    note: "Exercise articles 95069190; otherwise by material: plastic (PVC/TPE) 39269099, rubber mats 40169100, cotton mats 57050042."
+    reviewed: false
+  - term: "hair clip"
+    also: ["hair pin", "hairpin"]
+    targets: ["9615"]
+    note: "Heading 9615 combs, hair-slides, hairpins (96151100 plastic, 96151900 other, 96159000 pins); word search on 'comb' returns combed wool."
+    reviewed: false
+  - term: "chashma"
+    also: ["chasma", "spectacles", "eyeglasses", "reading glasses", "spectacle frames"]
+    targets: ["9004", "9003"]
+    note: "Spectacles and goggles 9004 (90049090 other, 90041000 sunglasses); frames and mountings 9003; word search on 'spectacle' returns glass blanks."
+    reviewed: false
+  - term: "chhata"
+    also: ["chhatri", "chatri", "chata", "rain umbrella", "folding umbrella"]
+    targets: ["6601"]
+    note: "Heading 6601 umbrellas: 66019100 telescopic shaft, 66019900 other, 66011000 garden umbrellas."
+    reviewed: false
+  - term: "trolley bag"
+    also: ["suitcase", "suitcases", "luggage bag", "travel bag", "attachi", "briefcase"]
+    targets: ["420212", "420211"]
+    note: "Suit-cases, brief-cases and travel goods: plastic or textile surface 420212 (42021220 plastic moulded suit-cases); leather 420211. 'suitcase' and 'trolley' return nothing by word search."
+    reviewed: false
+  - term: "hair oil"
+    also: ["kesh tel", "baalon ka tel", "amla hair oil", "bhringraj oil", "herbal hair oil"]
+    targets: ["33059011", "33059019"]
+    note: "Tariff names it: 33059011 Hair oil: Perfumed, 33059019 Hair oil: Other; word search ranks hair cream and hair dyes above them."
+    reviewed: false
+  - term: "hair extensions"
+    also: ["hair extension", "remy hair", "hair wig", "wigs", "hair patch", "indian human hair"]
+    targets: ["6704", "67030010", "05010010"]
+    note: "Wigs and switches 6704; dressed or worked human hair 67030010; raw unworked human hair 05010010."
+    reviewed: false
+  - term: "n95 mask"
+    also: ["medical mask"]
+    targets: ["63079091"]
+    note: "Tariff names it: 63079091 Textile face masks incl. surgical masks; word search on 'mask' ranks gas masks (9020) first."
+    reviewed: false
+  - term: "ghadi"
+    also: ["ghari", "hand watch", "wrist watch", "watches", "kalai ghadi"]
+    targets: ["9102"]
+    note: "Wrist-watches and other watches 9102 (electric 910211/12/19, automatic 91022100); precious-metal cases are 9101."
+    reviewed: false
+  - term: "jhumka"
+    also: ["jhumki", "earrings", "nose pin", "ear tops"]
+    targets: ["711319", "711311", "7117"]
+    note: "By metal: gold 711319, silver 711311, imitation/base metal 7117."
+    reviewed: false
+
+  # ---- Small-industry goods
+  - term: "nut bolt"
+    also: ["nuts and bolts", "nut bolts", "bolt", "fasteners", "screw"]
+    targets: ["7318"]
+    note: "Heading 7318 is screws, bolts, nuts and washers of iron or steel; plain word search puts 76161000 (aluminium nails) first."
+    reviewed: false
+  - term: "spanner"
+    also: ["spanners", "ring spanner", "wrench", "rinch"]
+    targets: ["8204"]
+    note: "Tariff names it: 82041110/82041210 Spanners, 82041120/82041220 Wrenches."
+    reviewed: false
+  - term: "plier"
+    also: ["pliers", "pakkad", "cutting plier"]
+    targets: ["82032000"]
+    note: "Tariff names it: 82032000 Pliers (including cutting pliers), pincers, tweezers."
+    reviewed: false
+  - term: "pechkas"
+    also: ["pechkash", "screw driver", "screwdriver", "screwdrivers"]
+    targets: ["82054000"]
+    note: "Tariff names it: 82054000 Screwdrivers."
+    reviewed: false
+  - term: "taala"
+    also: ["lock", "locks", "padlock", "door lock"]
+    targets: ["8301"]
+    note: "Heading 8301 is padlocks and locks (83011000 Padlocks; 83014090 other locks)."
+    reviewed: false
+  - term: "keel"
+    also: ["keelen", "wire nails"]
+    targets: ["7317"]
+    note: "Tariff names it: 73170013 Wire nails, 73170019 other nails (iron or steel)."
+    reviewed: false
+  - term: "kabza"
+    also: ["kabja", "hinge", "hinges", "door hinge"]
+    targets: ["830210"]
+    note: "Subheading 830210 is hinges: 83021010 of steel, 83021020 of brass."
+    reviewed: false
+  - term: "brake shoe"
+    also: ["brake shoes", "brake liner", "brake lining", "disc pad"]
+    targets: ["87083000", "6813", "871410"]
+    note: "Car brakes and parts 87083000; loose linings and pads 6813; motorcycle parts 871410. 'brake shoe' has zero word matches."
+    reviewed: false
+  - term: "cycle parts"
+    also: ["cycle spare parts", "bicycle parts", "cycle ka saman", "cycle rim", "cycle chain"]
+    targets: ["8714"]
+    note: "Heading 8714 names bicycle rims, spokes, hubs, free-wheels, saddles, chains (871492 to 871499)."
+    reviewed: false
+  - term: "bike parts"
+    also: ["bike spare parts", "motorcycle parts", "two wheeler parts", "scooter parts", "scooty parts"]
+    targets: ["871410", "840991", "8511"]
+    note: "Motorcycle parts 871410 (87141010 saddles, 87141090 other); petrol-engine pistons, rings, valves 840991; spark plugs and ignition parts 8511."
+    reviewed: false
+  - term: "submersible pump"
+    also: ["submersible", "samarsible", "monoblock pump", "borewell pump", "water pump", "tullu pump", "pani ki motor"]
+    targets: ["841370", "841381"]
+    note: "Centrifugal pumps 841370 (84137010 primarily for water); other pumps 841381. 'submersible' alone only matches a drilling platform."
+    reviewed: false
+  - term: "pankha"
+    also: ["fan", "ceiling fan", "table fan", "exhaust fan", "wall fan", "pedestal fan"]
+    targets: ["841451", "841459"]
+    note: "841451 names table, ceiling, pedestal and wall fans (small exhaust fans go to 84145190); 841459 is other fans: air circulators, blowers, industrial fans."
+    reviewed: false
+  - term: "led bulb"
+    also: ["led bulbs", "led lamp", "led batti", "bulb", "led tube"]
+    targets: ["85395200", "853951", "85392200"]
+    note: "85395200 LED lamps; 85395100 LED modules; an ordinary filament bulb (up to 200 W, mains voltage) is 85392200. 'bulb' alone matches flower bulbs."
+    reviewed: false
+  - term: "led light"
+    also: ["led lights", "panel light", "street light", "flood light", "led fitting", "downlight"]
+    targets: ["940542", "940511", "85395200"]
+    note: "Complete LED fittings are luminaires: 94054200, ceiling or wall 94051100; a bare LED lamp is 85395200."
+    reviewed: false
+  - term: "tubelight"
+    also: ["tube light", "tube lights", "fluorescent tube", "cfl"]
+    targets: ["853931", "85395200"]
+    note: "Fluorescent hot-cathode lamps 853931 (85393110 CFL, 85393190 other); LED tubes are LED lamps 85395200."
+    reviewed: false
+  - term: "light ladi"
+    also: ["serial lights", "jhalar light"]
+    targets: ["940531", "940539"]
+    note: "Decorative lighting strings: 94053100 for LED, 94053900 other ('lighting strings of a kind used for Christmas trees')."
+    reviewed: false
+  - term: "solar panel"
+    also: ["solar panels", "solar plate", "solar module", "pv module", "solar cell"]
+    targets: ["85414300", "85414200"]
+    note: "85414300 photovoltaic cells assembled in modules or panels; 85414200 cells not assembled. 'solar panel' has zero word matches."
+    reviewed: false
+  - term: "solar light"
+    also: ["solar lamp", "solar lantern", "solar street light", "solar laltain"]
+    targets: ["94054100", "8513"]
+    note: "94054100 photovoltaic LED luminaires; portable lamps with their own battery fall in 8513."
+    reviewed: false
+  - term: "inverter"
+    also: ["invertor", "home inverter", "solar inverter"]
+    targets: ["85044010", "850440"]
+    note: "Tariff names it: 85044010 Electric inverter; UPS is another static converter in 850440. Word search wrongly returns invert sugar (1702)."
+    reviewed: false
+  - term: "mobile charger"
+    also: ["charger", "phone charger", "adapter", "adaptor", "fast charger"]
+    targets: ["85044030", "850440"]
+    note: "Tariff names it: 85044030 Battery chargers (static converters)."
+    reviewed: false
+  - term: "power bank"
+    also: ["powerbank", "lithium battery", "li ion battery"]
+    targets: ["85076000"]
+    note: "A power bank is a lithium-ion accumulator: 85076000."
+    reviewed: false
+  - term: "mobile cover"
+    also: ["mobile back cover", "phone cover", "phone case", "mobile case", "back cover"]
+    targets: ["39269099", "420232"]
+    note: "Moulded plastic or silicone covers: other plastic articles 39269099; flip or wallet cases with plastic or textile outer surface 42023290."
+    reviewed: false
+  - term: "bijli ka taar"
+    also: ["bijli taar", "bijli ki taar", "electric wire", "house wire", "wiring cable", "electrical cable"]
+    targets: ["854449", "854442"]
+    note: "Insulated conductors up to 1000 V: 854449 without connectors (85444920 plastic insulated is house wire), 854442 fitted with connectors."
+    reviewed: false
+  - term: "mcb"
+    also: ["mccb", "elcb", "rccb", "circuit breaker"]
+    targets: ["85362030", "853620"]
+    note: "Tariff names it: 85362030 Miniature circuit breakers; 85362020 MCCB, 85362040 earth leak breakers."
+    reviewed: false
+  - term: "switch socket"
+    also: ["bijli switch", "modular switch", "electric switch", "socket", "plug socket", "electric plug", "bulb holder"]
+    targets: ["853650", "853669", "853661"]
+    note: "Switches 853650 (85365020 of plastic); plugs and sockets 853669; lamp-holders 853661."
+    reviewed: false
+  - term: "pvc pipe"
+    also: ["pvc pipes", "cpvc pipe", "upvc pipe", "pvc fittings"]
+    targets: ["391723", "39174000"]
+    note: "Rigid tubes of polymers of vinyl chloride 391723 (39172310 seamless, 39172390 other); plastic pipe fittings 39174000."
+    reviewed: false
+  - term: "gi pipe"
+    also: ["gi pipes", "galvanised pipe", "galvanized pipe", "ms pipe", "erw pipe", "iron pipe"]
+    targets: ["730630", "7307"]
+    note: "Welded circular pipes of iron or non-alloy steel 730630 (73063010 of iron); pipe fittings 7307 (galvanised lines 73079110 etc.)."
+    reviewed: false
+  - term: "nall"
+    also: ["tonti", "tap", "water tap", "bib cock", "faucet"]
+    targets: ["848180"]
+    note: "Tariff names it: 84818010 Taps, cocks of iron or steel; 84818020 of non-ferrous metal (brass)."
+    reviewed: false
+  - term: "balti"
+    also: ["baalti", "bucket", "buckets", "plastic bucket", "steel bucket"]
+    targets: ["392490", "732399", "732393"]
+    note: "Plastic household articles 39249090; galvanised iron buckets 73239910; stainless steel buckets 732393. 'bucket' word search matches only machinery."
+    reviewed: false
+  - term: "tasla"
+    also: ["ghamela", "ghamella", "tagari", "tagadi"]
+    targets: ["73239410", "732399"]
+    note: "Tariff names it: 73239410 Ghamellas (under enamelled iron or steel); non-enamelled or galvanised ones 732399."
+    reviewed: false
+  - term: "water tank"
+    also: ["pani ki tanki", "tanki", "plastic tank", "storage tank"]
+    targets: ["39251000", "7309"]
+    note: "Plastic reservoirs and tanks over 300 litres 39251000; iron or steel tanks over 300 litres 7309 (73090010 galvanized iron tanks)."
+    reviewed: false
+  - term: "carry bag"
+    also: ["carry bags", "polythene", "polythene bag", "polybag", "plastic bag", "panni"]
+    targets: ["39232100", "392329"]
+    note: "Plastic sacks and bags: 39232100 of polymers of ethylene; 392329 of other plastics (39232991 biodegradable)."
+    reviewed: false
+  - term: "katta"
+    targets: ["630510", "63053300"]
+    note: "Jute packing sacks 630510 (63051040 jute sacking bags); woven PP or HDPE sacks 63053300."
+    reviewed: false
+  - term: "gatta box"
+    also: ["gatte ka dibba", "corrugated box", "carton", "carton box", "packing box"]
+    targets: ["481910", "481920"]
+    note: "Corrugated paperboard cartons and boxes 48191010; folding cartons of non-corrugated board 481920 (48192020 Boxes)."
+    reviewed: false
+  - term: "kapi"
+    also: ["note book", "notebooks", "school copy"]
+    targets: ["48202000", "482010"]
+    note: "48202000 Exercise books; 48201010 Registers, account books. 'notebook' has zero word matches."
+    reviewed: false
+  - term: "paper plate"
+    also: ["paper plates", "paper cup", "paper glass", "disposable plate", "paper dona"]
+    targets: ["482369", "48236100"]
+    note: "Trays, dishes, plates and cups of paper: 48236900 other, 48236100 of bamboo. Word search puts filter blocks (4812) first."
+    reviewed: false
+  - term: "tirpaal"
+    also: ["tarpaulin"]
+    targets: ["630612", "630619"]
+    note: "Tarpaulins: 63061200 of synthetic fibres; 63061910 jute, 63061990 other (cotton canvas)."
+    reviewed: false
+  - term: "kitnashak"
+    also: ["keetnashak", "pesticide", "pesticides", "insecticide", "fungicide", "kheti ki dawai"]
+    targets: ["380891", "380893", "380892"]
+    note: "Heading 3808: insecticides 380891, herbicides and weedicides 380893, fungicides 380892."
+    reviewed: false
+  - term: "khad"
+    also: ["khaad", "fertilizer", "fertiliser", "urvarak", "npk", "potash"]
+    targets: ["3105", "3102", "3103", "3104"]
+    note: "Mixed NPK and DAP 3105 (31053000 DAP); nitrogenous 3102; superphosphates 3103; potassic 3104 (31042000 potassium chloride)."
+    reviewed: false
+  - term: "urea"
+    also: ["yuria", "uria"]
+    targets: ["310210"]
+    note: "Fertiliser urea is 31021010 / 31021090; word search puts organic chemicals and urea resins first."
+    reviewed: false
+  - term: "vermicompost"
+    also: ["vermi compost", "kechua khad", "gobar khad", "organic manure", "jaivik khad", "compost"]
+    targets: ["3101"]
+    note: "Animal or vegetable fertilisers 3101: 31010091 animal dung, 31010099 other. 'vermicompost' and 'compost' have zero word matches."
+    reviewed: false
+  - term: "beej"
+    also: ["seeds for sowing", "vegetable seeds", "sabji ke beej", "flower seeds"]
+    targets: ["1209"]
+    note: "Heading 1209 is seeds of a kind used for sowing (vegetable, flower, forage); cereal and oilseed seed stays in its own crop heading."
+    reviewed: false
+  - term: "commode"
+    also: ["toilet seat", "western toilet", "toilet pan", "sanitaryware", "sanitary ware"]
+    targets: ["6910", "3922"]
+    note: "Ceramic sinks, wash basins and water closet pans 6910; plastic lavatory seats and covers 39222000."
+    reviewed: false
+  - term: "sunmica"
+    also: ["sunmika", "laminate sheet", "decorative laminate", "formica"]
+    targets: ["48239019"]
+    note: "Tariff names it: 48239019 Decorative laminates."
+    reviewed: false
+  - term: "mixie"
+    also: ["mixi", "mixer grinder", "juicer mixer grinder", "wet grinder"]
+    targets: ["850940"]
+    note: "Domestic food grinders and mixers: 85094010 Food grinders, 85094090 other. 'mixer' alone puts concrete mixers first."
+    reviewed: false
+  - term: "chulha"
+    also: ["chula", "gas chulha", "gas stove", "stove", "lpg stove"]
+    targets: ["732111", "732119", "732112"]
+    note: "Cooking appliances: gas 732111 (73211110 cookers and kitchen stoves); solid fuel 732119; liquid fuel (kerosene) 732112."
+    reviewed: false
+  - term: "silai machine"
+    also: ["silayi machine", "sewing machine", "tailoring machine"]
+    targets: ["845210", "845221", "84522900"]
+    note: "Household sewing machines 845210; industrial and automatic 845221; other sewing machines 84522900."
+    reviewed: false
+  - term: "phawda"
+    also: ["favda", "phavda", "fawda", "belcha", "spade", "shovel", "kudal"]
+    targets: ["82011000", "82013000"]
+    note: "82011000 Spades and shovels; hoe-type phawda and kudal 82013000 Mattocks, picks, hoes and rakes."
+    reviewed: false
+  - term: "darati"
+    also: ["daranti", "hasiya", "hansiya", "sickle"]
+    targets: ["82019000"]
+    note: "Sickles are other agricultural hand tools: 82019000 (the only line word search returns for 'sickle')."
+    reviewed: false
+  - term: "spray pump"
+    also: ["spray machine", "knapsack sprayer", "battery sprayer", "dawai chhidakne ki machine"]
+    targets: ["84244100", "84244900"]
+    note: "Agricultural sprayers: 84244100 portable, 84244900 other."
+    reviewed: false
+  - term: "chaff cutter"
+    also: ["kutti machine", "chara machine", "chara cutter", "toka machine"]
+    targets: ["84361000"]
+    note: "Fodder and chaff cutters are machinery for preparing animal feeding stuffs: 84361000. 'chaff' has zero word matches."
+    reviewed: false
+  - term: "tractor trolley"
+    also: ["tractor trailer", "tractor trali", "trali"]
+    targets: ["87162000", "87163900"]
+    note: "Agricultural trailers: 87162000 self-loading or self-unloading; 87163900 other goods trailers."
+    reviewed: false
+  - term: "regmal"
+    also: ["regmar", "sandpaper", "sand paper", "emery paper"]
+    targets: ["680520", "680510"]
+    note: "Abrasive paper 680520 (68052010 emery coated, 68052030 glass or sand coated); abrasive cloth 680510."
+    reviewed: false
+  - term: "welding rod"
+    also: ["welding rods", "welding electrode"]
+    targets: ["83111000", "8311"]
+    note: "Coated electrodes for arc welding 83111000; cored wire and brazing rods elsewhere in 8311. Word search puts welding fluxes (3810) first."
+    reviewed: false
+  - term: "geyser"
+    also: ["geezer", "gizer", "water heater", "immersion rod", "gas geyser"]
+    targets: ["85161000", "841911"]
+    note: "Electric instantaneous or storage water heaters and immersion heaters 85161000; gas geysers 84191110."
+    reviewed: false
+  - term: "ro water purifier"
+    also: ["water purifier", "water filter", "ro filter", "ro purifier", "aquaguard"]
+    targets: ["84212120", "842121"]
+    note: "Water filtering machinery 842121; 84212120 Household type filters. Word search puts beverage filters 84212200 first."
+    reviewed: false
+  - term: "helmet"
+    also: ["helmets", "bike helmet", "safety helmet"]
+    targets: ["650610"]
+    note: "Safety headgear 650610: 65061090 other (riding helmets), 65061010 industrial helmets; word search shows only the industrial line."
+    reviewed: false
+  - term: "battery"
+    also: ["batteries", "inverter battery", "car battery", "tubular battery", "dry cell", "pencil cell"]
+    targets: ["85072000", "85071000", "85076000", "8506"]
+    note: "Lead-acid 85072000 (inverter) and 85071000 (vehicle starting); lithium-ion 85076000; dry cells 8506. Word search returns battery scrap."
+    reviewed: false
+  - term: "electric motor"
+    also: ["bijli motor", "induction motor", "dc motor", "single phase motor", "three phase motor"]
+    targets: ["850140", "850151", "850152", "850131"]
+    note: "Single-phase AC motors 850140; three-phase AC up to 750 W 850151 and up to 75 kW 850152; small DC motors 850131."
+    reviewed: false
+  - term: "bearing"
+    also: ["bearings", "ball bearing", "beyaring", "roller bearing"]
+    targets: ["848210", "848220"]
+    note: "Ball bearings 848210, tapered roller bearings 848220; word search for 'bearing' returns greeting cards and bearing-quality steel first."
+    reviewed: false
+  - term: "sariya"
+    also: ["saria", "tmt", "tmt bar", "tmt bars", "rebar", "steel bar"]
+    targets: ["721420", "721310"]
+    note: "Ribbed or deformed steel bars: 721420 in straight lengths (72142090), 721310 in coils; 'tmt bar' has zero word matches."
+    reviewed: false
+  - term: "fridge"
+    also: ["frij", "refrigerator", "double door fridge"]
+    targets: ["841821", "841810"]
+    note: "84182100 household compression refrigerators; 841810 combined refrigerator-freezers with separate doors. 'refrigerator' word search puts containers first."
+    reviewed: false
+  - term: "washing machine"
+    also: ["washing machines", "kapde dhone ki machine", "semi automatic washing machine"]
+    targets: ["845011", "845012", "84501900"]
+    note: "Household laundry machines up to 10 kg: 84501100 fully automatic, 84501200 with built-in drier (semi-automatic), 84501900 other. Word search returns dish washing machines."
+    reviewed: false
+  - term: "tiles"
+    also: ["tile", "floor tiles", "wall tiles", "vitrified tiles", "ceramic tiles"]
+    targets: ["690721", "690722", "690723"]
+    note: "Ceramic floor and wall tiles by water absorption: 69072100 up to 0.5 percent (vitrified), 69072200 up to 10 percent, 69072300 above. Word search puts refractory bricks and carpets first."
+    reviewed: false
+  - term: "stabilizer"
+    also: ["stabiliser", "voltage stabilizer", "stebilizer"]
+    targets: ["85044040"]
+    note: "Tariff names it: 85044040 Voltage Regulator and Stabilizers. 'stabilizer' alone returns rubber chemicals (3812)."
+    reviewed: false
+  - term: "istri"
+    also: ["istree", "kapde ki press", "electric press", "electric iron"]
+    targets: ["85164000"]
+    note: "Tariff names it: 85164000 Electric smoothing irons."
+    reviewed: false
+  - term: "genset"
+    also: ["generator", "dg set", "diesel generator", "jenerator", "portable generator"]
+    targets: ["850211", "85022010", "850220"]
+    note: "Diesel generating sets up to 75 kVA 85021100; petrol portable generators up to 3.5 kVA 85022010. 'generator' word search returns boilers and gas generators."
+    reviewed: false
+  - term: "kanta"
+    also: ["kaanta", "taraju", "tarazu", "weighing scale", "electronic kanta", "weighing machine"]
+    targets: ["842381", "842382", "84231000"]
+    note: "Weighing machinery: up to 30 kg 842381 (84238110 beam scale), 30 to 5000 kg 842382, personal and household scales 84231000."
+    reviewed: false
+  - term: "drip irrigation"
+    also: ["drip system", "sprinkler", "tapak sinchai", "fawara"]
+    targets: ["84248200"]
+    note: "Drip and sprinkler irrigation systems are other agricultural or horticultural spraying appliances: 84248200. 'drip' and 'sprinkler' have zero word matches."
+    reviewed: false

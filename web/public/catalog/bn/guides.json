@@ -1,0 +1,634 @@
+{
+  "guides": [
+    {
+      "contact": {
+        "email": "",
+        "name": "DGFT helpdesk (24 hours)",
+        "phone": "1800-111-550"
+      },
+      "guide": {
+        "prerequisites": [
+          "একটি ইমেল ঠিকানা যা আপনি এখনই খুলতে পারেন।",
+          "আপনার সাথে একটি মোবাইল ফোন, SMS-এর মাধ্যমে একটি ওয়ান-টাইম কোড (OTP) পাওয়ার জন্য।",
+          "আপনার ব্যবসার ঠিকানার পিন কোড।"
+        ],
+        "steps": [
+          {
+            "text": "এই ধাপের জন্য কোনো নথির প্রয়োজন নেই।",
+            "title": "রেজিস্ট্রেশন ফর্মটি খুলুন।",
+            "where": "dgft.gov.in – the Login button at the top right, then the Register tab"
+          },
+          {
+            "fields": [
+              {
+                "help": "Choose Importer/Exporter.",
+                "label": "Register User As"
+              },
+              {
+                "help": "আপনার নিজের নাম, যিনি অ্যাকাউন্টটি চালাবেন।",
+                "label": "First Name / Last Name"
+              },
+              {
+                "help": "একটি ইমেল ব্যবহার করুন যা আপনি প্রায়শই চেক করেন। এখানে কোড এবং আপনার প্রথম পাসওয়ার্ড পাঠানো হয়, এবং ট্রেড কানেক্টে এই ইমেলটি আপনার ইউজার নেম।",
+                "label": "Email ID"
+              },
+              {
+                "help": "এই মুহূর্তে আপনার হাতে একটি নম্বর। এতে একটি কোড পাঠানো হয়।",
+                "label": "Mobile No."
+              },
+              {
+                "help": "আপনার ব্যবসার ঠিকানা।",
+                "label": "Pincode, District, State, City"
+              },
+              {
+                "help": "ছবিতে দেখানো অক্ষরগুলো টাইপ করুন। যদি অক্ষরগুলো পড়তে না পারেন, তাহলে রিফ্রেশ করার তীরটিতে ট্যাপ করুন।",
+                "label": "CAPTCHA"
+              },
+              {
+                "help": "Tick the box, then press Send OTP.",
+                "label": "Terms and conditions"
+              }
+            ],
+            "text": "ফর্মের তারকা (*) চিহ্ন দেওয়া স্থানগুলো পূরণ করতে হবে।",
+            "title": "আপনার বিবরণ লিখুন।",
+            "where": "The Register tab"
+          },
+          {
+            "fields": [
+              {
+                "help": "SMS থেকে আসা কোড।",
+                "label": "Enter Mobile OTP"
+              },
+              {
+                "help": "ইমেল থেকে আসা কোড। স্প্যাম ফোল্ডারটি দেখুন, যদি সেটি ইনবক্সে না থাকে।",
+                "label": "Enter Email OTP"
+              },
+              {
+                "help": "দুটো কোড টাইপ করার পরে এটিতে একবার ক্লিক করুন।",
+                "label": "Register"
+              }
+            ],
+            "text": "One code comes by SMS and one by email. A timer is running on the screen, so keep both your phone and your inbox open before you press Send OTP.",
+            "title": "দুটি কোড প্রবেশ করান।",
+            "where": "The next screen"
+          },
+          {
+            "text": "কোডগুলো গৃহীত হওয়ার পরে, আপনি একটি অস্থায়ী পাসওয়ার্ড পাবেন। এটি দিয়ে লগইন করুন এবং ওয়েবসাইটটি আপনাকে একটি নতুন পাসওয়ার্ড নির্বাচন করতে বলবে।",
+            "title": "এখানে প্রথমবার লগইন করুন এবং নিজের পাসওয়ার্ড সেট করুন।"
+          },
+          {
+            "link": {
+              "href": "guides/iec-application",
+              "label": "আইইসি-র জন্য কীভাবে আবেদন করতে হয়।"
+            },
+            "text": "আপনার যদি এখনও Importer-Exporter Code (IEC) না থাকে, তাহলে এর পরে সেটির জন্য আবেদন করুন। নিচের গাইডে দেখানো আছে কীভাবে করবেন। আগে থেকেই থাকলে সেটি এই অ্যাকাউন্টের সাথে লিংক করুন, তারপর একই লগইন দিয়ে Trade Connect-এ ঢুকুন।",
+            "title": "এরপর যা করতে হবে:"
+          }
+        ]
+      },
+      "not_published": [
+        "জুলাই 2020-এর অফিসিয়াল নির্দেশিকা শীট থেকে এই ফর্মে পরিবর্তন।"
+      ],
+      "slug": "dgft-account",
+      "sources": [
+        {
+          "title": "DGFT portal registration instruction sheet (July 2020)",
+          "url": "https://content.dgft.gov.in/Website/DGFT-Website_User_Registration.pdf"
+        },
+        {
+          "title": "Trade Connect registration page",
+          "url": "https://www.trade.gov.in/pages/register"
+        }
+      ],
+      "summary": "DGFT হল সেই সরকারি অফিস যা আপনাকে আপনার রপ্তানি লাইসেন্স নম্বর (IEC) দেয়। প্রথমে এর ওয়েবসাইটে একটি অ্যাকাউন্ট খুলতে হবে। একই লগইন ট্রেড কানেক্ট ওয়েবসাইটেও কাজ করে।",
+      "title": "আপনার DGFT অ্যাকাউন্ট তৈরি করুন।",
+      "verification": "primary"
+    },
+    {
+      "contact": {
+        "email": "tradeconnect-dgft@gov.in",
+        "name": "Trade Connect helpdesk (24 hours)",
+        "phone": "1800-111-550"
+      },
+      "guide": {
+        "prerequisites": [
+          "আপনার DGFT লগইন, যদি আপনার থাকে (ওয়েবসাইটে বলা আছে: আপনি যদি DGFT পোর্টালের বিদ্যমান ব্যবহারকারী হন তবে এখানে পুনরায় নিবন্ধন করার প্রয়োজন নেই)।",
+          "আপনার রপ্তানি লাইসেন্স নম্বর (IEC) এবং আপনার ফার্মের সঠিক নাম, যা নিবন্ধিত।",
+          "আপনার মোবাইল ফোন, একটি ওয়ান-টাইম কোডের জন্য।"
+        ],
+        "steps": [
+          {
+            "fields": [
+              {
+                "help": "আপনি যে ইমেল আইডি দিয়ে নিবন্ধন করেছেন।",
+                "label": "User Name"
+              },
+              {
+                "help": "আপনার DGFT পাসওয়ার্ড। বক্সের নীচে একটি Forgot Password লিঙ্ক রয়েছে।",
+                "label": "Password"
+              }
+            ],
+            "text": "",
+            "title": "যদি আপনার ইতিমধ্যেই একটি DGFT অ্যাকাউন্ট থাকে, তাহলে শুধু লগইন করুন।",
+            "where": "trade.gov.in – Login / Register at the top right"
+          },
+          {
+            "fields": [
+              {
+                "help": "Choose Importer/Exporter/Other Public User. The other choices are for councils, government staff, banks and laboratories.",
+                "label": "Register User As"
+              },
+              {
+                "help": "আপনার নিজের নাম।",
+                "label": "First Name / Last Name"
+              },
+              {
+                "help": "Tick the box, then press Send OTP.",
+                "label": "Terms \u0026 conditions"
+              }
+            ],
+            "text": "প্রথম স্ক্রিনে নীচের বিবরণ চাওয়া হবে। ব্যবহারকারীর ধরণ নির্বাচন করার পরে আরও বিস্তারিত জানতে চাওয়া হতে পারে।",
+            "title": "যদি আপনার অ্যাকাউন্ট না থাকে, তাহলে এখানে নিবন্ধন করুন।",
+            "where": "trade.gov.in – Login / Register, then Register"
+          },
+          {
+            "text": "সরকার আইইসি দ্বারা চিহ্নিত একটি ফার্মকে সহায়তা প্রদান করে, তাই অ্যাকাউন্টটি অবশ্যই এর সাথে লিঙ্ক করা আবশ্যক। আইইসি এবং আপনার ফার্মের নিবন্ধিত নাম প্রস্তুত রাখুন।",
+            "title": "আপনার রপ্তানি নম্বর (আইইসি) অ্যাকাউন্টের সাথে লিঙ্ক করুন।",
+            "where": "The login page – the line 'Haven't linked your IEC? Click here'"
+          },
+          {
+            "link": {
+              "href": "schemes/epm-market-access-support",
+              "label": "বাণিজ্য মেলা সহায়তা কিভাবে কাজ করে দেখুন।"
+            },
+            "text": "This is your firm's public listing for foreign buyers. It is also compulsory before you can get trade fair support under Market Access Support.",
+            "title": "ভারত থেকে আপনার উৎস প্রোফাইল তৈরি করুন।",
+            "where": "trade.gov.in – Source from India"
+          }
+        ]
+      },
+      "not_published": [
+        "নিবন্ধনের সময় এককালীন কোডের পরে যে স্ক্রিনগুলি আসে।",
+        "আইইসি লিঙ্ক করার সময় যে বিবরণ চাওয়া হয়।",
+        "ভারত থেকে উৎস প্রোফাইলের জন্য যে বিবরণ চাওয়া হয়।"
+      ],
+      "slug": "trade-connect-account",
+      "sources": [
+        {
+          "title": "Trade Connect login page",
+          "url": "https://www.trade.gov.in/pages/login"
+        },
+        {
+          "title": "Trade Connect registration page",
+          "url": "https://www.trade.gov.in/pages/register"
+        }
+      ],
+      "summary": "ট্রেড কানেক্ট (trade.gov.in) হল সরকারি ওয়েবসাইট, যেখানে রপ্তানি প্রচার মিশনের অধীনে সহায়তা, যেমন বাণিজ্য মেলা সহায়তার জন্য আবেদন করা হয়। যদি আপনার ইতিমধ্যেই একটি DGFT অ্যাকাউন্ট থাকে, তবে আপনাকে আর নিবন্ধন করতে হবে না।",
+      "title": "ট্রেড কানেক্টে সাইন ইন করুন এবং আপনার এক্সপোর্ট নম্বর লিঙ্ক করুন।",
+      "verification": "primary"
+    },
+    {
+      "contact": {
+        "email": "dgftedi@nic.in",
+        "name": "DGFT Helpdesk (for the e-RCMC online application), Directorate General of Foreign Trade, Vanijya Bhawan, New Delhi",
+        "phone": "1800-572-1550"
+      },
+      "guide": {
+        "documents": [
+          "রপ্তানি করা পণ্য বা পরিষেবাগুলির 8-সংখ্যার ITC(HS) কোড এবং বিবরণ।",
+          "অন্যান্য সার্টিফিকেশনের বিবরণ: ধরণ, নাম, ইস্যু করার তারিখ এবং বৈধতা (অথবা প্রযোজ্য নয় চিহ্নিত করুন)",
+          "কাউন্সিলের অনুমোদিত প্রতিনিধি বা যোগাযোগের ব্যক্তির নাম ও যোগাযোগের বিবরণ।",
+          "উৎপাদনকারীর রপ্তানিকারক হিসাবে নিবন্ধিত হলে, উৎপাদনের প্রমাণ।",
+          "পোর্টালে বাইরে এফআইইও-কে ইতিমধ্যে দেওয়া কোনো ফি-এর রসিদের বিবরণ।",
+          "এখানে টিডিএস-এর বিশদ বিবরণ দেওয়া হল, শুধুমাত্র যদি ফি-এর উপর উৎস থেকে কর কেটে নেওয়া হয়।"
+        ],
+        "prerequisites": [
+          "একটি সক্রিয় আমদানিকারক রপ্তানিকারক কোড (আইইসি)",
+          "ডিজিএফটি ওয়েবসাইটে একটি আপ-টু-ডেট আইইসি প্রোফাইল।",
+          "dgft.gov.in-এ একটি লগইন সেই IEC-এর সাথে যুক্ত ছিল।",
+          "আবেদনে স্বাক্ষর করার জন্য একটি ডিজিটাল স্বাক্ষর টোকেন বা আধার ই-সাইন।",
+          "সদস্যপদ ফি-এর জন্য অনলাইন পেমেন্টের সুবিধা।"
+        ],
+        "steps": [
+          {
+            "text": "একজন রপ্তানিকারককে কাউন্সিল থেকে আরসিএমসি নিতে হবে, যা ব্যবসার প্রধান ক্ষেত্রকে অন্তর্ভুক্ত করে। এফআইইও হল নিবন্ধক সংস্থা, যখন রপ্তানি পণ্য কোনো রপ্তানি প্রচার কাউন্সিল বা কমোডিটি বোর্ডের আওতাভুক্ত নয়, এবং এটি বহু-পণ্য রপ্তানিকারকদের জন্য একটি বিকল্প, যারা কোনো কাউন্সিলে নিবন্ধিত নয়, যাদের ব্যবসার প্রধান ক্ষেত্র এখনও নির্ধারিত হয়নি। উত্তর-পূর্বাঞ্চলীয় রাজ্যগুলোতে প্রধান কার্যালয় আছে এমন বহু-পণ্য রপ্তানিকারকরা শেল্যাক এবং ফরেস্ট প্রোডাক্টস এক্সপোর্ট প্রোমোশন কাউন্সিল ব্যবহার করতে পারেন। এফওবি (FOB) মূল্যের 10,000 টাকা বা তার কম মূল্যের চালানগুলোর জন্য আরসিএমসি-এর প্রয়োজন নেই।",
+            "title": "এফআইইও সঠিক সংস্থা কিনা, তা স্থির করুন।",
+            "where": "Handbook of Procedures 2023, paragraph 2.80"
+          },
+          {
+            "text": "আবেদনে আপনাকে আইইসি (IEC) প্রোফাইলটি আপ-টু-ডেট আছে, তা ঘোষণা করতে বলা হয়েছে। ফার্ম, প্যান (PAN) এবং পরিচালকের বিবরণ প্রোফাইল থেকে নেওয়া হয় এবং পুনরায় টাইপ করা হয় না।",
+            "title": "আইইসি প্রোফাইল আপডেট করুন।",
+            "where": "dgft.gov.in – Login – IEC profile"
+          },
+          {
+            "text": "Click Start Fresh Application, confirm the profile declaration with Yes, then Save \u0026 Next.",
+            "title": "আবেদন শুরু করুন।",
+            "where": "dgft.gov.in – Services – e-RCMC – Apply for e-RCMC"
+          },
+          {
+            "fields": [
+              {
+                "help": "Select Federation of Indian Export Organisations",
+                "label": "Export Promotion Council / Commodity Board"
+              },
+              {
+                "help": "আপনার রপ্তানিকারক বিভাগ, যা তালিকায় দেওয়া আছে।",
+                "label": "Category of Exporters"
+              },
+              {
+                "help": "যে আর্থিক বছরগুলোর জন্য শংসাপত্রটি চাওয়া হচ্ছে।",
+                "label": "Membership year for which application is made"
+              },
+              {
+                "help": "Choose the fee line that matches your description; select Yes only if a fee was already paid to the council outside the portal and enter its details",
+                "label": "Fee Details"
+              },
+              {
+                "help": "কাউন্সিলের অফিস, যা আবেদনটি প্রক্রিয়া করবে এবং আপনার ফার্মের শাখা, যেটি আবেদন করছে।",
+                "label": "Office for Submission of Application / Branch for Applying RCMC"
+              },
+              {
+                "help": "পণ্যের বিভাগ এবং উপ-বিভাগ, যেখানে জিজ্ঞাসা করা হয়েছে।",
+                "label": "Product Group / Panel"
+              },
+              {
+                "help": "শংসাপত্রের ধরণ, নাম, ইস্যু করার তারিখ এবং বৈধতার তারিখ, অথবা প্রযোজ্য নয়।",
+                "label": "Details of Certifications"
+              },
+              {
+                "help": "রপ্তানিকারকের ধরণ, আইটিসি (এইচএস) কোড এবং বিবরণ; নমুনা ফাইল দিয়ে কয়েকটি লাইন যোগ করা যেতে পারে অথবা একসাথে আপলোড করা যেতে পারে।",
+                "label": "Export Products / Services"
+              },
+              {
+                "help": "কাউন্সিলের সাথে যোগাযোগ করার জন্য সম্ভাব্য ব্যক্তি",
+                "label": "Authorised Representatives / Department Heads / Contact Persons for the Councils"
+              },
+              {
+                "help": "যেসব দেশে রপ্তানি করা হয়, সেই দেশগুলোর প্রোফাইল এবং ওয়েবসাইট",
+                "label": "Other Information"
+              }
+            ],
+            "text": "Select FIEO as the council and complete each block, clicking Add or Add Details to save entries.",
+            "title": "আরসিএমসি-এর বিবরণ পূরণ করুন।",
+            "where": "DGFT e-RCMC application – RCMC Details"
+          },
+          {
+            "text": "Select Yes only if tax is to be deducted at source on the fee, fill the details, and check the total amount payable.",
+            "title": "টিডিএস (TDS) পেজ",
+            "where": "DGFT e-RCMC application – TDS"
+          },
+          {
+            "text": "সহায়ক ফাইল আপলোড করুন, ঘোষণাটি পড়ুন, স্বীকৃতি বাক্সে টিক দিন, স্থানটি লিখুন, তারপর সেভ (Save) এবং নেক্সট (Next) এ ক্লিক করুন।",
+            "title": "নথি সংযুক্ত করুন এবং ঘোষণাটি গ্রহণ করুন",
+            "where": "DGFT e-RCMC application – Attachments, Declaration"
+          },
+          {
+            "text": "সারসংক্ষেপ পর্যালোচনা করুন, সাইন (Sign) এ ক্লিক করুন এবং ডিজিটাল স্বাক্ষর টোকেন (Digital Signature token) বা আধার ই-সাইন (Aadhaar e-Sign) দিয়ে স্বাক্ষর করুন, তারপর গেটওয়েতে (gateway) পেমেন্টের জন্য যান। পেমেন্টের পরে একটি ই-পেমেন্ট রসিদ ইস্যু করা হবে।",
+            "title": "স্বাক্ষর করুন এবং পরিশোধ করুন",
+            "where": "DGFT e-RCMC application – Application Summary"
+          },
+          {
+            "text": "আবেদনপত্রটি প্রক্রিয়াকরণের জন্য এফআইইও-তে যায়। পোর্টালে স্ট্যাটাস ট্র্যাক করা যায় এবং ইস্যু করা সার্টিফিকেট আইইসি প্রোফাইলে দেখা যায়। এটি ইস্যু করার বছরের 1লা এপ্রিল থেকে পাঁচ অর্থবছর পর্যন্ত বৈধ থাকে।",
+            "title": "ট্র্যাক (Track) করুন এবং ডাউনলোড (download) করুন",
+            "where": "dgft.gov.in – Services – e-RCMC – view and track submitted applications"
+          }
+        ]
+      },
+      "not_published": [],
+      "slug": "fieo-membership",
+      "sources": [
+        {
+          "title": "DGFT – e-RCMC service page (what it is, prerequisites, services)",
+          "url": "https://www.dgft.gov.in/CP/?opt=e-rcmc"
+        },
+        {
+          "title": "DGFT – e-RCMC Customer Portal User Help File, Version 4.0, January 2025",
+          "url": "https://content.dgft.gov.in/Website/e-RCMC_Customer_Portal_User_Help_File_v4.0.pdf"
+        },
+        {
+          "title": "Handbook of Procedures 2023, Chapter 2, paragraphs 2.79–2.81 (RCMC, role of FIEO, validity)",
+          "url": "https://content.dgft.gov.in/Website/HBP_07_2026_Chapter_02.pdf"
+        },
+        {
+          "title": "Foreign Trade Policy 2023, Chapter 2, paragraph 2.57 (when an RCMC is required)",
+          "url": "https://content.dgft.gov.in/Website/Chapter_2_Revised_FTP_v1.2.2.pdf"
+        },
+        {
+          "title": "Ministry of MSME – list of implementing agencies for RCMC fee reimbursement (FIEO listed)",
+          "url": "https://ic.msme.gov.in/IC_APP/WriteReadData/GuideLine/List_of_21_EPCs_Implementing_Agencies_CBFTE.pdf"
+        }
+      ],
+      "summary": "যেসব রপ্তানিকারকের পণ্যের জন্য কোনও নিবেদিত রপ্তানি পরিষদ নেই, বা যারা কোনও স্থির প্রধান লাইন ছাড়াই অনেক পণ্য রপ্তানি করেন, তারা ফেডারেশন অফ ইন্ডিয়ান এক্সপোর্ট অর্গানাইজেশন (এফআইইও) থেকে তাদের রেজিস্ট্রেশন-কাম-মেম্বারশিপ সার্টিফিকেট (আরসিএমসি) নেন, ডিজিএফটি ওয়েবসাইটে অনলাইনে আবেদন করে।",
+      "title": "ডিজিএফটি পোর্টালের মাধ্যমে কীভাবে এফআইইও সদস্যতা শংসাপত্র (আরসিএমসি) পাবেন।",
+      "verification": "primary"
+    },
+    {
+      "contact": {
+        "email": "dgftedi@nic.in",
+        "name": "DGFT Helpdesk (EDI Helpdesk), Directorate General of Foreign Trade – 9:00 am to 6:00 pm, Monday to Saturday",
+        "phone": "1800-572-1550"
+      },
+      "guide": {
+        "documents": [
+          "প্রতিষ্ঠা, অন্তর্ভুক্তিকরণ বা নিবন্ধনের প্রমাণ (একটি অংশীদারিত্ব, নিবন্ধিত সমিতি, ট্রাস্ট, হিন্দু অবিভক্ত পরিবার বা অন্যান্য সত্তার জন্য)",
+          "ঠিকানার প্রমাণ - নিম্নলিখিতগুলির মধ্যে যেকোনো একটি: বিক্রয় দলিল, ভাড়া চুক্তি, ইজারা দলিল, বিদ্যুৎ বিল, ল্যান্ডলাইন টেলিফোন বিল, পোস্ট-পেইড মোবাইল বিল, সমঝোতা স্মারক, অংশীদারি দলিল। মালিকানার ক্ষেত্রে, আধার কার্ড, পাসপোর্ট বা ভোটার পরিচয়পত্রও গ্রহণ করা হয়।",
+          "যদি ঠিকানার প্রমাণ ফার্মের নামে না থাকে - ফার্মের পক্ষে premises-এর মালিকের কাছ থেকে একটি নো অবজেকশন সার্টিফিকেট, যা ঠিকানার প্রমাণের সাথে একটি PDF-এ যুক্ত করতে হবে।",
+          "ফার্মের ব্যাংক অ্যাকাউন্টের প্রমাণ - বাতিল করা চেক অথবা ব্যাংক সার্টিফিকেট।",
+          "সমস্ত আপলোড PDF ফাইল হতে হবে, যার সর্বোচ্চ আকার 5 MB।"
+        ],
+        "prerequisites": [
+          "ফার্মের একটি সক্রিয় স্থায়ী অ্যাকাউন্ট নম্বর (প্যান), নাম এবং জন্ম তারিখ বা অন্তর্ভুক্তির তারিখ ঠিক যেমন আয়কর রেকর্ডে আছে। একটি প্যানের বিপরীতে শুধুমাত্র একটি আইইসি ইস্যু করা হয়।",
+          "ফার্মের নামে একটি ব্যাঙ্ক অ্যাকাউন্ট। অ্যাকাউন্টধারীর নাম ফার্মের নামের সাথে একই হতে হবে।",
+          "ডিজিএফটি ওয়েবসাইটে নিবন্ধন করতে এবং ওয়ান-টাইম পাসওয়ার্ড পেতে একটি কার্যকরী ইমেল ঠিকানা এবং মোবাইল নম্বর।",
+          "একটি ডিজিটাল স্বাক্ষর শংসাপত্র, অথবা আধার ই-স্বাক্ষরের জন্য ফার্মের একজন সদস্যের আধার। কোনো ব্যক্তিকে দেওয়া শংসাপত্র শুধুমাত্র মালিকানাধীন ফার্মের জন্য গ্রহণ করা হয়।",
+          "ক্রোম অথবা ফায়ারফক্স ব্রাউজার (সংস্করণ 70 বা তার পরে)"
+        ],
+        "steps": [
+          {
+            "fields": [
+              {
+                "help": "\"Importer/Exporter\" নির্বাচন করুন।",
+                "label": "Register User as"
+              }
+            ],
+            "text": "নিবন্ধনের বিবরণ লিখুন এবং ইমেল ঠিকানা ও মোবাইল নম্বরে পাঠানো ওয়ান-টাইম পাসওয়ার্ডগুলো নিশ্চিত করুন। একটি অস্থায়ী পাসওয়ার্ড পাঠানো হবে, যা প্রথম লগইনের সময় পরিবর্তন করতে হবে।",
+            "title": "DGFT ওয়েবসাইটে নিবন্ধন করুন।",
+            "where": "DGFT website (www.dgft.gov.in) – Register"
+          },
+          {
+            "text": "\"Proceed with Existing Application\" দিয়ে একটি সেভ করা ড্রাফট পুনরায় খোলা যেতে পারে। লাল তারকা (*) চিহ্ন দেওয়া ক্ষেত্রগুলি পূরণ করা বাধ্যতামূলক। বাধ্যতামূলক প্রাথমিক তথ্য এবং ঠিকানার সঠিক ঠিকানা পূরণ করার পরেই একটি ড্রাফট সেভ করা হয়।",
+            "title": "IEC আবেদন শুরু করুন।",
+            "where": "DGFT website – log in – Dashboard – Apply for IEC – Start Fresh Application"
+          },
+          {
+            "fields": [
+              {
+                "help": "মালিকানা, অংশীদারি, কোম্পানি বা অন্য কোনো সত্তা।",
+                "label": "Nature of Concern/Firm"
+              },
+              {
+                "help": "প্রতিষ্ঠানের নাম।",
+                "label": "Firm Name"
+              },
+              {
+                "help": "প্যান (PAN) রেকর্ডের মতোই, প্রথম, মধ্য এবং শেষ নাম সহ।",
+                "label": "PAN, Name (As per PAN Database) and Date of Birth/ Date of Incorporation"
+              },
+              {
+                "help": "তালিকা থেকে নির্বাচন করুন, উদাহরণস্বরূপ, বণিক রপ্তানিকারক বা প্রস্তুতকারক রপ্তানিকারক।",
+                "label": "Preferred Activities"
+              },
+              {
+                "help": "হ্যাঁ অথবা না।",
+                "label": "Whether the firm is located in Special Economic Zone (SEZ)?"
+              },
+              {
+                "help": "হ্যাঁ অথবা না।",
+                "label": "Whether the firm is located in Export Oriented Unit (EOU) Scheme, Electronic Hardware Technology Park (EHTP) Scheme, Software Technology Park (STP) Scheme or Bio-Technology Park (BTP) scheme?"
+              },
+              {
+                "help": "কোম্পানির জন্য। ফার্ম এবং পরিচালকের বিবরণ স্বয়ংক্রিয়ভাবে আনা হয়।",
+                "label": "Corporate entity number (CIN)"
+              },
+              {
+                "help": "জিএসটি (GST) নম্বর, যদি ফার্মের থাকে।",
+                "label": "GSTIN Number of Concern/Firm"
+              },
+              {
+                "help": "ডিজিএফটি (DGFT) এর সাথে চিঠিপত্রের জন্য। এককালীন পাসওয়ার্ড দ্বারা নিশ্চিত করা হয়।",
+                "label": "Firm Mobile No."
+              },
+              {
+                "help": "ডিজিএফটি-র সাথে যোগাযোগের জন্য। আইইসি (IEC) সার্টিফিকেট এখানে পাঠানো হল।",
+                "label": "Firm Email id"
+              },
+              {
+                "help": "ফার্মের ঠিকানা। ঠিকানার প্রমাণপত্র এখানে সংযুক্ত করুন।",
+                "label": "Firm address, City and PIN"
+              },
+              {
+                "help": "জিএসটিআইএন (GSTIN), ঠিকানা, প্রতিটি শাখার শহর ও পিন কোড, যদি থাকে।",
+                "label": "Branch details"
+              }
+            ],
+            "text": "প্যান (PAN) এর বিবরণ তাৎক্ষণিকভাবে আয়কর ডেটাবেসের সাথে এবং কোম্পানির বিবরণ কর্পোরেট বিষয়ক মন্ত্রকের ডেটাবেসের সাথে মিলিয়ে দেখা হয়। পিন কোড রাজ্য, জেলা এবং ডিজিএফটি (DGFT) আঞ্চলিক কর্তৃপক্ষ নির্ধারণ করে।",
+            "title": "সাধারণ তথ্য পূরণ করুন",
+            "where": "Application form – General Information"
+          },
+          {
+            "fields": [
+              {
+                "help": "প্যান (PAN) রেকর্ডে থাকা প্রতিটি স্বত্বাধিকারী, অংশীদার, পরিচালক, কর্ত্তা বা ম্যানেজিং ট্রাস্টির বিবরণ।",
+                "label": "PAN, Name (As per PAN Database) and Date of Birth"
+              },
+              {
+                "help": "প্রত্যেক ব্যক্তির ব্যক্তিগত বিবরণ।",
+                "label": "Name, Father Name, Address, City, Pin Code, State, District and Mobile number"
+              },
+              {
+                "help": "পরিচালক যদি ভারতীয় নাগরিক না হন, তাহলে টিক দিন।",
+                "label": "Is the Director a Foreign national?"
+              }
+            ],
+            "text": "কোম্পানিগুলোর জন্য, কর্পোরেট বিষয়ক মন্ত্রণালয় থেকে আনা পরিচালকদের বিবরণ মুছে ফেলা যাবে না।",
+            "title": "মালিক, অংশীদার বা পরিচালকদের বিবরণ পূরণ করুন।",
+            "where": "Application form – Details of Proprietor/Partner/Director/Karta/Managing Trustee"
+          },
+          {
+            "fields": [
+              {
+                "help": "ফার্মের ব্যাংক অ্যাকাউন্ট নম্বর।",
+                "label": "Account Number"
+              },
+              {
+                "help": "ফার্মের নামের সাথে একই হতে হবে।",
+                "label": "Account Holder Name"
+              },
+              {
+                "help": "চেকের উপর মুদ্রিত শাখা কোড।",
+                "label": "IFSC code"
+              },
+              {
+                "help": "ব্যাংকের নাম।",
+                "label": "Bank Name"
+              },
+              {
+                "help": "শাখার নাম।",
+                "label": "Branch Name"
+              },
+              {
+                "help": "বাতিল করা চেক বা ব্যাংক সার্টিফিকেট, পিডিএফ হিসেবে।",
+                "label": "Attach proof"
+              }
+            ],
+            "text": "ফার্মের প্যানের সাথে যুক্ত সমস্ত সক্রিয় ব্যাঙ্ক অ্যাকাউন্ট ঘোষণা করুন। প্রতিটি অ্যাকাউন্ট ন্যাশনাল পেমেন্টস কর্পোরেশন অফ ইন্ডিয়ার (NPCI) সাথে যাচাই করা হয়। যদি যাচাইকরণ ব্যর্থ হয়, তবে সঠিক বিবরণ না দেওয়া পর্যন্ত আবেদন জমা দেওয়া যাবে না। যদি যাচাইকরণ এখনও চলমান থাকে, তবে আবেদন জমা দেওয়া যেতে পারে কিন্তু ব্যাঙ্ক নিশ্চিত না করা পর্যন্ত স্বয়ংক্রিয় পর্যালোচনার অধীনে থাকবে।",
+            "title": "ব্যাঙ্ক অ্যাকাউন্টের বিবরণ পূরণ করুন।",
+            "where": "Application form – Bank Account Details"
+          },
+          {
+            "text": "আবেদনের কারণ নির্বাচন করুন, \"Why you are applying for IEC or where this IEC will be utilized\" এর উত্তরে।",
+            "title": "অন্যান্য বিবরণ পূরণ করুন",
+            "where": "Application form – Other Details (Exports Sectors preferred)"
+          },
+          {
+            "text": "Tick the declaration and enter the place. Check the summary, then press Sign and sign with the digital signature token or Aadhaar.",
+            "title": "ঘোষণাপত্রটি গ্রহণ করুন এবং স্বাক্ষর করুন",
+            "where": "Application form – Declaration and Application Summary"
+          },
+          {
+            "text": "ফি 500 টাকা, অনলাইনে পরিশোধ করতে হবে। একটি রসিদ দেখানো হবে এবং সেটি ডাউনলোড করা যাবে। পেমেন্ট ব্যর্থ হলে, পেমেন্টের অবস্থা আপডেট হওয়ার জন্য এক ঘণ্টা অপেক্ষা করুন, তারপর আবার চেষ্টা করুন।",
+            "title": "ফি পরিশোধ করুন",
+            "where": "Bharatkosh payment gateway (opens from the form)"
+          },
+          {
+            "text": "সমস্ত চেক সফল হলে আবেদনটি স্বয়ংক্রিয়ভাবে অনুমোদিত হবে এবং ফর্মে দেওয়া ইমেল ঠিকানায় শংসাপত্র পাঠানো হবে। ব্যাংক অ্যাকাউন্ট চেক হতে সাধারণত কয়েক সেকেন্ড লাগে তবে কিছু ব্যাংকের ক্ষেত্রে দুই সপ্তাহ পর্যন্ত সময় লাগতে পারে। এরপর আইইসি কাস্টমসে পাঠানো হয়; স্ট্যাটাস My IEC – CBIC Transmission Status-এর অধীনে দেখা যাবে।",
+            "title": "আইইসি গ্রহণ করুন",
+            "where": "Email, and DGFT website – Manage IEC – Print Certificate"
+          },
+          {
+            "text": "আইইসি-র বিশদ বিবরণ প্রতি বছর এপ্রিল থেকে জুনের মধ্যে অনলাইনে আপডেট করতে হবে। যদি কিছু পরিবর্তন না হয়, তবে তা অনলাইনে নিশ্চিত করতে হবে। এপ্রিল থেকে জুন পর্যন্ত কোনো ফি নেই; এর পরে ফি হল 200 টাকা। যে আইইসি আপডেট করা হয়নি, সেটি নিষ্ক্রিয় হয়ে যায় এবং আপডেট করার পরে আবার সক্রিয় হয়। ফার্মের গঠন, ঠিকানা বা ব্যাঙ্কের বিবরণে কোনো পরিবর্তন হলে, পরিবর্তনের 30 দিনের মধ্যে অনলাইনে আপডেট করতে হবে।",
+            "title": "প্রতি বছর আইইসি নিশ্চিত করুন",
+            "where": "DGFT website – Services – IEC Profile Management"
+          }
+        ]
+      },
+      "not_published": [
+        "একক মালিকানার ব্যবসার জন্য প্রতিষ্ঠার প্রমাণ হিসেবে যে নথিগুলি গ্রহণ করা হয়।",
+        "Nature of Concern/Firm, Preferred Activities এবং আবেদনের কারণ-এর অধীনে বিকল্পগুলির সম্পূর্ণ তালিকা।",
+        "বার্ষিক আপডেটের বাইরে আইইসি-র বিবরণ পরিবর্তনের জন্য ফি।"
+      ],
+      "slug": "iec-application",
+      "sources": [
+        {
+          "title": "DGFT IEC Module User Help File, Version 4.1 (updated February 2026)",
+          "url": "https://content.dgft.gov.in/Website/IEC_Manual_V4.1.pdf"
+        },
+        {
+          "title": "Foreign Trade Policy 2023, Chapter 2, paragraph 2.05 – Importer-Exporter Code",
+          "url": "https://content.dgft.gov.in/Website/Chapter_2_Revised_FTP_v1.2.2.pdf"
+        },
+        {
+          "title": "Handbook of Procedures 2023, Chapter 2 (July 2026 edition), paragraphs 2.07 to 2.15",
+          "url": "https://content.dgft.gov.in/Website/HBP_07_2026_Chapter_02.pdf"
+        },
+        {
+          "title": "Appendix 2K – Scale of Application Fee/User Charges",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/85f0e5a2-14d7-4e66-b9c4-4eba7bfd1810/Appendix-2k.pdf"
+        },
+        {
+          "title": "DGFT Trade Notice No. 23/2025-26 dated 6 February 2026 – NPCI-based bank account validation in IEC applications",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/39b63e04-34c4-413d-95d1-2eddebfcf181/Trade%20Notice%20-%20Bank%20validation%20NPCI.pdf"
+        },
+        {
+          "title": "DGFT Application Help and FAQs page (helpline numbers and hours)",
+          "url": "https://www.dgft.gov.in/CP/?opt=application-help"
+        },
+        {
+          "title": "DGFT Headquarters contact details (EDI Helpdesk email)",
+          "url": "https://www.dgft.gov.in/CP/?opt=dgft-hq-details"
+        }
+      ],
+      "summary": "পণ্য রপ্তানি বা আমদানি করার আগে প্রতিটি ব্যবসার একটি Importer-Exporter Code (IEC) লাগে। এতে আপনার ব্যবসার PAN-এর সেই দশটি অক্ষরই থাকে, কিন্তু DGFT-কে এটি আপনাকে দিতে হয়। আপনি DGFT-র ওয়েবসাইটে অনলাইনে আবেদন করবেন, ফি Rs 500। বছরে একবার সেখানে আপনার তথ্য ঠিক আছে বলে জানাতে হবে।",
+      "title": "ডিজিএফটি ওয়েবসাইটে কীভাবে একজন আমদানিকারক-রপ্তানিকারক কোড (আইইসি)-এর জন্য আবেদন করতে হয়।",
+      "verification": "primary"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "explore",
+      "intro": "আজ আপনাকে কিছু সিদ্ধান্ত নিতে হবে না। এই পদক্ষেপগুলো আপনাকে কৌতূহলী থেকে প্রস্তুত করে তুলবে, ক্রমানুসারে।",
+      "short": "রপ্তানিতে নতুন",
+      "steps": [
+        {
+          "link": {
+            "href": "schemes",
+            "label": "স্কিমগুলি দেখুন"
+          },
+          "text": "রিফান্ড, সস্তা ঋণ, বাণিজ্য মেলা এবং সার্টিফিকেটের জন্য সাহায্য। এটি সম্পর্কে ধারণা পেতে দুটি বা তিনটি পড়ুন।",
+          "title": "সরকার রপ্তানিকারকদের কী সাহায্য করে দেখুন"
+        },
+        {
+          "link": {
+            "href": "schemes/rodtep/list",
+            "label": "আমার পণ্য খুঁজুন"
+          },
+          "text": "আপনি যা তৈরি করেন তা টাইপ করুন এবং RoDTEP স্কিমের অধীনে প্রতিটি রপ্তানিতে আপনি যে রিফান্ড পাবেন তা দেখুন।",
+          "title": "আপনার পণ্যের ধরনের উপর রিফান্ড দেখুন"
+        },
+        {
+          "link": {
+            "href": "guides/dgft-account",
+            "label": "আমাকে দেখান কিভাবে"
+          },
+          "text": "DGFT ওয়েবসাইটে একটি অ্যাকাউন্ট অন্য সবকিছুর জন্য প্রারম্ভিক বিন্দু। কোনো নথির প্রয়োজন নেই।",
+          "title": "এখানে আপনার সরকারি অ্যাকাউন্ট তৈরি করুন।"
+        },
+        {
+          "link": {
+            "href": "guides/iec-application",
+            "label": "আইইসি-র জন্য কীভাবে আবেদন করতে হয়।"
+          },
+          "text": "প্রত্যেক রপ্তানিকারকের এই নম্বরটি প্রয়োজন। এটি ডিজিএফটি অ্যাকাউন্টের ভেতর থেকে আবেদন করা হয়।",
+          "title": "আপনার রপ্তানি লাইসেন্স নম্বর (আইইসি) নিন।"
+        },
+        {
+          "link": {
+            "href": "schemes",
+            "label": "যে স্কিমগুলো আপনি ব্যবহার করতে পারেন তা দেখুন"
+          },
+          "text": "যুক্তরাজ্য এবং সুইজারল্যান্ড, নরওয়ে, আইসল্যান্ড ও লিচেনস্টাইনের সাথে চুক্তিগুলো ইতিমধ্যেই কার্যকর হয়েছে। ইউরোপীয় ইউনিয়নের সাথে চুক্তিটি 16ই ডিসেম্বর, 2026-এ স্বাক্ষরিত হয়েছিল, যা এখনও কার্যকর হয়নি।",
+          "title": "ইউরোপের চুক্তিগুলো কোথায় দাঁড়িয়ে আছে, তা জানুন।"
+        }
+      ],
+      "title": "আমি একটি ব্যবসা চালাই এবং জানতে চাই যে আমি বিদেশে বিক্রি করতে পারব কিনা।"
+    },
+    {
+      "id": "grow",
+      "intro": "আপনার কাছে মূল বিষয়গুলো আছে। রপ্তানিকারকরা প্রায়শই এই জায়গাগুলোতে বিনা দাবি করা অর্থ রেখে যান।",
+      "short": "ইতিমধ্যে রপ্তানি করছেন",
+      "steps": [
+        {
+          "link": {
+            "href": "schemes/rodtep/list",
+            "label": "আমার পণ্যের কোডগুলো দেখুন।"
+          },
+          "text": "আপনার পণ্যের কোডগুলো খুঁজে বের করুন এবং প্রতিটি পণ্যের জন্য RoDTEP রিফান্ড হার এবং কোনো ক্যাপ আছে কিনা, তা দেখুন।",
+          "title": "আপনার প্রতিটি পণ্যের রিফান্ড হার দেখুন।"
+        },
+        {
+          "link": {
+            "href": "guides/trade-connect-account",
+            "label": "আমাকে দেখান কিভাবে"
+          },
+          "text": "ট্রেড কানেক্ট-এ ট্রেড ফেয়ারের সাহায্যসহ নতুন সাপোর্ট-এর জন্য আবেদন করতে হবে। আপনার DGFT লগইন সেখানে কাজ করবে।",
+          "title": "নিশ্চিত করুন আপনার ট্রেড কানেক্ট লগইন কাজ করছে এবং আপনার IEC লিঙ্ক করা আছে।"
+        },
+        {
+          "link": {
+            "href": "schemes/epm-market-access-support",
+            "label": "ট্রেড ফেয়ারের সাপোর্ট কিভাবে কাজ করে"
+          },
+          "text": "আপনি আপনার রপ্তানি কাউন্সিলের মাধ্যমে যোগ দিতে পারেন। ইভেন্টের আগে সদস্যপদ কমপক্ষে তিন মাস পুরনো হতে হবে।",
+          "title": "সরকারি সহায়তায় ট্রেড ফেয়ারে অংশ নিন।"
+        },
+        {
+          "link": {
+            "href": "schemes/trace",
+            "label": "ট্রেস স্কিমটি দেখুন।"
+          },
+          "text": "যদি আপনার ক্রেতারা পরীক্ষার রিপোর্ট বা সার্টিফিকেশন চান, তবে সেই খরচের কিছু অংশ ফেরত দেওয়া যেতে পারে।",
+          "title": "টেস্টিং এবং সার্টিফিকেটের উপর টাকা ফেরত পান।"
+        },
+        {
+          "link": {
+            "href": "schemes",
+            "label": "সমস্ত স্কিম দেখুন"
+          },
+          "text": "ঋণ, বকেয়া পরিশোধ না করার বিরুদ্ধে বীমা, শুল্ক-মুক্ত উপকরণ এবং রাষ্ট্রীয় সহায়তা সবই তালিকাভুক্ত করা আছে।",
+          "title": "পুরো তালিকাটি একবার দেখে নিন।"
+        }
+      ],
+      "title": "আমি ইতিমধ্যেই রপ্তানি করি এবং আরও সরকারি সহায়তা চাই"
+    }
+  ]
+}

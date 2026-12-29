@@ -1,0 +1,51 @@
+# The steps a plan can show under "Your next steps". Loaded by `make seed`, published by `make export`.
+# Voice: the reader is a small-business owner. Short sentences. State facts. No remarks about our own work. Never the word "free".
+# id:        lower-case letters, digits and dashes. Never rename or reuse an id: ticks on people's devices are stored under it.
+# stages:    who sees it: not_exporting, exporting, or both. Within a stage, the order in this file is the order shown.
+# scheme:    optional scheme slug. The step is shown only while that scheme is current and fits the business
+#            (the rules in matching.yaml, without the limit of six). The scheme's end date, if it has one, is shown with the step.
+# link.href: ONE page inside the site, without the language prefix. `make seed` fails if that guide, scheme or deal does not exist.
+# A plan shows the first three steps of the stage that apply, so each stage needs at least three steps without `scheme`.
+actions:
+  - id: dgft-account
+    stages: [not_exporting]
+    title: Create your DGFT account
+    text: DGFT is the government office that looks after exports. One account on its website is the starting point for everything else. No documents are needed.
+    link: { label: Show me how, href: guides/dgft-account }
+  - id: iec-apply
+    stages: [not_exporting]
+    title: Get your export number (IEC)
+    text: Every exporter needs this number. You apply for it from inside the DGFT account. The fee is Rs 500.
+    link: { label: How to apply for the IEC, href: guides/iec-application }
+  - id: eu-deal-read
+    stages: [not_exporting]
+    title: Read what the EU deal means for your goods
+    text: The deal is signed but has not started. See what your goods face in the EU today, and what to set up before it starts.
+    link: { label: The India–EU trade deal, href: deals/eu }
+  - id: refund-garments
+    stages: [exporting]
+    scheme: rosctl
+    title: Check the tax refund for garments and made-ups
+    text: Your product is in the group this refund covers (RoSCTL). See the conditions and how it is claimed.
+    link: { label: See the RoSCTL scheme, href: schemes/rosctl }
+  - id: refund-rate
+    stages: [exporting]
+    scheme: rodtep
+    title: Check the refund rate on your product
+    text: Look up your product code and see the RoDTEP refund rate and any cap.
+    link: { label: Check my product codes, href: schemes/rodtep/list }
+  - id: trade-connect
+    stages: [exporting]
+    title: Make sure your Trade Connect login works and your IEC is linked
+    text: Newer support, including trade fair help, is applied for on Trade Connect. Your DGFT login works there.
+    link: { label: Show me how, href: guides/trade-connect-account }
+  - id: origin-proof
+    stages: [exporting]
+    title: Learn how your buyer claims the lower duty
+    text: The lower duty is not automatic. Your buyer claims it with a certificate of origin from you. The steps are the same for every deal.
+    link: { label: See the steps, href: deals/claim-lower-duty }
+  - id: trade-fairs
+    stages: [exporting]
+    title: Take part in trade fairs with government support
+    text: You join through your export council. Membership must be at least three months old before the event.
+    link: { label: How trade fair support works, href: schemes/epm-market-access-support }

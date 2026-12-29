@@ -1,0 +1,57 @@
+# Official pages the ingest service watches. interval_minutes is the minimum gap between checks
+# of that one source: 2880 = every two days, 1440 = daily, 240 = every four hours. After changing it
+# run `make seed`. The watcher itself wakes every INGEST_EVERY (infra/dev.env), so a source is
+# never checked more often than that, whatever its own interval says.
+# robots: what the site's robots.txt said when the source was added (checked by hand, 27 Dec 2026).
+sources:
+  - id: dgft-notifications
+    name: DGFT notifications
+    url: https://www.dgft.gov.in/CP/?opt=notification
+    adapter: dgft_list
+    interval_minutes: 2880
+    robots: allowed
+  - id: dgft-public-notices
+    name: DGFT public notices
+    url: https://www.dgft.gov.in/CP/?opt=public-notice
+    adapter: dgft_list
+    interval_minutes: 2880
+    robots: allowed
+  - id: dgft-trade-notices
+    name: DGFT trade notices
+    url: https://www.dgft.gov.in/CP/?opt=trade-notice
+    adapter: dgft_list
+    interval_minutes: 2880
+    robots: allowed
+  - id: dgft-circulars
+    name: DGFT circulars
+    url: https://www.dgft.gov.in/CP/?opt=circular
+    adapter: dgft_list
+    interval_minutes: 2880
+    robots: allowed
+  # India's full tariff schedule (ITC-HS): the base list of products. Ten requests per refresh.
+  # interval_minutes sets how often it is refreshed: 10080 = weekly, 1440 = daily, 43200 = every 30 days.
+  # Change it here and run `make seed`. `make tariff` refreshes at once, whatever the interval.
+  - id: dgft-itchs
+    name: DGFT tariff schedule (ITC-HS)
+    url: https://www.dgft.gov.in/CP/webHP?requestType=ApplicationRH&actionVal=preview&screenId=90000802
+    adapter: dgft_itchs
+    interval_minutes: 10080
+    robots: no robots.txt published (checked 28 Dec 2026); public lookup used by the DGFT home page
+
+# Reference lists shown inside the site so users need not open the official PDFs.
+# Loaded on demand with `make lookups`; the notice watcher above flags amendments for review.
+# amendments: later official notices that change product codes; `make lookups` applies them in order.
+# not_applied: later official changes that are NOT merged into the loaded list. The site says so.
+# A notice under amendments that cannot be read is treated as not applied, and the site says so.
+lookups:
+  - id: rodtep-4r
+    title: RoDTEP rates by product code (Appendix 4R)
+    adapter: rodtep_schedule
+    url: https://content.dgft.gov.in/Website/Appendix+4R+wef+10th+October+2024.pdf
+    source_title: Appendix 4R, RoDTEP Schedule for DTA exports, with effect from 10 Oct 2024 (Notification 32, 30 Sep 2024)
+    effective_from: 2024-10-10
+    amendments:
+      - title: changes to product codes from 1 May 2025 (Notifications 10 and 11/2025-26)
+        url: https://content.dgft.gov.in/Website/dgftprod/a56241f4-bcf6-4bc4-99c1-70051f7c19eb/Changes%20in%20Tariff%20Items%20under%20RoDTEP%20Schedule%204R%20and%204RE%20consequent%20to%20the%20amendment%20of%20the%20First%20Schedule%20to%20the%20Customs%20Tariff%20Act.pdf
+      - title: changes to product codes from 1 May 2026 (Notification 15/2026-27)
+        url: https://content.dgft.gov.in/Changes+to+be+made+in+Appendix+4R+and+Appendix+4RE.pdf

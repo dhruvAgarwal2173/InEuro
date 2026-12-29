@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: #faf6ef;
+  --surface: #ffffff;
+  --soft: #f3e7d8;
+  --ink: #2b211a;
+  --muted: #63554a;
+  --line: #e0d3c2;
+  --accent: #9c3d1b;
+  --accent-ink: #ffffff;
+  --ok: #1f5c3a;
+  --ok-bg: #e1f0e5;
+  --warn: #6f4300;
+  --warn-bg: #fbe9c0;
+  --off: #574c44;
+  --off-bg: #ebe3d9;
+  --info: #1d4a73;
+  --info-bg: #e0ebf6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191411;
+    --surface: #241d18;
+    --soft: #2f261f;
+    --ink: #f4ebe2;
+    --muted: #c9bbae;
+    --line: #45392f;
+    --accent: #f2a67e;
+    --accent-ink: #22140c;
+    --ok: #a3dbb8;
+    --ok-bg: #1b3326;
+    --warn: #f3cf7a;
+    --warn-bg: #3b2e10;
+    --off: #d2c6bb;
+    --off-bg: #352c26;
+    --info: #a9cdf0;
+    --info-bg: #1a2d40;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-off: var(--off);
+  --color-off-bg: var(--off-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  /* System fonts only: Indian scripts fall back to the phone's own fonts. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* A heading that the page moves focus to is not something the person tabbed to: no ring round it. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  /* the listening dot, the plan skeleton and the Send spinner hold still; the words beside them say what is happening */
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+}
+
+/* Shown only if the wait lasts a quarter of a second: a skeleton or "Opening…" line that would be
+   replaced at once is never painted (docs/FLOW.md 2.13). Not a movement, so it stays with reduced motion. */
+@keyframes after-wait {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+.after-wait { animation: after-wait 0s linear 250ms both; }
+
+/* The plan bar and the home page's "Your plan" banner are in the static page. An inline script marks
+   <html> before the first paint when a plan is saved on this device; without the mark they take no room. */
+html:not([data-plan]) :is([data-plan-bar], [data-resume]) {
+  display: none;
+}
+
+/* The question in the search box changes language: each one eases in. */
+@keyframes prompt-in {
+  from { opacity: 0; transform: translateY(0.4em); }
+  to { opacity: 1; transform: none; }
+}
+.prompt-in { animation: prompt-in 0.45s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .prompt-in { animation: none; }
+}
+
+/* Indic scripts carry marks above and below the line and have no capital letters:
+   give them more line height, and no tightened or widened letter spacing. */
+html:not(:lang(en)) body { line-height: 1.75; }
+html:not(:lang(en)) :is(h1, h2, h3, summary) { line-height: 1.45; letter-spacing: 0; }

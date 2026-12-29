@@ -1,0 +1,380 @@
+# Walkthroughs that are not tied to one scheme, and the two starting paths through the site.
+# Every step here was read on the official page or document named in `sources` (27 Dec 2026).
+# Details the official sources do not state go in `not_published`, shown with the official contact.
+# Voice: the reader is a customer. State facts; no remarks about our own work.
+# link.href: a path inside the site, without the language prefix.
+guides:
+- slug: dgft-account
+  title: Create your DGFT account
+  summary: DGFT is the government office that gives you your export licence number (the IEC). An account on its website comes first. The same login also works on the Trade Connect website.
+  verification: primary
+  sources:
+  - title: DGFT portal registration instruction sheet (July 2020)
+    url: https://content.dgft.gov.in/Website/DGFT-Website_User_Registration.pdf
+  - title: Trade Connect registration page
+    url: https://www.trade.gov.in/pages/register
+  guide:
+    prerequisites:
+    - An email address you can open right now
+    - A mobile phone with you, to receive a one-time code (OTP) by SMS
+    - The PIN code of your business address
+    steps:
+    - title: Open the registration form
+      where: dgft.gov.in – the Login button at the top right, then the Register tab
+      text: No documents are needed for this step.
+    - title: Fill in your details
+      where: The Register tab
+      text: Fields marked with a star on the form must be filled.
+      fields:
+      - label: Register User As
+        help: Choose Importer/Exporter.
+      - label: First Name / Last Name
+        help: Your own name, as the person who will operate the account.
+      - label: Email ID
+        help: Use an email you check often. Codes and your first password are sent here, and on Trade Connect this email is your user name.
+      - label: Mobile No.
+        help: A number in your hand right now. A code is sent to it.
+      - label: Pincode, District, State, City
+        help: Of your business address.
+      - label: CAPTCHA
+        help: Type the letters shown in the picture. Tap the refresh arrow if you cannot read them.
+      - label: Terms and conditions
+        help: Tick the box, then press Send OTP.
+    - title: Enter the two codes
+      where: The next screen
+      text: One code comes by SMS and one by email. A timer is running on the screen, so keep both your phone and your inbox open before you press Send OTP.
+      fields:
+      - label: Enter Mobile OTP
+        help: The code from the SMS.
+      - label: Enter Email OTP
+        help: The code from the email. Check the spam folder if it is not in the inbox.
+      - label: Register
+        help: Press this once both codes are typed in.
+    - title: Log in for the first time and set your own password
+      text: After the codes are accepted, you receive a temporary password. Log in with it and the website asks you to choose a new password.
+    - title: What to do next
+      text: If you do not have an Importer-Exporter Code (IEC) yet, apply for it next. The guide below shows how. If you already have one, link it to this account, then sign in to Trade Connect with the same login.
+      link:
+        label: How to apply for the IEC
+        href: guides/iec-application
+  not_published:
+  - Changes to this form since the official instruction sheet of July 2020
+  contact:
+    name: DGFT helpdesk (24 hours)
+    phone: 1800-111-550
+    email: ''
+- slug: trade-connect-account
+  title: Sign in to Trade Connect and link your export number
+  summary: Trade Connect (trade.gov.in) is the government website where support under the Export Promotion Mission is applied for, including trade fair support. If you already have a DGFT account, you do not register again.
+  verification: primary
+  sources:
+  - title: Trade Connect login page
+    url: https://www.trade.gov.in/pages/login
+  - title: Trade Connect registration page
+    url: https://www.trade.gov.in/pages/register
+  guide:
+    prerequisites:
+    - 'Your DGFT login, if you have one (the website says: you do not need to re-register here if you are an existing user of the DGFT portal)'
+    - Your export licence number (IEC) and the exact name of your firm as registered
+    - Your mobile phone, for a one-time code
+    steps:
+    - title: If you already have a DGFT account, just log in
+      where: trade.gov.in – Login / Register at the top right
+      fields:
+      - label: User Name
+        help: The email ID you registered with.
+      - label: Password
+        help: Your DGFT password. There is a Forgot Password link below the box.
+    - title: If you have no account, register here
+      where: trade.gov.in – Login / Register, then Register
+      text: The first screen asks for the details below. Further details may be asked after the kind of user is chosen.
+      fields:
+      - label: Register User As
+        help: Choose Importer/Exporter/Other Public User. The other choices are for councils, government staff, banks and laboratories.
+      - label: First Name / Last Name
+        help: Your own name.
+      - label: Terms & conditions
+        help: Tick the box, then press Send OTP.
+    - title: Link your export number (IEC) to the account
+      where: The login page – the line 'Haven't linked your IEC? Click here'
+      text: Government support is given to a firm, identified by its IEC, so the account must be linked to it. Keep the IEC and your firm's registered name ready.
+    - title: Create your Source from India profile
+      where: trade.gov.in – Source from India
+      text: This is your firm's public listing for foreign buyers. It is also compulsory before you can get trade fair support under Market Access Support.
+      link:
+        label: See how trade fair support works
+        href: schemes/epm-market-access-support
+  not_published:
+  - The screens that follow the one-time code during registration
+  - The details asked when linking an IEC
+  - The details asked for a Source from India profile
+  contact:
+    name: Trade Connect helpdesk (24 hours)
+    phone: 1800-111-550
+    email: tradeconnect-dgft@gov.in
+- slug: fieo-membership
+  title: How to get a FIEO membership certificate (RCMC) through the DGFT portal
+  summary: Exporters whose product has no dedicated export council, or who export many products with no settled main line, take their Registration-cum-Membership Certificate (RCMC) from the Federation of Indian Export Organisations (FIEO), applying online on the DGFT website.
+  verification: primary
+  sources:
+  - title: DGFT – e-RCMC service page (what it is, prerequisites, services)
+    url: https://www.dgft.gov.in/CP/?opt=e-rcmc
+  - title: DGFT – e-RCMC Customer Portal User Help File, Version 4.0, January 2025
+    url: https://content.dgft.gov.in/Website/e-RCMC_Customer_Portal_User_Help_File_v4.0.pdf
+  - title: Handbook of Procedures 2023, Chapter 2, paragraphs 2.79–2.81 (RCMC, role of FIEO, validity)
+    url: https://content.dgft.gov.in/Website/HBP_07_2026_Chapter_02.pdf
+  - title: Foreign Trade Policy 2023, Chapter 2, paragraph 2.57 (when an RCMC is required)
+    url: https://content.dgft.gov.in/Website/Chapter_2_Revised_FTP_v1.2.2.pdf
+  - title: Ministry of MSME – list of implementing agencies for RCMC fee reimbursement (FIEO listed)
+    url: https://ic.msme.gov.in/IC_APP/WriteReadData/GuideLine/List_of_21_EPCs_Implementing_Agencies_CBFTE.pdf
+  guide:
+    prerequisites:
+    - An active Importer Exporter Code (IEC)
+    - An up-to-date IEC profile on the DGFT website
+    - A login on dgft.gov.in linked to that IEC
+    - A Digital Signature token or Aadhaar e-Sign to sign the application
+    - Online payment facility for the membership fee
+    documents:
+    - The 8-digit ITC(HS) codes and descriptions of the products or services exported
+    - 'Details of other certifications held: type, name, issue date and validity (or mark Not applicable)'
+    - Name and contact details of the authorised representative or contact person for the council
+    - Evidence of manufacturing, if registering as a manufacturer exporter
+    - Receipt details of any fee already paid to FIEO outside the portal
+    - TDS details, only if tax is to be deducted at source on the fee
+    steps:
+    - title: Decide whether FIEO is the right body
+      where: Handbook of Procedures 2023, paragraph 2.80
+      text: An exporter must take the RCMC from the council that covers the main line of business. FIEO is the registering body when the export product is not covered by any export promotion council or commodity board, and it is an option for multi-product exporters not registered with any council whose main line of business is not yet settled. Multi-product exporters with head office in the North-Eastern States may instead use the Shellac and Forest Products Export Promotion Council. An RCMC is not required for consignments of FOB value Rs 10,000 or less.
+    - title: Update the IEC profile
+      where: dgft.gov.in – Login – IEC profile
+      text: The application asks you to declare that the IEC profile is up to date. Firm, PAN and director details are pulled from the profile and are not typed again.
+    - title: Start the application
+      where: dgft.gov.in – Services – e-RCMC – Apply for e-RCMC
+      text: Click Start Fresh Application, confirm the profile declaration with Yes, then Save & Next.
+    - title: Fill RCMC Details
+      where: DGFT e-RCMC application – RCMC Details
+      text: Select FIEO as the council and complete each block, clicking Add or Add Details to save entries.
+      fields:
+      - label: Export Promotion Council / Commodity Board
+        help: Select Federation of Indian Export Organisations
+      - label: Category of Exporters
+        help: Your exporter category as offered in the list
+      - label: Membership year for which application is made
+        help: The financial years for which the certificate is sought
+      - label: Fee Details
+        help: Choose the fee line that matches your description; select Yes only if a fee was already paid to the council outside the portal and enter its details
+      - label: Office for Submission of Application / Branch for Applying RCMC
+        help: The council office that will process the application and the branch of your firm that is applying
+      - label: Product Group / Panel
+        help: Category and sub-category of product, where asked
+      - label: Details of Certifications
+        help: Certificate type, name, issue date and validity date, or Not applicable
+      - label: Export Products / Services
+        help: Exporter type, ITC(HS) code and description; several lines can be added or bulk-uploaded with the sample file
+      - label: Authorised Representatives / Department Heads / Contact Persons for the Councils
+        help: People the council may contact
+      - label: Other Information
+        help: Countries exported to, firm profile and website
+    - title: TDS page
+      where: DGFT e-RCMC application – TDS
+      text: Select Yes only if tax is to be deducted at source on the fee, fill the details, and check the total amount payable.
+    - title: Attach documents and accept the declaration
+      where: DGFT e-RCMC application – Attachments, Declaration
+      text: Upload the supporting files, read the declaration, tick the acceptance box, enter the place, then Save & Next.
+    - title: Sign and pay
+      where: DGFT e-RCMC application – Application Summary
+      text: Review the summary, click Sign and sign with the Digital Signature token or Aadhaar e-Sign, then proceed to payment on the gateway. An e-payment receipt is issued after payment.
+    - title: Track and download
+      where: dgft.gov.in – Services – e-RCMC – view and track submitted applications
+      text: The application goes to FIEO for processing. Status can be tracked on the portal, and the issued certificate appears in the IEC profile. It is valid from 1 April of the year of issue for five financial years.
+  contact:
+    name: DGFT Helpdesk (for the e-RCMC online application), Directorate General of Foreign Trade, Vanijya Bhawan, New Delhi
+    phone: 1800-572-1550
+    email: dgftedi@nic.in
+  team_questions:
+  - FIEO membership categories and the fee for each
+  - The list of supporting documents FIEO asks for with the application
+  - The time FIEO takes to issue the certificate after payment
+  - FIEO's own helpdesk phone number and email
+  - Whether FIEO still accepts applications outside the DGFT portal
+  not_published: []
+- slug: iec-application
+  title: How to apply for an Importer-Exporter Code (IEC) on the DGFT website
+  summary: Every business needs an Importer-Exporter Code (IEC) before it can export or import goods. It uses the same ten characters as your business PAN, but DGFT has to issue it to you. You apply online on the DGFT website for a fee of Rs 500. Once a year you must confirm your details there.
+  verification: primary
+  sources:
+  - title: DGFT IEC Module User Help File, Version 4.1 (updated February 2026)
+    url: https://content.dgft.gov.in/Website/IEC_Manual_V4.1.pdf
+  - title: Foreign Trade Policy 2023, Chapter 2, paragraph 2.05 – Importer-Exporter Code
+    url: https://content.dgft.gov.in/Website/Chapter_2_Revised_FTP_v1.2.2.pdf
+  - title: Handbook of Procedures 2023, Chapter 2 (July 2026 edition), paragraphs 2.07 to 2.15
+    url: https://content.dgft.gov.in/Website/HBP_07_2026_Chapter_02.pdf
+  - title: Appendix 2K – Scale of Application Fee/User Charges
+    url: https://content.dgft.gov.in/Website/dgftprod/85f0e5a2-14d7-4e66-b9c4-4eba7bfd1810/Appendix-2k.pdf
+  - title: DGFT Trade Notice No. 23/2025-26 dated 6 February 2026 – NPCI-based bank account validation in IEC applications
+    url: https://content.dgft.gov.in/Website/dgftprod/39b63e04-34c4-413d-95d1-2eddebfcf181/Trade%20Notice%20-%20Bank%20validation%20NPCI.pdf
+  - title: DGFT Application Help and FAQs page (helpline numbers and hours)
+    url: https://www.dgft.gov.in/CP/?opt=application-help
+  - title: DGFT Headquarters contact details (EDI Helpdesk email)
+    url: https://www.dgft.gov.in/CP/?opt=dgft-hq-details
+  guide:
+    prerequisites:
+    - An active Permanent Account Number (PAN) of the firm, with the name and date of birth or incorporation exactly as in the Income Tax records. Only one IEC is issued against one PAN.
+    - A bank account in the firm's name. The account holder name must be the same as the firm name.
+    - A working email address and mobile number, to register on the DGFT website and receive one-time passwords
+    - A Digital Signature Certificate, or the Aadhaar of a member of the firm for Aadhaar e-sign. A certificate issued to an individual is accepted only for proprietorship firms.
+    - Chrome or Firefox browser (version 70 or later)
+    documents:
+    - Proof of establishment, incorporation or registration (for a partnership, registered society, trust, Hindu Undivided Family or other entity)
+    - 'Proof of address – any one of: sale deed, rent agreement, lease deed, electricity bill, landline telephone bill, post-paid mobile bill, memorandum of understanding, partnership deed. For a proprietorship, Aadhaar card, passport or voter identity card is also accepted.'
+    - If the address proof is not in the firm's name – a no objection certificate from the owner of the premises in favour of the firm, combined with the address proof in a single PDF
+    - Proof of the firm's bank account – a cancelled cheque or a bank certificate
+    - All uploads must be PDF files of at most 5 MB each
+    steps:
+    - title: Register on the DGFT website
+      where: DGFT website (www.dgft.gov.in) – Register
+      text: Enter the registration details and confirm the one-time passwords sent to the email address and mobile number. A temporary password is sent, which must be changed at the first login.
+      fields:
+      - label: Register User as
+        help: Choose "Importer/Exporter".
+    - title: Start the IEC application
+      where: DGFT website – log in – Dashboard – Apply for IEC – Start Fresh Application
+      text: A saved draft can be reopened with "Proceed with Existing Application". Fields marked with a red asterisk are compulsory. A draft is saved only after the compulsory basic details and firm address are filled.
+    - title: Fill General Information
+      where: Application form – General Information
+      text: The PAN details are checked immediately against the Income Tax database, and company details against the Ministry of Corporate Affairs database. The pin code decides the state, district and the DGFT Regional Authority.
+      fields:
+      - label: Nature of Concern/Firm
+        help: Proprietorship, partnership, company or other type of entity.
+      - label: Firm Name
+        help: Name of the business.
+      - label: PAN, Name (As per PAN Database) and Date of Birth/ Date of Incorporation
+        help: Exactly as on the PAN record, including first, middle and last name.
+      - label: Preferred Activities
+        help: Select from the list, for example merchant exporter or manufacturer exporter.
+      - label: Whether the firm is located in Special Economic Zone (SEZ)?
+        help: Yes or No.
+      - label: Whether the firm is located in Export Oriented Unit (EOU) Scheme, Electronic Hardware Technology Park (EHTP) Scheme, Software Technology Park (STP) Scheme or Bio-Technology Park (BTP) scheme?
+        help: Yes or No.
+      - label: Corporate entity number (CIN)
+        help: For companies. Firm and director details are fetched automatically.
+      - label: GSTIN Number of Concern/Firm
+        help: GST number, if the firm has one.
+      - label: Firm Mobile No.
+        help: For correspondence with DGFT. Confirmed by one-time password.
+      - label: Firm Email id
+        help: For correspondence with DGFT. The IEC certificate is sent here.
+      - label: Firm address, City and PIN
+        help: Address of the firm. Attach the address proof here.
+      - label: Branch details
+        help: GSTIN, address, city and pin code of each branch, if any.
+    - title: Fill details of the owner, partners or directors
+      where: Application form – Details of Proprietor/Partner/Director/Karta/Managing Trustee
+      text: For companies, director details fetched from the Ministry of Corporate Affairs cannot be deleted.
+      fields:
+      - label: PAN, Name (As per PAN Database) and Date of Birth
+        help: Of each proprietor, partner, director, karta or managing trustee, as on the PAN record.
+      - label: Name, Father Name, Address, City, Pin Code, State, District and Mobile number
+        help: Personal details of each person.
+      - label: Is the Director a Foreign national?
+        help: Tick if the director is not an Indian national.
+    - title: Fill Bank Account Details
+      where: Application form – Bank Account Details
+      text: Declare all active bank accounts linked with the firm's PAN. Each account is checked with the National Payments Corporation of India (NPCI). If the check fails, the application cannot be submitted until correct details are given. If the check is still in progress, the application can be submitted but stays under automatic review until the bank confirms.
+      fields:
+      - label: Account Number
+        help: The firm's bank account number.
+      - label: Account Holder Name
+        help: Must be the same as the firm name.
+      - label: IFSC code
+        help: The branch code printed on the cheque.
+      - label: Bank Name
+        help: Name of the bank.
+      - label: Branch Name
+        help: Name of the branch.
+      - label: Attach proof
+        help: Cancelled cheque or bank certificate, as PDF.
+    - title: Fill Other Details
+      where: Application form – Other Details (Exports Sectors preferred)
+      text: Select the reason for applying, in answer to "Why you are applying for IEC or where this IEC will be utilized".
+    - title: Accept the declaration and sign
+      where: Application form – Declaration and Application Summary
+      text: Tick the declaration and enter the place. Check the summary, then press Sign and sign with the digital signature token or Aadhaar.
+    - title: Pay the fee
+      where: Bharatkosh payment gateway (opens from the form)
+      text: The fee is Rs 500, paid online. A receipt is shown and can be downloaded. If the payment fails, wait one hour for the payment status to update before trying again.
+    - title: Receive the IEC
+      where: Email, and DGFT website – Manage IEC – Print Certificate
+      text: The application is approved automatically once all checks succeed, and the certificate is sent to the email address given in the form. The bank account check usually takes a few seconds but can take up to two weeks for some banks. The IEC is then sent to Customs; the status can be seen under My IEC – CBIC Transmission Status.
+    - title: Confirm the IEC every year
+      where: DGFT website – Services – IEC Profile Management
+      text: The IEC details must be updated online every year between April and June. If nothing has changed, this must still be confirmed online. There is no fee in April to June; after that the fee is Rs 200. An IEC that is not updated is de-activated, and is activated again once it is updated. Any change in the firm's constitution, address or bank details must be updated online within 30 days of the change.
+  not_published:
+  - The documents accepted as proof of establishment for a sole proprietorship
+  - The full list of options under Nature of Concern/Firm, Preferred Activities and reason for applying
+  - The fee for changing IEC details outside the yearly update
+  contact:
+    name: DGFT Helpdesk (EDI Helpdesk), Directorate General of Foreign Trade – 9:00 am to 6:00 pm, Monday to Saturday
+    phone: 1800-572-1550
+    email: dgftedi@nic.in
+journeys:
+- id: explore
+  title: I run a business and want to know if I can sell abroad
+  short: New to exporting
+  intro: You do not need to decide anything today. These steps take you from curious to ready, in order.
+  steps:
+  - title: See what help the government gives exporters
+    text: Refunds, cheaper loans, help with trade fairs and certificates. Read two or three to get a feel for it.
+    link:
+      label: Browse the schemes
+      href: schemes
+  - title: Check the refund on your kind of product
+    text: Type what you make and see the refund you would get on every export, under the RoDTEP scheme.
+    link:
+      label: Find my product
+      href: schemes/rodtep/list
+  - title: Create your government account
+    text: One account on the DGFT website is the starting point for everything else. No documents are needed.
+    link:
+      label: Show me how
+      href: guides/dgft-account
+  - title: Get your export licence number (IEC)
+    text: Every exporter needs this number. It is applied for from inside the DGFT account.
+    link:
+      label: How to apply for the IEC
+      href: guides/iec-application
+  - title: Know where the Europe deals stand
+    text: The deals with the UK and with Switzerland, Norway, Iceland and Liechtenstein are already in force. The deal with the European Union was signed on 16 Dec 2026 and is not yet in force.
+    link:
+      label: See the schemes you can use
+      href: schemes
+- id: grow
+  title: I already export and want more government support
+  short: Already exporting
+  intro: You have the basics. These are the places exporters most often leave money unclaimed.
+  steps:
+  - title: Check the refund rate on each of your products
+    text: Look up your product codes and see the RoDTEP refund rate and any cap for each.
+    link:
+      label: Check my product codes
+      href: schemes/rodtep/list
+  - title: Make sure your Trade Connect login works and your IEC is linked
+    text: Newer support, including trade fair help, is applied for on Trade Connect. Your DGFT login works there.
+    link:
+      label: Show me how
+      href: guides/trade-connect-account
+  - title: Take part in trade fairs with government support
+    text: You join through your export council. Membership must be at least three months old before the event.
+    link:
+      label: How trade fair support works
+      href: schemes/epm-market-access-support
+  - title: Get money back on testing and certificates
+    text: If your buyers ask for test reports or certifications, part of that cost can be reimbursed.
+    link:
+      label: See the TRACE scheme
+      href: schemes/trace
+  - title: Go through the full list once
+    text: Loans, insurance against non-payment, duty-free inputs and state support are all listed.
+    link:
+      label: Browse all schemes
+      href: schemes

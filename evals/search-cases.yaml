@@ -1,0 +1,112 @@
+# Test cases for the business search. TEMPLATE: the runner is not built yet (deferred until after the MVP).
+#
+# Each case is one message, or a short conversation, with the answer a trade expert would accept.
+# The examples below show the format only. Their expected codes and schemes were filled in from the
+# stored tariff and matching.yaml and are marked `reviewed: false`; none has been checked by an expert.
+# A case counts only once `reviewed` holds a name and a date.
+#
+# Fields
+#   id          short unique name
+#   language    language the message is written or spoken in (BCP-47, e.g. hi-IN). Mixed language is normal.
+#   turns       what the owner says, in order. `asked` is the question being answered, for follow-up turns.
+#   audio       optional path to a recording under evals/audio/, to test the voice path instead of text
+#   expect:
+#     is_business   true / false
+#     sells         goods | services | both
+#     journey       explore (not exporting yet) | grow (already exporting)
+#     state         two-letter state code, or "" if the owner did not say
+#     own_codes     8-digit tariff lines that are correct for the owner's own product. Any one is a pass.
+#     also_ok       lines that are acceptable but not the best answer
+#     never_codes   lines that would be a clear error (the look-alike trap for this case)
+#     schemes_must  scheme slugs that must be in the list
+#     schemes_never scheme slugs that must not be in the list
+#     question      state | exports | none: the follow-up question expected after the last turn
+#   reviewed    false, or "Name, YYYY-MM-DD" once an expert has confirmed the expected answer
+#   notes       why the case exists
+
+cases:
+  - id: coconut-hindi-english-mix
+    language: hi-IN
+    turns:
+      - said: "जी हम नारियलों का business करते हैं तो उसके related कोई business है क्या जो हम export कर सकते हैं?"
+    expect:
+      is_business: true
+      sells: goods
+      journey: explore
+      state: ""
+      own_codes: ["08011210", "08011220", "08011290", "08011910", "08011990"]
+      also_ok: []
+      never_codes: ["18010000", "18040000", "96062910"]   # cocoa beans, cocoa butter, coconut-shell buttons
+      schemes_must: [rodtep]
+      schemes_never: [rosctl]
+      question: state
+    reviewed: false
+    notes: Coconut must never match cocoa. Mixed Hindi and English in one sentence.
+
+  - id: tshirt-exporter-english
+    language: en-IN
+    turns:
+      - said: "We make cotton T-shirts in Tiruppur and export to Germany"
+    expect:
+      is_business: true
+      sells: goods
+      journey: grow
+      state: TN
+      own_codes: ["61091000"]
+      also_ok: ["61099090"]
+      never_codes: ["52010011"]   # raw cotton
+      schemes_must: [rosctl, duty-drawback]
+      schemes_never: [rodtep]
+      question: none
+    reviewed: false
+    notes: A garment gets the garment refund, not the general one.
+
+  - id: software-services
+    language: en-IN
+    turns:
+      - said: "We are a software services company in Pune with clients in the UK"
+    expect:
+      is_business: true
+      sells: services
+      journey: grow
+      state: MH
+      own_codes: []
+      also_ok: []
+      never_codes: []
+      schemes_must: []
+      schemes_never: [rodtep, rosctl, duty-drawback]
+      question: none
+    reviewed: false
+    notes: Goods-only schemes must not be offered to a services business.
+
+  - id: follow-up-state
+    language: bn-IN
+    turns:
+      - said: "ami handloom saree export korte chai"
+      - asked: "Which state is your business in?"
+        said: "West Bengal"
+    expect:
+      is_business: true
+      sells: goods
+      journey: explore
+      state: WB
+      own_codes: []        # to be filled by a reviewer: depends on fibre
+      also_ok: []
+      never_codes: []
+      schemes_must: []
+      schemes_never: []
+      question: exports
+    reviewed: false
+    notes: Romanised Bengali, then a one-word English reply. The answer language must stay Bengali.
+
+  - id: not-a-business
+    language: en-IN
+    turns:
+      - said: "What is the weather in Delhi today?"
+    expect:
+      is_business: false
+      schemes_must: []
+      schemes_never: []
+      question: none
+    reviewed: false
+    notes: No products or schemes for a message that is not about a business.

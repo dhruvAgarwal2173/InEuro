@@ -1,0 +1,80 @@
+import { getDealTariff } from "@/lib/catalog";
+import Link from "next/link";
+import Intake from "@/components/Intake";
+import { getDictionary } from "@/lib/i18n";
+
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  const dict = getDictionary(lang);
+  const t = dict.home;
+  const G = dict.gains;
+  const I = dict.intake;
+  const S = t.search;
+  return (
+    <>
+      <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight sm:text-4xl">{I.heading}</h1>
+      <p className="mt-3 text-lg text-muted">{I.sub}</p>
+
+      <Intake
+        lang={lang}
+        t={I}
+        voice={{ code: G.code, send: S.send, speak: S.speak, stop: S.stop, listening: S.listening, writing: S.writing, micBlocked: S.micBlocked, notHeard: S.notHeard }}
+        stage={dict.plan.stage}
+        src="/catalog/deals/eu-tariff.json"
+        // the questions are still in English for a language whose wording has not been translated: a voice must read them as English
+        sayLang={I.stateQ === getDictionary("en").intake.stateQ ? "en" : lang}
+      />
+
+      <section aria-labelledby="how" className="mt-14">
+        <h2 id="how" className="text-2xl font-bold">
+          {t.howTitle}
+        </h2>
+        <ol className="mt-6 space-y-6">
+          {t.steps.map((s, i) => (
+            <li key={s.title} className="flex gap-4">
+              <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-soft text-lg font-bold text-accent">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-lg font-semibold">{s.title}</h3>
+                <p className="mt-1 text-muted">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="deals" className="mt-14 rounded-2xl bg-soft p-5">
+        <h2 id="deals" className="text-xl font-bold">
+          {t.dealsTitle}
+        </h2>
+        <ul className="mt-4 space-y-4">
+          <li className="flex gap-3">
+            <span aria-hidden="true" className="mt-2.5 size-2.5 shrink-0 rounded-full bg-ok" />
+            <span>{t.dealsInForce}</span>
+          </li>
+          <li className="flex gap-3">
+            <span aria-hidden="true" className="mt-2.5 size-2.5 shrink-0 rounded-full border-2 border-warn" />
+            <span>{t.dealsSigned}</span>
+          </li>
+        </ul>
+        <Link href={`/${lang}/deals/`} data-cta="home_deals" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-2xl bg-accent px-5 py-2.5 font-semibold text-accent-ink">
+          {t.dealsCta}
+        </Link>
+      </section>
+      {/* the product-by-product reading of the EU deal: the one question a maker asks first */}
+      {getDealTariff("eu") && (
+        <section className="mt-6 rounded-2xl border-2 border-accent bg-surface p-5" data-home-gains>
+          <h2 className="text-xl font-bold">{G.homeTitle}</h2>
+          <p className="mt-2">{G.homeText}</p>
+          <Link href={`/${lang}/deals/eu/gains/`} data-cta="home_gains" className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-accent px-5 py-2.5 font-semibold text-accent-ink">
+            {G.homeCta}
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
+        </section>
+      )}
+    </>
+  );
+}

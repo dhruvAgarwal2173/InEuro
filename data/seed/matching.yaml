@@ -1,0 +1,130 @@
+# Which schemes are suggested to a business, decided by rules and not by a language model.
+# One entry per scheme in schemes.yaml. `make seed` fails if a scheme has no entry here.
+#
+# sells:        who the scheme is for: goods, services, or both. Taken from the scheme's eligibility text.
+# starting:     rank when the business does not export yet (1 = shown first). Leave out to hide it from them.
+# exporting:    rank when the business already exports. Leave out to hide it from them.
+# state:        two-letter state code if the scheme is limited to one state.
+# product:      linked           = show only when one of the owner's tariff lines is linked to this scheme
+#               linked_if_known  = when the owner's tariff lines are known, show only if one is linked;
+#                                  when they are not known, show it anyway
+# needs:        the conditions we cannot check from what the owner tells us. Shown on the card after
+#               "Applies if". Plain words, no figures that are not in the scheme's own text.
+# iec:          true when the scheme's own text asks for an Importer-Exporter Code. The scheme page then
+#               offers the "check your IEC" step.
+# agency_only:  true for schemes that pay councils and institutions, never a business. Never suggested.
+#
+# REVIEW: ranks are an editorial judgement about what helps most at each stage. Conditions were written
+# from the eligibility text in schemes.yaml on 28 Dec 2026 and have not been checked by a trade expert.
+matching:
+  rodtep:
+    iec: true
+    sells: [goods]
+    starting: 5
+    exporting: 1
+    product: linked_if_known
+    needs: you hold an Importer-Exporter Code and file shipping bills electronically
+  rosctl:
+    iec: true
+    sells: [goods]
+    starting: 5
+    exporting: 1
+    product: linked
+    needs: you hold an Importer-Exporter Code and are registered on ICEGATE
+  duty-drawback:
+    iec: true
+    sells: [goods]
+    starting: 10
+    exporting: 2
+    needs: your goods are made in India from imported materials or materials that bore central excise duty
+  up-export-promotion-policy:
+    iec: true
+    sells: [goods]
+    state: UP
+    starting: 3
+    exporting: 2
+    needs: your unit is registered with the Export Promotion Bureau, Uttar Pradesh
+  epm-interest-subvention:
+    iec: true
+    sells: [goods]
+    exporting: 3
+    needs: you are a registered MSME (Udyam), take a rupee export loan, and your product is on the scheme's product list
+  ecgc-small-exporters-policy:
+    iec: true
+    sells: [goods]
+    starting: 7
+    exporting: 4
+    needs: you expect export sales of no more than Rs 5 crore in the next 12 months
+  trace:
+    iec: true
+    sells: [goods]
+    starting: 6
+    exporting: 5
+    needs: you are a registered MSME (Udyam) with an Importer-Exporter Code, and the test or certificate is on the scheme's list
+  epm-collateral-support:
+    iec: true
+    sells: [goods]
+    starting: 8
+    exporting: 6
+    needs: you are a registered MSME (Udyam) with an Importer-Exporter Code, and your product is on the scheme's product list
+  advance-authorisation:
+    iec: true
+    sells: [goods]
+    exporting: 7
+    needs: you import raw materials that go into your export product
+  epcg:
+    iec: true
+    sells: [goods, services]
+    exporting: 8
+    needs: you plan to import machinery or other capital goods and can commit to the export target
+  epm-lift:
+    iec: true
+    sells: [goods]
+    starting: 9
+    exporting: 9
+    needs: you are a registered MSME (Udyam) and your exports start from one of the listed interior districts
+  epm-market-access-support:
+    iec: true
+    sells: [goods]
+    starting: 4
+    exporting: 10
+    needs: you hold an Importer-Exporter Code and have been a member of the organising council for at least three months
+  msme-international-cooperation:
+    sells: [goods]
+    starting: 1
+    exporting: 11
+    needs: you hold Udyam registration and travel with an approved delegation
+  epm-ecommerce-credit:
+    iec: true
+    sells: [goods]
+    starting: 11
+    exporting: 12
+    needs: you are a registered MSME (Udyam) that exports through online marketplaces, courier or post
+  epm-alternative-trade-instruments:
+    iec: true
+    sells: [goods]
+    exporting: 13
+    needs: you are a registered MSME (Udyam) and sell your export invoices to a factoring company
+  epm-emerging-export-opportunities:
+    iec: true
+    sells: [goods]
+    exporting: 14
+    needs: you are a registered MSME (Udyam) and your buyer is in one of the 72 listed countries
+  exim-ubharte-sitaare:
+    sells: [goods]
+    starting: 12
+    exporting: 15
+    needs: Exim Bank selects your company for its export potential
+  zed-certification:
+    sells: [goods]
+    starting: 2
+    exporting: 16
+    needs: you manufacture your product and hold Udyam registration
+  districts-as-export-hubs:
+    sells: [goods]
+    starting: 3
+    exporting: 17
+    needs: ""
+  epm-flow: {agency_only: true}
+  epm-globe: {agency_only: true}
+  epm-insight: {agency_only: true}

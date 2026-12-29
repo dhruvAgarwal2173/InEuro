@@ -1,0 +1,111 @@
+Appendix 4R - RoDTEP Schedule for DTA Exports w.e.f. 10.10.2024 Notified vide Notification No. 32
+                                     Dated 30.09.2024
+                                                                                            Rate as %
+RoDTEP                                                                                                Cap (Rs. Per
+          Tariff Item             Description of Goods (As per CTH )                 UQC      age of
+ Entry                                                                                                  UQC)
+                                                                                             FOB (#)
+ `(1)         `(2)                                     `(3)                          `(4)      `(5)       `(6)
+  1        03011100     Freshwater                                                   Kg       0.5%
+  2        03011900     Other                                                        Kg       0.5%
+  3        03019100     Trout (Salmo trutta, Oncorhynchus mykiss, Oncorhynchus                0.5%
+                        clarki, Oncorhynchus aguabonita, Oncorhynchus gilae,         Kg
+                        Oncorhynchus apache and Oncorhynchus chrysogaster)
+  4        03019200     Eels (Anguilla spp.)                                         Kg       0.5%
+  5        03019300     Carp (Cyprinus spp., Carassius spp., Ctenopharyngodon                 0.5%
+                        idellus,Hypophthalmichthys spp., Cirrhinus spp.,
+                        Mylopharyngodon piceus, Catla catla, Labeo spp.,             Kg
+                        Osteochilus hasselti, Leptobarbus hoeveni, Megalobrama
+                        spp.
+  6        03019400     Atlantic and Pacfic Bluefin tunas (Thunnus thynnus,                   0.5%
+                                                                                     Kg
+                        Thunnus Orientalis)
+  7        03019500     Southern bluefin tunas (Thunnus maccoyii)                    Kg       0.5%
+  8        03019900     Other                                                        Kg       0.5%
+  9        03021100     Trout (Salmo trutta, Oncorhynchus mykiss, Oncorhynchus                0.5%
+                        clarkii, Oncorhynchus aguabonita, Oncorhynchus gilae,        Kg
+                        Oncorhynchus apache and Oncorhynchus chrysogaster)
+  10       03021300     Pacific Salmon (Oncorhynchus nerka, Oncorhynchus                      0.5%
+                        gorbuscha,Oncorhynchus keta, Oncorhynchus tschawytscha,
+                                                                                     Kg
+                        Oncorhynchus kisutch, Oncorhynchus masou and
+                        Oncorhynchus rhodurus)
+  11       03021400     Atlantic salmon (Salmo salar) and Danube salmon (Hucho                0.5%
+                                                                                     Kg
+                        hucho)
+  12       03021900     Other                                                        Kg       0.5%
+  13       03022100     Halibut (Rheinhardtius hippoglossoides, Hippoglossus                   3%          24
+                                                                                     Kg
+                        hippoglossus, Hippoglossus stenolepis)
+  14       03022200     Plaice (Pleuronectes platessa)                               Kg        3%          24
+  15       03022300     Sole (Solea spp.)                                            Kg        3%          24
+  16       03022400     Turbots (Psetta maxima)                                      Kg        3%          24
+  17       03022900     Other                                                        Kg       0.5%
+  18       03023100     Albacore or longfinned tunas (Thunnus alalunga)              Kg        3%          24
+  19       03023200     Yellowfin tunas (Thunnus albacares)                          Kg        3%          24
+  20       03023300     Skipjack tuna (stripe-bellied bonito) (Katsuwonuspelamis)    Kg        3%          24
+  21       03023400     Bigeye tunas (Thunnus obesus)                                Kg        3%          24
+  22       03023500     Atlantic and Pacific Bluefin tunas (Thunnus thynnus,                   3%          24
+                                                                                     Kg
+                        Thunnus orientalis)
+  23       03023600     Southern bluefin tunas (Thunnus maccoyii)                    Kg        3%          24
+  24       03023900     Other                                                        Kg        3%          24
+  25       03024100     Herrings (Clupea harengus, Clupea pallasii)                  Kg        3%          24
+  26       03024200     Anchovies (Engraulis spp.)                                   Kg        3%          24
+  27       03024300     Sardines, (Sardina pilchardus, sardinops spp.) sardinella              3%          24
+                                                                                     Kg
+                        (Sardinella spp.) , brisling or sprats (Sprattus sprattus)
+  28       03024400     Mackerel (Scomber scombrus, Scomber australasicus,                     3%          24
+                                                                                     Kg
+                        Scomber japonicus)
+  29       03024500     Jack and horse mackerel (Trachurus spp.)                     Kg        3%          24
+  30       03024600     Cobia (Rachycentron canadum)                                 Kg        3%          24
+  31       03024700     Swordfish (Xiphias gladius)                                  Kg        3%          24
+  32       03024900     Other                                                        Kg        3%          24
+
+
+                                                      Page 1
+Appendix 4R - RoDTEP Schedule for DTA Exports w.e.f. 10.10.2024 Notified vide Notification No. 32
+                                     Dated 30.09.2024
+                                                                                                Rate as %
+RoDTEP                                                                                                    Cap (Rs. Per
+          Tariff Item              Description of Goods (As per CTH )                    UQC      age of
+ Entry                                                                                                      UQC)
+                                                                                                 FOB (#)
+ `(1)         `(2)                                   `(3)                                `(4)      `(5)       `(6)
+  33       03025100     Cod (Gadus morhua, Gadus ogac, Gadus macrocephalus)              Kg        3%          24
+  34       03025200     Haddock (Melanogrammus aegllefinus)                              Kg        3%          24
+  35       03025300     Coalfish (Pollachius virens)                                     Kg        3%          24
+  36       03025400     Hake (Merluccius spp., Urophycis spp.)                           Kg        3%          24
+  37       03025500     Alaska Pollock (Theragrachalcogramma)                            Kg        3%          24
+ 10641     98010020     Components (Whether or not finished or not) or raw                         0.5%
+                        materials for the manufacture of aforesaid items required for
+                                                                                           Kg
+                        the initial setting up of a unit or the substantial expansion of
+                        a unit
+ 10642     98010030     Spare parts and other raw materials (including semi-finished                0.5%
+                        materials or consumable stores for the maintenance of plant        Kg
+                        or project
+
+
+
+
+                                                        Page 251
+   Appendix 4R - RoDTEP Schedule for DTA Exports w.e.f. 10.10.2024 Notified vide Notification No. 32
+                                        Dated 30.09.2024
+                                                                                                                   Rate as %
+  RoDTEP                                                                                                                     Cap (Rs. Per
+                  Tariff Item                 Description of Goods (As per CTH )                         UQC         age of
+   Entry                                                                                                                       UQC)
+                                                                                                                    FOB (#)
+     `(1)              `(2)                                      `(3)                                     `(4)         `(5)            `(6)
+"Note #: The ""UQC"" referred in column (5) of this Schedule is the same UQC as given to the respective tariff item in the First Schedule to
+the Customs Tariff Act, 1975 (as amended). Specific RoDTEP caps (in Rs.) given in column (6) of this Schedule are also as per their respective
+UQC. For certain RODTEP entries, remission amount is a fixed quantum of rebate amount in Rs per unit in Column (4) and not as
+percentage of FOB value.
+
+
+
+
+                                                                    Page 252
+

@@ -1,0 +1,669 @@
+{
+  "deals": [
+    {
+      "checked": "28 Dec 2026",
+      "contact": null,
+      "glance": {
+        "first_step": "UK टैरिफ में अपना उत्पाद खोजें और \"Tariff preference – India\" वाली लाइन देखें।",
+        "gets": "भारत की करीब 99% उत्पाद लाइनों पर UK में आयात ड्यूटी शून्य। आपका UK का खरीदार आपके माल के लिए पहले से कम चुकाता है।",
+        "key_points": [
+          "शून्य ड्यूटी अपने आप नहीं मिलती। आपके UK के खरीदार को इसका दावा करना होता है, और इसके लिए आपको उसे यह प्रमाण देना होता है कि माल भारत में बना है।",
+          "आप Trade Connect पर खुद घोषणा कर सकते हैं कि माल कहाँ बना है। इस तरीके के लिए DGFT कोई फीस नहीं लेता।",
+          "UK के उत्पाद और खाद्य सुरक्षा के नियम अब भी पूरी तरह लागू हैं।"
+        ],
+        "who": "भारत में बने या भारत में काफ़ी हद तक तैयार किए गए माल का कोई भी भारतीय निर्यातक। सबसे ज़्यादा फ़ायदा कपड़ा, चमड़ा, जूते, समुद्री उत्पाद, प्रोसेस्ड फूड, इंजीनियरिंग सामान, खिलौने और खेल के सामान को है।"
+      },
+      "not_published": [
+        "रत्न और गहनों के पूरे समूह के लिए पहले और बाद की ड्यूटी। UK टैरिफ में अपने उत्पाद का कोड जाँचें।",
+        "उन एजेंसियों की सूची जो UK सौदे के लिए सर्टिफिकेट जारी करती हैं। आवेदन करते समय Trade Connect इसे दिखाता है।"
+      ],
+      "official_name": "Comprehensive Economic and Trade Agreement (CETA)",
+      "sections": [
+        {
+          "intro": "ये UK की वे ड्यूटी हैं जो घटकर शून्य हो गईं। ये हर समूह की सबसे ऊँची दर हैं, इसलिए हो सकता है आपके अपने उत्पाद पर पहले इससे कम लगता रहा हो।",
+          "points": [
+            {
+              "text": "कपड़ा और परिधान: पहले 12% तक, अब 1,143 उत्पाद लाइनों पर 0%। गारमेंट, होम टेक्सटाइल, कालीन और हस्तशिल्प के नाम दिए गए हैं।"
+            },
+            {
+              "text": "चमड़ा और जूते: पहले 16% तक, अब 0%। चमड़े के जूते, स्पोर्ट्स शूज़, सेफ़्टी शूज़, हैंडबैग और पर्स के नाम दिए गए हैं।"
+            },
+            {
+              "text": "समुद्री उत्पाद: अब 0%। झींगे पर पहले 4.2% से 8.5% लगता था।"
+            },
+            {
+              "text": "प्रोसेस्ड फूड: पहले 70% तक, अब 985 उत्पाद लाइनों पर 0%। खेती के उत्पाद: 1,437 लाइनों पर 0%।"
+            },
+            {
+              "text": "इंजीनियरिंग सामान और ऑटो पार्ट्स: पहले 18% तक, अब 1,659 उत्पाद लाइनों पर 0%।"
+            },
+            {
+              "text": "केमिकल: पहले 8% तक, अब 1,206 उत्पाद लाइनों पर 0%।"
+            },
+            {
+              "text": "खिलौने और खेल का सामान: फुटबॉल, क्रिकेट के सामान और बिना इलेक्ट्रॉनिक्स वाले खिलौनों पर ड्यूटी हटा दी गई है।"
+            },
+            {
+              "text": "UK टैरिफ से उदाहरण: सूती टी-शर्ट पर 12% लगता था। 15 जुलाई 2026 से भारत के लिए दर 0% है।"
+            }
+          ],
+          "title": "आपके उत्पाद के लिए क्या बदला"
+        },
+        {
+          "intro": "शून्य ड्यूटी सिर्फ़ उस माल के लिए है जो भारत में बना माना जाता है।",
+          "points": [
+            {
+              "text": "भारत में उगाया, पकड़ा या खदान से निकाला गया माल योग्य है। वह माल भी योग्य है जो भारत में सिर्फ़ भारतीय या UK के कच्चे माल से बना है।"
+            },
+            {
+              "text": "आयात किए गए कच्चे माल से बना माल तभी योग्य है जब वह समझौते (Annex 3A) में उस उत्पाद के लिए लिखा नियम पूरा करे।"
+            },
+            {
+              "text": "थोड़ा सा बाहरी कच्चा माल लगाने की छूट है। ज़्यादातर फ़ैक्टरी माल (कस्टम चैप्टर 25 से 98) के लिए यह उत्पाद की कीमत के 12.5% तक है।"
+            },
+            {
+              "text": "अगर माल रास्ते में किसी दूसरे देश से होकर जाता है, तो वहाँ उसे कस्टम की निगरानी में रहना चाहिए और उसके साथ कुछ भी नहीं किया जा सकता।"
+            }
+          ],
+          "title": "आपके माल को क्या शर्तें पूरी करनी होंगी"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "UK ने इन्हें सौदे से बाहर रखा है: चीनी, मिल में तैयार चावल, सूअर का मांस, चिकन और अंडे। इन पर ड्यूटी में कोई कटौती नहीं है।"
+            },
+            {
+              "text": "1 जुलाई 2026 से स्टील पर सालाना कोटा है। कोटे से बाहर भेजे गए स्टील पर 50% ड्यूटी लगती है।"
+            },
+            {
+              "text": "1 जनवरी 2027 से UK लोहा और स्टील, एल्युमिनियम, सीमेंट, खाद और हाइड्रोजन पर कार्बन शुल्क लेगा। यह आपका UK का खरीदार भरता है और वह आपसे उत्सर्जन (emissions) के आँकड़े माँगेगा।"
+            },
+            {
+              "text": "बहुत से भारतीय माल पर विकासशील देशों के लिए बनी एक पुरानी योजना (DCTS) के तहत UK में पहले से कम दर थी। भारत के लिए वह योजना 15 जुलाई 2028 को खत्म हो जाएगी। UK टैरिफ में दोनों दरें मिलाकर देखें; असली बचत खबरों में बताए आँकड़े से कम हो सकती है।"
+            },
+            {
+              "text": "अगर खरीदार ने आयात के समय शून्य ड्यूटी का दावा नहीं किया, तो एक साल तक इसे वापस माँगा जा सकता है।"
+            },
+            {
+              "text": "1,000 पाउंड या उससे कम कीमत की खेप के लिए UK में यह प्रमाण नहीं चाहिए कि माल कहाँ बना है।"
+            }
+          ],
+          "title": "ध्यान रखें"
+        }
+      ],
+      "short": "यूनाइटेड किंगडम (UK)",
+      "since": "15 Jul 2026",
+      "slug": "uk",
+      "sources": [
+        {
+          "title": "Ministry of Commerce and Industry, 17 Jun 2026: India–UK CETA to enter into force on 15 July 2026",
+          "url": "https://www.commerce.gov.in/files/d-m-y/1.pdf"
+        },
+        {
+          "title": "Press Information Bureau, 15 Jul 2026: India–UK CETA Comes into Effect",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026715921801.pdf"
+        },
+        {
+          "title": "UK Government: Tariffs and customs for imports from and exports to India",
+          "url": "https://www.business.gov.uk/export-from-uk/markets/india/trade-agreement/tariffs-and-customs-for-imports-from-and-exports-to-india/"
+        },
+        {
+          "title": "UK–India CETA, Chapter 3: Rules of Origin",
+          "url": "https://assets.publishing.service.gov.uk/media/687e58acae8555bab409a070/uk_india_ceta_chapter_3_rules_of_origin.pdf"
+        },
+        {
+          "title": "UK Government: UK–India trade deal, conclusion summary",
+          "url": "https://www.gov.uk/government/publications/uk-india-trade-deal-conclusion-summary/uk-india-trade-deal-conclusion-summary"
+        },
+        {
+          "title": "UK Government: India's graduation from the Developing Countries Trading Scheme",
+          "url": "https://www.gov.uk/government/publications/country-graduation-from-the-developing-countries-trading-scheme-india/country-graduation-from-the-developing-countries-trading-scheme-india"
+        },
+        {
+          "title": "UK Government: steel trade measure from 1 July 2026",
+          "url": "https://www.gov.uk/government/publications/uks-steel-trade-measure-from-1-july-2026/uks-steel-trade-measure-from-1-july-2026"
+        },
+        {
+          "title": "UK Government: Carbon Border Adjustment Mechanism, policy summary",
+          "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary/carbon-border-adjustment-mechanism-cbam-policy-summary"
+        },
+        {
+          "title": "DGFT Trade Notice 11/2026-27, 13 Jul 2026: certificate of origin under India–UK CETA",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/b6f82c21-f67b-4bcf-b94f-ddd08d98c4ef/trade%20notice%20(1).pdf"
+        }
+      ],
+      "status": "in_force",
+      "steps": [
+        {
+          "link": {
+            "href": "https://www.gov.uk/trade-tariff",
+            "label": "UK टैरिफ खोलें"
+          },
+          "text": "UK टैरिफ खोलें और अपना उत्पाद खोजें। \"Tariff preference – India\" वाली लाइन देखें। अगर उसमें 0.00% लिखा है, तो सौदा आपके उत्पाद पर लागू है।",
+          "title": "UK में अपने उत्पाद की ड्यूटी पता करें"
+        },
+        {
+          "link": {
+            "href": "https://www.gov.uk/government/collections/comprehensive-economic-and-trade-agreement-between-the-united-kingdom-of-great-britain-and-northern-ireland-and-india",
+            "label": "समझौते का पाठ पढ़ें"
+          },
+          "text": "ऊपर दी गई वे बातें पढ़ें जो बताती हैं कि माल कहाँ बना माना जाता है। अगर आप आयात किया कच्चा माल लगाते हैं, तो समझौते के Annex 3A में अपने उत्पाद का नियम खोजें, या DGFT हेल्पडेस्क से पूछें।",
+          "title": "जाँचें कि आपका माल भारत में बना माना जाता है"
+        },
+        {
+          "link": {
+            "href": "deals/claim-lower-duty",
+            "label": "कदम देखें"
+          },
+          "text": "Trade Connect पर सर्टिफिकेट ऑफ ओरिजिन बनाएँ और इनवॉइस के साथ अपने UK के खरीदार को भेजें। हर सौदे के लिए कदम एक जैसे हैं।",
+          "title": "माल भारत में बना है, इसका प्रमाण लें"
+        }
+      ],
+      "summary": "15 जुलाई 2026 से लागू। भारत की करीब 99% उत्पाद लाइनें अब पहले दिन से ही बिना ड्यूटी के UK में जाती हैं।",
+      "title": "भारत–UK व्यापार सौदा"
+    },
+    {
+      "checked": "28 Dec 2026",
+      "contact": null,
+      "glance": {
+        "first_step": "जिस देश में आप बेच रहे हैं, उसके टैरिफ में अपना उत्पाद जाँचें। स्विट्ज़रलैंड के लिए यह Tares है।",
+        "gets": "चारों देशों में भारतीय फ़ैक्टरी माल, मछली और सीफूड पर शून्य ड्यूटी, और कई प्रोसेस्ड फूड, कॉफी और फलों पर कम या शून्य ड्यूटी।",
+        "key_points": [
+          "आपके खरीदार को आयात के समय कम ड्यूटी माँगनी होगी और आपका सर्टिफिकेट ऑफ ओरिजिन जमा करना होगा।",
+          "स्विट्ज़रलैंड पहले से ही किसी भी देश के फ़ैक्टरी माल पर ड्यूटी नहीं लेता, इसलिए वहाँ फ़ायदा ज़्यादातर खाने और खेती के उत्पादों पर है।",
+          "भारत में सिर्फ़ पैकिंग, लेबल लगाने, छँटाई या सीधा-सादा मिलाने से कोई उत्पाद भारतीय नहीं बन जाता।"
+        ],
+        "who": "मशीनरी, केमिकल, कपड़ा, सीफूड, कॉफी और प्रोसेस्ड फूड के निर्यातक। खाने और खेती के उत्पादों पर फ़ायदे हर देश और हर उत्पाद के लिए अलग हैं।"
+      },
+      "not_published": [
+        "हर देश में हर उत्पाद की पहले और बाद की ड्यूटी। सरकारी सार में सिर्फ़ उदाहरण दिए गए हैं।",
+        "एजेंसी से जारी सर्टिफिकेट की फीस। खुद घोषणा करने वाले तरीके में DGFT की कोई फीस नहीं है।",
+        "नॉर्वे और आइसलैंड की सरकारी टैरिफ खोज की जाँच नहीं की गई।"
+      ],
+      "official_name": "Trade and Economic Partnership Agreement (TEPA)",
+      "sections": [
+        {
+          "intro": "चारों देशों ने अपनी 92.2% उत्पाद लाइनों पर छूट दी है। कीमत के हिसाब से यह भारत के उन्हें बेचे जाने वाले माल का 99.6% है।",
+          "points": [
+            {
+              "text": "फ़ैक्टरी माल और सीफूड: चारों देशों में ड्यूटी शून्य बनी रहती है।"
+            },
+            {
+              "text": "कॉफी: कॉफी की हर लाइन पर शून्य ड्यूटी।"
+            },
+            {
+              "text": "स्विट्ज़रलैंड: तैयार खाद्य पदार्थों पर 100 किलो पर 127.5 फ़्रैंक तक और ताज़े अंगूर पर 100 किलो पर 272 फ़्रैंक तक की ड्यूटी हटा दी गई है।"
+            },
+            {
+              "text": "नॉर्वे: मछली और झींगे के चारे पर 13.16% तक की ड्यूटी हटा दी गई है। कई तैयार खाद्य पदार्थ, मसाले-चटनी और प्रोसेस्ड फल-सब्ज़ियाँ बिना ड्यूटी के जाती हैं।"
+            },
+            {
+              "text": "आइसलैंड: जमे हुए और तैयार झींगे, बड़े झींगे (प्रॉन), स्क्विड और कटलफ़िश पर 10% तक की ड्यूटी हटा दी गई है। चॉकलेट और मिठाई-टॉफ़ी पर ड्यूटी हटा दी गई है।"
+            },
+            {
+              "text": "केमिकल: सरकार का कहना है कि भारत के 95% केमिकल export पर शून्य या कम ड्यूटी लगती है।"
+            },
+            {
+              "text": "खेती के उत्पादों के लिए कोई एक जैसी छूट नहीं है। हर देश ने अपनी अलग सूची दी है, इसलिए अपना उत्पाद और देश जाँचें।"
+            }
+          ],
+          "title": "आपके उत्पाद के लिए क्या बदला"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "पूरी तरह भारत में पैदा हुआ या बना माल योग्य है। आयात किए गए कच्चे माल से बना माल तब योग्य है जब वह उस उत्पाद के लिए लिखा नियम पूरा करे।"
+            },
+            {
+              "text": "उत्पाद की export कीमत के 10% तक का आयात किया कच्चा माल लगाने की छूट है, भले ही वह उस नियम को पूरा न करे।"
+            },
+            {
+              "text": "इन कामों को भारत में उत्पाद बनाना नहीं माना जाता: पैकिंग या दोबारा पैकिंग, लेबल लगाना, सीधा-सादा मिलाना, छँटाई और ग्रेडिंग, चावल पॉलिश करना, मेवों के छिलके उतारना, सीधी-सादी बोतल भराई या सीधी-सादी असेंबली।"
+            },
+            {
+              "text": "माल सीधा जाना चाहिए। रास्ते के किसी दूसरे देश में उसे सिर्फ़ उतारा, दोबारा लादा, बाँटा या रखा जा सकता है, और वह भी कस्टम की निगरानी में।"
+            }
+          ],
+          "title": "आपके माल को क्या शर्तें पूरी करनी होंगी"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "स्विट्ज़रलैंड ने 1 जनवरी 2024 को हर देश के फ़ैक्टरी माल पर ड्यूटी हटा दी। ऐसा माल जो स्विट्ज़रलैंड में ही रहता है, उसके लिए स्विस कस्टम यह प्रमाण नहीं माँगता कि माल कहाँ बना है।"
+            },
+            {
+              "text": "स्विट्ज़रलैंड खेती के उत्पादों पर अब भी वज़न के हिसाब से ड्यूटी लेता है। फ़ायदा तभी है जब सौदे में आपका उत्पाद लिखा हो।"
+            },
+            {
+              "text": "स्विट्ज़रलैंड ने 1 अक्टूबर 2025 को भारत के लिए विकासशील देशों वाली अपनी पुरानी कम दरें (GSP) बंद कर दीं। अब वहाँ कम ड्यूटी सिर्फ़ इस सौदे से मिलती है।"
+            },
+            {
+              "text": "खबरों में आया 100 अरब डॉलर का आँकड़ा इन देशों की कंपनियों के निवेश का लक्ष्य है। यह निर्यातकों को मिलने वाला पैसा नहीं है।"
+            },
+            {
+              "text": "भारतीय पेशेवर डिग्रियों और योग्यताओं को अपने आप मान्यता नहीं मिलती। सौदा सिर्फ़ इतनी छूट देता है कि ऐसे समझौते बाद में किए जा सकें।"
+            }
+          ],
+          "title": "ध्यान रखें"
+        }
+      ],
+      "short": "स्विट्ज़रलैंड, नॉर्वे, आइसलैंड और लिकटेंस्टाइन",
+      "since": "1 Oct 2025",
+      "slug": "efta",
+      "sources": [
+        {
+          "title": "Press Information Bureau, 11 Oct 2025: India–EFTA TEPA backgrounder",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2177724"
+        },
+        {
+          "title": "Press Information Bureau, 10 Mar 2024: India–EFTA Trade and Economic Partnership Agreement",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2013169"
+        },
+        {
+          "title": "EFTA Secretariat: India, Trade and Economic Partnership Agreement",
+          "url": "https://www.efta.int/trade-relations/free-trade-network/india"
+        },
+        {
+          "title": "EFTA–India TEPA, Annex 2.A: Rules of Origin",
+          "url": "https://www.efta.int/sites/default/files/documents/legal-texts/free-trade-relations/india/2.A%20-%20Rules%20of%20Origin.pdf"
+        },
+        {
+          "title": "DGFT Trade Notice 13/2025-26, 30 Sep 2025: certificate of origin under India–EFTA TEPA",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/08f5d28b-7565-4efd-b7e1-0efa037908e0/Trade%20Notice%2013_%20IND-EFTA%20TEPA%2030092025%20signed.pdf"
+        },
+        {
+          "title": "Swiss State Secretariat for Economic Affairs: abolition of industrial tariffs",
+          "url": "https://www.seco.admin.ch/en/industrial-tariffs-abolition"
+        },
+        {
+          "title": "Swiss customs: abolition of industrial tariffs from 1 January 2024",
+          "url": "https://www.bazg.admin.ch/en/abolition-industrial-tariffs-january-2024"
+        }
+      ],
+      "status": "in_force",
+      "steps": [
+        {
+          "link": {
+            "href": "https://www.bazg.admin.ch/en/tares-application",
+            "label": "Tares (स्विस कस्टम) खोलें"
+          },
+          "text": "स्विट्ज़रलैंड और लिकटेंस्टाइन के लिए Tares खोलें और आठ अंकों का टैरिफ नंबर डालें। नॉर्वे और आइसलैंड के लिए अपने खरीदार से भारत के समझौते के तहत लगने वाली दर पूछें।",
+          "title": "खरीदार के देश में अपने उत्पाद की ड्यूटी पता करें"
+        },
+        {
+          "link": {
+            "href": "https://www.efta.int/trade-relations/free-trade-network/india",
+            "label": "समझौते का पाठ पढ़ें"
+          },
+          "text": "ऊपर दी गई वे बातें पढ़ें जो बताती हैं कि माल कहाँ बना माना जाता है। हर उत्पाद का नियम समझौते के Rules of Origin annex में है।",
+          "title": "जाँचें कि आपका माल भारत में बना माना जाता है"
+        },
+        {
+          "link": {
+            "href": "deals/claim-lower-duty",
+            "label": "कदम देखें"
+          },
+          "text": "Trade Connect पर EFTA–India सर्टिफिकेट ऑफ ओरिजिन बनाएँ और अपने खरीदार को भेजें। यह export के 5 कामकाजी दिनों के अंदर जारी हो जाना चाहिए।",
+          "title": "अपना सर्टिफिकेट ऑफ ओरिजिन लें"
+        }
+      ],
+      "summary": "1 अक्टूबर 2025 से लागू। चारों देश भारतीय फ़ैक्टरी माल और सीफूड पर ड्यूटी शून्य रखते हैं, और कई प्रोसेस्ड फूड पर ड्यूटी घटाते हैं।",
+      "title": "भारत–EFTA व्यापार सौदा"
+    },
+    {
+      "checked": "28 Dec 2026",
+      "contact": null,
+      "glance": {
+        "first_step": "जाँचें कि आज EU में आपके उत्पाद पर कितनी ड्यूटी लगती है, ताकि आप सौदा शुरू होने के समय के लिए कीमतें तय कर सकें।",
+        "gets": "आज कुछ नहीं बदलता। EU का कहना है कि सौदा शुरू होने पर वह भारत से खरीदे जाने वाले माल के 91.4% (कीमत के हिसाब से) पर ड्यूटी हटा देगा, और 7.7% और माल पर ड्यूटी कुछ घटाएगा।",
+        "key_points": [
+          "शुरू होने की तारीख तय नहीं है। \"Around the summer of 2027\" (यानी 2027 की गर्मियों के आसपास) EU का लक्ष्य है, और यूरोपीय संसद में वोट होना अभी बाकी है।",
+          "तब तक आप EU की सामान्य ड्यूटी देते हैं, या अगर आपके उत्पाद पर अब भी GSP दर है तो वह कम दर।",
+          "EU का कार्बन शुल्क और EU के उत्पाद नियम अभी लागू हैं, और सौदा इन्हें नहीं हटाता।"
+        ],
+        "who": "EU के 27 देशों में से किसी को भी माल भेजने वाले निर्यातक। कपड़ा, परिधान, चमड़ा, जूते, खिलौने और खेल के सामान पर पहले दिन से शून्य ड्यूटी होना तय है।"
+      },
+      "not_published": [
+        "सौदा शुरू होने की तारीख। सिर्फ़ \"around the summer of 2027\" (यानी 2027 की गर्मियों के आसपास) का लक्ष्य बताया गया है।",
+        "यूरोपीय संसद में वोट की तारीख।",
+        "छोटी खेपों के लिए Statement on Origin चाहिए होगा या नहीं। दोनों पक्षों को अभी सीमा तय करनी है।"
+      ],
+      "official_name": "India–EU Free Trade Agreement",
+      "sections": [
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "बातचीत 27 जनवरी 2026 को पूरी हुई। समझौते पर 16 दिसंबर 2026 को ब्रसेल्स में दस्तखत हुए।"
+            },
+            {
+              "text": "अभी बाकी है: यूरोपीय संसद में वोट, EU काउंसिल का फ़ैसला, और भारत की अपनी मंज़ूरी।"
+            },
+            {
+              "text": "जब दोनों पक्ष पक्का कर दें कि वे तैयार हैं, तो उसके बाद वाले महीने के पहले दिन से सौदा अस्थायी तौर पर शुरू हो सकता है। तारीख EU Official Journal में छपेगी।"
+            },
+            {
+              "text": "निवेश की सुरक्षा और संरक्षित उत्पाद नामों (जैसे दार्जिलिंग) पर अलग समझौतों की बातचीत अभी चल रही है।"
+            }
+          ],
+          "title": "आगे क्या होगा"
+        },
+        {
+          "intro": "ये भारत के वाणिज्य मंत्रालय के आँकड़े हैं, जो सौदा शुरू होने के बाद के लिए हैं। इनमें से कुछ भी आज लागू नहीं है।",
+          "points": [
+            {
+              "text": "कपड़ा और परिधान: आज EU में 12% तक ड्यूटी। पहले दिन से सभी लाइनों पर शून्य।"
+            },
+            {
+              "text": "चमड़ा और जूते: आज 17% तक। पहले दिन से सभी लाइनों पर शून्य।"
+            },
+            {
+              "text": "खिलौने और खेल का सामान: पहले दिन से सभी लाइनों पर शून्य।"
+            },
+            {
+              "text": "समुद्री उत्पाद: आज 26% तक। ज़्यादातर व्यापार पर ड्यूटी पहले दिन नहीं, धीरे-धीरे चरणों में हटेगी।"
+            },
+            {
+              "text": "केमिकल, प्लास्टिक और रबर: कुछ हिस्से पर ड्यूटी पहले दिन हटेगी, बाकी पर चरणों में।"
+            },
+            {
+              "text": "इंजीनियरिंग सामान: आज 22% तक। करीब 72% लाइनें पहले दिन शून्य हो जाएँगी।"
+            },
+            {
+              "text": "जहाँ ड्यूटी चरणों में घटती है, वहाँ वह 3, 5 या 7 साल में हर साल बराबर हिस्सों में घटती है।"
+            },
+            {
+              "text": "इन पर EU की ओर से ड्यूटी में कोई कटौती नहीं: चीनी, इथेनॉल, चावल, नरम गेहूँ, गाय-भैंस का मांस (बीफ़), पोल्ट्री, दूध पाउडर, केले और शहद। खाने वाले अंगूर और खीरे पर कोटे की सीमा है।"
+            },
+            {
+              "text": "कार, स्टील और झींगे के कुछ उत्पादों पर कम दर सिर्फ़ कोटे के अंदर मिलती है।"
+            }
+          ],
+          "title": "आपके उत्पाद के लिए क्या तय किया गया है"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "आप EU की सामान्य ड्यूटी देते हैं, या अगर आपके उत्पाद पर अब भी GSP दर है तो वह कम दर। EU को भारत के export का सिर्फ़ करीब 38% ही GSP के योग्य है।"
+            },
+            {
+              "text": "2026 में भारत के लिए इन पर कोई GSP दर नहीं है: केमिकल, प्लास्टिक, रबर, कपड़ा, पत्थर, सिरेमिक और काँच, मोती और कीमती धातुएँ, लोहा और स्टील, दूसरी सामान्य धातुएँ, मशीनरी और बिजली के उपकरण, और वाहन।"
+            },
+            {
+              "text": "1 जुलाई 2027 से भारतीय सब्ज़ियों, फलों और मेवों, कच्ची खाल और चमड़ी, और चमड़े के सामान के लिए भी GSP खत्म हो जाएगा। अगर तब तक व्यापार सौदा शुरू नहीं हुआ, तो बीच के समय में इस माल पर पूरी सामान्य ड्यूटी लगेगी।"
+            },
+            {
+              "text": "EU का कार्बन शुल्क (CBAM) 1 जनवरी 2026 से सीमेंट, लोहा और स्टील, एल्युमिनियम, खाद, बिजली और हाइड्रोजन पर लागू है। यह आपका EU का खरीदार भरता है और वह आपसे आपके माल के उत्सर्जन (emissions) के आँकड़े माँगेगा।"
+            },
+            {
+              "text": "EU का जंगल कटाई वाला नियम बड़ी फर्मों के लिए 30 दिसंबर 2026 से और छोटी फर्मों के लिए 30 जून 2027 से शुरू होता है। इसमें कॉफी, प्राकृतिक रबर, लकड़ी, कोको, सोया, पाम ऑयल और मवेशी आते हैं। चमड़े को जुलाई 2026 में इससे बाहर कर दिया गया।"
+            }
+          ],
+          "title": "आज EU में आपके सामने क्या है"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "प्रमाण एक \"Statement on Origin\" है, जिसे आप खुद अंग्रेज़ी में, एक तय फ़ॉर्म पर भरते हैं और इनवॉइस के साथ भेजते हैं।"
+            },
+            {
+              "text": "यह DGFT के ऑनलाइन सर्टिफिकेट ऑफ ओरिजिन प्लेटफ़ॉर्म से बनेगा, ताकि EU का कस्टम इसका नंबर जाँच सके।"
+            },
+            {
+              "text": "आपका EU का खरीदार आयात के समय कम ड्यूटी का दावा करता है और उस समय उसके पास आपका स्टेटमेंट होना चाहिए।"
+            },
+            {
+              "text": "स्टेटमेंट 12 महीने तक चलता है। इसे और अपने रिकॉर्ड कम से कम पाँच साल तक सँभालकर रखें।"
+            }
+          ],
+          "title": "सौदा शुरू होने के बाद आप कम ड्यूटी का दावा कैसे करेंगे"
+        }
+      ],
+      "short": "यूरोपीय संघ (27 देश)",
+      "since": "16 Dec 2026",
+      "slug": "eu",
+      "sources": [
+        {
+          "title": "European Commission, 16 Dec 2026: EU and India sign Free Trade Agreement",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2838"
+        },
+        {
+          "title": "European Commission: questions and answers on the EU–India Free Trade Agreement",
+          "url": "https://europa.eu/newsroom/ecpc-failover/pdf/qanda-26-185_en.pdf"
+        },
+        {
+          "title": "European Commission: EU–India Free Trade Agreement, chapter-by-chapter summary",
+          "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/memo-eu-india-free-trade-agreement-chapter-chapter-summary_en"
+        },
+        {
+          "title": "European Commission: text of the EU–India agreements",
+          "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/text-agreements_en"
+        },
+        {
+          "title": "Department of Commerce: factsheet on the India–EU trade deal, 27 Jan 2026",
+          "url": "https://www.commerce.gov.in/wp-content/uploads/2026/01/Factsheet-on-India-EU-trade-deal-27.1.2026.pdf"
+        },
+        {
+          "title": "Commission Implementing Regulation (EU) 2026/2719: GSP suspension for India from 2027",
+          "url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2719/oj/eng"
+        },
+        {
+          "title": "European Commission: Carbon Border Adjustment Mechanism",
+          "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en"
+        },
+        {
+          "title": "European Commission: Deforestation Regulation implementation",
+          "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
+        }
+      ],
+      "status": "signed",
+      "steps": [
+        {
+          "link": {
+            "href": "https://trade.ec.europa.eu/access-to-markets/en/home",
+            "label": "Access2Markets खोलें"
+          },
+          "text": "Access2Markets खोलें, \"My Trade Assistant\" चुनें, अपना उत्पाद डालें और जिस देश से आप export कर रहे हैं उसमें India डालें।",
+          "title": "पता करें कि आज EU में आपके उत्पाद पर कितनी ड्यूटी लगती है"
+        },
+        {
+          "link": {
+            "href": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
+            "label": "EU के बाहर के उत्पादकों के लिए EU की गाइड पढ़ें"
+          },
+          "text": "अपना माल बनाने में होने वाले उत्सर्जन (emissions) का रिकॉर्ड रखना शुरू करें। आपके EU के खरीदार को ये आँकड़े अभी चाहिए।",
+          "title": "अगर आपका उत्पाद स्टील, एल्युमिनियम, सीमेंट या खाद है"
+        },
+        {
+          "link": {
+            "href": "deals/claim-lower-duty",
+            "label": "कदम देखें"
+          },
+          "text": "अपना Trade Connect लॉगिन खोलें और अभी अपना डिजिटल सिग्नेचर रजिस्टर करें। EU के स्टेटमेंट ऑन ओरिजिन के लिए यही खाता इस्तेमाल होगा।",
+          "title": "पहले दिन जो चाहिए होगा, वह अभी तैयार कर लें"
+        }
+      ],
+      "summary": "16 दिसंबर 2026 को दस्तखत हुए, लेकिन अभी लागू नहीं है। अभी कम ड्यूटी का दावा नहीं किया जा सकता। EU का लक्ष्य इसे 2027 की गर्मियों के आसपास लागू करना शुरू करने का है।",
+      "tariff": {
+        "min_lines": 9600,
+        "name": "EU–India Free Trade Agreement, Appendix 2-A-1: Tariff schedule of the European Union",
+        "notes_name": "EU–India Free Trade Agreement, Annex 2-A: Schedules of tariff commitments",
+        "notes_url": "https://circabc.europa.eu/rest/download/8d8b5028-64d0-4ff3-af74-b87990dd3afa",
+        "trade": {
+          "all": "EXT_EU27_2020",
+          "credit": "Source: Eurostat, dataset DS-045409. Totals by product group are our own sums; Eurostat is not responsible for them.",
+          "name": "Eurostat, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409)",
+          "page": "https://ec.europa.eu/eurostat/databrowser/view/DS-045409/default/table",
+          "reporter": "EU27_2020",
+          "unit": "EUR",
+          "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409",
+          "year": 2025
+        },
+        "url": "https://circabc.europa.eu/rest/download/3831571b-6b61-4c42-a6e2-1b0a4832d651"
+      },
+      "title": "भारत–EU व्यापार सौदा"
+    },
+    {
+      "checked": "28 Dec 2026",
+      "contact": {
+        "email": "coo-dgft@gov.in",
+        "name": "DGFT Certificate of Origin helpdesk",
+        "phone": "011-23061495, 011-23061499"
+      },
+      "glance": {
+        "first_step": "अपने DGFT लॉगिन से Trade Connect में लॉग इन करें, और अगर आपका IEC अभी लिंक नहीं है तो उसे लिंक करें।",
+        "gets": "QR कोड वाला सर्टिफिकेट ऑफ ओरिजिन, जिसे आपके खरीदार का कस्टम दफ़्तर ऑनलाइन जाँच सकता है।",
+        "key_points": [
+          "कम ड्यूटी का दावा आपका खरीदार करता है, आप नहीं। सर्टिफिकेट खेप से पहले या खेप के साथ भेजें।",
+          "खुद घोषणा वाले तरीके के लिए DGFT कोई फीस नहीं लेता।",
+          "सर्टिफिकेट और उससे जुड़े सभी रिकॉर्ड कम से कम पाँच साल तक सँभालकर रखें। DGFT इन्हें देखने के लिए माँग सकता है।"
+        ],
+        "who": "कोई भी निर्यातक जिसके पास IEC है। UK और EFTA सौदों के लिए आप खुद घोषणा कर सकते हैं कि माल कहाँ बना है, या किसी अधिकृत एजेंसी से सर्टिफिकेट जारी करवा सकते हैं।"
+      },
+      "not_published": [
+        "कौन सी एजेंसियाँ UK और EFTA सौदों के लिए सर्टिफिकेट जारी करती हैं। यह सूची Trade Connect पर आवेदन के अंदर दिखती है।",
+        "एजेंसी से जारी सर्टिफिकेट की फीस।",
+        "REX रजिस्ट्रेशन के लिए भारत में कौन सा दफ़्तर है और क्या कदम हैं, यह किसी भारतीय सरकारी पेज से पक्का नहीं हो सका।"
+      ],
+      "official_name": "",
+      "sections": [
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "एक IEC, जो Trade Connect पर आपके लॉगिन से लिंक हो।"
+            },
+            {
+              "text": "आपके IEC से लिंक किया हुआ Digital Signature Certificate (DSC)। उस पर लिखा नाम आपकी Trade Connect प्रोफ़ाइल से हूबहू मिलना चाहिए।"
+            },
+            {
+              "text": "स्याही से किए गए आपके दस्तखत की स्कैन कॉपी।"
+            },
+            {
+              "text": "आपका इनवॉइस, और हर उत्पाद का छह अंकों का HS code।"
+            },
+            {
+              "text": "आपका कच्चा माल कहाँ से आया, इसका प्रमाण, जैसे सप्लायर के इनवॉइस या घोषणाएँ।"
+            }
+          ],
+          "title": "शुरू करने से पहले"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "सर्टिफिकेट 12 महीने तक चलता है।"
+            },
+            {
+              "text": "EFTA देशों के लिए यह export के 5 कामकाजी दिनों के अंदर जारी हो जाना चाहिए। उससे देर होने पर इस पर \"ISSUED RETROSPECTIVELY\" लिखा जाता है और यह सिर्फ़ खास मामलों में ही मान्य होता है।"
+            },
+            {
+              "text": "अगर खरीदार के कस्टम दफ़्तर का कोई सवाल हो, तो आपकी शाखा का DGFT क्षेत्रीय दफ़्तर उसे देखता है।"
+            },
+            {
+              "text": "अगर UK में आयात के समय कम ड्यूटी का दावा नहीं किया गया, तो खरीदार एक साल तक इसे वापस माँग सकता है।"
+            },
+            {
+              "text": "कोई भी आपके सर्टिफिकेट का QR कोड स्कैन करके, या Trade Connect पर \"Verify certificate\" से उसे जाँच सकता है।"
+            }
+          ],
+          "title": "भेजने के बाद"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "EU का सौदा अभी इस्तेमाल नहीं किया जा सकता। जहाँ आपके उत्पाद पर अब भी GSP दर है, वहाँ आप रजिस्टर्ड निर्यातक (REX) के रूप में खुद घोषणा करते हैं कि माल कहाँ बना है।"
+            },
+            {
+              "text": "6,000 यूरो से कम कीमत की खेप के लिए स्टेटमेंट ऑन ओरिजिन बिना रजिस्टर किए बनाया जा सकता है।"
+            }
+          ],
+          "title": "EU के लिए, जब तक सौदा शुरू नहीं होता"
+        }
+      ],
+      "short": "सर्टिफिकेट ऑफ ओरिजिन, एक-एक कदम करके",
+      "since": "",
+      "slug": "claim-lower-duty",
+      "sources": [
+        {
+          "title": "DGFT Trade Notice 11/2026-27, 13 Jul 2026: certificate of origin under India–UK CETA",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/b6f82c21-f67b-4bcf-b94f-ddd08d98c4ef/trade%20notice%20(1).pdf"
+        },
+        {
+          "title": "DGFT Trade Notice 13/2025-26, 30 Sep 2025: certificate of origin under India–EFTA TEPA",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/08f5d28b-7565-4efd-b7e1-0efa037908e0/Trade%20Notice%2013_%20IND-EFTA%20TEPA%2030092025%20signed.pdf"
+        },
+        {
+          "title": "DGFT Handbook of Procedures, Chapter 2",
+          "url": "https://content.dgft.gov.in/Website/HBP_07_2026_Chapter_02.pdf"
+        },
+        {
+          "title": "Trade Connect: user guide for exporters",
+          "url": "https://content.trade.gov.in/Manual/UserGuide4Exporters_1.pdf"
+        },
+        {
+          "title": "UK–India CETA, Chapter 3: Rules of Origin",
+          "url": "https://assets.publishing.service.gov.uk/media/687e58acae8555bab409a070/uk_india_ceta_chapter_3_rules_of_origin.pdf"
+        },
+        {
+          "title": "EFTA–India TEPA, Annex 2.A: Rules of Origin",
+          "url": "https://www.efta.int/sites/default/files/documents/legal-texts/free-trade-relations/india/2.A%20-%20Rules%20of%20Origin.pdf"
+        },
+        {
+          "title": "European Commission, Access2Markets: REX system",
+          "url": "https://trade.ec.europa.eu/access-to-markets/en/content/rex-system"
+        }
+      ],
+      "status": "guide",
+      "steps": [
+        {
+          "link": {
+            "href": "https://www.trade.gov.in",
+            "label": "Trade Connect खोलें"
+          },
+          "text": "वही ईमेल और पासवर्ड डालें जो DGFT वेबसाइट पर है। नया खाता बनाने की ज़रूरत नहीं है। पहली बार आने वाला यूज़र \"Importer/Exporter\" के रूप में रजिस्टर करता है।",
+          "title": "Trade Connect में लॉग इन करें"
+        },
+        {
+          "link": {
+            "href": "guides/dgft-account",
+            "label": "DGFT खाता कैसे बनाएँ"
+          },
+          "text": "\"My Dashboard\" के तहत अपना DSC टोकन या Aadhaar e-sign रजिस्टर करें। आवेदन जमा करने के लिए यह ज़रूरी है।",
+          "title": "अपना डिजिटल सिग्नेचर रजिस्टर करें"
+        },
+        {
+          "link": {
+            "href": "https://www.trade.gov.in/pages/certificate-of-origin",
+            "label": "Certificate of Origin सेवा खोलें"
+          },
+          "text": "UK के लिए \"India UK CETA (Self-Declaration)\" या \"India-UK CETA (Agency Issued)\" चुनें। स्विट्ज़रलैंड, नॉर्वे, आइसलैंड या लिकटेंस्टाइन के लिए \"India EFTA TEPA (Self-Declaration)\" या \"India EFTA TEPA (Agency Issued)\" चुनें।",
+          "title": "Certificate of Origin सेवा खोलें और समझौता चुनें"
+        },
+        {
+          "link": null,
+          "text": "अपनी शाखा का पता चुनें, हर उत्पाद उसके HS code और विवरण के साथ भरें, अपने दस्तखत की स्कैन कॉपी अपलोड करें और जमा करें। खुद घोषणा वाले आवेदन को सिस्टम तुरंत मंज़ूर कर देता है।",
+          "title": "माल का ब्योरा भरें और जमा करें"
+        },
+        {
+          "link": null,
+          "text": "\"Generate Self-Declared CoO\" पर क्लिक करें। आपको एक इलेक्ट्रॉनिक कॉपी मिलती है, और एक कागज़ी कॉपी जिसे प्रिंट करके हाथ से साइन करना होता है। दोनों पर QR कोड होता है।",
+          "title": "दोनों कॉपी डाउनलोड करें"
+        },
+        {
+          "link": null,
+          "text": "माल पहुँचने पर खरीदार इसे कस्टम को देता है और भारत के समझौते के तहत लगने वाली दर माँगता है।",
+          "title": "इसे इनवॉइस के साथ अपने खरीदार को भेजें"
+        }
+      ],
+      "summary": "कम ड्यूटी तभी मिलती है जब आपका खरीदार कस्टम को यह प्रमाण दिखाए कि माल भारत में बना है। यह प्रमाण आप Trade Connect पर ऑनलाइन बनाते हैं।",
+      "title": "कम ड्यूटी का दावा कैसे करें"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+// Package plan answers POST /v1/plan: for a business's stage, products and state, the facts its
+// plan page shows. Everything is read from stored data by fixed rules. No model and no language
+// service is called here, and nothing in the answer is prose: the website has the sentences.
+package plan
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"log/slog"
+	"math"
+	"net/http"
+	"regexp"
+	"time"
+
+	"sarvam-hackathon26/server/internal/catalog"
+	"sarvam-hackathon26/server/internal/intake"
+)
+
+const (
+	deal       = "eu" // the only deal with a loaded tariff schedule
+	maxCodes   = 6
+	maxActions = 3
+	maxHelp    = 3
+	maxBody    = 4 << 10
+)
+
+// Request is what the plan page knows about the business.
+type Request struct {
+	Stage string   `json:"stage"` // exporting | not_exporting | no_business
+	Codes []string `json:"codes"` // six-digit products or eight-digit Indian tariff lines
+	State string   `json:"state"` // "" or a two-letter code
+	Lang  string   `json:"lang"`  // accepted and not used: nothing in the answer is prose
+}
+
+type Response struct {
+	AsOf     string           `json:"as_of"`
+	Deal     catalog.DealHead `json:"deal"`
+	Products []Product        `json:"products"`
+	Insights []Insight        `json:"insights"`
+	Actions  []Action         `json:"actions"`
+	Schemes  []Scheme         `json:"schemes"`
+	Help     []Help           `json:"help"`
+	Caveats  []string         `json:"caveats"`
+}
+
+type Product struct {
+	Code    string `json:"code"` // the first code sent for this product
+	HS6     string `json:"hs6"`
+	Name    string `json:"name"`    // the six-digit product in plain words, "" when unknown
+	Heading string `json:"heading"` // the four-digit group it belongs to
+}
+
+// Insight is what the market buys of one product and what the deal does to its duty.
+type Insight struct {
+	ID     string       `json:"id"` // "<deal>:<hs6>"
+	Deal   string       `json:"deal"`
+	HS6    string       `json:"hs6"`
+	Market *Market      `json:"market"` // null when there are no trade figures
+	Duty   catalog.Duty `json:"duty"`
+}
+
+type Market struct {
+	FromAll   int64   `json:"from_all"`
+	FromIndia int64   `json:"from_india"`
+	SharePct  float64 `json:"share_pct"` // India's share, to one decimal
+	Year      int     `json:"year"`
+	Currency  string  `json:"currency"`
+	ReadOn    string  `json:"read_on"`
+}
+
+// Action is a step by its id; the wording is in the exported actions.json.
+type Action struct {
+	ID     string `json:"id"`
+	Scheme string `json:"scheme,omitempty"`  // the scheme the step depends on
+	EndsOn string `json:"ends_on,omitempty"` // that scheme's last day, when it has one
+}
+
+type Scheme struct {
+	Slug       string  `json:"slug"`
+	Status     string  `json:"status"`
+	ValidTo    *string `json:"valid_to"`
+	ForProduct bool    `json:"for_product"`
+}
+
+// Help is one official helpdesk, with the schemes it answers for.
+type Help struct {
+	Name    string   `json:"name"`
+	Phone   string   `json:"phone"`
+	Email   string   `json:"email"`
+	Schemes []string `json:"schemes"`
+}
+
+var (
+	reCode = regexp.MustCompile(`^([0-9]{6}|[0-9]{8})$`)
+	// India has one time zone and no summer time, so "today" needs no time zone database.
+	india = time.FixedZone("IST", 5*3600+1800)
+)
+
+// Check says what is wrong with a request, in the words the API answers with, or "".
+func (r Request) Check() string {
+	switch r.Stage {
+	case "exporting", "not_exporting", "no_business":
+	default:
+		return "bad stage"
+	}
+	if r.Stage != "no_business" {
+		if len(r.Codes) == 0 || len(r.Codes) > maxCodes {
+			return "bad codes"
+		}
+		for _, c := range r.Codes {
+			if !reCode.MatchString(c) {
+				return "bad codes"
+			}
+		}
+	}
+	if r.State != "" && !intake.KnownState(r.State) {
+		return "bad state"
+	}
+	return ""
+}
+
+// Stored is everything a plan is built from, as read from the database.
+type Stored struct {
+	Deal        catalog.DealHead
+	TradeReadOn string                        // the newest day the deal's trade figures were read
+	Schemes     []catalog.Scheme              // every scheme
+	Actions     []catalog.Action              // every step, in file order
+	Lines       []catalog.ProductLine         // India's tariff lines under the request's codes
+	DealLines   map[string][]catalog.DealLine // the deal's lines, by six digits
+	Trade       map[string]catalog.Trade      // newest trade figures, by six digits
+	Names       map[string]string             // four and six-digit product names
+}
+
+// Build puts a plan together from stored data by fixed rules. req must have passed Check.
+// today is the date in India; it decides which schemes are still current.
+func Build(req Request, s Stored, today time.Time) Response {
+	res := Response{AsOf: asOf(s), Deal: s.Deal, Products: []Product{}, Insights: []Insight{}, Actions: []Action{}, Schemes: []Scheme{}, Help: []Help{}, Caveats: []string{}}
+	if req.Stage == "no_business" {
+		return res
+	}
+	seen := map[string]bool{}
+	for _, code := range req.Codes {
+		hs6 := code[:6]
+		if seen[hs6] {
+			continue
+		}
+		seen[hs6] = true
+		res.Products = append(res.Products, Product{Code: code, HS6: hs6, Name: s.Names[hs6], Heading: s.Names[hs6[:4]]})
+		in := Insight{ID: s.Deal.ID + ":" + hs6, Deal: s.Deal.ID, HS6: hs6, Duty: catalog.DutyOf(s.DealLines[hs6])}
+		if t, ok := s.Trade[hs6]; ok && t.FromAll > 0 {
+			in.Market = &Market{FromAll: t.FromAll, FromIndia: t.FromIndia, SharePct: math.Round(1000*float64(t.FromIndia)/float64(t.FromAll)) / 10,
+				Year: t.Year, Currency: "EUR", ReadOn: t.ReadOn}
+		}
+		res.Insights = append(res.Insights, in)
+	}
+
+	// Schemes: the stored matching rules, over the schemes that have not ended.
+	day := today.In(india).Format("2006-01-02")
+	var current []catalog.Scheme
+	bySlug := map[string]catalog.Scheme{}
+	for _, sc := range s.Schemes {
+		if sc.Status == "expired" || (sc.ValidTo != nil && *sc.ValidTo != "" && *sc.ValidTo < day) {
+			continue
+		}
+		current = append(current, sc)
+		bySlug[sc.Slug] = sc
+	}
+	exports := "no"
+	if req.Stage == "exporting" {
+		exports = "yes"
+	}
+	facts := intake.Facts{Sells: "goods", Exports: exports, State: req.State, HasGoods: true}
+	own := []intake.Product{{Kind: "own", Lines: s.Lines}}
+	for _, sc := range intake.ChooseSchemes(current, facts, own) {
+		res.Schemes = append(res.Schemes, Scheme{Slug: sc.Slug, Status: sc.Status, ValidTo: bySlug[sc.Slug].ValidTo, ForProduct: sc.ForProduct})
+	}
+
+	// Steps: the first three of the stage that apply. One tied to a scheme applies while that scheme fits.
+	fits := map[string]bool{}
+	for _, sc := range intake.FitSchemes(current, facts, own) {
+		fits[sc.Slug] = true
+	}
+	for _, a := range s.Actions {
+		if len(res.Actions) == maxActions {
+			break
+		}
+		if !has(a.Stages, req.Stage) || (a.Scheme != "" && !fits[a.Scheme]) {
+			continue
+		}
+		step := Action{ID: a.ID, Scheme: a.Scheme}
+		if v := bySlug[a.Scheme].ValidTo; a.Scheme != "" && v != nil {
+			step.EndsOn = *v
+		}
+		res.Actions = append(res.Actions, step)
+	}
+
+	// Who can help: the helpdesks of the schemes shown, each one once.
+	at := map[string]int{}
+	for _, sc := range res.Schemes {
+		c := bySlug[sc.Slug].Contact
+		if c == nil || (c.Phone == "" && c.Email == "") {
+			continue
+		}
+		key := c.Phone + "\x00" + c.Email
+		if i, ok := at[key]; ok {
+			res.Help[i].Schemes = append(res.Help[i].Schemes, sc.Slug)
+		} else if len(res.Help) < maxHelp {
+			at[key] = len(res.Help)
+			res.Help = append(res.Help, Help{Name: c.Name, Phone: c.Phone, Email: c.Email, Schemes: []string{sc.Slug}})
+		}
+	}
+
+	// "The catch": which warnings fit what the deal does to the first product.
+	if len(res.Insights) > 0 {
+		switch res.Insights[0].Duty.Outcome {
+		case "free_now", "staged", "partial", "quota":
+			if s.Deal.Status == "signed" {
+				res.Caveats = append(res.Caveats, "not_in_force")
+			}
+			res.Caveats = append(res.Caveats, "normal_rate", "rivals_zero", "not_an_order")
+		default:
+			res.Caveats = append(res.Caveats, "figures_only")
+		}
+	}
+	return res
+}
+
+// asOf is the day the deal's facts were last checked, or else the day its trade figures were read.
+func asOf(s Stored) string {
+	if t, err := time.Parse("2 Jan 2006", s.Deal.Checked); err == nil {
+		return t.Format("2006-01-02")
+	}
+	return s.TradeReadOn
+}
+
+func has(list []string, v string) bool {
+	for _, x := range list {
+		if x == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Handler serves POST /v1/plan.
+type Handler struct {
+	DB      catalog.DB
+	Schemes func(ctx context.Context) ([]catalog.Scheme, error) // the scheme list; the API shares one cached copy
+	Now     func() time.Time                                    // nil means the clock
+}
+
+func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	var req Request
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBody)).Decode(&req); err != nil {
+		http.Error(w, "bad request", http.StatusBadRequest)
+		return
+	}
+	if problem := req.Check(); problem != "" {
+		http.Error(w, problem, http.StatusBadRequest)
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
+	defer cancel()
+	stored, err := h.load(ctx, req)
+	if err != nil {
+		slog.Error("plan: read", "err", err) // the error carries no user text
+		http.Error(w, "unavailable", http.StatusServiceUnavailable)
+		return
+	}
+	now := time.Now
+	if h.Now != nil {
+		now = h.Now
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(Build(req, stored, now()))
+}
+
+func (h Handler) load(ctx context.Context, req Request) (Stored, error) {
+	var s Stored
+	head, err := catalog.DealHeader(ctx, h.DB, deal)
+	if err != nil {
+		return s, err
+	}
+	if head == nil {
+		return s, errors.New("deal " + deal + " is not loaded")
+	}
+	s.Deal = *head
+	if s.TradeReadOn, err = catalog.TradeReadOn(ctx, h.DB, deal); err != nil {
+		return s, err
+	}
+	if req.Stage == "no_business" {
+		return s, nil
+	}
+	var hs6, names []string
+	for _, c := range req.Codes {
+		hs6 = append(hs6, c[:6])
+		names = append(names, c[:6], c[:4])
+	}
+	if s.Schemes, err = h.Schemes(ctx); err != nil {
+		return s, err
+	}
+	if s.Actions, err = catalog.Actions(ctx, h.DB); err != nil {
+		return s, err
+	}
+	if s.Lines, err = catalog.LinesUnder(ctx, h.DB, req.Codes); err != nil {
+		return s, err
+	}
+	if s.DealLines, err = catalog.DealLines(ctx, h.DB, deal, hs6); err != nil {
+		return s, err
+	}
+	if s.Trade, err = catalog.NewestTrade(ctx, h.DB, deal, hs6); err != nil {
+		return s, err
+	}
+	s.Names, err = catalog.HeadingNames(ctx, h.DB, names)
+	return s, err
+}

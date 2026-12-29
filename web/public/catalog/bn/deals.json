@@ -1,0 +1,669 @@
+{
+  "deals": [
+    {
+      "checked": "28 Dec 2026",
+      "contact": null,
+      "glance": {
+        "first_step": "UK-র শুল্ক তালিকায় আপনার পণ্য খুঁজুন এবং \"Tariff preference – India\" লেখা লাইনটি দেখুন।",
+        "gets": "ভারতের প্রায় 99% পণ্য লাইনে UK-র আমদানি শুল্ক শূন্য। আপনার UK-র ক্রেতা আপনার পণ্যের জন্য আগের চেয়ে কম খরচ করেন।",
+        "key_points": [
+          "শূন্য শুল্ক নিজে থেকে পাওয়া যায় না। আপনার UK-র ক্রেতাকে এটি দাবি করতে হবে, আপনার দেওয়া উৎসের প্রমাণ দেখিয়ে।",
+          "আপনি Trade Connect-এ নিজেই উৎস ঘোষণা করতে পারেন। এই পথে DGFT কোনো ফি নেয় না।",
+          "UK-র পণ্য ও খাবারের সুরক্ষার নিয়ম আগের মতোই পুরোপুরি মানতে হবে।"
+        ],
+        "who": "ভারতে তৈরি বা ভারতে অনেকটা প্রক্রিয়া করা পণ্যের যেকোনো ভারতীয় রপ্তানিকারক। সবচেয়ে বেশি লাভ হয় কাপড়, চামড়া, জুতো, সামুদ্রিক পণ্য, প্রক্রিয়া করা খাবার, ইঞ্জিনিয়ারিং পণ্য, খেলনা ও খেলার সামগ্রীতে।"
+      },
+      "not_published": [
+        "রত্ন ও গয়নার পুরো দলের আগের ও পরের শুল্ক। UK-র শুল্ক তালিকায় আপনার পণ্যের কোড দেখে নিন।",
+        "UK চুক্তির জন্য যে এজেন্সিগুলো সার্টিফিকেট দেয় তাদের তালিকা। আবেদন করার সময় Trade Connect এটি দেখায়।"
+      ],
+      "official_name": "Comprehensive Economic and Trade Agreement (CETA)",
+      "sections": [
+        {
+          "intro": "এগুলো UK-র সেই শুল্ক যা কমে শূন্য হয়েছে। প্রতিটি দলে এটি সবচেয়ে বেশি হার, তাই আপনার নিজের পণ্যে আগে হয়তো এর চেয়ে কম শুল্ক লাগত।",
+          "points": [
+            {
+              "text": "কাপড় ও পোশাক: আগে 12% পর্যন্ত, এখন 1,143টি পণ্য লাইনে 0%। পোশাক, ঘরের কাপড়ের জিনিস, কার্পেট ও হস্তশিল্পের নাম আছে।"
+            },
+            {
+              "text": "চামড়া ও জুতো: আগে 16% পর্যন্ত, এখন 0%। চামড়ার জুতো, খেলার জুতো, সেফটি জুতো, হ্যান্ডব্যাগ ও পার্সের নাম আছে।"
+            },
+            {
+              "text": "সামুদ্রিক পণ্য: এখন 0%। চিংড়িতে আগে 4.2% থেকে 8.5% লাগত।"
+            },
+            {
+              "text": "প্রক্রিয়া করা খাবার: আগে 70% পর্যন্ত, এখন 985টি পণ্য লাইনে 0%। কৃষিপণ্য: 1,437টি লাইনে 0%।"
+            },
+            {
+              "text": "ইঞ্জিনিয়ারিং পণ্য ও গাড়ির যন্ত্রাংশ: আগে 18% পর্যন্ত, এখন 1,659টি পণ্য লাইনে 0%।"
+            },
+            {
+              "text": "রাসায়নিক: আগে 8% পর্যন্ত, এখন 1,206টি পণ্য লাইনে 0%।"
+            },
+            {
+              "text": "খেলনা ও খেলার সামগ্রী: ফুটবল, ক্রিকেটের সরঞ্জাম ও ইলেকট্রনিক নয় এমন খেলনায় শুল্ক তুলে দেওয়া হয়েছে।"
+            },
+            {
+              "text": "UK-র শুল্ক তালিকা থেকে উদাহরণ: একটি সুতির টি-শার্টে 12% লাগত। 15 জুলাই 2026 থেকে ভারতের জন্য হার 0%।"
+            }
+          ],
+          "title": "আপনার পণ্যের জন্য কী বদলেছে"
+        },
+        {
+          "intro": "শূন্য শুল্ক শুধু সেই পণ্যের জন্য যা ভারতে তৈরি বলে ধরা হয়।",
+          "points": [
+            {
+              "text": "ভারতে চাষ করা, ধরা বা খনি থেকে তোলা পণ্য এর যোগ্য। শুধু ভারতের বা UK-র কাঁচামাল দিয়ে ভারতে তৈরি পণ্যও যোগ্য।"
+            },
+            {
+              "text": "আমদানি করা কাঁচামাল দিয়ে তৈরি পণ্য তখনই যোগ্য, যখন তা চুক্তিতে (Annex 3A) ওই পণ্যের জন্য লেখা নিয়ম মানে।"
+            },
+            {
+              "text": "বাইরের কাঁচামাল অল্প পরিমাণে থাকতে পারে। বেশিরভাগ কারখানার পণ্যে (কাস্টমস চ্যাপ্টার 25 থেকে 98) তা পণ্যের দামের 12.5% পর্যন্ত।"
+            },
+            {
+              "text": "পণ্য যদি পথে অন্য কোনো দেশ হয়ে যায়, তাহলে সেখানে তা কাস্টমসের নজরে থাকতে হবে এবং পণ্যে কিছুই করা চলবে না।"
+            }
+          ],
+          "title": "আপনার পণ্যকে যা মানতে হবে"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "UK এগুলোকে চুক্তির বাইরে রেখেছে: চিনি, ছাঁটা চাল, শুয়োরের মাংস, মুরগি ও ডিম। এগুলোতে শুল্ক কমেনি।"
+            },
+            {
+              "text": "1 জুলাই 2026 থেকে ইস্পাতে বছরের কোটা আছে। কোটার বাইরে পাঠানো ইস্পাতে 50% শুল্ক লাগে।"
+            },
+            {
+              "text": "1 জানুয়ারি 2027 থেকে UK লোহা ও ইস্পাত, অ্যালুমিনিয়াম, সিমেন্ট, সার ও হাইড্রোজেনে কার্বন লেভি নেবে। এটি আপনার UK-র ক্রেতা দেন, আর তিনি আপনার কাছে নির্গমনের (emissions) হিসাব চাইবেন।"
+            },
+            {
+              "text": "অনেক ভারতীয় পণ্যে আগে থেকেই উন্নয়নশীল দেশের জন্য একটি পুরনো স্কিমে (DCTS) UK-র কম হার ছিল। ভারতের জন্য সেই স্কিম 15 জুলাই 2028-এ শেষ হবে। UK-র শুল্ক তালিকায় দুটি হারই মিলিয়ে দেখুন; আসল সাশ্রয় খবরে বলা সংখ্যার চেয়ে কম হতে পারে।"
+            },
+            {
+              "text": "ক্রেতা যদি আমদানির সময় শূন্য শুল্ক দাবি না করে থাকেন, তাহলে এক বছর পর্যন্ত তা ফেরত চাওয়া যায়।"
+            },
+            {
+              "text": "1,000 পাউন্ড বা তার কম দামের চালানে UK-তে উৎসের প্রমাণ লাগে না।"
+            }
+          ],
+          "title": "মনে রাখুন"
+        }
+      ],
+      "short": "যুক্তরাজ্য (UK)",
+      "since": "15 Jul 2026",
+      "slug": "uk",
+      "sources": [
+        {
+          "title": "Ministry of Commerce and Industry, 17 Jun 2026: India–UK CETA to enter into force on 15 July 2026",
+          "url": "https://www.commerce.gov.in/files/d-m-y/1.pdf"
+        },
+        {
+          "title": "Press Information Bureau, 15 Jul 2026: India–UK CETA Comes into Effect",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026715921801.pdf"
+        },
+        {
+          "title": "UK Government: Tariffs and customs for imports from and exports to India",
+          "url": "https://www.business.gov.uk/export-from-uk/markets/india/trade-agreement/tariffs-and-customs-for-imports-from-and-exports-to-india/"
+        },
+        {
+          "title": "UK–India CETA, Chapter 3: Rules of Origin",
+          "url": "https://assets.publishing.service.gov.uk/media/687e58acae8555bab409a070/uk_india_ceta_chapter_3_rules_of_origin.pdf"
+        },
+        {
+          "title": "UK Government: UK–India trade deal, conclusion summary",
+          "url": "https://www.gov.uk/government/publications/uk-india-trade-deal-conclusion-summary/uk-india-trade-deal-conclusion-summary"
+        },
+        {
+          "title": "UK Government: India's graduation from the Developing Countries Trading Scheme",
+          "url": "https://www.gov.uk/government/publications/country-graduation-from-the-developing-countries-trading-scheme-india/country-graduation-from-the-developing-countries-trading-scheme-india"
+        },
+        {
+          "title": "UK Government: steel trade measure from 1 July 2026",
+          "url": "https://www.gov.uk/government/publications/uks-steel-trade-measure-from-1-july-2026/uks-steel-trade-measure-from-1-july-2026"
+        },
+        {
+          "title": "UK Government: Carbon Border Adjustment Mechanism, policy summary",
+          "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary/carbon-border-adjustment-mechanism-cbam-policy-summary"
+        },
+        {
+          "title": "DGFT Trade Notice 11/2026-27, 13 Jul 2026: certificate of origin under India–UK CETA",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/b6f82c21-f67b-4bcf-b94f-ddd08d98c4ef/trade%20notice%20(1).pdf"
+        }
+      ],
+      "status": "in_force",
+      "steps": [
+        {
+          "link": {
+            "href": "https://www.gov.uk/trade-tariff",
+            "label": "UK-র শুল্ক তালিকা খুলুন"
+          },
+          "text": "UK-র শুল্ক তালিকা খুলে আপনার পণ্য খুঁজুন। \"Tariff preference – India\" লেখা লাইনটি দেখুন। সেখানে 0.00% দেখালে চুক্তিতে আপনার পণ্য আছে।",
+          "title": "UK-তে আপনার পণ্যের শুল্ক কত তা খুঁজুন"
+        },
+        {
+          "link": {
+            "href": "https://www.gov.uk/government/collections/comprehensive-economic-and-trade-agreement-between-the-united-kingdom-of-great-britain-and-northern-ireland-and-india",
+            "label": "চুক্তির লেখা পড়ুন"
+          },
+          "text": "উপরে লেখা উৎসের বিষয়গুলো পড়ুন। আপনি যদি আমদানি করা কাঁচামাল ব্যবহার করেন, তাহলে চুক্তির Annex 3A-তে আপনার পণ্যের নিয়ম খুঁজুন, অথবা DGFT হেল্পডেস্কে জিজ্ঞাসা করুন।",
+          "title": "দেখে নিন আপনার পণ্য ভারতে তৈরি বলে ধরা হবে কি না"
+        },
+        {
+          "link": {
+            "href": "deals/claim-lower-duty",
+            "label": "ধাপগুলো দেখুন"
+          },
+          "text": "Trade Connect-এ একটি উৎসের সার্টিফিকেট (certificate of origin) তৈরি করুন এবং ইনভয়েসের সাথে আপনার UK-র ক্রেতাকে পাঠান। সব চুক্তির জন্য ধাপগুলো একই।",
+          "title": "আপনার উৎসের প্রমাণ নিন"
+        }
+      ],
+      "summary": "15 জুলাই 2026 থেকে চালু। ভারতের প্রায় 99% পণ্য লাইন এখন প্রথম দিন থেকেই শূন্য শুল্কে UK-তে ঢোকে।",
+      "title": "ভারত–UK বাণিজ্য চুক্তি"
+    },
+    {
+      "checked": "28 Dec 2026",
+      "contact": null,
+      "glance": {
+        "first_step": "যে দেশে বিক্রি করছেন তার শুল্ক তালিকায় আপনার পণ্য দেখে নিন। সুইজারল্যান্ডের জন্য এটি Tares।",
+        "gets": "চারটি দেশেই ভারতের কারখানার পণ্য, মাছ ও সামুদ্রিক খাবারে শুল্ক শূন্য, আর অনেক প্রক্রিয়া করা খাবার, কফি ও ফলে শুল্ক কম বা শূন্য।",
+        "key_points": [
+          "আপনার ক্রেতাকে আমদানির সময় কম শুল্ক চাইতে হবে এবং আপনার উৎসের সার্টিফিকেট জমা দিতে হবে।",
+          "সুইজারল্যান্ড আগে থেকেই কোনো দেশের কারখানার পণ্যে শুল্ক নেয় না, তাই সেখানে লাভ মূলত খাবার ও কৃষিপণ্যে।",
+          "ভারতে প্যাক করা, লেবেল লাগানো, বাছাই করা বা সাধারণ মেশানোতে পণ্য ভারতীয় হয়ে যায় না।"
+        ],
+        "who": "যন্ত্রপাতি, রাসায়নিক, কাপড়, সামুদ্রিক খাবার, কফি ও প্রক্রিয়া করা খাবারের রপ্তানিকারক। খাবার ও কৃষিপণ্যের সুবিধা দেশ ও পণ্য অনুযায়ী আলাদা।"
+      },
+      "not_published": [
+        "প্রতিটি দেশে প্রতিটি পণ্যের আগের ও পরের শুল্ক। সরকারি সারাংশে শুধু উদাহরণ দেওয়া আছে।",
+        "এজেন্সির দেওয়া সার্টিফিকেটের ফি। নিজে ঘোষণা করার পথে DGFT-র কোনো ফি নেই।",
+        "নরওয়ে ও আইসল্যান্ডের সরকারি শুল্ক খোঁজার সাইট যাচাই করা হয়নি।"
+      ],
+      "official_name": "Trade and Economic Partnership Agreement (TEPA)",
+      "sections": [
+        {
+          "intro": "চারটি দেশ তাদের 92.2% পণ্য লাইনে ছাড় দিয়েছে, যা দামের হিসাবে ভারত তাদের কাছে যা বিক্রি করে তার 99.6%।",
+          "points": [
+            {
+              "text": "কারখানার পণ্য ও সামুদ্রিক খাবার: চারটি দেশেই শুল্ক শূন্য থাকছে।"
+            },
+            {
+              "text": "কফি: কফির প্রতিটি লাইনে শুল্ক শূন্য।"
+            },
+            {
+              "text": "সুইজারল্যান্ড: তৈরি খাবারে প্রতি 100 কেজিতে 127.5 ফ্রাঁ পর্যন্ত এবং তাজা আঙুরে প্রতি 100 কেজিতে 272 ফ্রাঁ পর্যন্ত শুল্ক তুলে দেওয়া হয়েছে।"
+            },
+            {
+              "text": "নরওয়ে: মাছ ও চিংড়ির খাবারে 13.16% পর্যন্ত শুল্ক তুলে দেওয়া হয়েছে। বেশ কিছু তৈরি খাবার, মশলা-সস এবং প্রক্রিয়া করা ফল ও সবজি শুল্ক ছাড়াই ঢোকে।"
+            },
+            {
+              "text": "আইসল্যান্ড: হিমায়িত ও তৈরি চিংড়ি, বাগদা, স্কুইড ও কাটলফিশে 10% পর্যন্ত শুল্ক তুলে দেওয়া হয়েছে। চকোলেট ও মিষ্টিজাতীয় খাবারেও শুল্ক তুলে দেওয়া হয়েছে।"
+            },
+            {
+              "text": "রাসায়নিক: সরকার বলছে, ভারতের 95% রাসায়নিক রপ্তানিতে শুল্ক শূন্য বা কম।"
+            },
+            {
+              "text": "কৃষিপণ্যের জন্য একটাই প্রস্তাব নেই। প্রতিটি দেশ নিজের আলাদা তালিকা দিয়েছে, তাই আপনার পণ্য ও দেশ মিলিয়ে দেখুন।"
+            }
+          ],
+          "title": "আপনার পণ্যের জন্য কী বদলেছে"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "পুরোপুরি ভারতেই পাওয়া পণ্য এর যোগ্য। আমদানি করা কাঁচামাল দিয়ে তৈরি পণ্য যোগ্য, যদি তা ওই পণ্যের জন্য লেখা নিয়ম মানে।"
+            },
+            {
+              "text": "পণ্যের রপ্তানি দামের 10% পর্যন্ত দামের আমদানি করা কাঁচামাল থাকতে পারে, সেগুলো ওই নিয়ম না মানলেও।"
+            },
+            {
+              "text": "এগুলোকে ভারতে পণ্য তৈরি করা বলে ধরা হয় না: প্যাক করা বা নতুন করে প্যাক করা, লেবেল লাগানো, সাধারণ মেশানো, বাছাই ও গ্রেড করা, চাল পালিশ করা, বাদামের খোসা ছাড়ানো, সাধারণভাবে বোতলে ভরা বা সাধারণভাবে জোড়া লাগানো।"
+            },
+            {
+              "text": "পণ্য সরাসরি যেতে হবে। পথে অন্য কোনো দেশে কাস্টমসের নজরে থেকে তা শুধু নামানো, আবার তোলা, ভাগ করা বা রেখে দেওয়া যাবে।"
+            }
+          ],
+          "title": "আপনার পণ্যকে যা মানতে হবে"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "সুইজারল্যান্ড 1 জানুয়ারি 2024-এ সব দেশের জন্য কারখানার পণ্যে শুল্ক তুলে দিয়েছে। এমন পণ্য সুইজারল্যান্ডেই থাকলে সুইস কাস্টমস উৎসের প্রমাণ চায় না।"
+            },
+            {
+              "text": "সুইজারল্যান্ড এখনও কৃষিপণ্যে ওজন হিসাবে শুল্ক নেয়। চুক্তিতে আপনার পণ্যের নাম থাকলে তবেই আপনার লাভ।"
+            },
+            {
+              "text": "সুইজারল্যান্ড 1 অক্টোবর 2025-এ ভারতের জন্য উন্নয়নশীল দেশের পুরনো কম হার (GSP) বন্ধ করেছে। সেখানে এখন কম শুল্ক পাওয়া যায় শুধু এই চুক্তির মাধ্যমে।"
+            },
+            {
+              "text": "খবরে যে 100 বিলিয়ন ডলারের কথা বলা হয়, সেটি এই দেশগুলোর কোম্পানির বিনিয়োগের লক্ষ্য। এটি রপ্তানিকারকদের দেওয়া কোনো টাকা নয়।"
+            },
+            {
+              "text": "ভারতের পেশাগত ডিগ্রি বা যোগ্যতা নিজে থেকে মেনে নেওয়া হয় না। চুক্তি শুধু পরে এমন সমঝোতা করার সুযোগ রাখে।"
+            }
+          ],
+          "title": "মনে রাখুন"
+        }
+      ],
+      "short": "সুইজারল্যান্ড, নরওয়ে, আইসল্যান্ড ও লিচেনস্টাইন",
+      "since": "1 Oct 2025",
+      "slug": "efta",
+      "sources": [
+        {
+          "title": "Press Information Bureau, 11 Oct 2025: India–EFTA TEPA backgrounder",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2177724"
+        },
+        {
+          "title": "Press Information Bureau, 10 Mar 2024: India–EFTA Trade and Economic Partnership Agreement",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2013169"
+        },
+        {
+          "title": "EFTA Secretariat: India, Trade and Economic Partnership Agreement",
+          "url": "https://www.efta.int/trade-relations/free-trade-network/india"
+        },
+        {
+          "title": "EFTA–India TEPA, Annex 2.A: Rules of Origin",
+          "url": "https://www.efta.int/sites/default/files/documents/legal-texts/free-trade-relations/india/2.A%20-%20Rules%20of%20Origin.pdf"
+        },
+        {
+          "title": "DGFT Trade Notice 13/2025-26, 30 Sep 2025: certificate of origin under India–EFTA TEPA",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/08f5d28b-7565-4efd-b7e1-0efa037908e0/Trade%20Notice%2013_%20IND-EFTA%20TEPA%2030092025%20signed.pdf"
+        },
+        {
+          "title": "Swiss State Secretariat for Economic Affairs: abolition of industrial tariffs",
+          "url": "https://www.seco.admin.ch/en/industrial-tariffs-abolition"
+        },
+        {
+          "title": "Swiss customs: abolition of industrial tariffs from 1 January 2024",
+          "url": "https://www.bazg.admin.ch/en/abolition-industrial-tariffs-january-2024"
+        }
+      ],
+      "status": "in_force",
+      "steps": [
+        {
+          "link": {
+            "href": "https://www.bazg.admin.ch/en/tares-application",
+            "label": "Tares খুলুন (সুইস কাস্টমস)"
+          },
+          "text": "সুইজারল্যান্ড ও লিচেনস্টাইনের জন্য Tares খুলে আট অঙ্কের ট্যারিফ নম্বর দিন। নরওয়ে ও আইসল্যান্ডের জন্য আপনার ক্রেতার কাছে ভারত চুক্তির হার জেনে নিন।",
+          "title": "ক্রেতার দেশে আপনার পণ্যের শুল্ক কত তা খুঁজুন"
+        },
+        {
+          "link": {
+            "href": "https://www.efta.int/trade-relations/free-trade-network/india",
+            "label": "চুক্তির লেখা পড়ুন"
+          },
+          "text": "উপরে লেখা উৎসের বিষয়গুলো পড়ুন। প্রতিটি পণ্যের নিয়ম চুক্তির Rules of Origin অ্যানেক্সে আছে।",
+          "title": "দেখে নিন আপনার পণ্য ভারতে তৈরি বলে ধরা হবে কি না"
+        },
+        {
+          "link": {
+            "href": "deals/claim-lower-duty",
+            "label": "ধাপগুলো দেখুন"
+          },
+          "text": "Trade Connect-এ একটি EFTA–India উৎসের সার্টিফিকেট তৈরি করে আপনার ক্রেতাকে পাঠান। এটি রপ্তানির 5 কাজের দিনের মধ্যে ইস্যু হওয়া উচিত।",
+          "title": "আপনার উৎসের সার্টিফিকেট নিন"
+        }
+      ],
+      "summary": "1 অক্টোবর 2025 থেকে চালু। চারটি দেশ ভারতের কারখানার পণ্য ও সামুদ্রিক খাবারে শুল্ক শূন্য রাখছে, আর অনেক প্রক্রিয়া করা খাবারে শুল্ক কমিয়েছে।",
+      "title": "ভারত–EFTA বাণিজ্য চুক্তি"
+    },
+    {
+      "checked": "28 Dec 2026",
+      "contact": null,
+      "glance": {
+        "first_step": "আজ EU-তে আপনার পণ্যে কত শুল্ক লাগে তা দেখে নিন, যাতে চুক্তি চালু হওয়ার সময়ের দাম আগে থেকে ঠিক করতে পারেন।",
+        "gets": "আজ কিছুই বদলাচ্ছে না। EU বলছে, চুক্তি চালু হলে দামের হিসাবে ভারত থেকে তারা যা কেনে তার 91.4%-এ শুল্ক তুলে দেবে, আর আরও 7.7%-এ শুল্ক কিছুটা কমাবে।",
+        "key_points": [
+          "চালু হওয়ার তারিখ ঠিক হয়নি। \"Around the summer of 2027\" (2027-এর গ্রীষ্মের কাছাকাছি) হল EU-র লক্ষ্য, আর ইউরোপীয় পার্লামেন্টে ভোট হওয়া এখনও বাকি।",
+          "ততদিন আপনি EU-র সাধারণ শুল্ক দেবেন, অথবা আপনার পণ্যে এখনও GSP হার থাকলে সেই কম হার দেবেন।",
+          "EU-র কার্বন চার্জ ও EU-র পণ্যের নিয়ম এখনই চালু আছে, আর চুক্তি এগুলো তুলে দেয় না।"
+        ],
+        "who": "EU-র 27টি দেশের যেকোনোটিতে যাঁরা রপ্তানি করেন। কাপড়, পোশাক, চামড়া, জুতো, খেলনা ও খেলার সামগ্রীতে প্রথম দিনেই শুল্ক শূন্য হওয়ার কথা।"
+      },
+      "not_published": [
+        "চুক্তি চালু হওয়ার তারিখ। শুধু \"around the summer of 2027\" (2027-এর গ্রীষ্মের কাছাকাছি) লক্ষ্য বলে জানানো হয়েছে।",
+        "ইউরোপীয় পার্লামেন্টের ভোটের তারিখ।",
+        "ছোট চালানে Statement on Origin লাগবে কি না। দুই পক্ষই এখনও সীমা ঠিক করেনি।"
+      ],
+      "official_name": "India–EU Free Trade Agreement",
+      "sections": [
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "আলোচনা শেষ হয়েছে 27 জানুয়ারি 2026-এ। চুক্তি সই হয়েছে ব্রাসেলসে, 16 ডিসেম্বর 2026-এ।"
+            },
+            {
+              "text": "এখনও বাকি: ইউরোপীয় পার্লামেন্টে ভোট, EU কাউন্সিলের সিদ্ধান্ত এবং ভারতের নিজের অনুমোদন।"
+            },
+            {
+              "text": "দুই পক্ষ তৈরি আছে বলে জানানোর পরের মাসের প্রথম দিন থেকে চুক্তি সাময়িকভাবে চালু হতে পারে। তারিখটি EU Official Journal-এ ছাপা হবে।"
+            },
+            {
+              "text": "বিনিয়োগের সুরক্ষা এবং সুরক্ষিত পণ্যের নাম (যেমন দার্জিলিং) নিয়ে আলাদা চুক্তির আলোচনা এখনও চলছে।"
+            }
+          ],
+          "title": "এর পরে কী হবে"
+        },
+        {
+          "intro": "এগুলো ভারতের বাণিজ্য মন্ত্রকের দেওয়া সংখ্যা, চুক্তি চালু হওয়ার সময়ের জন্য। এখানকার কিছুই আজ খাটে না।",
+          "points": [
+            {
+              "text": "কাপড় ও পোশাক: আজ EU-র শুল্ক 12% পর্যন্ত। প্রথম দিন থেকেই সব লাইনে শূন্য।"
+            },
+            {
+              "text": "চামড়া ও জুতো: আজ 17% পর্যন্ত। প্রথম দিন থেকেই সব লাইনে শূন্য।"
+            },
+            {
+              "text": "খেলনা ও খেলার সামগ্রী: প্রথম দিন থেকেই সব লাইনে শূন্য।"
+            },
+            {
+              "text": "সামুদ্রিক পণ্য: আজ 26% পর্যন্ত। বেশিরভাগ বাণিজ্যে শুল্ক ধাপে ধাপে উঠবে, প্রথম দিনে নয়।"
+            },
+            {
+              "text": "রাসায়নিক, প্লাস্টিক ও রবার: কিছু অংশে প্রথম দিনেই শুল্ক উঠবে, বাকিতে ধাপে ধাপে।"
+            },
+            {
+              "text": "ইঞ্জিনিয়ারিং পণ্য: আজ 22% পর্যন্ত। প্রায় 72% লাইনে প্রথম দিনেই শূন্য হবে।"
+            },
+            {
+              "text": "যেখানে শুল্ক ধাপে ধাপে কমবে, সেখানে তা 3, 5 বা 7 বছর ধরে প্রতি বছর সমান ভাগে কমবে।"
+            },
+            {
+              "text": "এগুলোতে EU কোনো শুল্ক কমাচ্ছে না: চিনি, ইথানল, চাল, নরম গম, গরুর মাংস, মুরগি-জাতীয় মাংস, গুঁড়ো দুধ, কলা ও মধু। খাওয়ার আঙুর ও শসায় কোটার সীমা আছে।"
+            },
+            {
+              "text": "গাড়ি, ইস্পাত ও কিছু চিংড়ির পণ্য কম হার পাবে শুধু কোটার মধ্যে।"
+            }
+          ],
+          "title": "আপনার পণ্যের জন্য কী ঠিক করা আছে"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "আপনি EU-র সাধারণ শুল্ক দেন, অথবা আপনার পণ্যে এখনও GSP হার থাকলে সেই কম হার দেন। EU-তে ভারতের রপ্তানির মাত্র প্রায় 38% GSP-র যোগ্য।"
+            },
+            {
+              "text": "2026 সালে ভারতের জন্য এগুলোতে GSP হার নেই: রাসায়নিক, প্লাস্টিক, রবার, কাপড়, পাথর, সেরামিক ও কাচ, মুক্তো ও দামি ধাতু, লোহা ও ইস্পাত, অন্য সাধারণ ধাতু, যন্ত্রপাতি ও ইলেকট্রিক সরঞ্জাম, এবং গাড়ি।"
+            },
+            {
+              "text": "1 জুলাই 2027 থেকে ভারতের সবজি, ফল ও বাদাম, কাঁচা চামড়া এবং চামড়ার জিনিসেও GSP শেষ হবে। ততদিনে বাণিজ্য চুক্তি চালু না হলে মাঝের সময়ে এই পণ্যগুলোতে পুরো সাধারণ শুল্ক লাগবে।"
+            },
+            {
+              "text": "EU-র কার্বন চার্জ (CBAM) 1 জানুয়ারি 2026 থেকে সিমেন্ট, লোহা ও ইস্পাত, অ্যালুমিনিয়াম, সার, বিদ্যুৎ ও হাইড্রোজেনে চালু আছে। এটি আপনার EU-র ক্রেতা দেন, আর তিনি আপনার কাছে আপনার পণ্যের নির্গমনের (emissions) হিসাব চাইবেন।"
+            },
+            {
+              "text": "EU-র বন কাটা রোখার নিয়ম বড় সংস্থার জন্য 30 ডিসেম্বর 2026 এবং ছোট সংস্থার জন্য 30 জুন 2027 থেকে শুরু। এতে পড়ে কফি, প্রাকৃতিক রবার, কাঠ, কোকো, সয়া, পাম তেল ও গবাদি পশু। জুলাই 2026-এ চামড়াকে এর থেকে বাদ দেওয়া হয়েছে।"
+            }
+          ],
+          "title": "আজ EU-তে আপনাকে যা মানতে হয়"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "প্রমাণটি হল একটি \"Statement on Origin\", যা আপনি নিজেই ইংরেজিতে, একটি বাঁধা ফর্মে ভরেন এবং ইনভয়েসের সাথে পাঠান।"
+            },
+            {
+              "text": "এটি DGFT-র অনলাইন উৎসের সার্টিফিকেট প্ল্যাটফর্মে তৈরি হবে, যাতে EU কাস্টমস এর নম্বর মিলিয়ে দেখতে পারে।"
+            },
+            {
+              "text": "আপনার EU-র ক্রেতা আমদানির সময় কম শুল্ক দাবি করেন, আর সেই মুহূর্তে আপনার বিবৃতিটি তাঁর হাতে থাকতে হবে।"
+            },
+            {
+              "text": "একটি বিবৃতি 12 মাস চালু থাকে। এটি এবং আপনার কাগজপত্র অন্তত পাঁচ বছর রেখে দিন।"
+            }
+          ],
+          "title": "চালু হলে কম শুল্ক কীভাবে দাবি করবেন"
+        }
+      ],
+      "short": "ইউরোপীয় ইউনিয়ন (27টি দেশ)",
+      "since": "16 Dec 2026",
+      "slug": "eu",
+      "sources": [
+        {
+          "title": "European Commission, 16 Dec 2026: EU and India sign Free Trade Agreement",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2838"
+        },
+        {
+          "title": "European Commission: questions and answers on the EU–India Free Trade Agreement",
+          "url": "https://europa.eu/newsroom/ecpc-failover/pdf/qanda-26-185_en.pdf"
+        },
+        {
+          "title": "European Commission: EU–India Free Trade Agreement, chapter-by-chapter summary",
+          "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/memo-eu-india-free-trade-agreement-chapter-chapter-summary_en"
+        },
+        {
+          "title": "European Commission: text of the EU–India agreements",
+          "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/text-agreements_en"
+        },
+        {
+          "title": "Department of Commerce: factsheet on the India–EU trade deal, 27 Jan 2026",
+          "url": "https://www.commerce.gov.in/wp-content/uploads/2026/01/Factsheet-on-India-EU-trade-deal-27.1.2026.pdf"
+        },
+        {
+          "title": "Commission Implementing Regulation (EU) 2026/2719: GSP suspension for India from 2027",
+          "url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2719/oj/eng"
+        },
+        {
+          "title": "European Commission: Carbon Border Adjustment Mechanism",
+          "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en"
+        },
+        {
+          "title": "European Commission: Deforestation Regulation implementation",
+          "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
+        }
+      ],
+      "status": "signed",
+      "steps": [
+        {
+          "link": {
+            "href": "https://trade.ec.europa.eu/access-to-markets/en/home",
+            "label": "Access2Markets খুলুন"
+          },
+          "text": "Access2Markets খুলুন, \"My Trade Assistant\" বেছে নিন, আপনার পণ্য দিন এবং যে দেশ থেকে রপ্তানি করছেন সেখানে India দিন।",
+          "title": "আজ EU-তে আপনার পণ্যে কত শুল্ক লাগে তা খুঁজুন"
+        },
+        {
+          "link": {
+            "href": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
+            "label": "EU-র বাইরের উৎপাদকদের জন্য EU-র গাইড পড়ুন"
+          },
+          "text": "আপনার পণ্য তৈরিতে কত নির্গমন (emissions) হয় তা লিখে রাখা শুরু করুন। আপনার EU-র ক্রেতার এই হিসাব এখনই দরকার।",
+          "title": "আপনার পণ্য যদি ইস্পাত, অ্যালুমিনিয়াম, সিমেন্ট বা সার হয়"
+        },
+        {
+          "link": {
+            "href": "deals/claim-lower-duty",
+            "label": "ধাপগুলো দেখুন"
+          },
+          "text": "আপনার Trade Connect লগইন খুলে এখনই আপনার ডিজিটাল সিগনেচার রেজিস্টার করুন। EU-র উৎসের বিবৃতির জন্য এই একই অ্যাকাউন্ট ব্যবহার হবে।",
+          "title": "প্রথম দিনে যা লাগবে তা তৈরি করে রাখুন"
+        }
+      ],
+      "summary": "16 ডিসেম্বর 2026-এ সই হয়েছে, কিন্তু চালু হয়নি। এখনও কম শুল্ক দাবি করা যাবে না। EU-র লক্ষ্য 2027-এর গ্রীষ্মের কাছাকাছি এটি চালু করা।",
+      "tariff": {
+        "min_lines": 9600,
+        "name": "EU–India Free Trade Agreement, Appendix 2-A-1: Tariff schedule of the European Union",
+        "notes_name": "EU–India Free Trade Agreement, Annex 2-A: Schedules of tariff commitments",
+        "notes_url": "https://circabc.europa.eu/rest/download/8d8b5028-64d0-4ff3-af74-b87990dd3afa",
+        "trade": {
+          "all": "EXT_EU27_2020",
+          "credit": "Source: Eurostat, dataset DS-045409. Totals by product group are our own sums; Eurostat is not responsible for them.",
+          "name": "Eurostat, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409)",
+          "page": "https://ec.europa.eu/eurostat/databrowser/view/DS-045409/default/table",
+          "reporter": "EU27_2020",
+          "unit": "EUR",
+          "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409",
+          "year": 2025
+        },
+        "url": "https://circabc.europa.eu/rest/download/3831571b-6b61-4c42-a6e2-1b0a4832d651"
+      },
+      "title": "ভারত–EU বাণিজ্য চুক্তি"
+    },
+    {
+      "checked": "28 Dec 2026",
+      "contact": {
+        "email": "coo-dgft@gov.in",
+        "name": "DGFT Certificate of Origin helpdesk",
+        "phone": "011-23061495, 011-23061499"
+      },
+      "glance": {
+        "first_step": "আপনার DGFT লগইন দিয়ে Trade Connect-এ লগ ইন করুন, আর আপনার IEC এখনও লিংক না থাকলে লিংক করুন।",
+        "gets": "QR কোড সহ একটি উৎসের সার্টিফিকেট, যা আপনার ক্রেতার কাস্টমস অফিস অনলাইনে মিলিয়ে দেখতে পারে।",
+        "key_points": [
+          "কম শুল্ক দাবি করেন আপনার ক্রেতা, আপনি নন। সার্টিফিকেটটি চালানের আগে বা চালানের সাথে পাঠান।",
+          "নিজে ঘোষণা করার পথে DGFT কোনো ফি নেয় না।",
+          "সার্টিফিকেট এবং তার সমর্থনের সব কাগজপত্র অন্তত পাঁচ বছর রেখে দিন। DGFT এগুলো দেখতে চাইতে পারে।"
+        ],
+        "who": "IEC আছে এমন যেকোনো রপ্তানিকারক। UK ও EFTA চুক্তির জন্য আপনি নিজেই উৎস ঘোষণা করতে পারেন, অথবা অনুমোদিত এজেন্সিকে দিয়ে সার্টিফিকেট ইস্যু করাতে পারেন।"
+      },
+      "not_published": [
+        "UK ও EFTA চুক্তির জন্য কোন এজেন্সিগুলো সার্টিফিকেট দেয়। তালিকাটি Trade Connect-এ আবেদনের ভেতরে দেখা যায়।",
+        "এজেন্সির দেওয়া সার্টিফিকেটের ফি।",
+        "REX রেজিস্ট্রেশনের জন্য ভারতের কোন অফিস এবং কী কী ধাপ, তা কোনো সরকারি ভারতীয় পাতায় নিশ্চিত করা যায়নি।"
+      ],
+      "official_name": "",
+      "sections": [
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "একটি IEC, যা Trade Connect-এ আপনার লগইনের সাথে লিংক করা।"
+            },
+            {
+              "text": "আপনার IEC-র সাথে লিংক করা একটি Digital Signature Certificate (DSC)। এতে লেখা নাম আপনার Trade Connect প্রোফাইলের সাথে হুবহু মিলতে হবে।"
+            },
+            {
+              "text": "কালিতে করা আপনার সইয়ের একটি স্ক্যান করা কপি।"
+            },
+            {
+              "text": "আপনার ইনভয়েস, এবং প্রতিটি পণ্যের ছয় অঙ্কের HS code।"
+            },
+            {
+              "text": "আপনার কাঁচামাল কোথা থেকে এসেছে তার প্রমাণ, যেমন সরবরাহকারীর ইনভয়েস বা ঘোষণাপত্র।"
+            }
+          ],
+          "title": "শুরু করার আগে"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "একটি সার্টিফিকেট 12 মাস চালু থাকে।"
+            },
+            {
+              "text": "EFTA দেশগুলোর জন্য এটি রপ্তানির 5 কাজের দিনের মধ্যে ইস্যু হওয়া উচিত। তার পরে হলে এতে \"ISSUED RETROSPECTIVELY\" লেখা থাকে এবং শুধু বিশেষ ক্ষেত্রেই তা মানা হয়।"
+            },
+            {
+              "text": "ক্রেতার কাস্টমস অফিসের কোনো প্রশ্ন থাকলে আপনার শাখার DGFT আঞ্চলিক অফিস তা দেখে।"
+            },
+            {
+              "text": "UK-তে আমদানির সময় কম শুল্ক দাবি করা না হয়ে থাকলে ক্রেতা এক বছর পর্যন্ত তা ফেরত চাইতে পারেন।"
+            },
+            {
+              "text": "যে কেউ আপনার সার্টিফিকেটের QR কোড স্ক্যান করে, অথবা Trade Connect-এ \"Verify certificate\" দিয়ে সেটি যাচাই করতে পারেন।"
+            }
+          ],
+          "title": "পাঠানোর পরে"
+        },
+        {
+          "intro": "",
+          "points": [
+            {
+              "text": "EU চুক্তি এখনও ব্যবহার করা যাবে না। যেখানে আপনার পণ্যে এখনও GSP হার আছে, সেখানে আপনি রেজিস্টার্ড রপ্তানিকারক (REX) হিসেবে নিজেই উৎস ঘোষণা করেন।"
+            },
+            {
+              "text": "6,000 ইউরোর কম দামের চালানে রেজিস্টার না করেই উৎসের বিবৃতি দেওয়া যায়।"
+            }
+          ],
+          "title": "EU-র জন্য, চুক্তি চালু না হওয়া পর্যন্ত"
+        }
+      ],
+      "short": "উৎসের সার্টিফিকেট, ধাপে ধাপে",
+      "since": "",
+      "slug": "claim-lower-duty",
+      "sources": [
+        {
+          "title": "DGFT Trade Notice 11/2026-27, 13 Jul 2026: certificate of origin under India–UK CETA",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/b6f82c21-f67b-4bcf-b94f-ddd08d98c4ef/trade%20notice%20(1).pdf"
+        },
+        {
+          "title": "DGFT Trade Notice 13/2025-26, 30 Sep 2025: certificate of origin under India–EFTA TEPA",
+          "url": "https://content.dgft.gov.in/Website/dgftprod/08f5d28b-7565-4efd-b7e1-0efa037908e0/Trade%20Notice%2013_%20IND-EFTA%20TEPA%2030092025%20signed.pdf"
+        },
+        {
+          "title": "DGFT Handbook of Procedures, Chapter 2",
+          "url": "https://content.dgft.gov.in/Website/HBP_07_2026_Chapter_02.pdf"
+        },
+        {
+          "title": "Trade Connect: user guide for exporters",
+          "url": "https://content.trade.gov.in/Manual/UserGuide4Exporters_1.pdf"
+        },
+        {
+          "title": "UK–India CETA, Chapter 3: Rules of Origin",
+          "url": "https://assets.publishing.service.gov.uk/media/687e58acae8555bab409a070/uk_india_ceta_chapter_3_rules_of_origin.pdf"
+        },
+        {
+          "title": "EFTA–India TEPA, Annex 2.A: Rules of Origin",
+          "url": "https://www.efta.int/sites/default/files/documents/legal-texts/free-trade-relations/india/2.A%20-%20Rules%20of%20Origin.pdf"
+        },
+        {
+          "title": "European Commission, Access2Markets: REX system",
+          "url": "https://trade.ec.europa.eu/access-to-markets/en/content/rex-system"
+        }
+      ],
+      "status": "guide",
+      "steps": [
+        {
+          "link": {
+            "href": "https://www.trade.gov.in",
+            "label": "Trade Connect খুলুন"
+          },
+          "text": "DGFT ওয়েবসাইটের সেই একই ইমেল ও পাসওয়ার্ড ব্যবহার করুন। নতুন অ্যাকাউন্ট লাগবে না। যিনি প্রথমবার আসছেন তিনি \"Importer/Exporter\" হিসেবে রেজিস্টার করবেন।",
+          "title": "Trade Connect-এ লগ ইন করুন"
+        },
+        {
+          "link": {
+            "href": "guides/dgft-account",
+            "label": "DGFT অ্যাকাউন্ট কীভাবে খুলবেন"
+          },
+          "text": "\"My Dashboard\"-এর নিচে আপনার DSC টোকেন বা Aadhaar e-sign রেজিস্টার করুন। আবেদন জমা দিতে এটি লাগবে।",
+          "title": "আপনার ডিজিটাল সিগনেচার রেজিস্টার করুন"
+        },
+        {
+          "link": {
+            "href": "https://www.trade.gov.in/pages/certificate-of-origin",
+            "label": "Certificate of Origin সার্ভিসটি খুলুন"
+          },
+          "text": "UK-র জন্য \"India UK CETA (Self-Declaration)\" বা \"India-UK CETA (Agency Issued)\" বেছে নিন। সুইজারল্যান্ড, নরওয়ে, আইসল্যান্ড বা লিচেনস্টাইনের জন্য \"India EFTA TEPA (Self-Declaration)\" বা \"India EFTA TEPA (Agency Issued)\" বেছে নিন।",
+          "title": "Certificate of Origin সার্ভিসটি খুলে চুক্তি বেছে নিন"
+        },
+        {
+          "link": null,
+          "text": "আপনার শাখার ঠিকানা বেছে নিন, প্রতিটি পণ্য তার HS code ও বিবরণ সহ দিন, আপনার স্ক্যান করা সই আপলোড করুন এবং জমা দিন। নিজে ঘোষণা করা আবেদন সিস্টেম সঙ্গে সঙ্গে মঞ্জুর করে।",
+          "title": "পণ্যের তথ্য ভরে জমা দিন"
+        },
+        {
+          "link": null,
+          "text": "\"Generate Self-Declared CoO\"-তে ক্লিক করুন। আপনি একটি ইলেকট্রনিক কপি পাবেন, আর একটি কাগজের কপি পাবেন যা প্রিন্ট করে হাতে সই করতে হবে। দুটিতেই QR কোড থাকে।",
+          "title": "দুটি কপিই ডাউনলোড করুন"
+        },
+        {
+          "link": null,
+          "text": "পণ্য পৌঁছলে ক্রেতা এটি কাস্টমসকে দেন এবং ভারত চুক্তির হার চান।",
+          "title": "ইনভয়েসের সাথে এটি আপনার ক্রেতাকে পাঠান"
+        }
+      ],
+      "summary": "কম শুল্ক তখনই পাওয়া যায়, যখন আপনার ক্রেতা কাস্টমসকে প্রমাণ দেখান যে পণ্য ভারতে তৈরি। সেই প্রমাণ আপনি অনলাইনে Trade Connect-এ তৈরি করেন।",
+      "title": "কম শুল্ক কীভাবে দাবি করবেন"
+    }
+  ]
+}
