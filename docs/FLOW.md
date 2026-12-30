@@ -473,7 +473,7 @@ The full answer is never written to storage. A page opened cold (a bookmark, a r
 | 31, 32 (`TICK`) | `done` |
 | 33, 34, 35 (`ADOPT`) | `stage`, `state`, `products`, `plan` |
 
-The machine never writes `iec`, `checked` or `form`. `IecCheck` owns the first two keys. `BusinessForm` owns `form`, the legal form of the business (lib/businessForm.ts): picked by the owner, or read in the browser from a GST number or PAN that is not stored or sent.
+The machine never writes `iec`, `checked` or `form`. `IecCheck` owns the first two keys. `ProductNeeds` owns `held`, the licences the owner ticked as "I have this" (licence id → day; no licence number is ever asked for). `BusinessForm` owns `form`, the legal form of the business (lib/businessForm.ts): picked by the owner, or read in the browser from a GST number or PAN that is not stored or sent.
 Nothing typed or spoken is ever written: not `text`, not `turns`, not the audio. See 3.1 for what a product name may be.
 
 **On `plan_ready` and `plan_hold`** it sets the address to `/{lang}/plan/?` + `shareQuery(draft)` with `history.replaceState`, so copying the address shares the plan. On the public site that address sits under the site's base path (`base()` in `web/lib/paths.ts`; Next.js adds the base path to its own links and router moves, never to an address written by hand). The page is reached at the bare `/{lang}/plan/`, which is the address the browser fetched ahead, and reads the plan from what was just saved.
@@ -914,6 +914,8 @@ export interface PlanResponse {
   schemes: { slug: string; status: "active" | "expiring" | "expired" | "announced"; valid_to: string | null; for_product: boolean }[];
   help: { name: string; phone: string; email: string; schemes: string[] }[];
   caveats: string[];
+  licences: { id: string; need: "law" | "benefits" | "buyer" | "policy"; hs6: string[] }[];
+  notices: { number: string; date: string; title: string; url: string; hs6: string[] }[];
 }
 ```
 
@@ -972,6 +974,8 @@ A well-formed code that is in no table is not an error. Its insight has outcome 
 | `schemes` | `intake.ChooseSchemes` over the schemes that are current (below), with the facts below. At most 6, in its order |
 | `help` | The contacts of `schemes`, in that order, one entry per distinct phone and email pair, first 3. `schemes` lists the slugs that share the contact. `name` is the first one's |
 | `caveats` | Ids for "The catch", chosen from the first insight. See 6.3 |
+| `licences` | What the products need before export, beyond the IEC: `{id, need, hs6[]}` for each row of the licences catalogue (`catalog/<lang>/licences.json`) whose product codes cover a product of the plan. `need` is `law`, `buyer`, `benefits` or `policy`. Wording comes from the catalogue file |
+| `notices` | At most five DGFT notices from the last 12 months about the export policy of the plan's products, newest first: `{number, date, title, url, hs6[]}`, title as published |
 
 Arrays are never `null`. `scheme` and `ends_on` are left out when empty.
 

@@ -153,7 +153,7 @@ Each rule carries the citation it came from.
 
 ## 6. Ingestion: local database refreshed every 4 hours
 
-> Current setting: the watcher (`make watch`, started by `run.sh`) wakes every `INGEST_EVERY` (48h in `infra/dev.env`) and each DGFT list is checked at most once in two days (`interval_minutes` in `data/seed/sources.yaml`). The 4-hour figures below are the original plan.
+> Current setting: the watcher (`make watch`, started by `run.sh`) wakes every `INGEST_EVERY` (24h in `infra/dev.env`). DGFT notifications are checked daily, the other DGFT lists at most once in two days (`interval_minutes` in `data/seed/sources.yaml`). The 4-hour figures below are the original plan.
 
 ```
 scheduler (every 4 h)

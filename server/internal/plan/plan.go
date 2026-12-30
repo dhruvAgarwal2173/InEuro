@@ -22,7 +22,10 @@ const (
 	maxCodes   = 6
 	maxActions = 3
 	maxHelp    = 3
-	maxBody    = 4 << 10
+	maxNotices = 5
+	// how far back an export-policy notice is still shown with a plan
+	noticeMonths = 12
+	maxBody      = 4 << 10
 )
 
 // Request is what the plan page knows about the business.
@@ -42,6 +45,26 @@ type Response struct {
 	Schemes  []Scheme         `json:"schemes"`
 	Help     []Help           `json:"help"`
 	Caveats  []string         `json:"caveats"`
+	// What the products need before export, beyond the IEC, and the official notices that
+	// changed their export policy in the last year. Ids and official titles only.
+	Licences []Licence `json:"licences"`
+	Notices  []Notice  `json:"notices"`
+}
+
+// Licence is a row of the licences catalogue by its id; the wording is in the exported licences.json.
+type Licence struct {
+	ID   string   `json:"id"`
+	Need string   `json:"need"` // law | benefits | buyer | policy
+	HS6  []string `json:"hs6"`  // the products of the plan it is for
+}
+
+// Notice is an official notice about the export policy of the plan's products, as published.
+type Notice struct {
+	Number string   `json:"number"`
+	Date   string   `json:"date"`
+	Title  string   `json:"title"`
+	URL    string   `json:"url"`
+	HS6    []string `json:"hs6"`
 }
 
 type Product struct {
@@ -130,14 +153,39 @@ type Stored struct {
 	DealLines   map[string][]catalog.DealLine // the deal's lines, by six digits
 	Trade       map[string]catalog.Trade      // newest trade figures, by six digits
 	Names       map[string]string             // four and six-digit product names
+	Licences    []catalog.LicenceHit          // what the request's codes need, in file order
+	Notices     []catalog.PolicyNotice        // export-policy notices about the request's codes, newest first
 }
 
 // Build puts a plan together from stored data by fixed rules. req must have passed Check.
 // today is the date in India; it decides which schemes are still current.
 func Build(req Request, s Stored, today time.Time) Response {
-	res := Response{AsOf: asOf(s), Deal: s.Deal, Products: []Product{}, Insights: []Insight{}, Actions: []Action{}, Schemes: []Scheme{}, Help: []Help{}, Caveats: []string{}}
+	res := Response{AsOf: asOf(s), Deal: s.Deal, Products: []Product{}, Insights: []Insight{}, Actions: []Action{}, Schemes: []Scheme{}, Help: []Help{}, Caveats: []string{}, Licences: []Licence{}, Notices: []Notice{}}
 	if req.Stage == "no_business" {
 		return res
+	}
+	for _, h := range s.Licences {
+		i := len(res.Licences) - 1
+		if i < 0 || res.Licences[i].ID != h.ID {
+			res.Licences = append(res.Licences, Licence{ID: h.ID, Need: h.Need})
+			i++
+		}
+		if hs6 := h.Code[:6]; !has(res.Licences[i].HS6, hs6) {
+			res.Licences[i].HS6 = append(res.Licences[i].HS6, hs6)
+		}
+	}
+	for _, n := range s.Notices {
+		i := len(res.Notices) - 1
+		if i < 0 || res.Notices[i].Number != n.Number || res.Notices[i].Date != n.Date || res.Notices[i].Title != n.Title {
+			if len(res.Notices) == maxNotices {
+				break
+			}
+			res.Notices = append(res.Notices, Notice{Number: n.Number, Date: n.Date, Title: n.Title, URL: n.URL})
+			i++
+		}
+		if hs6 := n.Code[:6]; !has(res.Notices[i].HS6, hs6) {
+			res.Notices[i].HS6 = append(res.Notices[i].HS6, hs6)
+		}
 	}
 	seen := map[string]bool{}
 	for _, code := range req.Codes {
@@ -262,21 +310,21 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 	defer cancel()
-	stored, err := h.load(ctx, req)
+	now := time.Now
+	if h.Now != nil {
+		now = h.Now
+	}
+	stored, err := h.load(ctx, req, now())
 	if err != nil {
 		slog.Error("plan: read", "err", err) // the error carries no user text
 		http.Error(w, "unavailable", http.StatusServiceUnavailable)
 		return
 	}
-	now := time.Now
-	if h.Now != nil {
-		now = h.Now
-	}
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(Build(req, stored, now()))
 }
 
-func (h Handler) load(ctx context.Context, req Request) (Stored, error) {
+func (h Handler) load(ctx context.Context, req Request, today time.Time) (Stored, error) {
 	var s Stored
 	head, err := catalog.DealHeader(ctx, h.DB, deal)
 	if err != nil {
@@ -312,6 +360,13 @@ func (h Handler) load(ctx context.Context, req Request) (Stored, error) {
 	if s.Trade, err = catalog.NewestTrade(ctx, h.DB, deal, hs6); err != nil {
 		return s, err
 	}
-	s.Names, err = catalog.HeadingNames(ctx, h.DB, names)
+	if s.Names, err = catalog.HeadingNames(ctx, h.DB, names); err != nil {
+		return s, err
+	}
+	if s.Licences, err = catalog.LicencesFor(ctx, h.DB, req.Codes); err != nil {
+		return s, err
+	}
+	since := today.In(india).AddDate(0, -noticeMonths, 0).Format("2006-01-02")
+	s.Notices, err = catalog.NoticesFor(ctx, h.DB, req.Codes, since)
 	return s, err
 }

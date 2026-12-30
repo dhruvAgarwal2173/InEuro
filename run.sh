@@ -182,7 +182,7 @@ if ((LAN)); then
   pids+=($!)
 fi
 
-# The watcher looks for changes on the official sites every INGEST_EVERY (infra/dev.env, two days).
+# The watcher looks for changes on the official sites every INGEST_EVERY (infra/dev.env, one day).
 # The site works without it, so it starts last and a failure here does not stop the app.
 setsid make -s watch >.run/watch.log 2>&1 &
 pids+=($!)

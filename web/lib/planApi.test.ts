@@ -1,0 +1,31 @@
+import { expect, test } from "bun:test";
+import { cleanPlan } from "./planApi";
+import { migrate } from "./profile";
+
+test("a plan answer keeps only well-formed licences and notices", () => {
+  const p = cleanPlan({
+    as_of: "2026-12-28",
+    licences: [{ id: "fssai", need: "law", hs6: ["090411", "9", 7] }, { id: "Bad Id", need: "law", hs6: [] }, { id: "x", need: "must", hs6: [] }, null],
+    notices: [
+      { number: "47", date: "2026-11-09", title: "Amendment in Export Policy", url: "https://content.dgft.gov.in/a.pdf", hs6: ["100630"] },
+      { number: "1", date: "9 Nov", title: "bad date", url: "https://content.dgft.gov.in/a.pdf", hs6: [] },
+      { number: "2", date: "2026-11-09", title: "not https", url: "javascript:alert(1)", hs6: [] },
+      { number: "3", date: "2026-11-09", title: "", url: "https://content.dgft.gov.in/a.pdf", hs6: [] },
+    ],
+  })!;
+  expect(p.licences).toEqual([{ id: "fssai", need: "law", hs6: ["090411"] }]);
+  expect(p.notices).toEqual([{ number: "47", date: "2026-11-09", title: "Amendment in Export Policy", url: "https://content.dgft.gov.in/a.pdf", hs6: ["100630"] }]);
+});
+
+test("an older plan answer without the two lists still reads", () => {
+  const p = cleanPlan({ as_of: "2026-12-28" })!;
+  expect(p.licences).toEqual([]);
+  expect(p.notices).toEqual([]);
+});
+
+test("the saved profile keeps the legal form and the licences in hand, and nothing malformed", () => {
+  const p = migrate({ v: 2, products: [], done: {}, form: "llp", held: { fssai: "2026-12-31", "Bad Id": "2026-12-31", eic: "yesterday" } });
+  expect(p.form).toBe("llp");
+  expect(p.held).toEqual({ fssai: "2026-12-31" });
+  expect(migrate({ v: 2, products: [], done: {}, form: "empire", held: [] })).toEqual({ v: 2, products: [], done: {} });
+});

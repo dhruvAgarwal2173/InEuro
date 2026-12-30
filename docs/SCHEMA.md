@@ -35,6 +35,9 @@ hs_heading                                          (international names for 4 a
 
 guide, journey                                      (step-by-step guides and the two user paths)
 action                                              (the steps a plan can show; POST /v1/plan returns their ids)
+licence ──< licence_product >── tariff_line         (what a product needs before export, by tariff code prefix)
+source_item ──< notice_product                      (which products a DGFT export-policy notice is about)
+licence ──< notice_product                          (set when the link came from a policy row's watch words)
 analytics.event                                     (usage events; names the visitor and address for 90 days)
 usage.visitor ──< usage.ledger                      (browsers seen, and what each paid request cost; PERSONAL DATA)
 usage.visitor ──< analytics.event                   (by the visitor id; no foreign key, rows outlive the visitor)
@@ -488,6 +491,33 @@ The steps a plan can show under "Your next steps". Loaded from `data/seed/action
 
 `make seed` refuses the file when an id repeats or has other characters, a stage is missing or unknown, `title`, `text` or `link` is missing, `link.href` is not a path inside the site, a `guides/…`, `schemes/…` or `deals/…` target or the `scheme` does not exist, or a stage has fewer than three steps without `scheme` (a plan shows three).
 
+## catalog.licence, licence_product, notice_product (migration 0018)
+
+What a product needs before it can be exported, beyond the IEC. `catalog.licence` is loaded from `data/seed/licences.yaml` by `make seed` (emptied and refilled) and published by `make export` as `catalog/en/licences.json`. Only rules read at an official source are in the file; each row names that source and the day it was read.
+
+| Table | Column | Meaning |
+|---|---|---|
+| licence | id, PK | Never renamed or reused: "I have this" ticks on people's devices are stored under it |
+| | position | Order in the seed file, which is the order shown |
+| | need | `law` (cannot export without it), `buyer` (asked for by the importing country), `benefits` (only to claim scheme benefits), `policy` (no licence: the export rule changes often) |
+| | content | `{id, need, name, body, text, products[], watch[]?, link{label,url}, check{label,url}?, relay?, source{title,url}, checked}` (`catalog.Licence`) |
+| licence_product | licence_id | → `licence.id`, cascade |
+| | hs_prefix | → `tariff_line.code` (2, 4, 6 or 8 digits). The licence is for every code that starts with it. The foreign key is checked at commit, because the tariff refresh deletes and reloads `tariff_line` in one transaction: **a refresh that drops a code still named here fails** until `licences.yaml` is corrected |
+| notice_product | source_item_id | → `source_item.id`, cascade: a DGFT notice whose title says "export policy" |
+| | hs_prefix | The code the notice is about: printed in its title ("HS Code 1101", "HSN 1006", "Chapter 12"), or a product of the policy row whose `watch` word is in the title. No foreign key: a notice can name a code that has left the schedule |
+| | licence_id | → `licence.id`, null when the code was printed in the title |
+
+`notice_product` is rebuilt whole from the titles by every seed and whenever the watcher stores a new notice (`dgft-notifications` is checked daily). The codes in `licence_product` are our own reading of each rule: no official list maps these rules to tariff codes.
+
+```sql
+-- what a product needs
+SELECT l.id, l.need, l.content->>'name' FROM catalog.licence l JOIN catalog.licence_product lp ON lp.licence_id = l.id
+WHERE left('09041110', length(lp.hs_prefix)) = lp.hs_prefix ORDER BY l.position;
+-- notices about a product's export policy in the last year
+SELECT i.item_date, i.number, i.title, i.url FROM catalog.notice_product np JOIN catalog.source_item i ON i.id = np.source_item_id
+WHERE left('100630', length(np.hs_prefix)) = np.hs_prefix AND i.item_date >= current_date - interval '12 months' ORDER BY i.item_date DESC;
+```
+
 ## POST /v1/plan
 
 What the plan page shows for one business. Built by `server/internal/plan` from stored data and fixed rules: no model and no language service is called, and nothing in the answer is prose (the website holds the sentences). Limit: 60 requests a minute per address; body up to 4 KB.
@@ -513,6 +543,8 @@ Errors are plain text: 400 `bad request`, `bad stage`, `bad codes` or `bad state
 | schemes[] | `intake.ChooseSchemes` (at most 6) over the schemes that are current: `{slug, status, valid_to, for_product}` |
 | help[] | The `contact` of those schemes, one entry per distinct phone and email, first three: `{name, phone, email, schemes[]}` |
 | caveats[] | Ids of the warnings that fit the first product: `not_in_force` (while the deal is only signed), `normal_rate`, `rivals_zero`, `not_an_order` when its duty is cut; `figures_only` otherwise |
+| licences[] | What the products need before export, beyond the IEC: `{id, need, hs6[]}` for each `catalog.licence` row whose `licence_product` codes cover a product. Wording is in `licences.json` |
+| notices[] | At most five DGFT notices of the last 12 months about the products' export policy (`catalog.notice_product`), newest first: `{number, date, title, url, hs6[]}` |
 
 For stage `no_business` the answer has `as_of` and `deal`, and every list is empty.
 

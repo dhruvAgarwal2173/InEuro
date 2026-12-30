@@ -249,6 +249,48 @@ export function getGuides(lang: string): { guides: GuidePage[]; journeys: Journe
   return { guides, journeys };
 }
 
+/** One thing a product needs before export, beyond the IEC (data/seed/licences.yaml). */
+export interface Licence {
+  id: string;
+  need: "law" | "benefits" | "buyer" | "policy";
+  name: string;
+  /** who issues it; "" for a policy row */
+  body: string;
+  text: string;
+  /** the issuing body's own page */
+  link: { label: string; url: string };
+  /** an official public page where one can be looked up */
+  check: { label: string; url: string } | null;
+  /** a lookup this site can run from its own page, or "" */
+  relay: string;
+  checked: string;
+}
+
+// Written by `make export`. English until a language has its own copy; with no file the plan has no such section.
+export function getLicences(lang: string): Licence[] {
+  const file = (l: string) => join(process.cwd(), "public", "catalog", l, "licences.json");
+  const path = existsSync(file(lang)) ? file(lang) : file(defaultLang);
+  if (!existsSync(path)) return [];
+  let raw: { licences?: unknown };
+  try {
+    raw = JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    return [];
+  }
+  const out = (v: unknown) => {
+    const o = v as { label?: unknown; url?: unknown } | null;
+    return o && typeof o.label === "string" && o.label && typeof o.url === "string" && /^https:\/\//.test(o.url) ? { label: o.label, url: o.url } : null;
+  };
+  return (Array.isArray(raw.licences) ? raw.licences : []).flatMap((l: Record<string, unknown>): Licence[] => {
+    const link = out(l?.link);
+    const need = l?.need;
+    if (!l || typeof l.id !== "string" || !/^[a-z0-9-]+$/.test(l.id) || typeof l.name !== "string" || !l.name || !link) return [];
+    if (need !== "law" && need !== "benefits" && need !== "buyer" && need !== "policy") return [];
+    const s = (v: unknown) => (typeof v === "string" ? v : "");
+    return [{ id: l.id, need, name: l.name, body: s(l.body), text: s(l.text), link, check: out(l.check), relay: s(l.relay), checked: s(l.checked) }];
+  });
+}
+
 /** One step a plan can show under "Your next steps" (data/seed/actions.yaml). */
 export interface Action {
   id: string;

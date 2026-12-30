@@ -177,7 +177,7 @@ func TestNoBusinessGetsTheDateAndTheDealAndEmptyLists(t *testing.T) {
 	s.Deal.Checked = "not a date"
 	res := Build(Request{Stage: "no_business", Codes: []string{"junk"}}, s, on("2026-12-29"))
 	raw, _ := json.Marshal(res)
-	want := `{"as_of":"2026-12-20","deal":{"id":"eu","title":"India–EU trade deal","status":"signed","since":"16 Dec 2026","checked":"not a date"},"products":[],"insights":[],"actions":[],"schemes":[],"help":[],"caveats":[]}`
+	want := `{"as_of":"2026-12-20","deal":{"id":"eu","title":"India–EU trade deal","status":"signed","since":"16 Dec 2026","checked":"not a date"},"products":[],"insights":[],"actions":[],"schemes":[],"help":[],"caveats":[],"licences":[],"notices":[]}`
 	if string(raw) != want {
 		t.Errorf("got  %s\nwant %s", raw, want)
 	}
@@ -249,13 +249,25 @@ func TestMockPlanFromTheRealTables(t *testing.T) {
 			if err := json.Unmarshal(w.Body.Bytes(), &res); err != nil {
 				t.Fatalf("%s: %v", body, err)
 			}
-			for _, list := range []string{`"products":null`, `"insights":null`, `"actions":null`, `"schemes":null`, `"help":null`, `"caveats":null`} {
+			for _, list := range []string{`"products":null`, `"insights":null`, `"actions":null`, `"schemes":null`, `"help":null`, `"caveats":null`, `"licences":null`, `"notices":null`} {
 				if strings.Contains(w.Body.String(), list) {
 					t.Errorf("%s: %s", body, list)
 				}
 			}
 		}
 		return w.Code, res
+	}
+
+	// what the product needs, from catalog.licence_product, and the notices about it, from catalog.notice_product
+	needs := func(r Response) string { return join(r.Licences, func(l Licence) string { return l.ID }) }
+	if _, pepper := ask(`{"stage":"not_exporting","codes":["09041110"],"state":"KL","lang":"en"}`); needs(pepper) != "fssai spices-cres eic" {
+		t.Errorf("black pepper needs %q", needs(pepper))
+	}
+	if _, rice := ask(`{"stage":"exporting","codes":["100630"],"state":"PB","lang":"en"}`); needs(rice) != "fssai apeda eic phytosanitary rice-rule" || len(rice.Notices) == 0 || !strings.Contains(rice.Notices[0].Title, "1006") {
+		t.Errorf("rice needs %q, notices %+v", needs(rice), rice.Notices)
+	}
+	if _, shirts := ask(`{"stage":"not_exporting","codes":["610910"],"state":"TN","lang":"en"}`); len(shirts.Licences) != 0 || len(shirts.Notices) != 0 {
+		t.Errorf("cotton T-shirts need nothing of their own: %+v %+v", shirts.Licences, shirts.Notices)
 	}
 
 	code, res := ask(`{"stage":"not_exporting","codes":["610910"],"state":"TN","lang":"en"}`)
@@ -314,5 +326,37 @@ func TestMockPlanFromTheRealTables(t *testing.T) {
 
 	if code, res := ask(`{"stage":"no_business","codes":[],"state":"","lang":"en"}`); code != 200 || res.AsOf == "" || len(res.Products)+len(res.Insights)+len(res.Actions)+len(res.Schemes)+len(res.Help)+len(res.Caveats) != 0 {
 		t.Errorf("no business: %d %+v", code, res)
+	}
+}
+
+func TestLicencesAndNoticesAreGroupedByRowWithTheirProducts(t *testing.T) {
+	s := stored()
+	s.Licences = []catalog.LicenceHit{
+		{ID: "fssai", Need: "law", Code: "090411"}, {ID: "fssai", Need: "law", Code: "09041110"}, {ID: "fssai", Need: "law", Code: "100630"},
+		{ID: "spices-cres", Need: "law", Code: "090411"},
+		{ID: "rice-policy", Need: "policy", Code: "100630"},
+	}
+	s.Notices = []catalog.PolicyNotice{
+		{Number: "47", Date: "2026-11-09", Title: "Amendment in Export Policy Condition under HSN 1006", URL: "https://content.dgft.gov.in/a.pdf", Code: "100630"},
+		{Number: "47", Date: "2026-11-09", Title: "Amendment in Export Policy Condition under HSN 1006", URL: "https://content.dgft.gov.in/a.pdf", Code: "10063010"},
+		{Number: "12", Date: "2026-04-10", Title: "Amendment in Export Policy Condition under HSN 1006", URL: "https://content.dgft.gov.in/b.pdf", Code: "100630"},
+	}
+	res := Build(Request{Stage: "not_exporting", Codes: []string{"090411", "100630"}}, s, on("2026-12-31"))
+	got, _ := json.Marshal(map[string]any{"l": res.Licences, "n": res.Notices})
+	want := `{"l":[{"id":"fssai","need":"law","hs6":["090411","100630"]},{"id":"spices-cres","need":"law","hs6":["090411"]},{"id":"rice-policy","need":"policy","hs6":["100630"]}],` +
+		`"n":[{"number":"47","date":"2026-11-09","title":"Amendment in Export Policy Condition under HSN 1006","url":"https://content.dgft.gov.in/a.pdf","hs6":["100630"]},` +
+		`{"number":"12","date":"2026-04-10","title":"Amendment in Export Policy Condition under HSN 1006","url":"https://content.dgft.gov.in/b.pdf","hs6":["100630"]}]}`
+	if string(got) != want {
+		t.Errorf("got  %s\nwant %s", got, want)
+	}
+}
+
+func TestAtMostFiveNotices(t *testing.T) {
+	s := stored()
+	for i := 0; i < 8; i++ {
+		s.Notices = append(s.Notices, catalog.PolicyNotice{Number: string(rune('1' + i)), Date: "2026-06-01", Title: "Amendment in export policy of sugar", URL: "https://content.dgft.gov.in/x.pdf", Code: "170199"})
+	}
+	if n := len(Build(Request{Stage: "exporting", Codes: []string{"170199"}}, s, on("2026-12-31")).Notices); n != maxNotices {
+		t.Errorf("%d notices, want %d", n, maxNotices)
 	}
 }

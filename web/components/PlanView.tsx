@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import BusinessForm, { type FormText } from "@/components/BusinessForm";
 import IecCheck, { type IecText } from "@/components/IecCheck";
+import ProductNeeds, { type NeedsLicence, type NeedsText } from "@/components/ProductNeeds";
 import StatusBadge from "@/components/StatusBadge";
 import type { Dictionary } from "@/dictionaries/en";
 import type { Status } from "@/lib/catalog";
@@ -67,6 +68,8 @@ export default function PlanView({
   t,
   iec,
   form,
+  needs,
+  licences,
   actions,
   schemes,
   credit,
@@ -77,6 +80,8 @@ export default function PlanView({
   t: PlanText;
   iec: IecText;
   form: FormText;
+  needs: NeedsText;
+  licences: NeedsLicence[];
   actions: PlanAction[];
   schemes: PlanScheme[];
   /** who the trade figures are from */
@@ -448,6 +453,8 @@ export default function PlanView({
           </ul>
         </section>
       )}
+
+      <ProductNeeds t={needs} catalogue={licences} found={plan.licences} notices={plan.notices} products={plan.products.map((p) => p.hs6)} nameOf={nameOf} date={date} shared={shared} />
 
       <section aria-labelledby="plan-more" className="mt-10" data-more>
         <h2 id="plan-more" className="text-2xl font-bold">

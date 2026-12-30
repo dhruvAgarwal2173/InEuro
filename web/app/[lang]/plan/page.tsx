@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PlanView from "@/components/PlanView";
-import { getActions, getDealTariff, getDeals, getSchemes } from "@/lib/catalog";
+import { getActions, getLicences, getDealTariff, getDeals, getSchemes } from "@/lib/catalog";
 import { getDictionary } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -20,6 +20,8 @@ export default async function Plan({ params }: { params: Promise<{ lang: string 
       locale={dict.locale}
       iec={dict.iec}
       form={dict.form}
+      needs={dict.needs}
+      licences={getLicences(lang).map(({ id, need, name, body, text, link, check, relay, checked }) => ({ id, need, name, body, text, link, check, relay, checked }))}
       t={{
         plan: dict.plan,
         states: dict.intake.states,
