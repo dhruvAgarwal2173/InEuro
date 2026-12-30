@@ -473,7 +473,7 @@ The full answer is never written to storage. A page opened cold (a bookmark, a r
 | 31, 32 (`TICK`) | `done` |
 | 33, 34, 35 (`ADOPT`) | `stage`, `state`, `products`, `plan` |
 
-The machine never writes `iec` or `checked`. `IecCheck` owns those two keys.
+The machine never writes `iec`, `checked` or `form`. `IecCheck` owns the first two keys. `BusinessForm` owns `form`, the legal form of the business (lib/businessForm.ts): picked by the owner, or read in the browser from a GST number or PAN that is not stored or sent.
 Nothing typed or spoken is ever written: not `text`, not `turns`, not the audio. See 3.1 for what a product name may be.
 
 **On `plan_ready` and `plan_hold`** it sets the address to `/{lang}/plan/?` + `shareQuery(draft)` with `history.replaceState`, so copying the address shares the plan. On the public site that address sits under the site's base path (`base()` in `web/lib/paths.ts`; Next.js adds the base path to its own links and router moves, never to an address written by hand). The page is reached at the bare `/{lang}/plan/`, which is the address the browser fetched ahead, and reads the plan from what was just saved.

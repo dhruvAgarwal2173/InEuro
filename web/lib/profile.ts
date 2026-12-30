@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { FORMS, type Form } from "./businessForm";
 import { STATES } from "./flow";
 import { KEYS, stored } from "./paths";
 
@@ -30,13 +31,15 @@ export interface ProfileV2 {
   iec?: IecAnswer;
   /** The day the IEC was last looked up, YYYY-MM-DD. */
   checked?: string;
+  /** The legal form of the business, as the owner picked it. A PAN or GST number it was read from is never kept. */
+  form?: Form;
   /** Action id -> the day it was ticked, YYYY-MM-DD. */
   done: Record<string, string>;
   /** The last plan the server returned for this stage, state and products. */
   plan?: { asOf: string; actions: string[] };
 }
 
-/** The keys the flow machine owns. `iec` and `checked` belong to IecCheck. */
+/** The keys the flow machine owns. `iec` and `checked` belong to IecCheck, `form` to BusinessForm. */
 export type Saved = Pick<ProfileV2, "stage" | "state" | "products" | "done" | "plan">;
 
 export const EMPTY: ProfileV2 = { v: 2, products: [], done: {} };
@@ -54,6 +57,7 @@ export function migrate(raw: unknown): ProfileV2 {
   const out: ProfileV2 = { v: 2, products: [], done: {} };
   if (IEC.includes(r.iec as string)) out.iec = r.iec as IecAnswer;
   if (day(r.checked)) out.checked = r.checked;
+  if ((FORMS as readonly string[]).includes(r.form as string)) out.form = r.form as Form;
   if (r.v !== 2) {
     // v1: {exporting, iec, checked}
     if (r.v !== undefined) return EMPTY;

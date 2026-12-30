@@ -19,6 +19,7 @@ export default async function Plan({ params }: { params: Promise<{ lang: string 
       lang={lang}
       locale={dict.locale}
       iec={dict.iec}
+      form={dict.form}
       t={{
         plan: dict.plan,
         states: dict.intake.states,

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
+import BusinessForm, { type FormText } from "@/components/BusinessForm";
 import IecCheck, { type IecText } from "@/components/IecCheck";
 import StatusBadge from "@/components/StatusBadge";
 import type { Dictionary } from "@/dictionaries/en";
@@ -65,6 +66,7 @@ export default function PlanView({
   locale,
   t,
   iec,
+  form,
   actions,
   schemes,
   credit,
@@ -74,6 +76,7 @@ export default function PlanView({
   locale: string;
   t: PlanText;
   iec: IecText;
+  form: FormText;
   actions: PlanAction[];
   schemes: PlanScheme[];
   /** who the trade figures are from */
@@ -496,6 +499,7 @@ export default function PlanView({
           </Link>
         )}
 
+        {!shared && <BusinessForm lang={lang} t={form} />}
         {!shared && <IecCheck lang={lang} locale={locale} t={iec} place="prompt" />}
       </section>
 
