@@ -23,6 +23,9 @@ const INTAKE_TIMEOUT_MS = 30000;
 // plain words and asks nothing again by itself; every other failure stays "cannot ... right now".
 const spent = async (res: Response) => (res.status === 402 ? readSpent(402, await res.json().catch(() => null)) : undefined);
 
+/** Today on this device, YYYY-MM-DD. The machine has no clock: every event that dates a tick carries this. */
+export const today = () => new Date().toLocaleDateString("en-CA");
+
 type Step = { now: Flow; was: Flow };
 const step = (s: Step, e: Event | { type: "@again" }): Step => {
   if (e.type === "@again") return { now: initial, was: s.now };
@@ -92,7 +95,8 @@ export function useFlow(
       page,
       lang,
       saved: { stage: p.stage, state: p.state, products: p.products, done: p.done, plan: p.plan },
-      query: { code: q.get("code") ?? undefined, stage: q.get("stage") ?? undefined, state: q.get("state") ?? undefined, change: q.get("change") ?? undefined },
+      query: { code: q.get("code") ?? undefined, stage: q.get("stage") ?? undefined, state: q.get("state") ?? undefined, change: q.get("change") ?? undefined, done: q.get("done") ?? undefined },
+      on: today(),
       unchecked,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -117,6 +121,14 @@ export function useFlow(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [saved]);
 
+  // The address people copy: under the base path. A plan opened from a link keeps the sender's ticks in it, so a
+  // reload shows the same thing; once it is this device's plan the ticks leave the address (FLOW.md 2.7).
+  const { shared, theirs } = flow.ctx;
+  useBeforePaint(() => {
+    if (flow.at === "plan_ready" || flow.at === "plan_hold") history.replaceState(null, "", base(`/${lang}/plan/?${shareQuery(flow.ctx.draft, theirs)}`));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [flow.at, shared]);
+
   // On entering a state: the one request, recording or page move it needs.
   useBeforePaint(() => {
     const from = before.current;
@@ -124,7 +136,6 @@ export function useFlow(
     if (flow.at === from) return; // `again()` can land in the state it left
     if (flow.at === "to_plan" && from !== "start") track("profile_confirmed");
     if (flow.at === "plan_ready") track("results_viewed");
-    if (flow.at === "plan_ready" || flow.at === "plan_hold") history.replaceState(null, "", base(`/${lang}/plan/?${shareQuery(flow.ctx.draft)}`)); // the address people copy: under the base path
     if (flow.at === "unheard" && flow.ctx.problem === "not_heard") track("voice_no_speech");
     if ((flow.at === "unheard" && flow.ctx.problem === "voice_down") || flow.at === "mic_off") track("voice_failed");
     if (flow.at === "listening" && from === "unheard") track("voice_retried");

@@ -6,7 +6,7 @@ const none: Saved = { products: [], done: {} };
 const mine: Saved = { stage: "not_exporting", state: "TN", products: [{ name: "T-shirts of cotton", hs6: "610910" }], done: { "dgft-account": "2026-12-29" }, plan: { asOf: "2026-12-28", actions: ["dgft-account"] } };
 const cctv = { name: "CCTV cameras", hs6: "852589", code: "85258900" };
 const run = (events: Event[], from: Flow = initial) => events.reduce(transition, from);
-const home = (saved: Saved = none, query: Query = {}) => run([{ type: "INIT", page: "home", lang: "en", saved, query }]);
+const home = (saved: Saved = none, query: Query = {}) => run([{ type: "INIT", page: "home", lang: "en", saved, query, on: "2026-12-31" }]);
 const facts = (over: Partial<IntakeFacts> = {}): IntakeFacts => ({ isBusiness: true, products: [cctv], pending: [], ...over });
 const heard = (text: string, spokenIn = "hi-IN"): Event => ({ type: "HEARD", text, spokenIn });
 const rowOf = (from: Flow, event: Event) => TRANSITIONS.find((r) => r.from === from.at && r.on === event.type && r.guard.split(" & ").every((g) => GUARDS[g as keyof typeof GUARDS](from.ctx, event)))?.id;

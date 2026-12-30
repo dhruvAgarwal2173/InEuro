@@ -49,7 +49,7 @@ export interface PlanSummary {
   names: Record<string, string>; // hs6 -> product name
 }
 
-export interface Query { code?: string; stage?: string; state?: string; change?: string }
+export interface Query { code?: string; stage?: string; state?: string; change?: string; done?: string }
 
 export interface Context {
   lang: string;
@@ -60,6 +60,7 @@ export interface Context {
   spokenIn: string; // the language speech recognition heard, or ""
   problem: Problem | null;
   shared: boolean; // the plan on screen came from a link and is not the saved one
+  theirs: string[]; // the steps ticked in that link: the sender's progress, shown and not saved. Empty unless `shared`
   loaded: PlanSummary | null;
   voice: boolean; // the person started with the microphone: the questions that follow are listened for
   auto: boolean; // the microphone was opened by the machine after an answer, not by a tap
@@ -70,7 +71,7 @@ export interface Context {
 export interface Flow { at: At; ctx: Context }
 
 export type Event =
-  | { type: "INIT"; page: Page; lang: string; saved: Saved; query: Query; unchecked?: boolean }
+  | { type: "INIT"; page: Page; lang: string; saved: Saved; query: Query; on: string; unchecked?: boolean } // `on`: today, YYYY-MM-DD
   | { type: "PICK"; product: SavedProduct }
   | { type: "SEND"; text: string; spokenIn?: string }
   | { type: "INTAKE_OK"; facts: IntakeFacts }
@@ -88,7 +89,7 @@ export type Event =
   | { type: "PLAN_FAIL"; reason: "bad" | "down" }
   | { type: "RETRY" }
   | { type: "TICK"; id: string; done: boolean; on: string }
-  | { type: "ADOPT" }
+  | { type: "ADOPT"; on: string } // `on`: today, YYYY-MM-DD
   | { type: "MIC" }
   | { type: "MIC_OFF" }
   | { type: "QUIET" }
@@ -112,6 +113,9 @@ export const STATES = ["AN","AP","AR","AS","BR","CH","CG","DH","DL","GA","GJ","H
 /** The eight chips, in this order. */
 export const COMMON_STATES = ["MH","GJ","TN","KA","UP","DL","WB","RJ"] as const;
 export const MAX_PRODUCTS = 3;
+/** The most step ids a link may carry (a plan has at most 6 steps), and the longest one may be. */
+export const MAX_TICKS = 6;
+const MAX_ID = 40;
 
 // Wire types, mirrored from docs/FLOW.md section 4.
 export interface IntakeRequest { text: string; language: string; reply: "en"; owner_language: ""; asked: ""; history: [] }
@@ -138,7 +142,7 @@ const noSaved: Saved = { products: [], done: {} };
 
 export const initial: Flow = {
   at: "boot",
-  ctx: { lang: "en", page: "home", saved: noSaved, draft: noDraft, text: "", spokenIn: "", problem: null, shared: false, loaded: null, voice: false, auto: false, editing: null, turns: [], unchecked: false },
+  ctx: { lang: "en", page: "home", saved: noSaved, draft: noDraft, text: "", spokenIn: "", problem: null, shared: false, theirs: [], loaded: null, voice: false, auto: false, editing: null, turns: [], unchecked: false },
 };
 
 // ---- derived values --------------------------------------------------------------------------
@@ -247,12 +251,26 @@ export function prepares(flow: Flow): PlanRequest[] {
   return (["exporting", "not_exporting"] as const).map((stage) => planRequest({ ...ctx, draft: { ...draft, stage } }));
 }
 
-export function shareQuery(draft: Draft): string {
+/** The steps of the saved plan that are ticked, in the plan's order: the progress a link can carry. */
+export function ticked(saved: Saved): string[] {
+  return (saved.plan?.actions ?? []).filter((id) => saved.done[id]).slice(0, MAX_TICKS);
+}
+
+/** The plan as a query string. `done` adds the ticked step ids. Codes, a stage, a state and step ids: nothing a person typed or said. */
+export function shareQuery(draft: Draft, done: string[] = []): string {
   const parts: string[] = [];
   if (draft.stage !== "no_business") parts.push("code=" + codesOf(draft.products).join(","));
   parts.push("stage=" + (draft.stage ?? ""));
   if (draft.state) parts.push("state=" + draft.state);
+  if (done.length && draft.stage !== "no_business") parts.push("done=" + done.join(","));
   return parts.join("&");
+}
+
+/** The step ids a link says are ticked. One id that is not an id, or more than MAX_TICKS of them: none are read. */
+export function parseDone(query: Query): string[] {
+  if (typeof query.done !== "string" || !query.done || query.done.length > MAX_TICKS * (MAX_ID + 1)) return [];
+  const ids = [...new Set(query.done.split(","))];
+  return ids.length <= MAX_TICKS && ids.every((id) => id.length <= MAX_ID && /^[a-z0-9-]+$/.test(id)) ? ids : [];
 }
 
 export function parseQuery(query: Query): Draft | null {
@@ -280,14 +298,23 @@ function commit(saved: Saved, draft: Draft): Saved {
   return next;
 }
 
-/** What /plan shows, from the address and what is saved (the entry rule in 2.6). null: nothing to show. */
-function entry(saved: Saved, query: Query): { saved: Saved; draft: Draft; shared: boolean } | null {
+/** The link's ticks added to the saved ones, dated `on`. A tick already saved keeps its day; none is ever removed. */
+function withTicks(saved: Saved, ids: string[], on: string): Saved {
+  const fresh = ids.filter((id) => !saved.done[id]);
+  return fresh.length ? { ...saved, done: { ...saved.done, ...Object.fromEntries(fresh.map((id) => [id, on])) } } : saved;
+}
+
+/** What /plan shows, from the address and what is saved (the entry rule in 2.6). null: nothing to show. `on` is today. */
+function entry(saved: Saved, query: Query, on: string): { saved: Saved; draft: Draft; shared: boolean; theirs: string[] } | null {
   const asked = parseQuery(query);
   const mine = hasSubject(saved);
-  if (!asked) return mine ? { saved, draft: draftOf(saved), shared: false } : null;
-  if (!mine) return { saved: commit(saved, asked), draft: asked, shared: false };
-  if (samePlan(saved, asked)) return { saved, draft: draftOf(saved), shared: false };
-  return { saved, draft: asked, shared: true };
+  if (!asked) return mine ? { saved, draft: draftOf(saved), shared: false, theirs: [] } : null;
+  const ticks = asked.stage === "no_business" ? [] : parseDone(query);
+  if (!mine) return { saved: withTicks(commit(saved, asked), ticks, on), draft: asked, shared: false, theirs: [] };
+  if (!samePlan(saved, asked)) return { saved, draft: asked, shared: true, theirs: ticks };
+  // the same plan: it is the sender's only if the link has a tick this device does not
+  if (ticks.every((id) => saved.done[id])) return { saved, draft: draftOf(saved), shared: false, theirs: [] };
+  return { saved, draft: draftOf(saved), shared: true, theirs: ticks };
 }
 
 /** The draft after one answer in `asking`. Any other event leaves it as it is. */
@@ -427,8 +454,8 @@ export const GUARDS: Record<GuardName, (ctx: Context, event: Event) => boolean> 
   onHome: (_, e) => e.type === "INIT" && e.page === "home",
   onPlan: (_, e) => e.type === "INIT" && e.page === "plan",
   wantsChange: (_, e) => e.type === "INIT" && e.query.change === "1" && hasSubject(e.saved),
-  noSubject: (_, e) => e.type === "INIT" && entry(e.saved, e.query) === null,
-  noBusiness: (_, e) => e.type === "INIT" && entry(e.saved, e.query)?.draft.stage === "no_business",
+  noSubject: (_, e) => e.type === "INIT" && entry(e.saved, e.query, e.on) === null,
+  noBusiness: (_, e) => e.type === "INIT" && entry(e.saved, e.query, e.on)?.draft.stage === "no_business",
   canSend: (_, e) => e.type === "SEND" && e.text.trim().length >= 3 && e.text.trim().length <= 1200,
   hasSaved: (ctx) => hasSubject(ctx.saved),
   notBusiness: (_, e) => e.type === "INTAKE_OK" && !e.facts.isBusiness,
@@ -505,9 +532,9 @@ const CHANGES: Record<number, (ctx: Context, event: Event) => Context> = {
   30: (ctx) => ctx,
   31: tick,
   32: tick,
-  33: (ctx) => {
-    const saved = commit(ctx.saved, ctx.draft);
-    return { ...ctx, shared: false, saved: ctx.loaded ? { ...saved, plan: { asOf: ctx.loaded.asOf, actions: ctx.loaded.actions } } : saved };
+  33: (ctx, e) => {
+    const next = adopt(ctx, e);
+    return ctx.loaded ? { ...next, saved: { ...next.saved, plan: { asOf: ctx.loaded.asOf, actions: ctx.loaded.actions } } } : next;
   },
   34: adopt,
   35: adopt,
@@ -582,7 +609,7 @@ function closed(ctx: Context): Context {
 }
 
 function enterPlan(ctx: Context, e: Event): Context {
-  const found = e.type === "INIT" ? entry(e.saved, e.query) : null;
+  const found = e.type === "INIT" ? entry(e.saved, e.query, e.on) : null;
   if (e.type !== "INIT" || !found) return ctx;
   return { ...ctx, page: e.page, lang: e.lang, ...found, unchecked: e.unchecked === true && !found.shared };
 }
@@ -600,8 +627,9 @@ function tick(ctx: Context, e: Event): Context {
   else delete done[e.id];
   return { ...ctx, saved: { ...ctx.saved, done } };
 }
-function adopt(ctx: Context): Context {
-  return { ...ctx, shared: false, saved: commit(ctx.saved, ctx.draft) };
+/** The plan from the link becomes the saved one, and the sender's ticks are added to this device's. */
+function adopt(ctx: Context, e: Event): Context {
+  return { ...ctx, shared: false, theirs: [], saved: withTicks(commit(ctx.saved, ctx.draft), ctx.theirs, e.type === "ADOPT" ? e.on : "") };
 }
 
 /** The first row that matches the state, the event and the guard wins. No row: the same object comes back. */

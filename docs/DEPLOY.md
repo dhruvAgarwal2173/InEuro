@@ -229,6 +229,7 @@ Notes:
 | `NEXT_PUBLIC_BASE_PATH=/sarvam/ineuro` | `web/next.config.ts` uses it as `basePath`, so every page, script, font, icon and `next/link` sits under it |
 | `NEXT_PUBLIC_API_URL=/sarvam/ineuro/api` | read by `web/lib/api.ts` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | printed on the privacy page; `build-site.sh` takes it from `CONTACT_EMAIL` and stops without it, or with a made-up one (`example.com`, or ending in `.invalid`, `.test`, `.example`, `.localhost`). `ALLOW_TEST_CONTACT=1` lets a trial build through; `--check` still refuses that folder |
+| `NEXT_PUBLIC_SITE_URL` (optional) | the address the site is on, without the path. Unset, it is `https://www.dhruvagarwal.in`. Only the link preview uses it (`web/lib/preview.ts`): the name, the tagline and `web/public/og.png`, which chat apps read as whole addresses |
 | Addresses written by hand | go through `base()` in `web/lib/paths.ts`: the first page's forward to a language, the language menu's links, the catalogue files that search falls back to, the plan's address to share, "Back to my plan". `inside()` reads `location.pathname` back as a path of the site |
 | Unset (local development) | everything is at `/`, as before |
 

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { defaultLang, getDictionary, languages } from "@/lib/i18n";
 import { base, storedJs } from "@/lib/paths";
+import { preview } from "@/lib/preview";
 
 // Written by hand into the page, so the base path is added here: Next.js adds it only to its own links.
 const target = base(`/${defaultLang}/`);
 const t = getDictionary(defaultLang);
 
-export const metadata: Metadata = { title: t.appName, robots: { index: false }, alternates: { canonical: target } };
+// The address people pass on most is this one, and the apps that draw a link's preview do not follow the forward below.
+export const metadata: Metadata = { title: t.appName, description: t.home.headline, robots: { index: false }, alternates: { canonical: target }, ...preview(t, "/") };
 
 // Static hosting has no server redirect, so this page forwards the visitor.
 export default function Root() {

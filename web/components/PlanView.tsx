@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import IecCheck, { type IecText } from "@/components/IecCheck";
 import StatusBadge from "@/components/StatusBadge";
 import type { Dictionary } from "@/dictionaries/en";
@@ -10,7 +10,8 @@ import { dutyRange, euros } from "@/lib/money";
 import { base } from "@/lib/paths";
 import type { Insight } from "@/lib/planApi";
 import { track } from "@/lib/track";
-import { useFlow } from "@/lib/useFlow";
+import { shareQuery, ticked } from "@/lib/flow";
+import { today, useFlow } from "@/lib/useFlow";
 
 export interface PlanAction {
   id: string;
@@ -83,7 +84,7 @@ export default function PlanView({
 }) {
   const { flow, send, plan, again, arrived } = useFlow("plan", lang);
   const { at, ctx } = flow;
-  const { draft, saved, shared } = ctx;
+  const { draft, saved, shared, theirs } = ctx;
   const P = t.plan;
 
   // After a move inside the site, focus goes to the heading, so a screen reader says where the person now is.
@@ -98,8 +99,30 @@ export default function PlanView({
     const d = new Date(iso + "T00:00:00Z");
     return Number.isNaN(d.getTime()) ? iso : new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d);
   };
-  const today = () => new Date().toLocaleDateString("en-CA");
   const first = draft.products[0];
+
+  // "Share my plan": the plan's address with the ticked steps added. The phone's own share sheet where there is
+  // one, otherwise the link is copied. Where neither works the link is shown, to be copied by hand.
+  const [sent, setSent] = useState<"" | "copied" | "manual">("");
+  const link = () => location.origin + base(`/${lang}/plan/?${shareQuery(draft, ticked(saved))}`);
+  const share = async () => {
+    const url = link();
+    setSent("");
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (e) {
+        if ((e as Error)?.name === "AbortError") return; // the person closed the share sheet
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setSent("copied");
+    } catch {
+      setSent("manual");
+    }
+  };
 
   const title = (
     <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold leading-tight tracking-tight sm:text-[1.75rem]">
@@ -163,8 +186,9 @@ export default function PlanView({
   const sharedBar = shared && (
     <div className="card mt-4 border-2 border-box-edge p-4" data-shared>
       <p className="font-semibold">{P.sharedNote}</p>
+      {theirs.length > 0 && <p className="mt-1 text-[0.9375rem] text-muted">{P.sharedTicks}</p>}
       <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
-        <button type="button" onClick={() => send({ type: "ADOPT" })} data-cta="plan_adopt" className={solid}>
+        <button type="button" onClick={() => send({ type: "ADOPT", on: today() })} data-cta="plan_adopt" className={solid}>
           {P.adopt}
         </button>
         {/* the same page at its bare address: the machine starts again and reads the saved plan */}
@@ -180,6 +204,26 @@ export default function PlanView({
         >
           {P.backToMine}
         </a>
+      </div>
+    </div>
+  );
+
+  // Only on the person's own plan. The answer is said aloud to a screen reader, and stays until the next tap.
+  const shareBox = !shared && (
+    <div className="mt-6" data-share>
+      <button type="button" onClick={share} data-cta="plan_share" className="btn-quiet">
+        {icon("M12 15V3.5M7.5 8L12 3.5 16.5 8M5 12.5v6a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-6", "size-5 shrink-0 text-accent")}
+        {P.share}
+      </button>
+      <p className="mt-2 text-sm text-muted">{P.shareNote}</p>
+      <div role="status">
+        {sent === "copied" && <p className="mt-2 font-semibold text-ok">{P.shareCopied}</p>}
+        {sent === "manual" && (
+          <label className="mt-2 block text-sm font-semibold">
+            {P.shareManual}
+            <input readOnly value={link()} onFocus={(e) => e.target.select()} className="mt-1 block min-h-11 w-full rounded-lg border border-edge bg-surface px-3 font-normal" />
+          </label>
+        )}
       </div>
     </div>
   );
@@ -204,6 +248,7 @@ export default function PlanView({
           {arrow}
         </Link>
         <p className="mt-6 rounded-2xl bg-soft p-4">{P.holdCatch}</p>
+        {shareBox}
         {footer(deal?.checked ?? "", deal)}
       </div>
     );
@@ -212,7 +257,7 @@ export default function PlanView({
   // One step with its tick box. The tick is saved on this device; a shared plan's boxes are off.
   // `next` is the first step not yet ticked: it alone carries the page's main button.
   const step = (a: PlanAction, endsOn: string | undefined, next: boolean) => {
-    const done = !shared && !!saved.done[a.id];
+    const done = shared ? theirs.includes(a.id) : !!saved.done[a.id]; // on a plan from a link: the sender's tick, shown and not changed
     const code = first ? (first.code ?? first.hs6) : "";
     const href = `/${lang}/${a.link.href}/` + (a.link.href === "schemes/rodtep/list" && code ? `?q=${code}` : "");
     return (
@@ -260,7 +305,8 @@ export default function PlanView({
   const known = (ids: string[]) => ids.flatMap((id) => actions.filter((a) => a.id === id));
   const steps = (list: { a: PlanAction; endsOn?: string }[]) => {
     if (list.length === 0) return null;
-    const ticked = shared ? 0 : list.filter((x) => saved.done[x.a.id]).length;
+    const count = list.filter((x) => (shared ? theirs.includes(x.a.id) : saved.done[x.a.id])).length;
+    const counted = !shared || theirs.length > 0; // a link without ticks says nothing about progress
     const next = shared ? undefined : list.find((x) => !saved.done[x.a.id])?.a.id;
     return (
       <section aria-labelledby="plan-steps" className="mt-10" data-steps>
@@ -268,13 +314,13 @@ export default function PlanView({
           <h2 id="plan-steps" className="text-2xl font-bold">
             {P.stepsTitle.replace("{n}", String(list.length))}
           </h2>
-          {!shared && <p className="text-[0.9375rem] font-semibold text-muted">{P.barProgress.replace("{done}", String(ticked)).replace("{total}", String(list.length))}</p>}
+          {counted && <p className="text-[0.9375rem] font-semibold text-muted">{P.barProgress.replace("{done}", String(count)).replace("{total}", String(list.length))}</p>}
         </div>
         {/* one part for each step; the words beside the heading say the same */}
-        {!shared && (
+        {counted && (
           <div aria-hidden="true" className="meter mt-2.5">
             {list.map((x, i) => (
-              <i key={x.a.id} data-on={i < ticked ? "" : undefined} />
+              <i key={x.a.id} data-on={i < count ? "" : undefined} />
             ))}
           </div>
         )}
@@ -408,6 +454,7 @@ export default function PlanView({
       )}
 
       {steps(plan.actions.flatMap((a) => known([a.id]).map((k) => ({ a: k, endsOn: a.ends_on }))))}
+      {shareBox}
 
       {plan.help.length > 0 && (
         <section aria-labelledby="plan-help" className="mt-10" data-help>
