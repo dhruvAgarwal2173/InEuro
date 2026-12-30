@@ -1,0 +1,15 @@
+// Redirects to https://www.dhruvagarwal.in. Deploy from this folder: bunx wrangler@latest deploy
+{
+  "name": "www-redirect",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    // dhruvagarwal.in without www (its DNS record already exists)
+    { "pattern": "dhruvagarwal.in/*", "zone_name": "dhruvagarwal.in" },
+    // the .com domain, with and without www (Cloudflare creates the DNS records)
+    { "pattern": "thedhruvagarwal.com", "custom_domain": true },
+    { "pattern": "www.thedhruvagarwal.com", "custom_domain": true }
+  ]
+}
