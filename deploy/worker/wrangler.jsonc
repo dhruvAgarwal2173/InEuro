@@ -16,7 +16,10 @@
   // www.dhruvagarwal.in must be a proxied (orange cloud) DNS record, which it already is.
   "routes": [
     { "pattern": "www.dhruvagarwal.in/sarvam/ineuro", "zone_name": "dhruvagarwal.in" },
-    { "pattern": "www.dhruvagarwal.in/sarvam/ineuro/*", "zone_name": "dhruvagarwal.in" }
+    { "pattern": "www.dhruvagarwal.in/sarvam/ineuro/*", "zone_name": "dhruvagarwal.in" },
+    // the same address typed without "www"
+    { "pattern": "dhruvagarwal.in/sarvam/ineuro", "zone_name": "dhruvagarwal.in" },
+    { "pattern": "dhruvagarwal.in/sarvam/ineuro/*", "zone_name": "dhruvagarwal.in" }
   ],
 
   // The static website. ./site is made by deploy/build-site.sh: a copy of web/out plus a
