@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import IecCheck, { type IecText } from "@/components/IecCheck";
 import RelayCheck, { UDYAM_SITE, type RelayKind, type RelayText } from "@/components/RelayCheck";
 import StatusBadge from "@/components/StatusBadge";
@@ -132,6 +132,8 @@ export default function PlanView({
   // Where the phone has its own share sheet, that opens as well. Where the copy fails the link is shown, to be
   // copied by hand.
   const [sent, setSent] = useState<"" | "copied" | "manual">("");
+  // The parts of the list the person opened or closed by hand. A part not in here is open only while it is the current one.
+  const [opened, setOpened] = useState<Partial<Record<Group, boolean>>>({});
   const link = () => location.origin + base(`/${lang}/plan/?${shareQuery(draft, ticked(saved))}`);
   const share = async () => {
     const url = link();
@@ -395,7 +397,7 @@ export default function PlanView({
     );
   };
   // The list's heading, with how far along it is: the words, and one part of the meter for each line.
-  const listHead = (all: Item[]) => {
+  const listHead = (all: Item[], meter = true) => {
     const count = all.filter((x) => isDone(x.id)).length;
     const counted = all.length > 0 && (!shared || theirs.length > 0); // a link without ticks says nothing about progress
     return (
@@ -406,7 +408,7 @@ export default function PlanView({
           </h2>
           {counted && <p className="text-[0.9375rem] font-semibold text-muted">{P.barProgress.replace("{done}", String(count)).replace("{total}", String(all.length))}</p>}
         </div>
-        {counted && (
+        {counted && meter && (
           <div aria-hidden="true" className="meter mt-2.5">
             {all.map((x, i) => (
               <i key={x.id} data-on={i < count ? "" : undefined} />
@@ -534,6 +536,17 @@ export default function PlanView({
   const parts = GROUPS.map((g) => ({ g, items: [...stepItems, ...needItems].filter((x) => x.group === g) }));
   const all = parts.flatMap((p) => p.items);
   const next = nextOf(all);
+  // The parts that have something to show, and the one being worked on: the first with a line not yet ticked.
+  const shown = parts
+    .map((p) => ({ ...p, own: p.g === "business" && !shared, product: p.g === "product" && !!found && plan.products.length > 0, europe: p.g === "europe" && deals.length > 0 }))
+    .filter((p) => p.items.length > 0 || p.own || p.product || p.europe);
+  const counted = !shared || theirs.length > 0; // a link without ticks says nothing about progress
+  const current = (shown.find((p) => p.items.some((x) => !isDone(x.id))) ?? shown[0])?.g;
+  const isOpen = (g: Group) => opened[g] ?? g === current;
+  const goTo = (g: Group) => {
+    setOpened((o) => ({ ...o, [g]: true }));
+    requestAnimationFrame(() => document.getElementById(`plan-part-${g}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
   // Rules that can stop the export altogether, and the official notices about them: shown before the list.
   const rules = matched.filter((r) => r.l.need === "policy");
   const notices = found ? plan.notices : [];
@@ -603,18 +616,72 @@ export default function PlanView({
       )}
 
       <section aria-labelledby="plan-steps" className="mt-10" data-steps>
-        {listHead(all)}
-        {parts.map(({ g, items }, n) => {
-          const own = g === "business" && !shared; // the three checks of the business itself
-          const product = g === "product" && !!found && plan.products.length > 0;
-          const europe = g === "europe" && deals.length > 0;
-          if (items.length === 0 && !own && !product && !europe) return null;
+        {listHead(all, false)}
+
+        {/* The whole job on one screen, before any of it: one plain sentence for each part. */}
+        <div className="card mt-4 px-4 py-3" data-overview>
+          <p className="text-[0.9375rem] text-muted">{P.overviewLead}</p>
+          <ol className="mt-1 divide-y divide-line">
+            {shown.map((p, n) => {
+              const left = p.items.filter((x) => !isDone(x.id)).length;
+              return (
+                <li key={p.g}>
+                  <button type="button" onClick={() => goTo(p.g)} className="flex min-h-11 w-full items-center gap-3 py-2.5 text-left" data-overview-part={p.g}>
+                    <span aria-hidden="true" className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${p.items.length > 0 && left === 0 ? "bg-ok-bg text-ok" : "bg-tint text-tint-ink"}`}>
+                      {n + 1}
+                    </span>
+                    <span className="min-w-0 grow">
+                      <span className="block font-semibold">{P.part[p.g]}</span>
+                      <span className="block text-sm text-muted">{P.partLead[p.g]}</span>
+                    </span>
+                    {p.items.length > 0 && counted && (
+                      <span className={`shrink-0 text-sm font-semibold ${left === 0 ? "text-ok" : "text-muted"}`}>{left === 0 ? P.done : P.toDo.replace("{n}", String(left))}</span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {/* The route: one stop for each part. The part being worked on also shows a small stop for each of its lines. */}
+        {current && (
+          <div className="sticky top-0 z-10 -mx-5 mt-6 border-b border-line bg-bg px-5 py-2.5" data-route={current}>
+            <p className="text-sm font-semibold">
+              <span className="text-muted">{P.partOf.replace("{n}", String(shown.findIndex((p) => p.g === current) + 1)).replace("{total}", String(shown.length))}</span> {P.part[current]}
+            </p>
+            <div aria-hidden="true" className="mt-2 flex items-center gap-1.5">
+              {shown.map((p, n) => {
+                const at = shown.findIndex((q) => q.g === current);
+                return (
+                  <Fragment key={p.g}>
+                    <i className={`size-3 shrink-0 rounded-full ${n < at ? "bg-ok" : n === at ? "bg-accent ring-4 ring-tint" : "bg-line"}`} data-stop-of={p.g} />
+                    {n === at
+                      ? p.items.map((x) => <i key={x.id} className={`h-1.5 min-w-2 flex-1 rounded-full ${isDone(x.id) ? "bg-ok" : "bg-line"}`} data-mini={x.id} />)
+                      : n < shown.length - 1 && <i className={`h-0.5 w-3 shrink-0 ${n < at ? "bg-ok" : "bg-line"}`} />}
+                  </Fragment>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {shown.map(({ g, items, own, product, europe }) => {
+          const open = isOpen(g);
+          const done = items.filter((x) => isDone(x.id)).length;
           return (
-            <section key={g} aria-labelledby={`plan-part-${g}`} className={n === 0 ? "mt-6" : "mt-9"} data-part={g}>
+            <section key={g} aria-labelledby={`plan-part-${g}`} className="mt-7 scroll-mt-24" data-part={g} data-open={open ? "" : undefined}>
               <h3 id={`plan-part-${g}`} className="text-xl font-bold">
-                {P.part[g]}
+                <button type="button" aria-expanded={open} aria-controls={`plan-part-${g}-body`} onClick={() => setOpened((o) => ({ ...o, [g]: !open }))} className="flex min-h-11 w-full items-center justify-between gap-3 text-left" data-part-toggle>
+                  <span>{P.part[g]}</span>
+                  <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-muted">
+                    {items.length > 0 && counted && <span className={done === items.length ? "text-ok" : ""}>{done === items.length ? P.done : P.toDo.replace("{n}", String(items.length - done))}</span>}
+                    {icon(open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6", "size-5 text-accent")}
+                  </span>
+                </button>
               </h3>
-              <p className="mt-0.5 text-[0.9375rem] text-muted">{P.partLead[g]}</p>
+              <div id={`plan-part-${g}-body`} hidden={!open}>
+              <p className="text-[0.9375rem] text-muted">{P.partLead[g]}</p>
               {europe && (
                 // Where each deal stands, as published: the ones in force first.
                 <div className="card mt-3 px-4 py-3" data-deals-now>
@@ -656,6 +723,7 @@ export default function PlanView({
                   </section>
                 </>
               )}
+              </div>
             </section>
           );
         })}
