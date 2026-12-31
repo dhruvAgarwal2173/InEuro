@@ -134,6 +134,20 @@ export default function PlanView({
   const [sent, setSent] = useState<"" | "copied" | "manual">("");
   // The parts of the list the person opened or closed by hand. A part not in here is open only while it is the current one.
   const [opened, setOpened] = useState<Partial<Record<Group, boolean>>>({});
+  // When a tick finishes a part, the next part opens and the page moves to it. `partNow` is the current part as
+  // last drawn; `justTicked` says the change came from a tick on this screen, not from loading or adopting a plan.
+  const partNow = useRef<Group | undefined>(undefined);
+  const partWas = useRef<Group | undefined>(undefined);
+  const justTicked = useRef(false);
+  useEffect(() => {
+    const to = partNow.current;
+    if (to && partWas.current && to !== partWas.current && justTicked.current) {
+      setOpened((o) => ({ ...o, [to]: true }));
+      requestAnimationFrame(() => document.getElementById(`plan-part-${to}`)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+    }
+    justTicked.current = false;
+    partWas.current = to;
+  });
   const link = () => location.origin + base(`/${lang}/plan/?${shareQuery(draft, ticked(saved))}`);
   const share = async () => {
     const url = link();
@@ -339,6 +353,7 @@ export default function PlanView({
             disabled={shared}
             onChange={(e) => {
               if (e.target.checked) track("step_done", { id: x.id });
+              justTicked.current = e.target.checked;
               send({ type: "TICK", id: x.id, done: e.target.checked, on: today() });
             }}
             className="tick mt-0.5 size-7 shrink-0"
@@ -542,6 +557,7 @@ export default function PlanView({
     .filter((p) => p.items.length > 0 || p.own || p.product || p.europe);
   const counted = !shared || theirs.length > 0; // a link without ticks says nothing about progress
   const current = (shown.find((p) => p.items.some((x) => !isDone(x.id))) ?? shown[0])?.g;
+  partNow.current = current;
   const isOpen = (g: Group) => opened[g] ?? g === current;
   const goTo = (g: Group) => {
     setOpened((o) => ({ ...o, [g]: true }));
