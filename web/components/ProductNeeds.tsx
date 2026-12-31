@@ -70,6 +70,8 @@ export default function ProductNeeds({
   shared: boolean;
 }) {
   const held = useProfile().held ?? {};
+  // An API that does not know about licences says nothing either way: show no section at all.
+  if (!found) return null;
   const rows = found.flatMap((f) => {
     const l = catalogue.find((c) => c.id === f.id);
     return l ? [{ l, hs6: f.hs6 }] : [];

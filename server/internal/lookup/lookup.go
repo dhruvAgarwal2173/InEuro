@@ -109,7 +109,7 @@ var (
 	messageRe = regexp.MustCompile(`(?is)<span id="ctl00_ContentPlaceHolder1_(?:lblMessage|Label1)"[^>]*>(.*?)</span>`)
 	alertRe   = regexp.MustCompile(`(?i)alert\(\s*['"]([^'"]{1,300})['"]`)
 	codeSaid  = regexp.MustCompile(`(?i)captcha|verification code`)
-	noneSaid  = regexp.MustCompile(`(?i)\bno (such )?(record|data|detail|licen[cs]e|udyam)|not (found|available|exist|registered|valid)|does not exist|invalid|incorrect`)
+	noneSaid  = regexp.MustCompile(`(?i)\bno (such )?(record|data|detail|licen[cs]e|udyam)|not (found|available|exist|registered|valid)|does not exist|(invalid|incorrect) (udyam|licen[cs]e|registration|number)`)
 
 	dropRe  = regexp.MustCompile(`(?is)<(script|style|select|head)\b.*?</(script|style|select|head)>|<!--.*?-->`)
 	inputRe = regexp.MustCompile(`(?is)<(?:input|textarea)\b[^>]*?\bvalue="([^"]*)"[^>]*>`)
@@ -485,7 +485,7 @@ func (s *Service) Start(ctx context.Context, kind string) (id, picture string, e
 	se := &session{kind: kind, made: time.Now(), client: &http.Client{Jar: jar, Transport: s.transport,
 		// the official site may send us from one of its pages to another, never to another site
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
-			if len(via) >= 5 || req.URL.Host != via[0].URL.Host {
+			if len(via) >= 5 || req.URL.Host != via[0].URL.Host || req.URL.Scheme != via[0].URL.Scheme {
 				return errors.New("the official site sent us elsewhere")
 			}
 			return nil
@@ -551,7 +551,9 @@ func (s *Service) Again(ctx context.Context, kind, id string) Result {
 	if se == nil {
 		return Result{Result: "expired"}
 	}
-	se.busy.Lock()
+	if !se.busy.TryLock() { // a second request on a visit that is in use is not queued behind it
+		return Result{Result: "unavailable"}
+	}
 	defer se.busy.Unlock()
 	ctx, cancel := context.WithTimeout(ctx, visitLimit)
 	defer cancel()
@@ -574,7 +576,9 @@ func (s *Service) Check(ctx context.Context, kind, id, number, code string) Resu
 	if kind == Udyam {
 		check = s.checkUdyam
 	}
-	se.busy.Lock()
+	if !se.busy.TryLock() { // never the same number submitted twice to the official site
+		return Result{Result: "unavailable"}
+	}
 	defer se.busy.Unlock()
 	ctx, cancel := context.WithTimeout(ctx, visitLimit)
 	defer cancel()

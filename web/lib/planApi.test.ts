@@ -17,9 +17,10 @@ test("a plan answer keeps only well-formed licences and notices", () => {
   expect(p.notices).toEqual([{ number: "47", date: "2026-11-09", title: "Amendment in Export Policy", url: "https://content.dgft.gov.in/a.pdf", hs6: ["100630"] }]);
 });
 
-test("an older plan answer without the two lists still reads", () => {
+test("an older plan answer without the two lists still reads, and is not taken to mean that nothing is needed", () => {
   const p = cleanPlan({ as_of: "2026-12-28" })!;
-  expect(p.licences).toEqual([]);
+  expect(p.licences).toBeNull();
+  expect(cleanPlan({ as_of: "2026-12-28", licences: [] })!.licences).toEqual([]);
   expect(p.notices).toEqual([]);
 });
 

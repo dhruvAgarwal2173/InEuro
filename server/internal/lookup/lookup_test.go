@@ -474,7 +474,7 @@ func TestAPostThatIsNotJSONIsRefusedBeforeAnythingIsFetched(t *testing.T) {
 	}
 }
 
-func TestOnlySoManyVisitsAreOpenedAMinuteAndNoneIsFetchedBeyondThat(t *testing.T) {
+func TestOnlySoManyVisitsAreAdmittedAMinute(t *testing.T) {
 	s := New()
 	for i := 0; i < maxOpenedPerMinute; i++ {
 		if !s.admit() {
@@ -504,5 +504,21 @@ func TestAnOversizedPictureIsRefused(t *testing.T) {
 	big := append([]byte{0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0}, make([]byte, maxPicture)...)
 	if _, err := asPicture(big); err == nil {
 		t.Error("accepted")
+	}
+}
+
+func TestAShortLineThatOnlySaysIncorrectIsNotReadAsNoRecord(t *testing.T) {
+	// Udyam has no separate check of the picture code: "Incorrect code" must not become "no record under this number".
+	for said, want := range map[string]string{
+		"Incorrect code.":              "unreadable",
+		"Invalid input":                "unreadable",
+		"Invalid Udyam number":         "not_found",
+		"Please enter valid captcha":   "wrong_code",
+		"Incorrect verification code.": "wrong_code",
+		"No record found":              "not_found",
+	} {
+		if got := fromMessage(said).Result; got != want {
+			t.Errorf("%q: got %s, want %s", said, got, want)
+		}
 	}
 }

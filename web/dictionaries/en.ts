@@ -20,7 +20,7 @@ const en = {
   privacy: {
     link: "Privacy",
     title: "What this site keeps about you",
-    intro: "InEuro has no accounts. We never ask for your name, phone number, email or PAN, and we do not keep what you type or say: your words are sent to be answered and are not stored. The one exception is the export number (IEC) check: if you use it, your IEC and firm name are sent to the DGFT website to be looked up, and we do not keep them.",
+    intro: "InEuro has no accounts. We never ask for your name, phone number or email, and we do not keep what you type or say: your words are sent to be answered and are not stored. A GST number or PAN typed into the business type box is read on your device and is not sent anywhere. The exceptions are the three official lookups: your export number (IEC) and firm name, a drug licence number or a Udyam number. If you use one, what you type is sent to that official website to be looked up, and we do not keep it.",
     keptLead: "We do keep a small record of each browser that uses the site:",
     example: "For example:",
     kept: [
@@ -264,7 +264,7 @@ const en = {
     backToMine: "Back to my plan",
     sharedTicks: "The ticks show the steps the sender has done. If you use this plan, they are added to yours.",
     share: "Share my plan",
-    shareNote: "The link shows your product, your state and the steps you have ticked. Nothing else.",
+    shareNote: "The link shows your product, your state, whether you export already and the steps you have ticked. Nothing else.",
     shareCopied: "Link copied. Paste it in a message.",
     shareManual: "Copy this link:",
   },

@@ -31,7 +31,8 @@ export interface PlanResponse {
   help: { name: string; phone: string; email: string; schemes: string[] }[];
   caveats: string[];
   /** what the products need before export, beyond the IEC: ids of the licences catalogue */
-  licences: { id: string; need: "law" | "benefits" | "buyer" | "policy"; hs6: string[] }[];
+  /** null when the API that answered does not know about licences (an older build): never read that as "none needed" */
+  licences: { id: string; need: "law" | "benefits" | "buyer" | "policy"; hs6: string[] }[] | null;
   /** official notices that changed the products' export policy in the last year, as published */
   notices: { number: string; date: string; title: string; url: string; hs6: string[] }[];
 }
@@ -54,7 +55,9 @@ export function cleanPlan(raw: unknown): PlanResponse | null {
     schemes: list(r.schemes).filter((s) => typeof s.slug === "string"),
     help: list(r.help).map((h) => ({ name: str(h.name), phone: str(h.phone), email: str(h.email), schemes: Array.isArray(h.schemes) ? h.schemes.filter((x) => typeof x === "string") : [] })),
     caveats: Array.isArray(r.caveats) ? r.caveats.filter((x) => typeof x === "string") : [],
-    licences: list(r.licences)
+    licences: !Array.isArray(r.licences)
+      ? null
+      : list(r.licences)
       .filter((l) => typeof l.id === "string" && /^[a-z0-9-]+$/.test(l.id) && ["law", "benefits", "buyer", "policy"].includes(l.need))
       .map((l) => ({ id: l.id, need: l.need, hs6: codes(l.hs6) })),
     notices: list(r.notices)

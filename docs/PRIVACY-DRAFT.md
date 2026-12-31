@@ -10,7 +10,7 @@ Part 1 is now the website's privacy page, `/{lang}/privacy/`, and Part 2 its fir
 
 ### What this site keeps about you
 
-InEuro has no accounts. We never ask for your name, phone number, email or PAN, and we do not keep what you type or say: your words are sent to be answered and are not stored. The one exception is the export number (IEC) check: if you use it, your IEC and firm name are sent to the DGFT website to be looked up, and we do not keep them.
+InEuro has no accounts. We never ask for your name, phone number or email, and we do not keep what you type or say: your words are sent to be answered and are not stored. A GST number or PAN typed into the business type box is read on your device and is not sent anywhere. The exceptions are the three official lookups: your export number (IEC) and firm name, a drug licence number or a Udyam number. If you use one, what you type is sent to that official website to be looked up, and we do not keep it.
 
 We do keep a small record of each browser that uses the site:
 

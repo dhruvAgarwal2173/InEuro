@@ -35,6 +35,8 @@ CREATE TABLE catalog.notice_product (
 );
 CREATE INDEX notice_product_prefix ON catalog.notice_product (hs_prefix);
 
+GRANT SELECT ON catalog.licence, catalog.licence_product, catalog.notice_product TO role_api;
+
 -- +goose Down
 DROP TABLE catalog.notice_product;
 DROP TABLE catalog.licence_product;
