@@ -411,7 +411,7 @@ const en = {
     inHand: "{done} of {total} in hand",
     newTab: "(opens the official site in a new tab)",
     readOn: "We read this rule on {date}.",
-    none: "Our list shows no licence of its own for {products}. The IEC is enough to ship.",
+    none: "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.",
     noticesTitle: "Official changes to the export rule in the last 12 months",
     noticesLead: "DGFT, the government office for exports, published these notices about your goods. Read them before you take an order.",
     notice: "{date} · Notification {number}",

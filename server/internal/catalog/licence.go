@@ -95,8 +95,8 @@ func NoticesFor(ctx context.Context, db DB, codes []string, since string) ([]Pol
 		JOIN catalog.notice_product np
 		  ON left(c.code, length(np.hs_prefix)) = np.hs_prefix OR left(np.hs_prefix, length(c.code)) = c.code
 		JOIN catalog.source_item i ON i.id = np.source_item_id
-		WHERE i.item_date >= $2::date
-		ORDER BY i.item_date DESC, i.number DESC, c.code`, codes, since)
+		WHERE i.item_date >= $2::date AND i.url LIKE 'https://%'
+		ORDER BY i.item_date DESC, i.number DESC, i.title, c.code`, codes, since)
 	if err != nil {
 		return nil, err
 	}

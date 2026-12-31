@@ -77,12 +77,15 @@ export default function ProductNeeds({
   if (products.length === 0) return null;
   const names = (hs6: string[]) => hs6.map(nameOf).join(", ");
   // products with nothing of their own to get: no row that the law or Europe asks for
-  const covered = new Set(rows.filter((r) => r.l.need !== "benefits").flatMap((r) => r.hs6));
-  const plain = products.filter((p) => !covered.has(p));
+  // Decided from the server's answer, not from the rows this build can word: a licence the server
+  // names and this build's catalogue lacks must never turn into "nothing needed".
+  const covered = new Set(found.filter((f) => f.need !== "benefits").flatMap((f) => f.hs6));
+  const complete = found.every((f) => catalogue.some((c) => c.id === f.id));
+  const plain = complete ? products.filter((p) => !covered.has(p)) : [];
   const tickable = rows.filter((r) => r.l.need !== "policy");
   const tick = (id: string, on: boolean) => {
     const now = { ...(readProfile().held ?? {}) };
-    if (on) now[id] = new Date().toISOString().slice(0, 10);
+    if (on) now[id] = new Date().toLocaleDateString("en-CA"); // the day here, not in UTC
     else delete now[id];
     setProfile({ held: Object.keys(now).length ? now : undefined });
   };
@@ -150,7 +153,7 @@ export default function ProductNeeds({
           <ul className="mt-3 space-y-3">
             {notices.map((n) => (
               <li key={n.date + n.number + n.title}>
-                <p className="text-sm text-muted">{t.notice.replace("{date}", date(n.date)).replace("{number}", n.number)}</p>
+                <p className="text-sm text-muted">{n.number ? t.notice.replace("{date}", date(n.date)).replace("{number}", n.number) : date(n.date)}</p>
                 <p className="font-semibold">{n.title}</p>
                 {out(n.url, t.readNotice, "need_notice")}
               </li>

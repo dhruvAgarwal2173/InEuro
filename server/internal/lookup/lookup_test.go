@@ -332,7 +332,7 @@ func TestASiteThatIsDownOrChanged(t *testing.T) {
 				t.Errorf("%s, %s: a visit was started", mode, kind)
 			}
 			w := httptest.NewRecorder()
-			h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/"+kind+"/start", nil))
+			h.ServeHTTP(w, asJSON(httptest.NewRequest(http.MethodPost, "/"+kind+"/start", nil)))
 			if w.Code != 200 || !strings.Contains(w.Body.String(), `"unavailable"`) {
 				t.Errorf("%s, %s: %d %s", mode, kind, w.Code, w.Body)
 			}
@@ -372,7 +372,7 @@ func TestTheRoutesRefuseWhatTheSitesWouldNotTake(t *testing.T) {
 	h := New().Handler() // nothing here may reach a site: every request is refused first
 	post := func(path, body string) (int, string) {
 		w := httptest.NewRecorder()
-		h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, path, strings.NewReader(body)))
+		h.ServeHTTP(w, asJSON(httptest.NewRequest(http.MethodPost, path, strings.NewReader(body))))
 		return w.Code, w.Body.String()
 	}
 	for _, c := range []struct {
@@ -446,5 +446,63 @@ func TestLiveSitesServeTheFormAndAPicture(t *testing.T) {
 			t.Errorf("%s: a second picture: %s, same as the first: %v", kind, r.Result, r.Picture == pic)
 		}
 		t.Logf("%s: picture of %d characters, then a different one of %d", kind, len(pic), len(r.Picture))
+	}
+}
+
+func asJSON(r *http.Request) *http.Request {
+	r.Header.Set("Content-Type", "application/json")
+	return r
+}
+
+func TestAPostThatIsNotJSONIsRefusedBeforeAnythingIsFetched(t *testing.T) {
+	hits := 0
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { hits++ }))
+	defer site.Close()
+	s := New()
+	s.Drugs, s.Udyam = site.URL, site.URL
+	for _, kind := range []string{DrugLicence, Udyam} {
+		w := httptest.NewRecorder()
+		r := httptest.NewRequest(http.MethodPost, "/"+kind+"/start", strings.NewReader("a=b"))
+		r.Header.Set("Content-Type", "application/x-www-form-urlencoded") // what a form on another website sends
+		s.Handler().ServeHTTP(w, r)
+		if w.Code != http.StatusUnsupportedMediaType {
+			t.Errorf("%s: %d", kind, w.Code)
+		}
+	}
+	if hits != 0 {
+		t.Errorf("the official site was asked %d times", hits)
+	}
+}
+
+func TestOnlySoManyVisitsAreOpenedAMinuteAndNoneIsFetchedBeyondThat(t *testing.T) {
+	s := New()
+	for i := 0; i < maxOpenedPerMinute; i++ {
+		if !s.admit() {
+			t.Fatalf("visit %d was refused", i+1)
+		}
+	}
+	if s.admit() {
+		t.Error("one more than the limit was admitted")
+	}
+	s.window = s.window.Add(-2 * time.Minute)
+	if !s.admit() {
+		t.Error("a new minute should admit again")
+	}
+}
+
+func TestALongPageIsNeverReadAsNoRecord(t *testing.T) {
+	if r := fromMessage("No record found for this licence number."); r.Result != "not_found" {
+		t.Errorf("a short line: %+v", r)
+	}
+	long := "Firm Name of Holder ABC Pharma Category Retail Current State Not Valid " + strings.Repeat("Address line of the premises. ", 8)
+	if r := fromMessage(long); r.Result != "unreadable" {
+		t.Errorf("a long page: %+v", r)
+	}
+}
+
+func TestAnOversizedPictureIsRefused(t *testing.T) {
+	big := append([]byte{0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0}, make([]byte, maxPicture)...)
+	if _, err := asPicture(big); err == nil {
+		t.Error("accepted")
 	}
 }

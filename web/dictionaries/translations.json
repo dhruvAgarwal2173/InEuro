@@ -723,7 +723,8 @@
   "Prefer not to type it? Choose your business type": "टाइप नहीं करना चाहते? अपने व्यवसाय का प्रकार चुनें",
   "Search the list": "सूची में खोजें",
   "For example: pvt, partner, trust": "उदाहरण के लिए: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "सूची में इससे मेल खाता कुछ नहीं है। कोई छोटा शब्द आज़माएँ, या सभी प्रकार देखने के लिए बॉक्स खाली करें।"
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "सूची में इससे मेल खाता कुछ नहीं है। कोई छोटा शब्द आज़माएँ, या सभी प्रकार देखने के लिए बॉक्स खाली करें।",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "हमारी सूची में {products} के लिए अलग से कोई लाइसेंस नहीं दिखता। DGFT की साइट पर अपने उत्पाद कोड का नियम पक्का कर लें।"
  },
  "bn": {
   "Skip to main content": "এখানে মূল অংশে যান",
@@ -1449,7 +1450,8 @@
   "Prefer not to type it? Choose your business type": "টাইপ করতে চান না? আপনার ব্যবসার ধরন বেছে নিন",
   "Search the list": "তালিকায় খুঁজুন",
   "For example: pvt, partner, trust": "যেমন: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "তালিকায় এর সঙ্গে কিছু মিলছে না। আরও ছোট শব্দ দিয়ে দেখুন, অথবা সব ধরন দেখতে বক্সটি খালি করুন।"
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "তালিকায় এর সঙ্গে কিছু মিলছে না। আরও ছোট শব্দ দিয়ে দেখুন, অথবা সব ধরন দেখতে বক্সটি খালি করুন।",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "আমাদের তালিকায় {products}-এর জন্য আলাদা কোনো লাইসেন্স নেই। DGFT সাইটে আপনার পণ্যের কোডের নিয়মটি মিলিয়ে নিন।"
  },
  "ta": {
   "Skip to main content": "சாதன உள்ளடக்கத்திற்குச் செல்",
@@ -2175,7 +2177,8 @@
   "Prefer not to type it? Choose your business type": "டைப் செய்ய விருப்பமில்லையா? உங்கள் வணிக வகையைத் தேர்ந்தெடுங்கள்",
   "Search the list": "பட்டியலில் தேடுங்கள்",
   "For example: pvt, partner, trust": "உதாரணமாக: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "பட்டியலில் அதற்குப் பொருந்துவது எதுவும் இல்லை. இன்னும் சிறிய வார்த்தையை முயன்று பாருங்கள், அல்லது எல்லா வகைகளையும் பார்க்க பெட்டியைக் காலி செய்யுங்கள்."
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "பட்டியலில் அதற்குப் பொருந்துவது எதுவும் இல்லை. இன்னும் சிறிய வார்த்தையை முயன்று பாருங்கள், அல்லது எல்லா வகைகளையும் பார்க்க பெட்டியைக் காலி செய்யுங்கள்.",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "எங்கள் பட்டியலின்படி {products} க்குத் தனி லைசென்ஸ் எதுவும் இல்லை. உங்கள் பொருள் குறியீட்டுக்கான விதியை DGFT தளத்தில் உறுதிசெய்து கொள்ளுங்கள்."
  },
  "te": {
   "Skip to main content": "ప్రధాన విషయానికి వెళ్లండి",
@@ -2901,7 +2904,8 @@
   "Prefer not to type it? Choose your business type": "టైప్ చేయడం ఇష్టం లేదా? మీ వ్యాపార రకాన్ని ఎంచుకోండి",
   "Search the list": "జాబితాలో వెతకండి",
   "For example: pvt, partner, trust": "ఉదాహరణకు: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "జాబితాలో దానికి సరిపోయేది ఏదీ లేదు. ఇంకా చిన్న పదం ప్రయత్నించండి, లేదా అన్ని రకాలు చూడటానికి బాక్స్‌ను ఖాళీ చేయండి."
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "జాబితాలో దానికి సరిపోయేది ఏదీ లేదు. ఇంకా చిన్న పదం ప్రయత్నించండి, లేదా అన్ని రకాలు చూడటానికి బాక్స్‌ను ఖాళీ చేయండి.",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "మా జాబితా ప్రకారం {products}కు ప్రత్యేక లైసెన్స్ ఏదీ లేదు. మీ ఉత్పత్తి కోడ్‌కు ఉన్న నియమాన్ని DGFT సైట్‌లో నిర్ధారించుకోండి."
  },
  "kn": {
   "Skip to main content": "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗು",
@@ -3627,7 +3631,8 @@
   "Prefer not to type it? Choose your business type": "ಟೈಪ್ ಮಾಡಲು ಇಷ್ಟವಿಲ್ಲವೇ? ನಿಮ್ಮ ವ್ಯವಹಾರದ ಬಗೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "Search the list": "ಪಟ್ಟಿಯಲ್ಲಿ ಹುಡುಕಿ",
   "For example: pvt, partner, trust": "ಉದಾಹರಣೆಗೆ: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ಪಟ್ಟಿಯಲ್ಲಿ ಅದಕ್ಕೆ ಹೊಂದುವುದು ಏನೂ ಇಲ್ಲ. ಚಿಕ್ಕ ಪದ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಎಲ್ಲಾ ಬಗೆಗಳನ್ನು ನೋಡಲು ಬಾಕ್ಸ್ ಖಾಲಿ ಮಾಡಿ."
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ಪಟ್ಟಿಯಲ್ಲಿ ಅದಕ್ಕೆ ಹೊಂದುವುದು ಏನೂ ಇಲ್ಲ. ಚಿಕ್ಕ ಪದ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಎಲ್ಲಾ ಬಗೆಗಳನ್ನು ನೋಡಲು ಬಾಕ್ಸ್ ಖಾಲಿ ಮಾಡಿ.",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "ನಮ್ಮ ಪಟ್ಟಿಯ ಪ್ರಕಾರ {products} ಗೆ ಅದರದ್ದೇ ಆದ ಲೈಸೆನ್ಸ್ ಇಲ್ಲ. ನಿಮ್ಮ ಉತ್ಪನ್ನ ಕೋಡ್‌ಗೆ ಇರುವ ನಿಯಮವನ್ನು DGFT ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
  },
  "ml": {
   "Skip to main content": "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക",
@@ -4353,7 +4358,8 @@
   "Prefer not to type it? Choose your business type": "ടൈപ്പ് ചെയ്യാൻ താൽപ്പര്യമില്ലേ? നിങ്ങളുടെ ബിസിനസ്സ് തരം തിരഞ്ഞെടുക്കൂ",
   "Search the list": "ലിസ്റ്റിൽ തിരയുക",
   "For example: pvt, partner, trust": "ഉദാഹരണത്തിന്: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ലിസ്റ്റിൽ ഇതിനോട് ചേരുന്ന ഒന്നുമില്ല. ചെറിയ വാക്ക് പരീക്ഷിക്കുക, അല്ലെങ്കിൽ എല്ലാ തരങ്ങളും കാണാൻ ബോക്സ് ശൂന്യമാക്കുക."
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ലിസ്റ്റിൽ ഇതിനോട് ചേരുന്ന ഒന്നുമില്ല. ചെറിയ വാക്ക് പരീക്ഷിക്കുക, അല്ലെങ്കിൽ എല്ലാ തരങ്ങളും കാണാൻ ബോക്സ് ശൂന്യമാക്കുക.",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "ഞങ്ങളുടെ ലിസ്റ്റ് പ്രകാരം ഇവയ്ക്ക് പ്രത്യേകം ലൈസൻസ് വേണ്ട: {products}. നിങ്ങളുടെ ഉൽപ്പന്ന കോഡിനുള്ള ചട്ടം DGFT സൈറ്റിൽ ഉറപ്പാക്കുക."
  },
  "mr": {
   "Skip to main content": "मुख्य सामग्रीवर जा",
@@ -5079,7 +5085,8 @@
   "Prefer not to type it? Choose your business type": "टाइप करायचे नाही? तुमच्या व्यवसायाचा प्रकार निवडा",
   "Search the list": "यादीत शोधा",
   "For example: pvt, partner, trust": "उदाहरणार्थ: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "यादीत त्याशी जुळणारे काही नाही. एखादा लहान शब्द वापरून पहा, किंवा सर्व प्रकार पाहण्यासाठी बॉक्स रिकामा करा."
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "यादीत त्याशी जुळणारे काही नाही. एखादा लहान शब्द वापरून पहा, किंवा सर्व प्रकार पाहण्यासाठी बॉक्स रिकामा करा.",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "आमच्या यादीनुसार {products} साठी वेगळे लायसन्स लागत नाही. तुमच्या उत्पादन कोडसाठीचा नियम DGFT साइटवर तपासून खात्री करा."
  },
  "gu": {
   "Skip to main content": "મુખ્ય સામગ્રી પર જાઓ",
@@ -5805,7 +5812,8 @@
   "Prefer not to type it? Choose your business type": "ટાઇપ કરવું નથી? તમારા વ્યવસાયનો પ્રકાર પસંદ કરો",
   "Search the list": "સૂચિમાં શોધો",
   "For example: pvt, partner, trust": "દાખલા તરીકે: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "સૂચિમાં આની સાથે કંઈ મળતું નથી. ટૂંકો શબ્દ અજમાવો, અથવા બધા પ્રકાર જોવા બૉક્સ ખાલી કરો."
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "સૂચિમાં આની સાથે કંઈ મળતું નથી. ટૂંકો શબ્દ અજમાવો, અથવા બધા પ્રકાર જોવા બૉક્સ ખાલી કરો.",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "અમારી યાદીમાં {products} માટે કોઈ અલગ લાઇસન્સ દેખાતું નથી. તમારા પ્રોડક્ટ કોડ માટેનો નિયમ DGFT સાઇટ પર ચકાસી લો."
  },
  "pa": {
   "Skip to main content": "ਮੁੱਖ ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
@@ -6531,7 +6539,8 @@
   "Prefer not to type it? Choose your business type": "ਟਾਈਪ ਨਹੀਂ ਕਰਨਾ ਚਾਹੁੰਦੇ? ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਚੁਣੋ",
   "Search the list": "ਸੂਚੀ ਵਿੱਚ ਖੋਜੋ",
   "For example: pvt, partner, trust": "ਉਦਾਹਰਨ ਲਈ: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ਸੂਚੀ ਵਿੱਚ ਇਸ ਨਾਲ ਕੁਝ ਨਹੀਂ ਮਿਲਦਾ। ਕੋਈ ਛੋਟਾ ਸ਼ਬਦ ਵਰਤ ਕੇ ਦੇਖੋ, ਜਾਂ ਸਾਰੀਆਂ ਕਿਸਮਾਂ ਦੇਖਣ ਲਈ ਬਾਕਸ ਖਾਲੀ ਕਰੋ।"
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ਸੂਚੀ ਵਿੱਚ ਇਸ ਨਾਲ ਕੁਝ ਨਹੀਂ ਮਿਲਦਾ। ਕੋਈ ਛੋਟਾ ਸ਼ਬਦ ਵਰਤ ਕੇ ਦੇਖੋ, ਜਾਂ ਸਾਰੀਆਂ ਕਿਸਮਾਂ ਦੇਖਣ ਲਈ ਬਾਕਸ ਖਾਲੀ ਕਰੋ।",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "ਸਾਡੀ ਸੂਚੀ ਵਿੱਚ {products} ਲਈ ਕੋਈ ਵੱਖਰਾ ਲਾਇਸੈਂਸ ਨਹੀਂ ਦਿਖਦਾ। DGFT ਸਾਈਟ 'ਤੇ ਆਪਣੇ ਉਤਪਾਦ ਕੋਡ ਦਾ ਨਿਯਮ ਪੱਕਾ ਕਰ ਲਓ।"
  },
  "od": {
   "Skip to main content": "ମୁଖ୍ୟ ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ",
@@ -7257,7 +7266,8 @@
   "Prefer not to type it? Choose your business type": "ଟାଇପ୍ କରିବାକୁ ଚାହୁଁନାହାନ୍ତି? ଆପଣଙ୍କ ବ୍ୟବସାୟର ପ୍ରକାର ବାଛନ୍ତୁ",
   "Search the list": "ତାଲିକାରେ ଖୋଜନ୍ତୁ",
   "For example: pvt, partner, trust": "ଉଦାହରଣ: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ତାଲିକାରେ ସେଥିସହ କିଛି ମିଳୁନାହିଁ। ଆହୁରି ଛୋଟ ଶବ୍ଦ ଲେଖି ଦେଖନ୍ତୁ, କିମ୍ବା ସବୁ ପ୍ରକାର ଦେଖିବାକୁ ବାକ୍ସଟି ଖାଲି କରନ୍ତୁ।"
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ତାଲିକାରେ ସେଥିସହ କିଛି ମିଳୁନାହିଁ। ଆହୁରି ଛୋଟ ଶବ୍ଦ ଲେଖି ଦେଖନ୍ତୁ, କିମ୍ବା ସବୁ ପ୍ରକାର ଦେଖିବାକୁ ବାକ୍ସଟି ଖାଲି କରନ୍ତୁ।",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "ଆମ ତାଲିକାରେ {products} ପାଇଁ କୌଣସି ଅଲଗା ଲାଇସେନ୍ସ ଦେଖାଯାଉନାହିଁ। DGFT ସାଇଟ୍‌ରେ ଆପଣଙ୍କ ଉତ୍ପାଦ କୋଡ୍ ପାଇଁ ନିୟମ ନିଶ୍ଚିତ କରନ୍ତୁ।"
  },
  "as": {
   "Skip to main content": "মূল বিষয়বস্তুলৈ যাওক",
@@ -7983,6 +7993,7 @@
   "Prefer not to type it? Choose your business type": "টাইপ কৰিব নিবিচাৰে নেকি? আপোনাৰ ব্যৱসায়ৰ ধৰণ বাছি লওক",
   "Search the list": "তালিকাত বিচাৰক",
   "For example: pvt, partner, trust": "উদাহৰণস্বৰূপে: pvt, partner, trust",
-  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "তালিকাত ইয়াৰ লগত একো নিমিলে। এটা চুটি শব্দ দি চাওক, অথবা সকলো ধৰণ চাবলৈ বাকচটো খালী কৰক।"
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "তালিকাত ইয়াৰ লগত একো নিমিলে। এটা চুটি শব্দ দি চাওক, অথবা সকলো ধৰণ চাবলৈ বাকচটো খালী কৰক।",
+  "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.": "আমাৰ তালিকাত {products}ৰ বাবে নিজাকৈ কোনো লাইচেন্স দেখুওৱা নাই। DGFT ছাইটত আপোনাৰ সামগ্ৰীৰ ক’ডৰ নিয়মটো নিশ্চিত কৰি লওক।"
  }
 }

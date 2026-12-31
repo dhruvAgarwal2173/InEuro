@@ -24,6 +24,7 @@ import (
 	"fmt"
 	"html"
 	"io"
+	"log/slog"
 	"net/http"
 	"net/http/cookiejar"
 	"net/url"
@@ -36,7 +37,14 @@ import (
 const (
 	sessionLife = 5 * time.Minute
 	maxSessions = 500
-	agent       = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
+	// One request of ours must end before the server's own 30-second limit on an answer.
+	callLimit  = 10 * time.Second // one request of the official site
+	visitLimit = 25 * time.Second // everything one request of ours does there
+	// Visits opened a minute over the whole site, whoever asks. Each is two or three requests of an official site from our one address.
+	maxOpenedPerMinute = 30
+	maxPicture         = 200 << 10 // a picture code is a few kilobytes
+	maxMessage         = 200       // characters of a "no record" or "wrong code" line
+	agent              = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
 
 	DrugLicence = "drug-licence"
 	Udyam       = "udyam"
@@ -65,6 +73,7 @@ type session struct {
 	// udyam: the hidden fields of the form, sent back as the page would
 	hidden   url.Values
 	pictures int
+	busy     sync.Mutex // one request of the official site at a time inside a visit
 }
 
 type Service struct {
@@ -73,6 +82,9 @@ type Service struct {
 	mu        sync.Mutex
 	sessions  map[string]*session
 	transport http.RoundTripper
+	// visits opened in the current minute, over the whole site: our one address must not flood an official site
+	window time.Time
+	opened int
 }
 
 func New() *Service {
@@ -108,7 +120,7 @@ var (
 
 // call makes one request of the official site inside a visit. body nil is a GET.
 func (s *Service) call(ctx context.Context, se *session, u, referer string, body *string, header ...string) ([]byte, error) {
-	ctx, cancel := context.WithTimeout(ctx, 25*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, callLimit)
 	defer cancel()
 	method, send := http.MethodGet, io.Reader(nil)
 	if body != nil {
@@ -154,6 +166,9 @@ func asPicture(b []byte) (string, error) {
 		kind = "gif"
 	default:
 		return "", errors.New("the official site did not send a picture")
+	}
+	if len(b) > maxPicture {
+		return "", errors.New("the official site sent a picture that is too large")
 	}
 	return "data:image/" + kind + ";base64," + base64.StdEncoding.EncodeToString(b), nil
 }
@@ -336,6 +351,11 @@ func fromFields(f map[string]string) Result {
 
 // fromMessage reads the sentence a site prints when it has no record to show.
 func fromMessage(said string) Result {
+	// A site's "no record" or "wrong code" line is one short sentence. Longer text is a page we
+	// do not know: a record with unfamiliar labels can hold "not valid" as a status.
+	if len(strings.TrimSpace(said)) > maxMessage {
+		return Result{Result: "unreadable"}
+	}
 	switch {
 	case codeSaid.MatchString(said):
 		return Result{Result: "wrong_code"}
@@ -456,8 +476,20 @@ func (s *Service) picture(ctx context.Context, se *session) (string, error) {
 
 // Start opens a visit to the official form and returns its id with the first picture code.
 func (s *Service) Start(ctx context.Context, kind string) (id, picture string, err error) {
+	ctx, cancel := context.WithTimeout(ctx, visitLimit)
+	defer cancel()
+	if !s.admit() {
+		return "", "", errors.New("too many lookups in progress")
+	}
 	jar, _ := cookiejar.New(nil)
-	se := &session{kind: kind, client: &http.Client{Jar: jar, Transport: s.transport}, made: time.Now()}
+	se := &session{kind: kind, made: time.Now(), client: &http.Client{Jar: jar, Transport: s.transport,
+		// the official site may send us from one of its pages to another, never to another site
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			if len(via) >= 5 || req.URL.Host != via[0].URL.Host {
+				return errors.New("the official site sent us elsewhere")
+			}
+			return nil
+		}}}
 	if err = s.open(ctx, se); err != nil {
 		return "", "", err
 	}
@@ -471,16 +503,29 @@ func (s *Service) Start(ctx context.Context, kind string) (id, picture string, e
 	id = hex.EncodeToString(raw)
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.sessions[id] = se
+	return id, picture, nil
+}
+
+// admit says whether one more visit may be opened now: there is room for it, and the site as a
+// whole has not opened too many this minute. It is asked before anything is fetched.
+func (s *Service) admit() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	now := time.Now()
 	for k, old := range s.sessions {
-		if time.Since(old.made) > sessionLife {
+		if now.Sub(old.made) > sessionLife {
 			delete(s.sessions, k)
 		}
 	}
-	if len(s.sessions) >= maxSessions {
-		return "", "", errors.New("too many lookups in progress")
+	if now.Sub(s.window) >= time.Minute {
+		s.window, s.opened = now, 0
 	}
-	s.sessions[id] = se
-	return id, picture, nil
+	if len(s.sessions) >= maxSessions || s.opened >= maxOpenedPerMinute {
+		return false
+	}
+	s.opened++
+	return true
 }
 
 func (s *Service) session(kind, id string) *session {
@@ -506,8 +551,13 @@ func (s *Service) Again(ctx context.Context, kind, id string) Result {
 	if se == nil {
 		return Result{Result: "expired"}
 	}
+	se.busy.Lock()
+	defer se.busy.Unlock()
+	ctx, cancel := context.WithTimeout(ctx, visitLimit)
+	defer cancel()
 	pic, err := s.picture(ctx, se)
 	if err != nil {
+		slog.Warn("lookup: new picture", "kind", kind, "err", err) // the error names the official site, never the visitor's number
 		return Result{Result: "unavailable"}
 	}
 	return Result{Result: "again", Picture: pic}
@@ -524,8 +574,14 @@ func (s *Service) Check(ctx context.Context, kind, id, number, code string) Resu
 	if kind == Udyam {
 		check = s.checkUdyam
 	}
+	se.busy.Lock()
+	defer se.busy.Unlock()
+	ctx, cancel := context.WithTimeout(ctx, visitLimit)
+	defer cancel()
 	r, err := check(ctx, se, number, code)
 	if err != nil {
+		slog.Warn("lookup: check", "kind", kind, "err", err)
+		s.end(id)
 		return Result{Result: "unavailable"}
 	}
 	if r.Result != "wrong_code" {
@@ -559,6 +615,12 @@ func (s *Service) Handler() http.Handler {
 			send(w, http.StatusNotFound, map[string]string{"error": "not found"})
 			return "", false
 		}
+		// Our page always says JSON. A form on another website cannot, so it cannot make a
+		// visitor's browser open visits to the official sites through us.
+		if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+			send(w, http.StatusUnsupportedMediaType, map[string]string{"error": "send JSON"})
+			return "", false
+		}
 		if body == nil {
 			return kind, true
 		}
@@ -577,6 +639,7 @@ func (s *Service) Handler() http.Handler {
 		}
 		id, pic, err := s.Start(r.Context(), kind)
 		if err != nil {
+			slog.Warn("lookup: start", "kind", kind, "err", err)
 			send(w, http.StatusOK, Result{Result: "unavailable"})
 			return
 		}
