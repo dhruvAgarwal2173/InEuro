@@ -12,7 +12,7 @@ import type { Licence, Status } from "@/lib/catalog";
 import { dutyRange, euros } from "@/lib/money";
 import { base } from "@/lib/paths";
 import type { Insight, PlanResponse } from "@/lib/planApi";
-import { GROUPS, groupOfLicence, groupOfStep, type Group } from "@/lib/readiness";
+import { GROUPS, calm, groupOfLicence, groupOfStep, plainProducts, type Group } from "@/lib/readiness";
 import { track } from "@/lib/track";
 import { shareQuery, ticked } from "@/lib/flow";
 import { today, useFlow } from "@/lib/useFlow";
@@ -34,7 +34,7 @@ export type NeedsLicence = Pick<Licence, "id" | "need" | "name" | "body" | "text
 export type NeedsText = Dictionary["needs"];
 type Helpdesk = PlanResponse["help"][number];
 /** One line of the list: a step (`a`) or a licence (`l`), never both. */
-type Item = { id: string; group: Group; help: Helpdesk[] } & ({ a: PlanAction; endsOn?: string; l?: undefined } | { l: NeedsLicence; many: string; a?: undefined; endsOn?: undefined });
+type Item = { id: string; group: Group; help: Helpdesk[] } & ({ a: PlanAction; endsOn?: string; l?: undefined } | { l: NeedsLicence; many: string; partly: boolean; a?: undefined; endsOn?: undefined });
 
 // DGFT's own page for the export policy of a tariff code. Opened in a new tab; nothing is read from it here.
 const DGFT_POLICY = "https://www.dgft.gov.in/CP/?opt=itchs-import-export";
@@ -394,7 +394,7 @@ export default function PlanView({
           <div className="pl-10" data-need-kind={x.l.need}>
             <p className="text-sm text-muted">
               <span className="font-semibold text-ink">{needs.tag[x.l.need]}</span>
-              {[x.l.body && needs.issuedBy.replace("{body}", x.l.body), x.many && needs.forProducts.replace("{products}", x.many)].filter(Boolean).map((v) => ` · ${v}`)}
+              {[x.l.body && needs.issuedBy.replace("{body}", x.l.body), x.many && needs.forProducts.replace("{products}", x.many), x.partly && needs.someKinds].filter(Boolean).map((v) => ` · ${v}`)}
             </p>
             <p className="mt-1">{x.l.text}</p>
             {x.l.checked && <p className="mt-1 text-sm text-muted">{needs.readOn.replace("{date}", x.l.checked)}</p>}
@@ -546,10 +546,10 @@ export default function PlanView({
   const onStep = (h: Helpdesk) => plan.actions.find((a) => a.scheme && h.schemes.includes(a.scheme))?.id;
   const stepItems = plan.actions.flatMap((a) => known([a.id]).map((k) => stepItem(k, a.ends_on, plan.help.filter((h) => onStep(h) === a.id))));
   const found = plan.licences; // null: an API that does not know about licences, which says nothing either way
-  const matched = (found ?? []).flatMap((f) => licences.filter((c) => c.id === f.id).map((l) => ({ l, hs6: f.hs6 })));
+  const matched = (found ?? []).flatMap((f) => licences.filter((c) => c.id === f.id).map((l) => ({ l, hs6: f.hs6, some: f.some })));
   const needItems = matched
     .filter((r) => r.l.need !== "policy")
-    .map((r): Item => ({ id: r.l.id, group: groupOfLicence(r.l.id, r.l.need), l: r.l, many: plan.products.length > 1 ? r.hs6.map(nameOf).join(", ") : "", help: [] }));
+    .map((r): Item => ({ id: r.l.id, group: groupOfLicence(r.l.id, r.l.need), l: r.l, many: plan.products.length > 1 ? r.hs6.map(nameOf).join(", ") : "", partly: r.some.length > 0, help: [] }));
   const parts = GROUPS.map((g) => ({ g, items: [...stepItems, ...needItems].filter((x) => x.group === g) }));
   const all = parts.flatMap((p) => p.items);
   const next = nextOf(all);
@@ -566,20 +566,16 @@ export default function PlanView({
     setOpened((o) => ({ ...o, [g]: true }));
     requestAnimationFrame(() => document.getElementById(`plan-part-${g}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
-  // Rules that can stop the export altogether, and the official notices about them: shown before the list.
-  const rules = matched.filter((r) => r.l.need === "policy");
-  const notices = found ? plan.notices : [];
-  // Every notice shown has been read, so the page says what each decided. `calm`: nothing here stops an export
-  // (no rule of our own, and every notice either opened the export or changed something else), so it is told as news.
-  const allSaid = notices.length > 0 && notices.every((n) => n.says);
-  // Nothing but read notices: no heading or lead of ours above them. Decided from the server's answer, not from
-  // the rules this build can word: a rule the server names and this build lacks must never look like no rule.
-  const direct = allSaid && !(found ?? []).some((f) => f.need === "policy");
-  const calm = direct && notices.every((n) => n.status === "free" || n.status === "other");
-  // Products with nothing of their own to get. Decided from the server's answer, not from the rows this build
-  // can word: a licence the server names and this build's catalogue lacks must never turn into "nothing needed".
-  const covered = new Set((found ?? []).filter((f) => f.need !== "benefits").flatMap((f) => f.hs6));
-  const plain = found && found.every((f) => licences.some((c) => c.id === f.id)) ? plan.products.map((p) => p.hs6).filter((h) => !covered.has(h)) : [];
+  // What is known about the export of each product, reconciled into one position when it was loaded
+  // (catalog.export_position). The box above the list, the line in "Prepare your product" and the
+  // "nothing of its own" sentence all read it, so they cannot say different things.
+  const codes = plan.products.map((p) => p.hs6);
+  const placed = (found ? plan.export : null) ?? [];
+  const quiet_ = calm(placed);
+  const plain = plainProducts(codes, found, found ? plan.export : null, (id) => licences.some((c) => c.id === id));
+  // the label of a position or of one fact; nothing for a fact that is not about permission
+  const policy = (status: string | undefined) => (status === "mixed" ? needs.status.varies : needs.status[status as keyof typeof needs.status]);
+  const tone = (status: string | undefined) => (status === "free" ? "bg-ok-bg text-ok" : status === "free_with_conditions" ? "bg-soft text-ink" : "bg-warn-bg text-warn");
   const cardDesk = (slug: string) => plan.help.filter((h) => !onStep(h) && h.schemes[0] === slug);
 
   return (
@@ -608,60 +604,81 @@ export default function PlanView({
         </section>
       )}
 
-      {(rules.length > 0 || notices.length > 0) && (
-        <section aria-labelledby="plan-stop" className={`card mt-7 p-5 ${calm ? "" : "border-warn/45"}`} data-stop={calm ? "calm" : "stop"}>
-          {calm ? (
+      {placed.length > 0 && (
+        <section aria-labelledby="plan-stop" className={`card mt-7 p-5 ${quiet_ ? "" : "border-warn/45"}`} data-stop={quiet_ ? "calm" : "stop"}>
+          {quiet_ ? (
             <h2 id="plan-stop" className="text-xl font-bold">
-              {P.changedTitle}
+              {P.ruleTitle}
             </h2>
           ) : (
-            <>
-              <h2 id="plan-stop" className="flex items-center gap-2 text-xl font-bold text-warn">
-                {icon("M12 3.5l8.5 8.5-8.5 8.5L3.5 12 12 3.5zM12 8.5v4.5M12 15.8v.2", "size-[1.375rem] shrink-0")}
-                {P.stopTitle}
-              </h2>
-              {/* With every notice read and no rule of our own, the sentences below say it all. */}
-              {!direct && <p className="mt-2">{P.stopLead}</p>}
-            </>
+            <h2 id="plan-stop" className="flex items-center gap-2 text-xl font-bold text-warn">
+              {icon("M12 3.5l8.5 8.5-8.5 8.5L3.5 12 12 3.5zM12 8.5v4.5M12 15.8v.2", "size-[1.375rem] shrink-0")}
+              {P.stopTitle}
+            </h2>
           )}
-          {rules.map(({ l }) => (
-            <div key={l.id} className="mt-4 border-t border-line pt-3" data-rule={l.id}>
-              <h3 className="font-bold">{l.name}</h3>
-              <p className="mt-1">{l.text}</p>
-              {l.checked && <p className="mt-1 text-sm text-muted">{needs.readOn.replace("{date}", l.checked)}</p>}
-              {outside(l.link.url, l.link.label, "need_link")}
-            </div>
-          ))}
-          {notices.length > 0 && (
-            <div className={direct ? "" : "mt-4 border-t border-line pt-3"} data-notices>
-              {!direct && <h3 className="font-bold">{needs.noticesTitle}</h3>}
-              {!direct && <p className="mt-1">{allSaid ? needs.noticesSaid : needs.noticesLead}</p>}
-              <ul className="mt-3 space-y-4">
-                {notices.map((n) => {
-                  const when = n.number ? needs.notice.replace("{date}", date(n.date)).replace("{number}", n.number) : date(n.date);
-                  const label = n.status ? needs.status[n.status as keyof typeof needs.status] : undefined;
-                  // A notice that has been read: what it decided, in a sentence. The notice itself is only the source.
-                  return n.says ? (
-                    <li key={n.date + n.number + n.title} data-notice-said={n.status}>
-                      {label && (
-                        <p className={`mb-1 inline-block rounded-full px-2.5 py-0.5 text-sm font-semibold ${n.status === "free" ? "bg-ok-bg text-ok" : n.status === "free_with_conditions" ? "bg-soft text-ink" : "bg-warn-bg text-warn"}`}>{label}</p>
-                      )}
-                      <p>{n.says}</p>
-                      <p className="mt-0.5 text-sm text-muted">
-                        {when} · <OutLink href={n.url} cta="need_notice" className="underline underline-offset-2">{needs.readNotice}</OutLink>
+          {placed.map((p) => (
+            <div key={p.hs6} className={placed.length > 1 ? "mt-4 border-t border-line pt-3" : "mt-3"} data-position={p.hs6} data-position-status={p.status || "none"}>
+              {/* with several products, each position says whose it is */}
+              {placed.length > 1 && <h3 className="font-bold">{nameOf(p.hs6)}</h3>}
+              <ul className={placed.length > 1 ? "mt-2 space-y-4" : "space-y-4"}>
+                {p.facts.map((f, i) => {
+                  const row = f.kind === "rule" ? licences.find((c) => c.id === f.licence) : undefined;
+                  // One label for the whole product: that of the fact that decides. A wider fact kept beside it
+                  // is background, and a label of its own would read as a second, different answer.
+                  const decides = p.facts.findIndex((x) => x.scope === "all" && !!x.status && x.status !== "other");
+                  const label = f.scope === "some" || decides < 0 || i === decides ? policy(f.status) : "";
+                  return (
+                    <li key={f.kind + f.licence + f.number + f.date} data-fact={f.kind} data-fact-status={f.status} data-fact-scope={f.scope}>
+                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        {label && <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${tone(f.status)}`}>{label}</span>}
+                        {/* a fact about some kinds of the product names them, so nobody takes it for the whole product */}
+                        {f.scope === "some" && f.goods.length > 0 && <span className="text-sm font-semibold">{needs.onlyFor.replace("{goods}", f.goods.join(", "))}</span>}
                       </p>
-                    </li>
-                  ) : (
-                    <li key={n.date + n.number + n.title} data-notice-title>
-                      <p className="text-sm text-muted">{when}</p>
-                      <p className="font-semibold">{n.title}</p>
-                      {outside(n.url, needs.readNotice, "need_notice")}
+                      {row && <p className="mt-1 font-bold">{row.name}</p>}
+                      <p className="mt-1">{row?.text || f.says}</p>
+                      <p className="mt-0.5 text-sm text-muted">
+                        {f.kind === "notice" ? (
+                          <>
+                            {f.number ? needs.notice.replace("{date}", date(f.date)).replace("{number}", f.number) : date(f.date)} ·{" "}
+                            <OutLink href={f.url} cta="need_notice" className="underline underline-offset-2">
+                              {needs.readNotice}
+                            </OutLink>
+                          </>
+                        ) : (
+                          <>
+                            {needs.readOn.replace("{date}", row?.checked || date(f.date))}
+                            {row && (
+                              <>
+                                {" · "}
+                                <OutLink href={row.link.url} cta="need_link" className="underline underline-offset-2">
+                                  {row.link.label}
+                                </OutLink>
+                              </>
+                            )}
+                          </>
+                        )}
+                      </p>
                     </li>
                   );
                 })}
               </ul>
+              {p.pending.length > 0 && (
+                // Notices nobody has read yet: the one place the reader is still asked to read one.
+                <div className={p.facts.length > 0 ? "mt-4 border-t border-line pt-3" : ""} data-pending>
+                  <p>{needs.noticesLead}</p>
+                  <ul className="mt-2 space-y-3">
+                    {p.pending.map((f) => (
+                      <li key={f.number + f.date}>
+                        <p className="text-sm text-muted">{f.number ? needs.notice.replace("{date}", date(f.date)).replace("{number}", f.number) : date(f.date)}</p>
+                        <p className="font-semibold">{f.title}</p>
+                        {outside(f.url, needs.readNotice, "need_notice")}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-          )}
+          ))}
         </section>
       )}
 
@@ -769,6 +786,18 @@ export default function PlanView({
               {items.length > 0 && <ol className="mt-3 space-y-3">{items.map((x) => line(x, x.id === next))}</ol>}
               {product && (
                 <div className="mt-3 text-[0.9375rem]" data-needs-foot>
+                  {placed.map((p) =>
+                    p.status ? (
+                      // the same label as in the box above: the two places read one position
+                      <p key={p.hs6} className={`mb-2 rounded-xl px-3 py-2 font-semibold ${tone(p.status)}`} data-needs-position={p.status}>
+                        {nameOf(p.hs6)}: {policy(p.status === "varies" ? "mixed" : p.status)}
+                      </p>
+                    ) : (
+                      <p key={p.hs6} className="mb-2" data-needs-position="none">
+                        {needs.seeAbove.replace("{product}", nameOf(p.hs6))}
+                      </p>
+                    ),
+                  )}
                   {plain.length > 0 && <p data-needs-none>{needs.none.replace("{products}", plain.map(nameOf).join(", "))}</p>}
                   <p>{outside(DGFT_POLICY, needs.confirm, "need_policy")}</p>
                   <p className="text-sm text-muted">{needs.note}</p>

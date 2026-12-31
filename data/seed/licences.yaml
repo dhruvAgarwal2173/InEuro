@@ -8,6 +8,11 @@
 #            benefits needed only to claim scheme benefits
 #            policy   no licence: the export rule for these goods changes often. `watch` lists the words by which
 #                     a DGFT notice about them is recognised, so the notice is shown with the plan.
+# status:    policy rows only: the export policy of the goods as the row's `text` describes it:
+#            free | free_with_conditions | restricted | prohibited | mixed (it depends on the exact kind).
+#            The row is one of the facts reconciled into the product's position (server/internal/ingest/reconcile.go):
+#            notices about the same goods, up to the day in `checked`, are folded into it, so keep `text`,
+#            `status` and `checked` true to the newest notice. A notice newer than `checked` is shown before the row.
 # products:  tariff codes of India's schedule, in quotes: a chapter ("09"), heading ("0902"), subheading or item.
 #            `make seed` refuses a code that is not in the schedule. THE CODES ARE OUR OWN READING of each rule:
 #            no official list maps these rules to tariff codes.
@@ -62,7 +67,7 @@ licences:
     name: Export Inspection Council approval and certificate
     body: Export Inspection Council (EIC) and its agencies
     text: These goods must come from a unit that the EIC has approved, and each shipment needs its certificate. For the EU the unit must also be on the EU's own list.
-    products: ["03", "1604", "1605", "0401", "0402", "0403", "0404", "0405", "0406", "0407", "0408", "04090000", "0207", "0201", "0202", "16010000", "1602", "0504", "3503", "1202", "090411", "100630"]
+    products: ["03", "1604", "1605", "0401", "0402", "0403", "0404", "0405", "0406", "0407", "0408", "04090000", "0207", "0201", "0202", "16010000", "1602", "0504", "3503"] # animal products only: the page linked is the EIC's list for those. Rice for Europe is in rice-rule
     link: { label: See what the EIC asks for your product, url: "https://eicindia.gov.in/about/commodities/animal-origin" }
     check: { label: See the list of approved units, url: "https://www.eicindia.gov.in/offerings/commodity-wise-facilities?tab=animal" }
     source: { title: "Export (Quality Control and Inspection) Act 1963, section 6, and the EIC list of notified commodities", url: "https://eicindia.gov.in/about/commodities/animal-origin" }
@@ -154,6 +159,7 @@ licences:
 
   - id: rice-rule
     need: policy
+    status: free_with_conditions
     name: Rice has export conditions
     text: Non-basmati rice can be exported only after the contract is registered with APEDA. Any rice going to the EU, the UK, Iceland, Liechtenstein, Norway or Switzerland needs an inspection certificate from the Export Inspection Council.
     products: ["1006"]
@@ -164,9 +170,10 @@ licences:
 
   - id: wheat-rule
     need: policy
+    status: mixed
     name: The export rule for wheat changes often
-    text: Wheat exports were banned from May 2022 and opened again on 24 August 2026. Wheat seed and meslin were not part of that opening. Read the current rule before you take an order.
-    products: ["1001", "11010000"]
+    text: Wheat exports were banned from May 2022 and opened again on 24 August 2026. Wheat seed and meslin were not part of that opening.
+    products: ["1001"]
     watch: [wheat]
     link: { label: Read the notifications on the DGFT site, url: "https://www.dgft.gov.in/CP/?opt=notification" }
     source: { title: "DGFT Notification 35/2026-27 (24 Aug 2026)", url: "https://www.dgft.gov.in/CP/?opt=notification" }
@@ -174,8 +181,9 @@ licences:
 
   - id: sugar-rule
     need: policy
+    status: restricted
     name: The export rule for sugar changes often
-    text: Sugar exports were banned from 13 May 2026 until 30 September 2026. Outside a ban, sugar is a restricted item, which means each export needs permission from DGFT. Read the current rule before you take an order.
+    text: Sugar exports were banned from 13 May 2026 until 30 September 2026. Outside a ban, sugar is a restricted item, which means each export needs permission from DGFT.
     products: ["1701"]
     watch: [sugar]
     link: { label: Read the notifications on the DGFT site, url: "https://www.dgft.gov.in/CP/?opt=notification" }
@@ -184,9 +192,10 @@ licences:
 
   - id: onion-rule
     need: policy
+    status: free
     name: The export rule for onions changes often
-    text: Onion exports are open now. They have been stopped or given a minimum price at short notice before. Read the current rule before you take an order.
-    products: ["0703"]
+    text: Onion exports are open now. They have been stopped or given a minimum price at short notice before.
+    products: ["070310"]
     watch: [onion, onions]
     link: { label: Read the notifications on the DGFT site, url: "https://www.dgft.gov.in/CP/?opt=notification" }
     source: { title: "DGFT Notification 28/2024-25 (13 Sep 2024)", url: "https://www.dgft.gov.in/CP/?opt=notification" }
@@ -194,8 +203,9 @@ licences:
 
   - id: bovine-meat-rule
     need: policy
-    name: Beef cannot be exported
-    text: Meat of cow, ox and calf cannot be exported. Boneless buffalo meat can, with a State veterinary certificate and from an abattoir registered with APEDA.
+    status: mixed
+    name: Only boneless buffalo meat can be exported
+    text: Meat of cow, ox and calf cannot be exported. Boneless buffalo meat can, with a State veterinary certificate and from an abattoir registered with APEDA. The licences listed for this product are for buffalo meat.
     products: ["0201", "0202"]
     watch: [meat, beef]
     link: { label: Read the export policy on the DGFT site, url: "https://www.dgft.gov.in/CP/?opt=itchs-import-export" }
@@ -204,6 +214,7 @@ licences:
 
   - id: red-sanders-rule
     need: policy
+    status: restricted
     name: Red sanders is a restricted export
     text: Red sanders wood can be exported only with permission from DGFT, and only when it was grown on private land with the forest department's certificates. Wood from the wild cannot be exported.
     products: ["44039918"]

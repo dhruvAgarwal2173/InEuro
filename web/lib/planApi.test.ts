@@ -13,7 +13,7 @@ test("a plan answer keeps only well-formed licences and notices", () => {
       { number: "3", date: "2026-11-09", title: "", url: "https://content.dgft.gov.in/a.pdf", hs6: [] },
     ],
   })!;
-  expect(p.licences).toEqual([{ id: "fssai", need: "law", hs6: ["090411"] }]);
+  expect(p.licences).toEqual([{ id: "fssai", need: "law", hs6: ["090411"], some: [] }]);
   expect(p.notices).toEqual([{ number: "47", date: "2026-11-09", title: "Amendment in Export Policy", url: "https://content.dgft.gov.in/a.pdf", hs6: ["100630"] }]);
 });
 

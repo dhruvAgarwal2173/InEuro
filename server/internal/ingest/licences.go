@@ -66,6 +66,12 @@ func checkLicences(list []catalog.Licence) error {
 		if l.Source.Title == "" || !reHTTPS.MatchString(l.Source.URL) || l.Checked == "" {
 			return fmt.Errorf("%s needs `source` (title and https url) and `checked`: where the rule is written and the day it was read", at)
 		}
+		if (l.Need == "policy") != (l.Status != "") {
+			return fmt.Errorf("%s: `status` is for policy rows, and every policy row needs one", at)
+		}
+		if l.Status != "" && !oneOf([]string{"free", "free_with_conditions", "restricted", "prohibited", "mixed"}, l.Status) {
+			return fmt.Errorf("%s: status %q is not free, free_with_conditions, restricted, prohibited or mixed", at, l.Status)
+		}
 		if l.Need == "policy" {
 			if l.Body != "" {
 				return fmt.Errorf("%s is a policy row: it has no issuing `body`", at)

@@ -757,7 +757,13 @@
   "Allowed, with conditions": "इजाज़त है, शर्तों के साथ",
   "Needs an export licence": "निर्यात लाइसेंस चाहिए",
   "Cannot be exported": "निर्यात नहीं हो सकता",
-  "The export rule for your goods changed": "आपके सामान का निर्यात नियम बदल गया है"
+  "The export rule for your goods changed": "आपके सामान का निर्यात नियम बदल गया है",
+  "The export rule for your goods": "आपके सामान का निर्यात नियम",
+  "Depends on the exact kind": "ठीक-ठीक क़िस्म पर निर्भर",
+  "Only for: {goods}": "सिर्फ़ इनके लिए: {goods}",
+  "Only for some kinds of this product": "इस उत्पाद की सिर्फ़ कुछ क़िस्मों के लिए",
+  "{product}: see the note above this list.": "{product}: इस सूची के ऊपर लिखी बात देखें।",
+  "Our list shows no licence of its own for {products}.": "हमारी सूची में {products} के लिए अलग से कोई लाइसेंस नहीं दिखता।"
  },
  "bn": {
   "Skip to main content": "এখানে মূল অংশে যান",
@@ -1517,7 +1523,13 @@
   "Allowed, with conditions": "শর্তসাপেক্ষে রপ্তানি করা যায়",
   "Needs an export licence": "রপ্তানি লাইসেন্স লাগে",
   "Cannot be exported": "রপ্তানি করা যায় না",
-  "The export rule for your goods changed": "আপনার পণ্যের রপ্তানির নিয়ম বদলেছে"
+  "The export rule for your goods changed": "আপনার পণ্যের রপ্তানির নিয়ম বদলেছে",
+  "The export rule for your goods": "আপনার পণ্যের রপ্তানির নিয়ম",
+  "Depends on the exact kind": "ঠিক কোন ধরনের, তার ওপর নির্ভর করে",
+  "Only for: {goods}": "শুধু এগুলোর জন্য: {goods}",
+  "Only for some kinds of this product": "এই পণ্যের শুধু কিছু ধরনের জন্য",
+  "{product}: see the note above this list.": "{product}: এই তালিকার ওপরের লেখাটি দেখুন।",
+  "Our list shows no licence of its own for {products}.": "আমাদের তালিকায় {products}-এর জন্য আলাদা কোনো লাইসেন্স নেই।"
  },
  "ta": {
   "Skip to main content": "சாதன உள்ளடக்கத்திற்குச் செல்",
@@ -2277,7 +2289,13 @@
   "Allowed, with conditions": "நிபந்தனைகளுடன் அனுமதி உண்டு",
   "Needs an export licence": "ஏற்றுமதி லைசென்ஸ் தேவை",
   "Cannot be exported": "ஏற்றுமதி செய்ய முடியாது",
-  "The export rule for your goods changed": "உங்கள் பொருட்களுக்கான ஏற்றுமதி விதி மாறியுள்ளது"
+  "The export rule for your goods changed": "உங்கள் பொருட்களுக்கான ஏற்றுமதி விதி மாறியுள்ளது",
+  "The export rule for your goods": "உங்கள் பொருட்களுக்கான ஏற்றுமதி விதி",
+  "Depends on the exact kind": "சரியான வகையைப் பொறுத்தது",
+  "Only for: {goods}": "இவற்றுக்கு மட்டும்: {goods}",
+  "Only for some kinds of this product": "இந்தப் பொருளின் சில வகைகளுக்கு மட்டும்",
+  "{product}: see the note above this list.": "{product}: இந்தப் பட்டியலுக்கு மேலே உள்ள குறிப்பைப் பாருங்கள்.",
+  "Our list shows no licence of its own for {products}.": "எங்கள் பட்டியலின்படி {products} க்குத் தனி லைசென்ஸ் எதுவும் இல்லை."
  },
  "te": {
   "Skip to main content": "ప్రధాన విషయానికి వెళ్లండి",
@@ -3037,7 +3055,13 @@
   "Allowed, with conditions": "షరతులతో అనుమతి ఉంది",
   "Needs an export licence": "ఎగుమతి లైసెన్స్ కావాలి",
   "Cannot be exported": "ఎగుమతి చేయలేరు",
-  "The export rule for your goods changed": "మీ వస్తువుల ఎగుమతి నియమం మారింది"
+  "The export rule for your goods changed": "మీ వస్తువుల ఎగుమతి నియమం మారింది",
+  "The export rule for your goods": "మీ వస్తువుల ఎగుమతి నియమం",
+  "Depends on the exact kind": "సరిగ్గా ఏ రకం అనే దానిపై ఆధారపడి ఉంటుంది",
+  "Only for: {goods}": "వీటికి మాత్రమే: {goods}",
+  "Only for some kinds of this product": "ఈ ఉత్పత్తిలో కొన్ని రకాలకు మాత్రమే",
+  "{product}: see the note above this list.": "{product}: ఈ జాబితా పైన ఉన్న గమనిక చూడండి.",
+  "Our list shows no licence of its own for {products}.": "మా జాబితా ప్రకారం {products}కు ప్రత్యేక లైసెన్స్ ఏదీ లేదు."
  },
  "kn": {
   "Skip to main content": "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗು",
@@ -3797,7 +3821,13 @@
   "Allowed, with conditions": "ಷರತ್ತುಗಳೊಂದಿಗೆ ಅವಕಾಶ ಇದೆ",
   "Needs an export licence": "ರಫ್ತು ಲೈಸೆನ್ಸ್ ಬೇಕು",
   "Cannot be exported": "ರಫ್ತು ಮಾಡಲು ಆಗುವುದಿಲ್ಲ",
-  "The export rule for your goods changed": "ನಿಮ್ಮ ಸರಕಿನ ರಫ್ತು ನಿಯಮ ಬದಲಾಗಿದೆ"
+  "The export rule for your goods changed": "ನಿಮ್ಮ ಸರಕಿನ ರಫ್ತು ನಿಯಮ ಬದಲಾಗಿದೆ",
+  "The export rule for your goods": "ನಿಮ್ಮ ಸರಕಿನ ರಫ್ತು ನಿಯಮ",
+  "Depends on the exact kind": "ನಿಖರವಾಗಿ ಯಾವ ಬಗೆಯದು ಎಂಬುದರ ಮೇಲೆ ನಿಂತಿದೆ",
+  "Only for: {goods}": "ಇವುಗಳಿಗೆ ಮಾತ್ರ: {goods}",
+  "Only for some kinds of this product": "ಈ ಉತ್ಪನ್ನದ ಕೆಲವು ಬಗೆಗಳಿಗೆ ಮಾತ್ರ",
+  "{product}: see the note above this list.": "{product}: ಈ ಪಟ್ಟಿಯ ಮೇಲಿರುವ ಸೂಚನೆ ನೋಡಿ.",
+  "Our list shows no licence of its own for {products}.": "ನಮ್ಮ ಪಟ್ಟಿಯ ಪ್ರಕಾರ {products} ಗೆ ಅದರದ್ದೇ ಆದ ಲೈಸೆನ್ಸ್ ಇಲ್ಲ."
  },
  "ml": {
   "Skip to main content": "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക",
@@ -4557,7 +4587,13 @@
   "Allowed, with conditions": "നിബന്ധനകളോടെ അനുവദനീയം",
   "Needs an export licence": "കയറ്റുമതി ലൈസൻസ് വേണം",
   "Cannot be exported": "കയറ്റുമതി ചെയ്യാൻ പറ്റില്ല",
-  "The export rule for your goods changed": "നിങ്ങളുടെ സാധനങ്ങളുടെ കയറ്റുമതി ചട്ടം മാറി"
+  "The export rule for your goods changed": "നിങ്ങളുടെ സാധനങ്ങളുടെ കയറ്റുമതി ചട്ടം മാറി",
+  "The export rule for your goods": "നിങ്ങളുടെ സാധനങ്ങളുടെ കയറ്റുമതി ചട്ടം",
+  "Depends on the exact kind": "കൃത്യമായി ഏത് ഇനമാണെന്നതിനെ ആശ്രയിച്ചിരിക്കും",
+  "Only for: {goods}": "ഇവയ്ക്ക് മാത്രം: {goods}",
+  "Only for some kinds of this product": "ഈ ഉൽപ്പന്നത്തിന്റെ ചില ഇനങ്ങൾക്ക് മാത്രം",
+  "{product}: see the note above this list.": "{product}: ഈ ലിസ്റ്റിന് മുകളിലുള്ള കുറിപ്പ് നോക്കുക.",
+  "Our list shows no licence of its own for {products}.": "ഞങ്ങളുടെ ലിസ്റ്റ് പ്രകാരം ഇവയ്ക്ക് പ്രത്യേകം ലൈസൻസ് വേണ്ട: {products}."
  },
  "mr": {
   "Skip to main content": "मुख्य सामग्रीवर जा",
@@ -5317,7 +5353,13 @@
   "Allowed, with conditions": "अटींसह परवानगी आहे",
   "Needs an export licence": "निर्यात लायसन्स लागते",
   "Cannot be exported": "निर्यात करता येत नाही",
-  "The export rule for your goods changed": "तुमच्या मालाचा निर्यात नियम बदलला आहे"
+  "The export rule for your goods changed": "तुमच्या मालाचा निर्यात नियम बदलला आहे",
+  "The export rule for your goods": "तुमच्या मालाचा निर्यात नियम",
+  "Depends on the exact kind": "नेमक्या प्रकारावर अवलंबून",
+  "Only for: {goods}": "फक्त यांसाठी: {goods}",
+  "Only for some kinds of this product": "या उत्पादनाच्या फक्त काही प्रकारांसाठी",
+  "{product}: see the note above this list.": "{product}: या यादीच्या वर दिलेली टीप पाहा.",
+  "Our list shows no licence of its own for {products}.": "आमच्या यादीनुसार {products} साठी वेगळे लायसन्स लागत नाही."
  },
  "gu": {
   "Skip to main content": "મુખ્ય સામગ્રી પર જાઓ",
@@ -6077,7 +6119,13 @@
   "Allowed, with conditions": "શરતો સાથે છૂટ છે",
   "Needs an export licence": "નિકાસ લાઇસન્સ જોઈએ",
   "Cannot be exported": "નિકાસ થઈ શકતી નથી",
-  "The export rule for your goods changed": "તમારા માલનો નિકાસ નિયમ બદલાયો છે"
+  "The export rule for your goods changed": "તમારા માલનો નિકાસ નિયમ બદલાયો છે",
+  "The export rule for your goods": "તમારા માલનો નિકાસ નિયમ",
+  "Depends on the exact kind": "ચોક્કસ પ્રકાર પર આધાર રાખે છે",
+  "Only for: {goods}": "ફક્ત આના માટે: {goods}",
+  "Only for some kinds of this product": "આ પ્રોડક્ટના ફક્ત કેટલાક પ્રકાર માટે",
+  "{product}: see the note above this list.": "{product}: આ યાદીની ઉપર આપેલી નોંધ જુઓ.",
+  "Our list shows no licence of its own for {products}.": "અમારી યાદીમાં {products} માટે કોઈ અલગ લાઇસન્સ દેખાતું નથી."
  },
  "pa": {
   "Skip to main content": "ਮੁੱਖ ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
@@ -6837,7 +6885,13 @@
   "Allowed, with conditions": "ਇਜਾਜ਼ਤ ਹੈ, ਸ਼ਰਤਾਂ ਨਾਲ",
   "Needs an export licence": "ਐਕਸਪੋਰਟ ਲਾਇਸੈਂਸ ਚਾਹੀਦਾ ਹੈ",
   "Cannot be exported": "ਐਕਸਪੋਰਟ ਨਹੀਂ ਹੋ ਸਕਦਾ",
-  "The export rule for your goods changed": "ਤੁਹਾਡੇ ਮਾਲ ਦਾ ਐਕਸਪੋਰਟ ਨਿਯਮ ਬਦਲ ਗਿਆ ਹੈ"
+  "The export rule for your goods changed": "ਤੁਹਾਡੇ ਮਾਲ ਦਾ ਐਕਸਪੋਰਟ ਨਿਯਮ ਬਦਲ ਗਿਆ ਹੈ",
+  "The export rule for your goods": "ਤੁਹਾਡੇ ਮਾਲ ਦਾ ਐਕਸਪੋਰਟ ਨਿਯਮ",
+  "Depends on the exact kind": "ਠੀਕ ਕਿਹੜੀ ਕਿਸਮ ਹੈ, ਇਸ 'ਤੇ ਟਿਕਿਆ ਹੈ",
+  "Only for: {goods}": "ਸਿਰਫ਼ ਇਨ੍ਹਾਂ ਲਈ: {goods}",
+  "Only for some kinds of this product": "ਇਸ ਉਤਪਾਦ ਦੀਆਂ ਸਿਰਫ਼ ਕੁਝ ਕਿਸਮਾਂ ਲਈ",
+  "{product}: see the note above this list.": "{product}: ਇਸ ਸੂਚੀ ਦੇ ਉੱਪਰ ਲਿਖੀ ਗੱਲ ਦੇਖੋ।",
+  "Our list shows no licence of its own for {products}.": "ਸਾਡੀ ਸੂਚੀ ਵਿੱਚ {products} ਲਈ ਕੋਈ ਵੱਖਰਾ ਲਾਇਸੈਂਸ ਨਹੀਂ ਦਿਖਦਾ।"
  },
  "od": {
   "Skip to main content": "ମୁଖ୍ୟ ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ",
@@ -7597,7 +7651,13 @@
   "Allowed, with conditions": "ସର୍ତ୍ତ ସହ ଅନୁମତି ଅଛି",
   "Needs an export licence": "ରପ୍ତାନି ଲାଇସେନ୍ସ ଦରକାର",
   "Cannot be exported": "ରପ୍ତାନି କରିହେବ ନାହିଁ",
-  "The export rule for your goods changed": "ଆପଣଙ୍କ ଜିନିଷର ରପ୍ତାନି ନିୟମ ବଦଳିଛି"
+  "The export rule for your goods changed": "ଆପଣଙ୍କ ଜିନିଷର ରପ୍ତାନି ନିୟମ ବଦଳିଛି",
+  "The export rule for your goods": "ଆପଣଙ୍କ ଜିନିଷର ରପ୍ତାନି ନିୟମ",
+  "Depends on the exact kind": "ଠିକ୍ କେଉଁ ପ୍ରକାରର, ତା’ ଉପରେ ନିର୍ଭର କରେ",
+  "Only for: {goods}": "କେବଳ ଏଗୁଡ଼ିକ ପାଇଁ: {goods}",
+  "Only for some kinds of this product": "ଏହି ଉତ୍ପାଦର କେବଳ କିଛି ପ୍ରକାର ପାଇଁ",
+  "{product}: see the note above this list.": "{product}: ଏହି ତାଲିକା ଉପରେ ଥିବା ଟିପ୍ପଣୀ ଦେଖନ୍ତୁ।",
+  "Our list shows no licence of its own for {products}.": "ଆମ ତାଲିକାରେ {products} ପାଇଁ କୌଣସି ଅଲଗା ଲାଇସେନ୍ସ ଦେଖାଯାଉନାହିଁ।"
  },
  "as": {
   "Skip to main content": "মূল বিষয়বস্তুলৈ যাওক",
@@ -8357,6 +8417,12 @@
   "Allowed, with conditions": "চৰ্ত সাপেক্ষে অনুমতি আছে",
   "Needs an export licence": "ৰপ্তানি লাইচেন্স লাগে",
   "Cannot be exported": "ৰপ্তানি কৰিব নোৱাৰি",
-  "The export rule for your goods changed": "আপোনাৰ সামগ্ৰীৰ ৰপ্তানিৰ নিয়ম সলনি হৈছে"
+  "The export rule for your goods changed": "আপোনাৰ সামগ্ৰীৰ ৰপ্তানিৰ নিয়ম সলনি হৈছে",
+  "The export rule for your goods": "আপোনাৰ সামগ্ৰীৰ ৰপ্তানিৰ নিয়ম",
+  "Depends on the exact kind": "ঠিক কেনে ধৰণৰ তাৰ ওপৰত নিৰ্ভৰ কৰে",
+  "Only for: {goods}": "কেৱল এইবোৰৰ বাবে: {goods}",
+  "Only for some kinds of this product": "এই সামগ্ৰীৰ কেৱল কিছুমান ধৰণৰ বাবে",
+  "{product}: see the note above this list.": "{product}: এই তালিকাৰ ওপৰত থকা টোকাটো চাওক।",
+  "Our list shows no licence of its own for {products}.": "আমাৰ তালিকাত {products}ৰ বাবে নিজাকৈ কোনো লাইচেন্স দেখুওৱা নাই।"
  }
 }

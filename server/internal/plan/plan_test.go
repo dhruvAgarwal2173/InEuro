@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -177,7 +178,7 @@ func TestNoBusinessGetsTheDateAndTheDealAndEmptyLists(t *testing.T) {
 	s.Deal.Checked = "not a date"
 	res := Build(Request{Stage: "no_business", Codes: []string{"junk"}}, s, on("2026-12-29"))
 	raw, _ := json.Marshal(res)
-	want := `{"as_of":"2026-12-20","deal":{"id":"eu","title":"India–EU trade deal","status":"signed","since":"16 Dec 2026","checked":"not a date"},"products":[],"insights":[],"actions":[],"schemes":[],"help":[],"caveats":[],"licences":[],"notices":[]}`
+	want := `{"as_of":"2026-12-20","deal":{"id":"eu","title":"India–EU trade deal","status":"signed","since":"16 Dec 2026","checked":"not a date"},"products":[],"insights":[],"actions":[],"schemes":[],"help":[],"caveats":[],"licences":[],"notices":[],"export":[]}`
 	if string(raw) != want {
 		t.Errorf("got  %s\nwant %s", raw, want)
 	}
@@ -249,7 +250,7 @@ func TestMockPlanFromTheRealTables(t *testing.T) {
 			if err := json.Unmarshal(w.Body.Bytes(), &res); err != nil {
 				t.Fatalf("%s: %v", body, err)
 			}
-			for _, list := range []string{`"products":null`, `"insights":null`, `"actions":null`, `"schemes":null`, `"help":null`, `"caveats":null`, `"licences":null`, `"notices":null`} {
+			for _, list := range []string{`"products":null`, `"insights":null`, `"actions":null`, `"schemes":null`, `"help":null`, `"caveats":null`, `"licences":null`, `"notices":null`, `"export":null`} {
 				if strings.Contains(w.Body.String(), list) {
 					t.Errorf("%s: %s", body, list)
 				}
@@ -260,11 +261,39 @@ func TestMockPlanFromTheRealTables(t *testing.T) {
 
 	// what the product needs, from catalog.licence_product, and the notices about it, from catalog.notice_product
 	needs := func(r Response) string { return join(r.Licences, func(l Licence) string { return l.ID }) }
-	if _, pepper := ask(`{"stage":"not_exporting","codes":["09041110"],"state":"KL","lang":"en"}`); needs(pepper) != "fssai spices-cres eic" {
+	if _, pepper := ask(`{"stage":"not_exporting","codes":["09041110"],"state":"KL","lang":"en"}`); needs(pepper) != "fssai spices-cres" {
 		t.Errorf("black pepper needs %q", needs(pepper))
 	}
-	if _, rice := ask(`{"stage":"exporting","codes":["100630"],"state":"PB","lang":"en"}`); needs(rice) != "fssai apeda eic phytosanitary rice-rule" || len(rice.Notices) == 0 || !strings.Contains(rice.Notices[0].Title, "1006") {
+	if _, rice := ask(`{"stage":"exporting","codes":["100630"],"state":"PB","lang":"en"}`); needs(rice) != "fssai apeda phytosanitary rice-rule" || len(rice.Notices) == 0 || !strings.Contains(rice.Notices[0].Title, "1006") {
 		t.Errorf("rice needs %q, notices %+v", needs(rice), rice.Notices)
+	}
+	// every product has one reconciled position (catalog.export_position), whatever the facts came from
+	position := func(body string) string {
+		_, res := ask(body)
+		out := []string{}
+		for _, e := range res.Export {
+			line := e.HS6 + "=" + e.Status
+			for _, f := range e.Facts {
+				line += " " + f.Kind + ":" + f.LicenceID + f.Number + ":" + f.Scope
+			}
+			out = append(out, line)
+		}
+		return strings.Join(out, "; ")
+	}
+	for body, want := range map[string]string{
+		`{"stage":"exporting","codes":["440131"],"state":"PB","lang":"en"}`:          "440131=restricted notice:04/2026-27:all",                            // the notice names the product's only item
+		`{"stage":"exporting","codes":["100630"],"state":"PB","lang":"en"}`:          "100630=free_with_conditions rule:rice-rule:all",                     // the rice notices are folded into our row
+		`{"stage":"exporting","codes":["100199"],"state":"PB","lang":"en"}`:          "100199=varies rule:wheat-rule:all notice:wheat-rule35/2026-27:some", // wheat is open, meslin is not
+		`{"stage":"exporting","codes":["10019910"],"state":"PB","lang":"en"}`:        "100199=free notice:wheat-rule35/2026-27:all rule:wheat-rule:all",    // the notice about exactly this item decides
+		`{"stage":"exporting","codes":["110100"],"state":"PB","lang":"en"}`:          "110100=free notice:wheat-rule34/2026-27:all",
+		`{"stage":"not_exporting","codes":["440399"],"state":"AP","lang":"en"}`:      "440399=varies rule:red-sanders-rule:some", // one kind of the product is restricted
+		`{"stage":"exporting","codes":["070320"],"state":"MP","lang":"en"}`:          "",                                         // garlic is not onions
+		`{"stage":"exporting","codes":["610910"],"state":"TN","lang":"en"}`:          "",
+		`{"stage":"exporting","codes":["440131","610910"],"state":"TN","lang":"en"}`: "440131=restricted notice:04/2026-27:all",
+	} {
+		if got := position(body); got != want {
+			t.Errorf("%s:\n got  %q\n want %q", body, got, want)
+		}
 	}
 	// a notice that has been read says what it decided (catalog.notice_note), is linked by the codes it prints,
 	// and is left out once a later notice replaced it
@@ -382,5 +411,20 @@ func TestAtMostFiveNotices(t *testing.T) {
 	}
 	if n := len(Build(Request{Stage: "exporting", Codes: []string{"170199"}}, s, on("2026-12-31")).Notices); n != maxNotices {
 		t.Errorf("%d notices, want %d", n, maxNotices)
+	}
+}
+
+func TestPositionCodes(t *testing.T) {
+	for _, c := range []struct{ asked, want []string }{
+		{[]string{"440131"}, []string{"440131"}},
+		{[]string{"10019910"}, []string{"10019910"}},
+		{[]string{"10019910", "10019910"}, []string{"10019910"}},
+		{[]string{"10019910", "610910", "10019920"}, []string{"100199", "610910"}},
+		{[]string{"100199", "10019910"}, []string{"100199"}},
+		{[]string{"10019910", "100199", "10019920"}, []string{"100199"}},
+	} {
+		if got := positionCodes(c.asked); !slices.Equal(got, c.want) {
+			t.Errorf("positionCodes(%v) = %v, want %v", c.asked, got, c.want)
+		}
 	}
 }

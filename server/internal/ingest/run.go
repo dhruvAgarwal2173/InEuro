@@ -186,6 +186,10 @@ func checkSource(ctx context.Context, pool *pgxpool.Pool, hc *http.Client, s sou
 		if _, err = linkNotices(ctx, tx); err != nil {
 			return false, 0, 0, err
 		}
+		// and so may change what the plan says about them: the facts are put in order again
+		if _, _, err = reconcilePositions(ctx, tx); err != nil {
+			return false, 0, 0, err
+		}
 	}
 	status := "changed"
 	if firstRun {

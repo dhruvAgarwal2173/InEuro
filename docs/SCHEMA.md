@@ -39,6 +39,7 @@ licence ──< licence_product >── tariff_line         (what a product need
 source_item ──< notice_product                      (which products a DGFT export-policy notice is about)
 licence ──< notice_product                          (set when the link came from a policy row's watch words)
 source_item ──o notice_note                        (what the notice decided, read by hand; joined by number and date)
+licence, notice_note ──> export_position           (the facts about each tariff code, reconciled into one position)
 analytics.event                                     (usage events; names the visitor and address for 90 days)
 usage.visitor ──< usage.ledger                      (browsers seen, and what each paid request cost; PERSONAL DATA)
 usage.visitor ──< analytics.event                   (by the visitor id; no foreign key, rows outlive the visitor)
@@ -523,6 +524,27 @@ What a DGFT notice about export policy decided, in plain words, read by hand fro
 | codes | the tariff codes the notice prints (our own reading where it prints none; the seed file says so) |
 | replaced_by | the number of a later notice that replaced this one for the same goods. A replaced notice is not shown |
 | checked | the day the notice was read |
+
+### catalog.export_position (migration 0020): the facts about a product, reconciled
+
+Facts about the export of one product come from different places: our own rule rows (`licence` with `need = 'policy'`, each with a `status`), and DGFT's notices, read (`notice_note`) or not yet. Shown side by side they can repeat or contradict each other. So they are reconciled once, when they are loaded, and the result is saved here: one row for each six- and eight-digit code of the schedule that any fact is about. The plan's box, its "Prepare your product" part and its "no licence of its own" sentence all read this table, so they cannot disagree.
+
+| column | meaning |
+|---|---|
+| code | primary key: six or eight digits |
+| status | `free`, `free_with_conditions`, `restricted`, `prohibited`, `varies` (it depends on the exact kind), or empty when nothing read says whether the goods may be exported |
+| content | `{"facts": [...], "pending": [...]}`: the reconciled facts, the one that decides first, and the notices nobody has read yet (`catalog.ExportFact`) |
+
+Rebuilt whole by every seed and whenever the watcher stores a new notice. The rules are in `server/internal/ingest/reconcile.go`, a pure function with a test for each:
+
+1. A notice a later one replaced is not a fact about today.
+2. A rule row is our summary of the notices about its goods up to the day it was checked: such a notice is folded into the row. A read notice about a narrower group of goods that says something different is the more exact fact and is kept. A notice newer than the row is shown before it and filed for review.
+3. A notice nobody has read never sets the status; if recent it is kept as pending.
+4. A fact for a wider group of goods covers the whole product; one for a narrower group covers some kinds of it, unless it names every item the product has.
+5. The most specific fact about the whole product decides, the newest when two are equally specific. If a narrower fact says something else the status is `varies`.
+6. Two facts about the same goods and day that disagree: the stricter is used and the disagreement is filed.
+
+Disagreements the rules cannot settle are filed in `review_item` with `kind = 'rule_conflict'`.
 
 A new notice has no row until someone reads it: the plan then shows its title and asks the reader to read it. Most notices are scanned pages, so reading one needs a person or a model that reads images; the watcher files each new notice in `review_item`. The codes in `licence_product` are our own reading of each rule: no official list maps these rules to tariff codes.
 

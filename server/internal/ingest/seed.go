@@ -254,7 +254,11 @@ func Seed(ctx context.Context, pool *pgxpool.Pool, dir string) (schemes, newVers
 	if err != nil {
 		return 0, 0, err
 	}
-	slog.Info("licences loaded", "licences", licences, "notice_notes", notes, "notice_links", links)
+	positions, conflicts, err := reconcilePositions(ctx, tx)
+	if err != nil {
+		return 0, 0, err
+	}
+	slog.Info("licences loaded", "licences", licences, "notice_notes", notes, "notice_links", links, "export_positions", positions, "conflicts_filed", conflicts)
 	if err := tx.Commit(ctx); err != nil {
 		return 0, 0, err
 	}

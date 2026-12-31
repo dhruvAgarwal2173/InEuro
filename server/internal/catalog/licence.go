@@ -25,7 +25,11 @@ type Licence struct {
 	Link     Outside  `json:"link" yaml:"link"`                       // the issuing body's own page on getting it
 	Check    *Outside `json:"check,omitempty" yaml:"check,omitempty"` // an official public page where one can be looked up
 	// Relay names a lookup this site can run from its own page (server/internal/lookup). Empty: the check link is opened instead.
-	Relay   string     `json:"relay,omitempty" yaml:"relay,omitempty"`
+	Relay string `json:"relay,omitempty" yaml:"relay,omitempty"`
+	// Status is for policy rows only: the export policy of the goods as the row describes it
+	// (free | free_with_conditions | restricted | prohibited | mixed). It is what the row brings to
+	// the reconciled position of a product (catalog.export_position).
+	Status  string     `json:"status,omitempty" yaml:"status,omitempty"`
 	Source  SourceLink `json:"source" yaml:"source"`   // where the rule is written
 	Checked string     `json:"checked" yaml:"checked"` // the day the source was read, "31 Dec 2026"
 }
@@ -55,24 +59,34 @@ func Licences(ctx context.Context, db DB) ([]Licence, error) {
 // LicenceHit says that a licence is for one of the codes asked about.
 type LicenceHit struct {
 	ID, Need, Code string
+	// Some: the licence is stated only for narrower codes than the one asked about, and they do
+	// not cover every line the schedule has under it: it is for some kinds of the product.
+	Some bool
 }
 
 // LicencesFor returns the licences whose products include each code (six or eight digits),
-// in the order of the seed file.
+// in the order of the seed file. A licence stated for a narrower code than the one asked about
+// (an eight-digit item under a six-digit product) is included: it is for some kinds of that product.
 func LicencesFor(ctx context.Context, db DB, codes []string) ([]LicenceHit, error) {
 	rows, err := db.Query(ctx, `
-		SELECT DISTINCT l.id, l.need, c.code, l.position
+		SELECT l.id, l.need, c.code,
+		       bool_and(length(lp.hs_prefix) > length(c.code)) AND EXISTS (
+		         SELECT 1 FROM catalog.tariff_line t
+		         WHERE length(t.code) = 8 AND left(t.code, length(c.code)) = c.code AND NOT EXISTS (
+		           SELECT 1 FROM catalog.licence_product o
+		           WHERE o.licence_id = l.id AND left(t.code, length(o.hs_prefix)) = o.hs_prefix))
 		FROM unnest($1::text[]) AS c(code)
-		JOIN catalog.licence_product lp ON left(c.code, length(lp.hs_prefix)) = lp.hs_prefix
+		JOIN catalog.licence_product lp
+		  ON left(c.code, length(lp.hs_prefix)) = lp.hs_prefix OR left(lp.hs_prefix, length(c.code)) = c.code
 		JOIN catalog.licence l ON l.id = lp.licence_id
+		GROUP BY l.id, l.need, c.code, l.position
 		ORDER BY l.position, c.code`, codes)
 	if err != nil {
 		return nil, err
 	}
 	return pgx.CollectRows(rows, func(r pgx.CollectableRow) (LicenceHit, error) {
 		var h LicenceHit
-		var pos int
-		return h, r.Scan(&h.ID, &h.Need, &h.Code, &pos)
+		return h, r.Scan(&h.ID, &h.Need, &h.Code, &h.Some)
 	})
 }
 
