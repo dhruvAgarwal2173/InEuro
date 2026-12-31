@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import IecCheck, { type IecText } from "@/components/IecCheck";
 import ProductNeeds, { type NeedsLicence, type NeedsText } from "@/components/ProductNeeds";
+import RelayCheck, { UDYAM_SITE, type RelayText } from "@/components/RelayCheck";
 import StatusBadge from "@/components/StatusBadge";
 import BusinessForm, { type FormText } from "@/components/BusinessForm";
 import type { Dictionary } from "@/dictionaries/en";
@@ -13,7 +14,6 @@ import { base } from "@/lib/paths";
 import type { Insight } from "@/lib/planApi";
 import { track } from "@/lib/track";
 import { useFlow } from "@/lib/useFlow";
-import RelayCheck, { UDYAM_SITE, type RelayText } from "@/components/RelayCheck";
 
 export interface PlanAction {
   id: string;
