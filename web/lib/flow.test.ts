@@ -809,8 +809,8 @@ describe("small pure functions", () => {
     expect(parseDone({ done: "" })).toEqual([]);
     expect(parseDone({ done: "iec-apply,iec-apply" })).toEqual(["iec-apply"]);
     // anything that is not a step id drops the whole list: a name, a PAN, a space, a capital letter, markup
-    for (const bad of ["iec-apply,Lakshmi Exports", "ABCDE1234F", "iec apply", "iec-apply,", "<script>", "a".repeat(41), "a,b,c,d,e,f,g", "a,".repeat(400)]) expect(parseDone({ done: bad })).toEqual([]);
-    expect(parseDone({ done: "a,b,c,d,e,f" })).toHaveLength(6);
+    for (const bad of ["iec-apply,Lakshmi Exports", "ABCDE1234F", "iec apply", "iec-apply,", "<script>", "a".repeat(41), Array.from({ length: 19 }, (_, i) => "s" + i).join(","), "a,".repeat(400)]) expect(parseDone({ done: bad })).toEqual([]);
+    expect(parseDone({ done: Array.from({ length: 18 }, (_, i) => "s" + i).join(",") })).toHaveLength(18);
   });
 
   test("the state lists", () => {

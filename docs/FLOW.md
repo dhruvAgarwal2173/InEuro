@@ -52,9 +52,9 @@ One reading column:
 1. Strip: "Cotton T-shirts · Tamil Nadu · Not exporting yet · Change".
 2. One insight: a headline with two numbers, one sentence on the duty, a caption with year and source.
 3. "The catch".
-4. "Your next 3 steps", each with a tick box and one link.
-5. "Who can help".
-6. "More": other schemes that fit, "Show the working", the IEC check.
+4. "Check this first", only when India limits the export of the product: the rule, and DGFT's notices about it from the last 12 months.
+5. "Get ready to export": one list with one count and one meter. Its parts, in order, each shown only when it has something: "Prepare your business", "Prepare your product", "Prepare for Europe", "Prepare each shipment", "Claim your refunds" (`web/lib/readiness.ts` says which part a step or a licence belongs to). A line is a step of the catalogue or a licence the product needs; both have the same tick box. The first line not ticked is marked "Do this next" and carries the page's main button. A scheme's helpdesk sits on the step of that scheme. "Prepare your business" also holds the business type box, the IEC check and the Udyam check.
+6. "More": other products, schemes that fit (a helpdesk with no step of its own sits under its scheme's card), "Show the working".
 7. Footer: "Checked on <date>" and the deal status.
 
 The page reads the saved profile, or `?code=&stage=&state=` so the address can be shared. "Share my plan" gives that address with the ticked steps added (`&done=`), so the plan and the progress travel together (2.7).
@@ -477,7 +477,7 @@ The full answer is never written to storage. A page opened cold (a bookmark, a r
 | 31, 32 (`TICK`) | `done` |
 | 33, 34, 35 (`ADOPT`) | `stage`, `state`, `products`, `plan`; `done` when the link carries ticks |
 
-The machine never writes `iec`, `checked` or `form`. `IecCheck` owns the first two keys. `ProductNeeds` owns `held`, the licences the owner ticked as "I have this" (licence id → day). `RelayCheck` (a drug licence number inside `ProductNeeds`, the Udyam number in the plan's "More") owns no key: the number typed and the official site's answer stay in memory and are gone on reload. `BusinessForm` owns `form`, the legal form of the business (lib/businessForm.ts): picked by the owner, or read in the browser from a GST number or PAN that is not stored or sent.
+The machine never writes `iec`, `checked` or `form`. `IecCheck` owns the first two keys. A licence the plan names (not a rule that only changes often) is ticked like a step: its id is kept in `plan.needs` beside `plan.actions`, its tick in `done`, and it travels in `done=` of a shared link (at most 18 ids). Ticks an older build kept under `held` are read into `done`. `RelayCheck` (a drug licence number inside `PlanView`, the Udyam number in the plan's "More") owns no key: the number typed and the official site's answer stay in memory and are gone on reload. `BusinessForm` owns `form`, the legal form of the business (lib/businessForm.ts): picked by the owner, or read in the browser from a GST number or PAN that is not stored or sent.
 Nothing typed or spoken is ever written: not `text`, not `turns`, not the audio. See 3.1 for what a product name may be.
 
 **On `plan_ready` and `plan_hold`**, and again when `shared` changes there, it sets the address to `/{lang}/plan/?` + `shareQuery(draft, theirs)` with `history.replaceState`, so copying the address shares the plan. For an own plan `theirs` is empty and the address carries no ticks: a reload after unticking a step must not read old ticks back. For a plan opened from a link the sender's ticks stay in the address, so a reload shows the same thing; after `ADOPT` they leave it. On the public site that address sits under the site's base path (`base()` in `web/lib/paths.ts`; Next.js adds the base path to its own links and router moves, never to an address written by hand). The page is reached at the bare `/{lang}/plan/`, which is the address the browser fetched ahead, and reads the plan from what was just saved.

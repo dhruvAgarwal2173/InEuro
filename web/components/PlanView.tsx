@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import IecCheck, { type IecText } from "@/components/IecCheck";
-import ProductNeeds, { type NeedsLicence, type NeedsText } from "@/components/ProductNeeds";
-import RelayCheck, { UDYAM_SITE, type RelayText } from "@/components/RelayCheck";
+import RelayCheck, { UDYAM_SITE, type RelayKind, type RelayText } from "@/components/RelayCheck";
 import StatusBadge from "@/components/StatusBadge";
+import { LeaveDialog, OutLink } from "@/components/OutLink";
 import BusinessForm, { type FormText } from "@/components/BusinessForm";
 import type { Dictionary } from "@/dictionaries/en";
-import type { Status } from "@/lib/catalog";
+import type { Licence, Status } from "@/lib/catalog";
 import { dutyRange, euros } from "@/lib/money";
 import { base } from "@/lib/paths";
-import type { Insight } from "@/lib/planApi";
+import type { Insight, PlanResponse } from "@/lib/planApi";
+import { GROUPS, groupOfLicence, groupOfStep, type Group } from "@/lib/readiness";
 import { track } from "@/lib/track";
 import { shareQuery, ticked } from "@/lib/flow";
 import { today, useFlow } from "@/lib/useFlow";
@@ -28,6 +29,18 @@ export interface PlanScheme {
   summary: string;
   needs: string;
 }
+/** What the plan page is handed of the licences catalogue. */
+export type NeedsLicence = Pick<Licence, "id" | "need" | "name" | "body" | "text" | "link" | "check" | "relay" | "checked">;
+export type NeedsText = Dictionary["needs"];
+type Helpdesk = PlanResponse["help"][number];
+/** One line of the list: a step (`a`) or a licence (`l`), never both. */
+type Item = { id: string; group: Group; help: Helpdesk[] } & ({ a: PlanAction; endsOn?: string; l?: undefined } | { l: NeedsLicence; many: string; a?: undefined; endsOn?: undefined });
+
+// DGFT's own page for the export policy of a tariff code. Opened in a new tab; nothing is read from it here.
+const DGFT_POLICY = "https://www.dgft.gov.in/CP/?opt=itchs-import-export";
+// The licences whose official lookup this page can run itself (the catalogue's `relay`).
+const relays: RelayKind[] = ["drug-licence"];
+
 export interface PlanText {
   plan: Dictionary["plan"];
   states: Record<string, string>;
@@ -77,6 +90,7 @@ export default function PlanView({
   schemes,
   credit,
   deal,
+  deals,
 }: {
   lang: string;
   locale: string;
@@ -92,6 +106,8 @@ export default function PlanView({
   credit: { text: string; name: string; page: string } | null;
   /** the EU deal as published, for the screens that make no request */
   deal: { status: string; since: string; checked: string } | null;
+  /** every deal with Europe as published: where each one stands */
+  deals: { slug: string; title: string; status: string; since: string; checked: string }[];
 }) {
   const { flow, send, plan, again, arrived } = useFlow("plan", lang);
   const { at, ctx } = flow;
@@ -116,6 +132,23 @@ export default function PlanView({
   // Where the phone has its own share sheet, that opens as well. Where the copy fails the link is shown, to be
   // copied by hand.
   const [sent, setSent] = useState<"" | "copied" | "manual">("");
+  // The parts of the list the person opened or closed by hand. A part not in here is open only while it is the current one.
+  const [opened, setOpened] = useState<Partial<Record<Group, boolean>>>({});
+  // When a tick finishes a part, the next part opens and the page moves to it. `partNow` is the current part as
+  // last drawn; `justTicked` says the change came from a tick on this screen, not from loading or adopting a plan.
+  const partNow = useRef<Group | undefined>(undefined);
+  const partWas = useRef<Group | undefined>(undefined);
+  const justTicked = useRef(false);
+  useEffect(() => {
+    const to = partNow.current;
+    if (!to && partWas.current && justTicked.current) setOpened({}); // the last tick of the list: every part closes
+    if (to && partWas.current && to !== partWas.current && justTicked.current) {
+      setOpened({}); // back to one open part: the new current one
+      requestAnimationFrame(() => document.getElementById(`plan-part-${to}`)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+    }
+    justTicked.current = false;
+    partWas.current = to;
+  });
   const link = () => location.origin + base(`/${lang}/plan/?${shareQuery(draft, ticked(saved))}`);
   const share = async () => {
     const url = link();
@@ -271,80 +304,140 @@ export default function PlanView({
     );
   }
 
-  // One step with its tick box. The tick is saved on this device; a shared plan's boxes are off.
-  // `next` is the first step not yet ticked: it alone carries the page's main button.
-  const step = (a: PlanAction, endsOn: string | undefined, next: boolean) => {
-    const done = shared ? theirs.includes(a.id) : !!saved.done[a.id]; // on a plan from a link: the sender's tick, shown and not changed
+  // One line of the list with its tick box: a step of the catalogue, or a licence the product needs.
+  // The tick is saved on this device; a shared plan's boxes are off.
+  // `next` is the first line not yet ticked: it alone carries the page's main button.
+  const isDone = (id: string) => (shared ? theirs.includes(id) : !!saved.done[id]); // on a plan from a link: the sender's tick, shown and not changed
+  const outside = (href: string, label: string, cta: string) => (
+    <OutLink href={href} className={quiet} cta={cta}>
+      {label}
+    </OutLink>
+  );
+  const desk = (h: Helpdesk) => (
+    <p className="flex flex-wrap gap-2">
+      {h.phone && (
+        <a href={`tel:${h.phone.replace(/[^\d+]/g, "")}`} data-cta="plan_call" className="act">
+          {icon("M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z", "size-[1.125rem] shrink-0")}
+          <span className="min-w-0">
+            {t.call} {h.phone}
+          </span>
+        </a>
+      )}
+      {h.email && (
+        <a href={`mailto:${h.email}`} data-cta="plan_email" className="act">
+          {icon("M4 6h16v12H4zM4 7l8 6 8-6", "size-[1.125rem] shrink-0")}
+          <span className="min-w-0">
+            {t.email} {h.email}
+          </span>
+        </a>
+      )}
+    </p>
+  );
+  const line = (x: Item, next: boolean) => {
+    const done = isDone(x.id);
     const code = first ? (first.code ?? first.hs6) : "";
-    const href = `/${lang}/${a.link.href}/` + (a.link.href === "schemes/rodtep/list" && code ? `?q=${code}` : "");
+    // On a phone: as wide as the card's text column and the tick box together. On a wider screen: its own width, under the text.
+    const wide = "btn -ml-10 mt-3 w-[calc(100%+2.5rem)] justify-between text-left sm:ml-0 sm:w-fit sm:min-w-64";
     return (
       <li
-        key={a.id}
+        key={x.id}
         className="card p-4 data-[done]:border-transparent data-[done]:bg-ok-bg data-[done]:shadow-none data-[next]:border-2 data-[next]:border-box-edge data-[next]:p-[15px]"
-        data-step={a.id}
+        data-step={x.id}
+        data-kind={x.l ? "need" : "step"}
         data-done={done ? "" : undefined}
         data-next={next ? "" : undefined}
       >
+        {next && <p className="mb-1.5 pl-10 text-sm font-bold uppercase tracking-wide text-accent">{P.nextLabel}</p>}
         <label className={`flex min-h-11 items-start gap-3 ${shared ? "" : "cursor-pointer"}`}>
           <input
             type="checkbox"
             checked={done}
             disabled={shared}
             onChange={(e) => {
-              if (e.target.checked) track("step_done", { id: a.id });
-              send({ type: "TICK", id: a.id, done: e.target.checked, on: today() });
+              if (e.target.checked) track("step_done", { id: x.id });
+              justTicked.current = e.target.checked;
+              send({ type: "TICK", id: x.id, done: e.target.checked, on: today() });
             }}
             className="tick mt-0.5 size-7 shrink-0"
           />
           <span className="min-w-0">
-            <span className="block text-lg font-semibold">{a.title}</span>
+            <span className="block text-lg font-semibold">{x.a ? x.a.title : x.l.name}</span>
             {done && <span className="block text-sm font-semibold text-ok">{P.done}</span>}
           </span>
         </label>
-        <div className="pl-10">
-          {a.text && <p className="mt-1">{a.text}</p>}
-          {endsOn && <p className="mt-1 text-sm text-warn">{P.endsOn.replace("{date}", date(endsOn))}</p>}
-          {next ? (
-            // as wide as the card's text column and the tick box together
-            <Link href={href} data-cta="plan_step" className="btn -ml-10 mt-3 w-[calc(100%+2.5rem)] justify-between text-left">
-              {a.link.label}
-              {arrow}
-            </Link>
-          ) : (
-            <Link href={href} data-cta="plan_step" className={quiet}>
-              {a.link.label}
-            </Link>
-          )}
-        </div>
-      </li>
-    );
-  };
-  const known = (ids: string[]) => ids.flatMap((id) => actions.filter((a) => a.id === id));
-  const steps = (list: { a: PlanAction; endsOn?: string }[]) => {
-    if (list.length === 0) return null;
-    const count = list.filter((x) => (shared ? theirs.includes(x.a.id) : saved.done[x.a.id])).length;
-    const counted = !shared || theirs.length > 0; // a link without ticks says nothing about progress
-    const next = shared ? undefined : list.find((x) => !saved.done[x.a.id])?.a.id;
-    return (
-      <section aria-labelledby="plan-steps" className="mt-10" data-steps>
-        <div className="flex flex-wrap items-end justify-between gap-x-3">
-          <h2 id="plan-steps" className="text-2xl font-bold">
-            {P.stepsTitle.replace("{n}", String(list.length))}
-          </h2>
-          {counted && <p className="text-[0.9375rem] font-semibold text-muted">{P.barProgress.replace("{done}", String(count)).replace("{total}", String(list.length))}</p>}
-        </div>
-        {/* one part for each step; the words beside the heading say the same */}
-        {counted && (
-          <div aria-hidden="true" className="meter mt-2.5">
-            {list.map((x, i) => (
-              <i key={x.a.id} data-on={i < count ? "" : undefined} />
+        {x.a && (
+          <div className="pl-10">
+            {x.a.text && <p className="mt-1">{x.a.text}</p>}
+            {x.endsOn && <p className="mt-1 text-sm text-warn">{P.endsOn.replace("{date}", date(x.endsOn))}</p>}
+            {(() => {
+              const href = `/${lang}/${x.a.link.href}/` + (x.a.link.href === "schemes/rodtep/list" && code ? `?q=${code}` : "");
+              return next ? (
+                <Link href={href} data-cta="plan_step" className={wide}>
+                  {x.a.link.label}
+                  {arrow}
+                </Link>
+              ) : (
+                <Link href={href} data-cta="plan_step" className={quiet}>
+                  {x.a.link.label}
+                </Link>
+              );
+            })()}
+            {x.help.map((h) => (
+              <div key={h.phone + h.email} className="mt-3 border-t border-line pt-3" data-help>
+                <p className="mb-2 text-sm text-muted">{P.helpAsk.replace("{name}", h.name)}</p>
+                {desk(h)}
+              </div>
             ))}
           </div>
         )}
-        <ol className="mt-4 space-y-3">{list.map((x) => step(x.a, x.endsOn, x.a.id === next))}</ol>
-      </section>
+        {x.l && (
+          <div className="pl-10" data-need-kind={x.l.need}>
+            <p className="text-sm text-muted">
+              <span className="font-semibold text-ink">{needs.tag[x.l.need]}</span>
+              {[x.l.body && needs.issuedBy.replace("{body}", x.l.body), x.many && needs.forProducts.replace("{products}", x.many)].filter(Boolean).map((v) => ` · ${v}`)}
+            </p>
+            <p className="mt-1">{x.l.text}</p>
+            {x.l.checked && <p className="mt-1 text-sm text-muted">{needs.readOn.replace("{date}", x.l.checked)}</p>}
+            {next ? (
+              <OutLink href={x.l.link.url} cta="need_link" className={wide}>
+                {x.l.link.label}
+                {arrow}
+              </OutLink>
+            ) : (
+              <p className="mt-1">{outside(x.l.link.url, x.l.link.label, "need_link")}</p>
+            )}
+            {x.l.check && <p>{outside(x.l.check.url, x.l.check.label, "need_check")}</p>}
+            {!shared && x.l.check && relays.includes(x.l.relay as RelayKind) && <RelayCheck kind={x.l.relay as RelayKind} t={relay} official={x.l.check} />}
+          </div>
+        )}
+      </li>
     );
   };
+  // The list's heading, with how far along it is: the words, and one part of the meter for each line.
+  const listHead = (all: Item[], meter = true) => {
+    const count = all.filter((x) => isDone(x.id)).length;
+    const counted = all.length > 0 && (!shared || theirs.length > 0); // a link without ticks says nothing about progress
+    return (
+      <>
+        <div className="flex flex-wrap items-end justify-between gap-x-3">
+          <h2 id="plan-steps" className="text-2xl font-bold">
+            {P.readyTitle}
+          </h2>
+          {counted && <p className="text-[0.9375rem] font-semibold text-muted">{P.barProgress.replace("{done}", String(count)).replace("{total}", String(all.length))}</p>}
+        </div>
+        {counted && meter && (
+          <div aria-hidden="true" className="meter mt-2.5">
+            {all.map((x, i) => (
+              <i key={x.id} data-on={i < count ? "" : undefined} />
+            ))}
+          </div>
+        )}
+      </>
+    );
+  };
+  const nextOf = (all: Item[]) => (shared ? undefined : all.find((x) => !saved.done[x.id])?.id);
+  const known = (ids: string[]) => ids.flatMap((id) => actions.filter((a) => a.id === id));
+  const stepItem = (a: PlanAction, endsOn?: string, help: Helpdesk[] = []): Item => ({ id: a.id, group: groupOfStep(a.id), a, endsOn, help });
 
   if (at === "plan_loading") {
     return (
@@ -360,7 +453,7 @@ export default function PlanView({
   }
 
   if (at === "plan_error" || !plan) {
-    const mine = shared ? [] : known(saved.plan?.actions ?? []);
+    const mine = shared ? [] : known(saved.plan?.actions ?? []).map((a) => stepItem(a));
     return (
       <div data-flow={at}>
         {title}
@@ -372,8 +465,13 @@ export default function PlanView({
         <button type="button" onClick={() => send({ type: "RETRY" })} className={`mt-4 ${solid}`}>
           {P.retry}
         </button>
-        {mine.length > 0 && <p className="mt-8">{P.savedSteps}</p>}
-        {steps(mine.map((a) => ({ a })))}
+        {mine.length > 0 && (
+          <section aria-labelledby="plan-steps" className="mt-8" data-steps>
+            <p className="mb-6">{P.savedSteps}</p>
+            {listHead(mine)}
+            <ol className="mt-4 space-y-3">{mine.map((x) => line(x, x.id === nextOf(mine)))}</ol>
+          </section>
+        )}
       </div>
     );
   }
@@ -442,7 +540,40 @@ export default function PlanView({
   const others = plan.insights.slice(1);
   const nameOf = (hs6: string) => plan.products.find((p) => p.hs6 === hs6)?.name || draft.products.find((p) => p.hs6 === hs6)?.name || spaced(hs6);
   const cards = plan.schemes.flatMap((s) => schemes.filter((x) => x.slug === s.slug).map((x) => ({ ...x, status: s.status })));
-  const schemeName = (slug: string) => schemes.find((s) => s.slug === slug)?.name ?? "";
+
+  // The list: every step and every licence of this plan, each in its part, in the order a business meets them.
+  // A helpdesk sits on the step of the scheme it answers for; one with no such step, on that scheme's card below.
+  const onStep = (h: Helpdesk) => plan.actions.find((a) => a.scheme && h.schemes.includes(a.scheme))?.id;
+  const stepItems = plan.actions.flatMap((a) => known([a.id]).map((k) => stepItem(k, a.ends_on, plan.help.filter((h) => onStep(h) === a.id))));
+  const found = plan.licences; // null: an API that does not know about licences, which says nothing either way
+  const matched = (found ?? []).flatMap((f) => licences.filter((c) => c.id === f.id).map((l) => ({ l, hs6: f.hs6 })));
+  const needItems = matched
+    .filter((r) => r.l.need !== "policy")
+    .map((r): Item => ({ id: r.l.id, group: groupOfLicence(r.l.id, r.l.need), l: r.l, many: plan.products.length > 1 ? r.hs6.map(nameOf).join(", ") : "", help: [] }));
+  const parts = GROUPS.map((g) => ({ g, items: [...stepItems, ...needItems].filter((x) => x.group === g) }));
+  const all = parts.flatMap((p) => p.items);
+  const next = nextOf(all);
+  // The parts that have something to show, and the one being worked on: the first with a line not yet ticked.
+  const shown = parts
+    .map((p) => ({ ...p, own: p.g === "business" && !shared, product: p.g === "product" && !!found && plan.products.length > 0, europe: p.g === "europe" && deals.length > 0 }))
+    .filter((p) => p.items.length > 0 || p.own || p.product || p.europe);
+  const counted = !shared || theirs.length > 0; // a link without ticks says nothing about progress
+  // When every line is ticked there is no current part. A list with no lines at all opens its first part.
+  const current = (shown.find((p) => p.items.some((x) => !isDone(x.id))) ?? (all.length ? undefined : shown[0]))?.g;
+  partNow.current = current;
+  const isOpen = (g: Group) => opened[g] ?? g === current;
+  const goTo = (g: Group) => {
+    setOpened((o) => ({ ...o, [g]: true }));
+    requestAnimationFrame(() => document.getElementById(`plan-part-${g}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+  // Rules that can stop the export altogether, and the official notices about them: shown before the list.
+  const rules = matched.filter((r) => r.l.need === "policy");
+  const notices = found ? plan.notices : [];
+  // Products with nothing of their own to get. Decided from the server's answer, not from the rows this build
+  // can word: a licence the server names and this build's catalogue lacks must never turn into "nothing needed".
+  const covered = new Set((found ?? []).filter((f) => f.need !== "benefits").flatMap((f) => f.hs6));
+  const plain = found && found.every((f) => licences.some((c) => c.id === f.id)) ? plan.products.map((p) => p.hs6).filter((h) => !covered.has(h)) : [];
+  const cardDesk = (slug: string) => plan.help.filter((h) => !onStep(h) && h.schemes[0] === slug);
 
   return (
     <div data-flow={at}>
@@ -470,47 +601,167 @@ export default function PlanView({
         </section>
       )}
 
-      {steps(plan.actions.flatMap((a) => known([a.id]).map((k) => ({ a: k, endsOn: a.ends_on }))))}
-      {shareBox}
-
-      {plan.help.length > 0 && (
-        <section aria-labelledby="plan-help" className="mt-10" data-help>
-          <h2 id="plan-help" className="text-2xl font-bold">
-            {P.helpTitle}
+      {(rules.length > 0 || notices.length > 0) && (
+        <section aria-labelledby="plan-stop" className="card mt-7 border-warn/45 p-5" data-stop>
+          <h2 id="plan-stop" className="flex items-center gap-2 text-xl font-bold text-warn">
+            {icon("M12 3.5l8.5 8.5-8.5 8.5L3.5 12 12 3.5zM12 8.5v4.5M12 15.8v.2", "size-[1.375rem] shrink-0")}
+            {P.stopTitle}
           </h2>
-          <ul className="card mt-4 divide-y divide-line px-4">
-            {plan.help.map((h) => {
-              const names = h.schemes.map(schemeName).filter(Boolean).join(", ");
-              return (
-                <li key={h.phone + h.email} className="py-4">
-                  <p className="font-semibold">{h.name}</p>
-                  <p className="mt-2.5 flex flex-wrap gap-2">
-                    {h.phone && (
-                      <a href={`tel:${h.phone.replace(/[^\d+]/g, "")}`} data-cta="plan_call" className="act">
-                        {icon("M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z", "size-[1.125rem] shrink-0")}
-                        <span className="min-w-0">
-                          {t.call} {h.phone}
-                        </span>
-                      </a>
-                    )}
-                    {h.email && (
-                      <a href={`mailto:${h.email}`} data-cta="plan_email" className="act">
-                        {icon("M4 6h16v12H4zM4 7l8 6 8-6", "size-[1.125rem] shrink-0")}
-                        <span className="min-w-0">
-                          {t.email} {h.email}
-                        </span>
-                      </a>
-                    )}
-                  </p>
-                  {names && <p className="mt-2 text-[0.8125rem] text-muted">{P.helpFor.replace("{scheme}", names)}</p>}
-                </li>
-              );
-            })}
-          </ul>
+          <p className="mt-2">{P.stopLead}</p>
+          {rules.map(({ l }) => (
+            <div key={l.id} className="mt-4 border-t border-line pt-3" data-rule={l.id}>
+              <h3 className="font-bold">{l.name}</h3>
+              <p className="mt-1">{l.text}</p>
+              {l.checked && <p className="mt-1 text-sm text-muted">{needs.readOn.replace("{date}", l.checked)}</p>}
+              {outside(l.link.url, l.link.label, "need_link")}
+            </div>
+          ))}
+          {notices.length > 0 && (
+            <div className="mt-4 border-t border-line pt-3" data-notices>
+              <h3 className="font-bold">{needs.noticesTitle}</h3>
+              <p className="mt-1">{needs.noticesLead}</p>
+              <ul className="mt-3 space-y-3">
+                {notices.map((n) => (
+                  <li key={n.date + n.number + n.title}>
+                    <p className="text-sm text-muted">{n.number ? needs.notice.replace("{date}", date(n.date)).replace("{number}", n.number) : date(n.date)}</p>
+                    <p className="font-semibold">{n.title}</p>
+                    {outside(n.url, needs.readNotice, "need_notice")}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 
-      <ProductNeeds t={needs} relay={relay} catalogue={licences} found={plan.licences} notices={plan.notices} products={plan.products.map((p) => p.hs6)} nameOf={nameOf} date={date} shared={shared} />
+      <section aria-labelledby="plan-steps" className="mt-10" data-steps>
+        {listHead(all, false)}
+        {/* On a plan from a link the tick boxes are off. Said here, beside them, with the way to turn them on. */}
+        {shared && (
+          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl bg-soft px-4 py-2" data-shared-ticks>
+            <span className="font-semibold">{P.sharedNote}</span>
+            <button type="button" onClick={() => send({ type: "ADOPT", on: today() })} data-cta="plan_adopt_list" className={quiet}>
+              {P.adopt}
+            </button>
+          </p>
+        )}
+
+        {/* The whole job on one screen, before any of it: one plain sentence for each part. */}
+        <div className="card mt-4 px-4 py-3" data-overview>
+          <p className="text-[0.9375rem] text-muted">{P.overviewLead}</p>
+          <ol className="mt-1 divide-y divide-line">
+            {shown.map((p, n) => {
+              const left = p.items.filter((x) => !isDone(x.id)).length;
+              return (
+                <li key={p.g}>
+                  <button type="button" onClick={() => goTo(p.g)} className="press group -mx-2 flex min-h-11 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-xl px-2 py-2.5 text-left hover:bg-soft" data-overview-part={p.g}>
+                    <span aria-hidden="true" className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${p.items.length > 0 && left === 0 ? "bg-ok-bg text-ok" : "bg-tint text-tint-ink"}`}>
+                      {p.items.length > 0 && left === 0 ? icon("M5 12.5l4.5 4.5L19 7.5", "size-4") : n + 1}
+                    </span>
+                    <span className="min-w-0 grow">
+                      <span className="block font-semibold text-accent group-hover:underline group-hover:underline-offset-4">{P.part[p.g]}</span>
+                      <span className="block text-sm text-muted">{P.partLead[p.g]}</span>
+                    </span>
+                    {p.items.length > 0 && counted && (
+                      <span className={`shrink-0 text-sm font-semibold max-sm:hidden ${left === 0 ? "text-ok" : "text-muted"}`}>{left === 0 ? P.done : P.toDo.replace("{n}", String(left))}</span>
+                    )}
+                    {icon("M9 6l6 6-6 6", "size-5 shrink-0 text-accent")}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {/* The route: one stop for each part. The part being worked on also shows a small stop for each of its lines. */}
+        {all.length > 0 && (
+          <div className="sticky top-0 z-10 -mx-5 mt-6 border-b border-line bg-bg px-5 py-2.5" data-route={current ?? "done"}>
+            {current ? (
+              <p className="text-sm font-semibold">
+                <span className="text-muted">{P.partOf.replace("{n}", String(shown.findIndex((p) => p.g === current) + 1)).replace("{total}", String(shown.length))}</span> {P.part[current]}
+              </p>
+            ) : (
+              <p className="text-sm font-semibold text-ok">{P.barProgress.replace("{done}", String(all.length)).replace("{total}", String(all.length))}</p>
+            )}
+            <div aria-hidden="true" className="mt-2 flex items-center gap-1.5">
+              {shown.map((p, n) => {
+                const at = current ? shown.findIndex((q) => q.g === current) : shown.length;
+                return (
+                  <Fragment key={p.g}>
+                    <i className={`size-3 shrink-0 rounded-full transition-colors duration-300 ${n < at ? "bg-ok" : n === at ? "bg-accent ring-4 ring-tint" : "bg-line"}`} data-stop-of={p.g} />
+                    {n === at
+                      ? p.items.map((x) => <i key={x.id} className={`h-1.5 min-w-2 flex-1 rounded-full transition-colors duration-300 ${isDone(x.id) ? "bg-ok" : "bg-line"}`} data-mini={x.id} />)
+                      : n < shown.length - 1 && <i className={`h-0.5 shrink-0 ${current ? "w-3" : "flex-1"} ${n < at ? "bg-ok" : "bg-line"}`} />}
+                  </Fragment>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {shown.map(({ g, items, own, product, europe }) => {
+          const open = isOpen(g);
+          const done = items.filter((x) => isDone(x.id)).length;
+          return (
+            <section key={g} aria-labelledby={`plan-part-${g}`} className="mt-7" data-part={g} data-open={open ? "" : undefined}>
+              <h3 id={`plan-part-${g}`} className="scroll-mt-20 text-xl font-bold">
+                <button type="button" aria-expanded={open} aria-controls={`plan-part-${g}-body`} onClick={() => setOpened((o) => ({ ...o, [g]: !open }))} className="press -mx-2 flex min-h-11 w-[calc(100%+1rem)] cursor-pointer items-center justify-between gap-3 rounded-xl px-2 text-left" data-part-toggle>
+                  <span>{P.part[g]}</span>
+                  <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-muted">
+                    {items.length > 0 && counted && <span className={done === items.length ? "text-ok" : ""}>{done === items.length ? P.done : P.toDo.replace("{n}", String(items.length - done))}</span>}
+                    {icon(open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6", "size-5 text-accent")}
+                  </span>
+                </button>
+              </h3>
+              <div id={`plan-part-${g}-body`} hidden={!open}>
+              <p className="text-[0.9375rem] text-muted">{P.partLead[g]}</p>
+              {europe && (
+                // Where each deal stands, as published: the ones in force first.
+                <div className="card mt-3 px-4 py-3" data-deals-now>
+                  <h4 className="text-[0.9375rem] font-bold">{P.dealsNow}</h4>
+                  <ul className="mt-1 divide-y divide-line">
+                    {[...deals.filter((d) => d.status === "in_force"), ...deals.filter((d) => d.status !== "in_force")].map((d) => (
+                      <li key={d.slug} data-deal={d.slug} data-deal-status={d.status}>
+                        <Link href={`/${lang}/deals/${d.slug}/`} data-cta="plan_deal" className="press -mx-2 flex min-h-11 items-center justify-between gap-3 rounded-xl px-2 py-2">
+                          <span className="min-w-0">
+                            <span className="block font-semibold text-accent underline underline-offset-4">{d.title}</span>
+                            <span className={`block text-sm ${d.status === "in_force" ? "font-semibold text-ok" : "text-muted"}`}>{dealStatus(d)}</span>
+                          </span>
+                          {icon("M9 6l6 6-6 6", "size-5 shrink-0 text-accent")}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {deals[0].checked && <p className="mt-1 text-sm text-muted">{P.checked.replace("{date}", deals[0].checked)}</p>}
+                </div>
+              )}
+              {items.length > 0 && <ol className="mt-3 space-y-3">{items.map((x) => line(x, x.id === next))}</ol>}
+              {product && (
+                <div className="mt-3 text-[0.9375rem]" data-needs-foot>
+                  {plain.length > 0 && <p data-needs-none>{needs.none.replace("{products}", plain.map(nameOf).join(", "))}</p>}
+                  <p>{outside(DGFT_POLICY, needs.confirm, "need_policy")}</p>
+                  <p className="text-sm text-muted">{needs.note}</p>
+                </div>
+              )}
+              {own && (
+                <>
+                  <BusinessForm lang={lang} t={form} />
+                  <IecCheck lang={lang} locale={locale} t={iec} place="prompt" />
+                  <section aria-labelledby="udyam-check" className="card mt-3 p-5">
+                    <h4 id="udyam-check" className="text-lg font-bold">
+                      {relay.udyam.title}
+                    </h4>
+                    <p className="mt-2">{relay.udyam.lead}</p>
+                    <RelayCheck kind="udyam" t={relay} official={{ label: relay.udyam.openSite, url: UDYAM_SITE }} />
+                  </section>
+                </>
+              )}
+              </div>
+            </section>
+          );
+        })}
+      </section>
+      {shareBox}
 
       <section aria-labelledby="plan-more" className="mt-10" data-more>
         <h2 id="plan-more" className="text-2xl font-bold">
@@ -537,7 +788,7 @@ export default function PlanView({
             <ul className="mt-3 space-y-3">
               {cards.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/${lang}/schemes/${s.slug}/`} onClick={() => track("scheme_opened", { slug: s.slug })} className="card block p-4 hover:border-accent" data-scheme-card={s.slug}>
+                  <Link href={`/${lang}/schemes/${s.slug}/`} onClick={() => track("scheme_opened", { slug: s.slug })} className="press card block p-4 hover:border-accent" data-scheme-card={s.slug}>
                     <span className="flex items-center justify-between gap-3">
                       <StatusBadge status={s.status} label={t.status[s.status]} />
                       {icon("M9 6l6 6-6 6", "size-5 shrink-0 text-accent")}
@@ -550,6 +801,12 @@ export default function PlanView({
                       </p>
                     )}
                   </Link>
+                  {cardDesk(s.slug).map((h) => (
+                    <div key={h.phone + h.email} className="mt-2 px-1" data-help>
+                      <p className="mb-2 text-sm text-muted">{P.helpAsk.replace("{name}", h.name)}</p>
+                      {desk(h)}
+                    </div>
+                  ))}
                 </li>
               ))}
             </ul>
@@ -562,20 +819,10 @@ export default function PlanView({
           </Link>
         )}
 
-        {!shared && <BusinessForm lang={lang} t={form} />}
-        {!shared && <IecCheck lang={lang} locale={locale} t={iec} place="prompt" />}
-        {!shared && (
-          <section aria-labelledby="udyam-check" className="card mt-6 p-5">
-            <h2 id="udyam-check" className="text-lg font-bold">
-              {relay.udyam.title}
-            </h2>
-            <p className="mt-2">{relay.udyam.lead}</p>
-            <RelayCheck kind="udyam" t={relay} official={{ label: relay.udyam.openSite, url: UDYAM_SITE }} />
-          </section>
-        )}
       </section>
 
       {footer(date(plan.as_of), plan.deal)}
+      <LeaveDialog t={needs} />
     </div>
   );
 }

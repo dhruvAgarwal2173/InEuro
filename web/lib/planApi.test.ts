@@ -24,9 +24,9 @@ test("an older plan answer without the two lists still reads, and is not taken t
   expect(p.notices).toEqual([]);
 });
 
-test("the saved profile keeps the legal form and the licences in hand, and nothing malformed", () => {
+test("the saved profile keeps the legal form, turns licences in hand into ticks, and keeps nothing malformed", () => {
   const p = migrate({ v: 2, products: [], done: {}, form: "llp", held: { fssai: "2026-12-31", "Bad Id": "2026-12-31", eic: "yesterday" } });
   expect(p.form).toBe("llp");
-  expect(p.held).toEqual({ fssai: "2026-12-31" });
+  expect(p.done).toEqual({ fssai: "2026-12-31" });
   expect(migrate({ v: 2, products: [], done: {}, form: "empire", held: [] })).toEqual({ v: 2, products: [], done: {} });
 });

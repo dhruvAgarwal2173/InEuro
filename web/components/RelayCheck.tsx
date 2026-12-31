@@ -1,5 +1,6 @@
 "use client";
 
+import { OutLink } from "@/components/OutLink";
 import { useRef, useState, type FormEvent } from "react";
 import { apiBase } from "@/lib/api";
 
@@ -29,7 +30,6 @@ export interface RelayText {
   unavailable: string;
   another: string;
   retry: string;
-  newTab: string;
   kinds: Record<RelayKind, { begin: string; numberLabel: string; numberHint: string; badNumber: string }>;
   udyam: { title: string; lead: string; openSite: string };
 }
@@ -58,7 +58,7 @@ const shape: Record<RelayKind, RegExp> = {
 
 const quiet = "min-h-11 font-semibold text-accent underline underline-offset-4";
 const solid = "flex min-h-12 w-fit items-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-ink disabled:opacity-60";
-const box = "mt-1 block min-h-12 w-full rounded-xl border border-edge bg-bg px-3 text-lg";
+const box = "mt-1 block min-h-12 w-full rounded-xl sm:max-w-sm border border-edge bg-bg px-3 text-lg";
 
 // A lookup on an official site, run from this page: a drug licence on the national drugs licensing
 // portal, or a Udyam number on the MSME registration site. Both sites protect their form with a
@@ -137,11 +137,9 @@ export default function RelayCheck({ kind, t, official }: { kind: RelayKind; t: 
   };
 
   const site = (
-    <a href={official.url} target="_blank" rel="noopener noreferrer" data-cta={`relay_site_${kind}`} className={`mt-3 ${solid}`}>
-      <span>
-        {official.label} <span className="font-normal">{t.newTab}</span>
-      </span>
-    </a>
+    <OutLink href={official.url} cta={`relay_site_${kind}`} className={`mt-3 ${solid}`}>
+      {official.label}
+    </OutLink>
   );
   const rows: [string, string | undefined][] = answer ? [[t.name, answer.name], [t.number, answer.number], [t.type, answer.type], [t.status, answer.status], [t.valid, answer.valid], [t.issued, answer.issued]] : [];
 

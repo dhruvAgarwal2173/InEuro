@@ -32,19 +32,22 @@ export interface FormText {
 }
 
 const quiet = "min-h-11 font-semibold text-accent underline underline-offset-4";
-const box = "mt-1 block min-h-12 w-full rounded-xl border border-edge bg-bg px-3";
-const row = "flex min-h-12 w-full items-center rounded-xl border border-edge bg-surface px-4 py-2 text-left font-semibold hover:border-accent";
+const box = "mt-1 block min-h-12 w-full rounded-xl sm:max-w-sm border border-edge bg-bg px-3";
+const row = "flex min-h-12 w-full items-center sm:max-w-sm rounded-xl border border-edge bg-surface px-4 py-2 text-left font-semibold hover:border-accent";
 
-// The legal form of the business, on the plan: one sentence that opens a dialog. In the dialog the
-// owner types a GST number or PAN, or picks the form from a list that can be searched. The number
-// stays in this component's memory until it is read and is then dropped: it is not stored, sent or
-// tracked. Only the form is kept, on the device (lib/profile.ts).
+// The legal form of the business, on the plan. The box for a GST number or PAN is on the page itself;
+// an owner who would rather not type one opens a dialog and picks the form from a list that can be
+// searched. The number stays in this component's memory until it is read and is then dropped: it is
+// not stored, sent or tracked. Only the form is kept, on the device (lib/profile.ts).
 export default function BusinessForm({ lang, t }: { lang: string; t: FormText }) {
   const form = useProfile().form;
   const dialog = useRef<HTMLDialogElement>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
   const pressed = useRef<EventTarget | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const answer = useRef<HTMLElement>(null);
   const [changing, setChanging] = useState(false);
+  /** Chosen a moment ago, on this screen: its notes are shown open. */
+  const [fresh, setFresh] = useState(false);
   const [number, setNumber] = useState("");
   const [bad, setBad] = useState<"shape" | "check" | null>(null);
   /** The forms the number read allows, when it allows more than one. */
@@ -52,16 +55,14 @@ export default function BusinessForm({ lang, t }: { lang: string; t: FormText })
   const [query, setQuery] = useState("");
 
   const known = form && !changing ? form : null;
-  const reset = () => {
+  const choose = (f: Form) => {
+    setProfile({ form: f });
     setChanging(false);
+    setFresh(true);
     setNumber("");
     setBad(null);
     setFits(null);
-    setQuery("");
-  };
-  const choose = (f: Form) => {
-    setProfile({ form: f });
-    reset();
+    dialog.current?.close();
   };
   const read = (e: FormEvent) => {
     e.preventDefault();
@@ -77,10 +78,10 @@ export default function BusinessForm({ lang, t }: { lang: string; t: FormText })
     else setFits(r.fits);
   };
 
-  // When the dialog moves between asking and showing, the button that was pressed is gone: put focus on the heading.
+  // When the card moves between asking and showing, the button that was pressed is gone: focus follows the change.
   const seen = useRef(known);
   useEffect(() => {
-    if (seen.current !== known && dialog.current?.open) heading.current?.focus();
+    if (seen.current !== known) (known ? answer.current : input.current)?.focus({ preventScroll: true });
     seen.current = known;
   }, [known]);
 
@@ -103,122 +104,110 @@ export default function BusinessForm({ lang, t }: { lang: string; t: FormText })
   const found = searchForms(query, t.forms);
 
   return (
-    <div className="mt-6" data-form={form ?? "ask"}>
-      <button
-        type="button"
-        onClick={() => dialog.current?.showModal()}
-        aria-haspopup="dialog"
-        className="card flex min-h-11 w-full items-center justify-between gap-3 px-5 py-3 text-left font-semibold"
-        data-form-open
-      >
-        <span className="text-accent underline underline-offset-4">{form ? t.yours.replace("{form}", t.forms[form]) : t.ask}</span>
-        <span aria-hidden="true" className="text-xl leading-none text-accent">
-          ›
-        </span>
-      </button>
+    <div className="card mt-6 px-5 py-4" data-form={known ?? "ask"}>
+      {known ? (
+        <details open={fresh} data-form-notes>
+          <summary ref={answer} className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">
+            <span className="text-accent underline underline-offset-4">{t.yours.replace("{form}", t.forms[known])}</span>
+            <span aria-hidden="true" className="text-xl leading-none text-accent">
+              ›
+            </span>
+          </summary>
+          <ul className="mt-2 list-disc space-y-2 pl-5">
+            {t.notes[known].map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+          <p className="mt-3">{t.same}</p>
+          <p className="mt-3 flex flex-wrap items-center gap-x-5">
+            <Link href={`/${lang}/guides/iec-application/`} className={`inline-flex items-center ${quiet}`}>
+              {t.papers}
+            </Link>
+            <button type="button" onClick={() => setChanging(true)} className={quiet} data-form-change>
+              {t.change}
+            </button>
+          </p>
+          <p className="mt-2 text-sm text-muted">{t.general}</p>
+        </details>
+      ) : (
+        <>
+          <h2 className="text-lg font-bold">{t.ask}</h2>
+          <form onSubmit={read} className="mt-3" data-form-number>
+            <label className="block font-semibold">
+              {t.numberLabel}
+              <input
+                ref={input}
+                value={number}
+                onChange={(e) => setNumber(e.target.value.toUpperCase())}
+                maxLength={20}
+                autoCapitalize="characters"
+                autoComplete="off"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-describedby="business-form-hint"
+                className={`${box} font-mono text-lg tracking-wider`}
+              />
+            </label>
+            <p id="business-form-hint" className="mt-1 text-sm text-muted">
+              {t.numberHint} {t.privacy}
+            </p>
+            {bad && (
+              <p role="alert" className="mt-3 rounded-xl bg-warn-bg p-3 font-semibold text-warn" data-form-error={bad}>
+                {bad === "check" ? t.badCheck : t.badShape}
+              </p>
+            )}
+            <button type="submit" disabled={!number.trim()} className="btn mt-3">
+              {t.read}
+            </button>
+          </form>
 
-      <dialog
-        ref={dialog}
-        aria-labelledby="business-form"
-        onClose={reset}
-        onMouseDown={(e) => (pressed.current = e.target)}
-        onClick={backdrop}
-        className="form-dialog"
-        data-form-dialog={known ? "known" : "ask"}
-      >
+          {fits && (
+            <div role="status" className="mt-4 border-t border-line pt-4" data-form-narrowed>
+              <p className="font-semibold">{fits.includes("llp") ? t.readFirm : t.readCompany}</p>
+              {choices(fits)}
+            </div>
+          )}
+
+          <button type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" className={`mt-2 text-left ${quiet}`} data-form-open>
+            {t.orChoose}
+          </button>
+        </>
+      )}
+
+      <dialog ref={dialog} aria-labelledby="business-form" onClose={() => setQuery("")} onMouseDown={(e) => (pressed.current = e.target)} onClick={backdrop} className="form-dialog" data-form-dialog>
         <div className="p-5">
           <div className="flex items-start justify-between gap-3">
-            <h2 id="business-form" ref={heading} tabIndex={-1} className="text-lg font-bold outline-none">
-              {known ? t.yours.replace("{form}", t.forms[known]) : t.title}
+            <h2 id="business-form" className="text-lg font-bold">
+              {t.title}
             </h2>
             <button type="button" onClick={() => dialog.current?.close()} className={`-mt-2 shrink-0 ${quiet}`} data-form-close>
               {t.close}
             </button>
           </div>
-
-          {known ? (
-            <div data-form-notes>
-              <ul className="mt-3 list-disc space-y-2 pl-5">
-                {t.notes[known].map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-              <p className="mt-3">{t.same}</p>
-              <p className="mt-3 flex flex-wrap items-center gap-x-5">
-                <Link href={`/${lang}/guides/iec-application/`} className={`inline-flex items-center ${quiet}`}>
-                  {t.papers}
-                </Link>
-                <button type="button" onClick={() => setChanging(true)} className={quiet} data-form-change>
-                  {t.change}
-                </button>
-              </p>
-              <p className="mt-2 text-sm text-muted">{t.general}</p>
-            </div>
-          ) : (
-            <>
-              <p className="mt-2">{t.lead}</p>
-              <form onSubmit={read} className="mt-4" data-form-number>
-                <label className="block font-semibold">
-                  {t.numberLabel}
-                  <input
-                    value={number}
-                    onChange={(e) => setNumber(e.target.value.toUpperCase())}
-                    maxLength={20}
-                    autoCapitalize="characters"
-                    autoComplete="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    aria-describedby="business-form-hint"
-                    className={`${box} font-mono text-lg tracking-wider`}
-                  />
-                </label>
-                <p id="business-form-hint" className="mt-1 text-sm text-muted">
-                  {t.numberHint} {t.privacy}
-                </p>
-                {bad && (
-                  <p role="alert" className="mt-3 rounded-xl bg-warn-bg p-3 font-semibold text-warn" data-form-error={bad}>
-                    {bad === "check" ? t.badCheck : t.badShape}
-                  </p>
-                )}
-                <button type="submit" disabled={!number.trim()} className="btn mt-3">
-                  {t.read}
-                </button>
-              </form>
-
-              {fits ? (
-                <div role="status" className="mt-5 border-t border-line pt-4" data-form-narrowed>
-                  <p className="font-semibold">{fits.includes("llp") ? t.readFirm : t.readCompany}</p>
-                  {choices(fits)}
-                </div>
+          <div className="mt-2" data-form-list>
+            <label className="block text-sm font-semibold">
+              {t.search}
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.searchHint}
+                autoComplete="off"
+                enterKeyHint="search"
+                className={`${box} text-base font-normal`}
+                data-form-search
+              />
+            </label>
+            <div role="status">
+              {found.length ? (
+                choices(found)
               ) : (
-                <div className="mt-5 border-t border-line pt-4" data-form-list>
-                  <p className="font-semibold text-muted">{t.orChoose}</p>
-                  <label className="mt-3 block text-sm font-semibold">
-                    {t.search}
-                    <input
-                      type="search"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      placeholder={t.searchHint}
-                      autoComplete="off"
-                      enterKeyHint="search"
-                      className={`${box} text-base font-normal`}
-                      data-form-search
-                    />
-                  </label>
-                  <div role="status">
-                    {found.length ? (
-                      choices(found)
-                    ) : (
-                      <p className="mt-3" data-form-none>
-                        {t.noMatch}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                <p className="mt-3" data-form-none>
+                  {t.noMatch}
+                </p>
               )}
-            </>
-          )}
+            </div>
+          </div>
         </div>
       </dialog>
     </div>
