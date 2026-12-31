@@ -15,7 +15,7 @@ Work that is known but not being done now. Newest at the top of each list. Not s
 
 ## Parked: keeping translations cheap as the content changes
 
-Researched on 31 Dec 2026 and set aside. Prices were read from each provider's pricing page that day; check them again before acting.
+Researched on 31 Dec 2026 and set aside. The work is to be done on the branch `feature/cheap-translations`, where this list is broken into tasks; nothing is built yet. Prices were read from each provider's pricing page that day; check them again before acting.
 
 What a full run costs (scheme and guide text, about 200,000 English characters, into nine languages): Claude Haiku 5.5 in batch mode about $0.50 to $1; Claude Sonnet 5.6 in batch mode about $9; AWS Translate about $27; Google Translate $26 to $37; Sarvam Translate about Rs 3,600. The Claude figures assume a token count for Indian scripts that was not measured; the high case is about double. So the bill is not the constraint: quality in Odia, Assamese and Punjabi, and the effort of reviewing changes, are.
 
