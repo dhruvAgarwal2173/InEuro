@@ -695,8 +695,8 @@ export default function PlanView({
           const open = isOpen(g);
           const done = items.filter((x) => isDone(x.id)).length;
           return (
-            <section key={g} aria-labelledby={`plan-part-${g}`} className="mt-7 scroll-mt-24" data-part={g} data-open={open ? "" : undefined}>
-              <h3 id={`plan-part-${g}`} className="text-xl font-bold">
+            <section key={g} aria-labelledby={`plan-part-${g}`} className="mt-7" data-part={g} data-open={open ? "" : undefined}>
+              <h3 id={`plan-part-${g}`} className="scroll-mt-20 text-xl font-bold">
                 <button type="button" aria-expanded={open} aria-controls={`plan-part-${g}-body`} onClick={() => setOpened((o) => ({ ...o, [g]: !open }))} className="flex min-h-11 w-full items-center justify-between gap-3 text-left" data-part-toggle>
                   <span>{P.part[g]}</span>
                   <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-muted">
