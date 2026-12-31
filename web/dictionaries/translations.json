@@ -741,7 +741,11 @@
   "Money the government returns after you ship.": "वह पैसा जो माल भेजने के बाद सरकार लौटाती है।",
   "Check this first": "पहले यह जाँचें",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "भारत कुछ सामान के निर्यात को सीमित करता है या रोकता है। किसी और चीज़ पर पैसा लगाने से पहले पक्का कर लें कि नियम आपके सामान के निर्यात की अनुमति देता है।",
-  "Need help with this? Ask {name}.": "इसमें मदद चाहिए? {name} से पूछें।"
+  "Need help with this? Ask {name}.": "इसमें मदद चाहिए? {name} से पूछें।",
+  "This opens an official site": "यह एक आधिकारिक साइट खोलता है",
+  "The site opens in a new tab. Your plan stays open in this one.": "साइट नए टैब में खुलती है। आपका प्लान इसी टैब में खुला रहता है।",
+  "Open the site": "साइट खोलें",
+  "Stay here": "यहीं रहें"
  },
  "bn": {
   "Skip to main content": "এখানে মূল অংশে যান",
@@ -1485,7 +1489,11 @@
   "Money the government returns after you ship.": "পণ্য পাঠানোর পর সরকার যে টাকা ফেরত দেয়।",
   "Check this first": "আগে এটা যাচাই করুন",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "ভারত কিছু পণ্যের রপ্তানি সীমিত করে বা বন্ধ রাখে। অন্য কিছুতে খরচ করার আগে নিশ্চিত হয়ে নিন যে নিয়ম আপনার পণ্য রপ্তানির অনুমতি দেয়।",
-  "Need help with this? Ask {name}.": "এতে সাহায্য লাগবে? {name}-কে জিজ্ঞাসা করুন।"
+  "Need help with this? Ask {name}.": "এতে সাহায্য লাগবে? {name}-কে জিজ্ঞাসা করুন।",
+  "This opens an official site": "এটি একটি অফিসিয়াল সাইট খোলে",
+  "The site opens in a new tab. Your plan stays open in this one.": "সাইটটি নতুন ট্যাবে খোলে। আপনার প্ল্যান এই ট্যাবেই খোলা থাকে।",
+  "Open the site": "সাইট খুলুন",
+  "Stay here": "এখানেই থাকুন"
  },
  "ta": {
   "Skip to main content": "சாதன உள்ளடக்கத்திற்குச் செல்",
@@ -2229,7 +2237,11 @@
   "Money the government returns after you ship.": "சரக்கை அனுப்பிய பிறகு அரசாங்கம் திருப்பித் தரும் பணம்.",
   "Check this first": "முதலில் இதைச் சரிபாருங்கள்",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "சில பொருட்களின் ஏற்றுமதியை இந்தியா கட்டுப்படுத்துகிறது அல்லது தடை செய்கிறது. வேறு எதற்கும் செலவு செய்வதற்கு முன், உங்கள் பொருளை ஏற்றுமதி செய்ய விதி அனுமதிக்கிறதா என்று உறுதி செய்யுங்கள்.",
-  "Need help with this? Ask {name}.": "இதில் உதவி வேண்டுமா? {name}-இடம் கேளுங்கள்."
+  "Need help with this? Ask {name}.": "இதில் உதவி வேண்டுமா? {name}-இடம் கேளுங்கள்.",
+  "This opens an official site": "இது ஓர் அதிகாரப்பூர்வ தளத்தைத் திறக்கும்",
+  "The site opens in a new tab. Your plan stays open in this one.": "தளம் புதிய டேபில் திறக்கும். உங்கள் செயல்திட்டம் இந்த டேபிலேயே திறந்திருக்கும்.",
+  "Open the site": "தளத்தைத் திற",
+  "Stay here": "இங்கேயே இரு"
  },
  "te": {
   "Skip to main content": "ప్రధాన విషయానికి వెళ్లండి",
@@ -2973,7 +2985,11 @@
   "Money the government returns after you ship.": "సరుకు పంపిన తర్వాత ప్రభుత్వం తిరిగి ఇచ్చే డబ్బు.",
   "Check this first": "ముందు ఇది సరిచూడండి",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "భారతదేశం కొన్ని వస్తువుల ఎగుమతిని పరిమితం చేస్తుంది లేదా ఆపేస్తుంది. వేరే దేనిపైనా ఖర్చు చేసే ముందు, మీ వస్తువు ఎగుమతిని నియమం అనుమతిస్తుందో లేదో నిర్ధారించుకోండి.",
-  "Need help with this? Ask {name}.": "దీనిలో సహాయం కావాలా? {name} ని అడగండి."
+  "Need help with this? Ask {name}.": "దీనిలో సహాయం కావాలా? {name} ని అడగండి.",
+  "This opens an official site": "ఇది అధికారిక సైట్‌ను తెరుస్తుంది",
+  "The site opens in a new tab. Your plan stays open in this one.": "సైట్ కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది. మీ ప్లాన్ ఈ ట్యాబ్‌లోనే తెరిచి ఉంటుంది.",
+  "Open the site": "సైట్ తెరవండి",
+  "Stay here": "ఇక్కడే ఉండండి"
  },
  "kn": {
   "Skip to main content": "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗು",
@@ -3717,7 +3733,11 @@
   "Money the government returns after you ship.": "ಸರಕು ಕಳುಹಿಸಿದ ನಂತರ ಸರ್ಕಾರ ಹಿಂತಿರುಗಿಸುವ ಹಣ.",
   "Check this first": "ಮೊದಲು ಇದನ್ನು ಪರಿಶೀಲಿಸಿ",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "ಭಾರತವು ಕೆಲವು ಸರಕುಗಳ ರಫ್ತನ್ನು ಮಿತಿಗೊಳಿಸುತ್ತದೆ ಅಥವಾ ನಿಲ್ಲಿಸುತ್ತದೆ. ಬೇರೆ ಯಾವುದಕ್ಕೂ ಖರ್ಚು ಮಾಡುವ ಮೊದಲು, ನಿಯಮವು ನಿಮ್ಮ ಸರಕಿನ ರಫ್ತಿಗೆ ಅನುಮತಿ ನೀಡುತ್ತದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
-  "Need help with this? Ask {name}.": "ಇದರಲ್ಲಿ ಸಹಾಯ ಬೇಕೇ? {name} ಅನ್ನು ಕೇಳಿ."
+  "Need help with this? Ask {name}.": "ಇದರಲ್ಲಿ ಸಹಾಯ ಬೇಕೇ? {name} ಅನ್ನು ಕೇಳಿ.",
+  "This opens an official site": "ಇದು ಅಧಿಕೃತ ಸೈಟ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ",
+  "The site opens in a new tab. Your plan stays open in this one.": "ಸೈಟ್ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ. ನಿಮ್ಮ ಪ್ಲಾನ್ ಈ ಟ್ಯಾಬ್‌ನಲ್ಲೇ ತೆರೆದಿರುತ್ತದೆ.",
+  "Open the site": "ಸೈಟ್ ತೆರೆಯಿರಿ",
+  "Stay here": "ಇಲ್ಲೇ ಇರಿ"
  },
  "ml": {
   "Skip to main content": "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക",
@@ -4461,7 +4481,11 @@
   "Money the government returns after you ship.": "ചരക്ക് അയച്ച ശേഷം സർക്കാർ തിരികെ തരുന്ന പണം.",
   "Check this first": "ആദ്യം ഇത് പരിശോധിക്കുക",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "ചില സാധനങ്ങളുടെ കയറ്റുമതി ഇന്ത്യ നിയന്ത്രിക്കുകയോ തടയുകയോ ചെയ്യുന്നു. മറ്റെന്തിനും പണം ചെലവാക്കും മുമ്പ്, നിങ്ങളുടെ സാധനം കയറ്റുമതി ചെയ്യാൻ ചട്ടം അനുവദിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക.",
-  "Need help with this? Ask {name}.": "ഇതിൽ സഹായം വേണോ? {name}-നോട് ചോദിക്കൂ."
+  "Need help with this? Ask {name}.": "ഇതിൽ സഹായം വേണോ? {name}-നോട് ചോദിക്കൂ.",
+  "This opens an official site": "ഇത് ഒരു ഔദ്യോഗിക സൈറ്റ് തുറക്കും",
+  "The site opens in a new tab. Your plan stays open in this one.": "സൈറ്റ് പുതിയ ടാബിൽ തുറക്കും. നിങ്ങളുടെ പ്ലാൻ ഈ ടാബിൽ തന്നെ തുറന്നിരിക്കും.",
+  "Open the site": "സൈറ്റ് തുറക്കുക",
+  "Stay here": "ഇവിടെ തുടരുക"
  },
  "mr": {
   "Skip to main content": "मुख्य सामग्रीवर जा",
@@ -5205,7 +5229,11 @@
   "Money the government returns after you ship.": "माल पाठवल्यानंतर सरकार परत देते ते पैसे.",
   "Check this first": "आधी हे तपासा",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "भारत काही मालाच्या निर्यातीवर मर्यादा घालतो किंवा ती थांबवतो. इतर कशावरही खर्च करण्यापूर्वी, नियम तुमच्या मालाच्या निर्यातीला परवानगी देतो याची खात्री करा.",
-  "Need help with this? Ask {name}.": "यात मदत हवी आहे? {name} ला विचारा."
+  "Need help with this? Ask {name}.": "यात मदत हवी आहे? {name} ला विचारा.",
+  "This opens an official site": "हे एक अधिकृत साइट उघडते",
+  "The site opens in a new tab. Your plan stays open in this one.": "साइट नवीन टॅबमध्ये उघडते. तुमचा प्लॅन याच टॅबमध्ये उघडा राहतो.",
+  "Open the site": "साइट उघडा",
+  "Stay here": "इथेच थांबा"
  },
  "gu": {
   "Skip to main content": "મુખ્ય સામગ્રી પર જાઓ",
@@ -5949,7 +5977,11 @@
   "Money the government returns after you ship.": "માલ મોકલ્યા પછી સરકાર જે પૈસા પાછા આપે છે તે.",
   "Check this first": "પહેલા આ તપાસો",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "ભારત કેટલાક માલની નિકાસ મર્યાદિત કરે છે અથવા રોકે છે. બીજા કશા પર ખર્ચ કરતા પહેલાં ખાતરી કરો કે નિયમ તમારા માલની નિકાસની છૂટ આપે છે.",
-  "Need help with this? Ask {name}.": "આમાં મદદ જોઈએ છે? {name} ને પૂછો."
+  "Need help with this? Ask {name}.": "આમાં મદદ જોઈએ છે? {name} ને પૂછો.",
+  "This opens an official site": "આ એક સત્તાવાર સાઇટ ખોલે છે",
+  "The site opens in a new tab. Your plan stays open in this one.": "સાઇટ નવી ટેબમાં ખૂલે છે. તમારો પ્લાન આ જ ટેબમાં ખુલ્લો રહે છે.",
+  "Open the site": "સાઇટ ખોલો",
+  "Stay here": "અહીં જ રહો"
  },
  "pa": {
   "Skip to main content": "ਮੁੱਖ ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
@@ -6693,7 +6725,11 @@
   "Money the government returns after you ship.": "ਉਹ ਪੈਸਾ ਜੋ ਮਾਲ ਭੇਜਣ ਤੋਂ ਬਾਅਦ ਸਰਕਾਰ ਵਾਪਸ ਕਰਦੀ ਹੈ।",
   "Check this first": "ਪਹਿਲਾਂ ਇਹ ਚੈੱਕ ਕਰੋ",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "ਭਾਰਤ ਕੁਝ ਮਾਲ ਦੇ ਐਕਸਪੋਰਟ ਨੂੰ ਸੀਮਤ ਕਰਦਾ ਹੈ ਜਾਂ ਰੋਕਦਾ ਹੈ। ਕਿਸੇ ਹੋਰ ਚੀਜ਼ 'ਤੇ ਖਰਚ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੱਕਾ ਕਰ ਲਓ ਕਿ ਨਿਯਮ ਤੁਹਾਡੇ ਮਾਲ ਦੇ ਐਕਸਪੋਰਟ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ।",
-  "Need help with this? Ask {name}.": "ਇਸ ਵਿੱਚ ਮਦਦ ਚਾਹੀਦੀ ਹੈ? {name} ਨੂੰ ਪੁੱਛੋ।"
+  "Need help with this? Ask {name}.": "ਇਸ ਵਿੱਚ ਮਦਦ ਚਾਹੀਦੀ ਹੈ? {name} ਨੂੰ ਪੁੱਛੋ।",
+  "This opens an official site": "ਇਹ ਇੱਕ ਅਧਿਕਾਰਤ ਸਾਈਟ ਖੋਲ੍ਹਦਾ ਹੈ",
+  "The site opens in a new tab. Your plan stays open in this one.": "ਸਾਈਟ ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਦੀ ਹੈ। ਤੁਹਾਡਾ ਪਲਾਨ ਇਸੇ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ।",
+  "Open the site": "ਸਾਈਟ ਖੋਲ੍ਹੋ",
+  "Stay here": "ਇੱਥੇ ਹੀ ਰਹੋ"
  },
  "od": {
   "Skip to main content": "ମୁଖ୍ୟ ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ",
@@ -7437,7 +7473,11 @@
   "Money the government returns after you ship.": "ଜିନିଷ ପଠାଇବା ପରେ ସରକାର ଫେରାଉଥିବା ଟଙ୍କା।",
   "Check this first": "ପ୍ରଥମେ ଏହା ଯାଞ୍ଚ କରନ୍ତୁ",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "ଭାରତ କିଛି ଜିନିଷର ରପ୍ତାନିକୁ ସୀମିତ କରେ ବା ବନ୍ଦ କରେ। ଅନ୍ୟ କିଛିରେ ଖର୍ଚ୍ଚ କରିବା ପୂର୍ବରୁ ନିଶ୍ଚିତ ହୁଅନ୍ତୁ ଯେ ନିୟମ ଆପଣଙ୍କ ଜିନିଷର ରପ୍ତାନିକୁ ଅନୁମତି ଦିଏ।",
-  "Need help with this? Ask {name}.": "ଏଥିରେ ସାହାଯ୍ୟ ଦରକାର? {name} କୁ ପଚାରନ୍ତୁ।"
+  "Need help with this? Ask {name}.": "ଏଥିରେ ସାହାଯ୍ୟ ଦରକାର? {name} କୁ ପଚାରନ୍ତୁ।",
+  "This opens an official site": "ଏହା ଏକ ଅଫିସିଆଲ୍ ସାଇଟ୍ ଖୋଲେ",
+  "The site opens in a new tab. Your plan stays open in this one.": "ସାଇଟ୍ ନୂଆ ଟ୍ୟାବ୍‌ରେ ଖୋଲେ। ଆପଣଙ୍କ ପ୍ଲାନ୍ ଏହି ଟ୍ୟାବ୍‌ରେ ହିଁ ଖୋଲା ରହେ।",
+  "Open the site": "ସାଇଟ୍ ଖୋଲନ୍ତୁ",
+  "Stay here": "ଏଠାରେ ରୁହନ୍ତୁ"
  },
  "as": {
   "Skip to main content": "মূল বিষয়বস্তুলৈ যাওক",
@@ -8181,6 +8221,10 @@
   "Money the government returns after you ship.": "সামগ্ৰী পঠিওৱাৰ পিছত চৰকাৰে ঘূৰাই দিয়া ধন।",
   "Check this first": "প্ৰথমে এইটো পৰীক্ষা কৰক",
   "India limits or stops the export of some goods. Make sure the rule allows yours before you spend on anything else.": "ভাৰতে কিছুমান সামগ্ৰীৰ ৰপ্তানি সীমিত কৰে বা বন্ধ কৰে। আন কিবাত খৰচ কৰাৰ আগতে নিশ্চিত হওক যে নিয়মে আপোনাৰ সামগ্ৰীৰ ৰপ্তানিৰ অনুমতি দিয়ে।",
-  "Need help with this? Ask {name}.": "ইয়াত সহায় লাগে নেকি? {name}-ক সোধক।"
+  "Need help with this? Ask {name}.": "ইয়াত সহায় লাগে নেকি? {name}-ক সোধক।",
+  "This opens an official site": "ই এখন অফিচিয়েল ছাইট খোলে",
+  "The site opens in a new tab. Your plan stays open in this one.": "ছাইটখন নতুন টেবত খোলে। আপোনাৰ পৰিকল্পনা এই টেবতে খোলা থাকে।",
+  "Open the site": "ছাইটখন খোলক",
+  "Stay here": "ইয়াতে থাকক"
  }
 }

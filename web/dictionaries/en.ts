@@ -415,7 +415,10 @@ const en = {
     tag: { law: "Needed by law", buyer: "Asked for in Europe", benefits: "Only for scheme benefits", policy: "Rule changes often" },
     issuedBy: "Issued by {body}",
     forProducts: "For: {products}",
-    newTab: "(opens the official site in a new tab)",
+    leaveTitle: "This opens an official site",
+    leaveText: "The site opens in a new tab. Your plan stays open in this one.",
+    leaveGo: "Open the site",
+    leaveStay: "Stay here",
     readOn: "We read this rule on {date}.",
     none: "Our list shows no licence of its own for {products}. Confirm the rule for your product code on the DGFT site.",
     noticesTitle: "Official changes to the export rule in the last 12 months",
@@ -449,7 +452,6 @@ const en = {
     unavailable: "The official lookup is not answering from here right now. You can look the number up on the official site.",
     another: "Check another number",
     retry: "Try again",
-    newTab: "(opens in a new tab)",
     kinds: {
       "drug-licence": {
         begin: "Check a licence number here",

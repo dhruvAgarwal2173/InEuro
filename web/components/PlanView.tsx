@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import IecCheck, { type IecText } from "@/components/IecCheck";
 import RelayCheck, { UDYAM_SITE, type RelayKind, type RelayText } from "@/components/RelayCheck";
 import StatusBadge from "@/components/StatusBadge";
+import { LeaveDialog, OutLink } from "@/components/OutLink";
 import BusinessForm, { type FormText } from "@/components/BusinessForm";
 import type { Dictionary } from "@/dictionaries/en";
 import type { Licence, Status } from "@/lib/catalog";
@@ -288,11 +289,9 @@ export default function PlanView({
   // `next` is the first line not yet ticked: it alone carries the page's main button.
   const isDone = (id: string) => (shared ? theirs.includes(id) : !!saved.done[id]); // on a plan from a link: the sender's tick, shown and not changed
   const outside = (href: string, label: string, cta: string) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={quiet} data-cta={cta}>
-      <span>
-        {label} <span className="font-normal text-muted">{needs.newTab}</span>
-      </span>
-    </a>
+    <OutLink href={href} className={quiet} cta={cta}>
+      {label}
+    </OutLink>
   );
   const desk = (h: Helpdesk) => (
     <p className="flex flex-wrap gap-2">
@@ -378,13 +377,10 @@ export default function PlanView({
             <p className="mt-1">{x.l.text}</p>
             {x.l.checked && <p className="mt-1 text-sm text-muted">{needs.readOn.replace("{date}", x.l.checked)}</p>}
             {next ? (
-              <>
-                <a href={x.l.link.url} target="_blank" rel="noopener noreferrer" data-cta="need_link" className={wide}>
-                  {x.l.link.label}
-                  {arrow}
-                </a>
-                <p className="mt-1.5 text-sm text-muted">{needs.newTab}</p>
-              </>
+              <OutLink href={x.l.link.url} cta="need_link" className={wide}>
+                {x.l.link.label}
+                {arrow}
+              </OutLink>
             ) : (
               <p className="mt-1">{outside(x.l.link.url, x.l.link.label, "need_link")}</p>
             )}
@@ -701,6 +697,7 @@ export default function PlanView({
       </section>
 
       {footer(date(plan.as_of), plan.deal)}
+      <LeaveDialog t={needs} />
     </div>
   );
 }
