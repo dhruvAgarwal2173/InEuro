@@ -265,8 +265,29 @@ body {
       border-radius: 1rem 1rem 0 0;
     }
   }
+  /* A row or card that is tapped: it sinks a little and its colour deepens while the finger is down. */
+  .press {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 90ms ease-out, background-color 90ms ease-out, box-shadow 90ms ease-out;
+  }
+  .press:active {
+    transform: translateY(1px) scale(0.985);
+    background-color: var(--tint);
+    box-shadow: inset 0 2px 5px rgb(11 14 30 / 0.16);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .press:active {
+      transform: none;
+    }
+  }
   /* Call and Email on the plan. */
+  .act:active {
+    transform: translateY(1px) scale(0.98);
+    filter: brightness(0.92);
+  }
   .act {
+    transition: transform 90ms ease-out, filter 90ms ease-out;
+    -webkit-tap-highlight-color: transparent;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;

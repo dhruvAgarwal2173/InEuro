@@ -141,8 +141,9 @@ export default function PlanView({
   const justTicked = useRef(false);
   useEffect(() => {
     const to = partNow.current;
+    if (!to && partWas.current && justTicked.current) setOpened({}); // the last tick of the list: every part closes
     if (to && partWas.current && to !== partWas.current && justTicked.current) {
-      setOpened((o) => ({ ...o, [to]: true }));
+      setOpened({}); // back to one open part: the new current one
       requestAnimationFrame(() => document.getElementById(`plan-part-${to}`)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
     }
     justTicked.current = false;
@@ -557,7 +558,8 @@ export default function PlanView({
     .map((p) => ({ ...p, own: p.g === "business" && !shared, product: p.g === "product" && !!found && plan.products.length > 0, europe: p.g === "europe" && deals.length > 0 }))
     .filter((p) => p.items.length > 0 || p.own || p.product || p.europe);
   const counted = !shared || theirs.length > 0; // a link without ticks says nothing about progress
-  const current = (shown.find((p) => p.items.some((x) => !isDone(x.id))) ?? shown[0])?.g;
+  // When every line is ticked there is no current part. A list with no lines at all opens its first part.
+  const current = (shown.find((p) => p.items.some((x) => !isDone(x.id))) ?? (all.length ? undefined : shown[0]))?.g;
   partNow.current = current;
   const isOpen = (g: Group) => opened[g] ?? g === current;
   const goTo = (g: Group) => {
@@ -652,16 +654,16 @@ export default function PlanView({
               const left = p.items.filter((x) => !isDone(x.id)).length;
               return (
                 <li key={p.g}>
-                  <button type="button" onClick={() => goTo(p.g)} className="group -mx-2 flex min-h-11 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-xl px-2 py-2.5 text-left hover:bg-soft" data-overview-part={p.g}>
+                  <button type="button" onClick={() => goTo(p.g)} className="press group -mx-2 flex min-h-11 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-xl px-2 py-2.5 text-left hover:bg-soft" data-overview-part={p.g}>
                     <span aria-hidden="true" className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${p.items.length > 0 && left === 0 ? "bg-ok-bg text-ok" : "bg-tint text-tint-ink"}`}>
-                      {n + 1}
+                      {p.items.length > 0 && left === 0 ? icon("M5 12.5l4.5 4.5L19 7.5", "size-4") : n + 1}
                     </span>
                     <span className="min-w-0 grow">
                       <span className="block font-semibold text-accent group-hover:underline group-hover:underline-offset-4">{P.part[p.g]}</span>
                       <span className="block text-sm text-muted">{P.partLead[p.g]}</span>
                     </span>
                     {p.items.length > 0 && counted && (
-                      <span className={`shrink-0 text-sm font-semibold ${left === 0 ? "text-ok" : "text-muted"}`}>{left === 0 ? P.done : P.toDo.replace("{n}", String(left))}</span>
+                      <span className={`shrink-0 text-sm font-semibold max-sm:hidden ${left === 0 ? "text-ok" : "text-muted"}`}>{left === 0 ? P.done : P.toDo.replace("{n}", String(left))}</span>
                     )}
                     {icon("M9 6l6 6-6 6", "size-5 shrink-0 text-accent")}
                   </button>
@@ -672,20 +674,24 @@ export default function PlanView({
         </div>
 
         {/* The route: one stop for each part. The part being worked on also shows a small stop for each of its lines. */}
-        {current && (
-          <div className="sticky top-0 z-10 -mx-5 mt-6 border-b border-line bg-bg px-5 py-2.5" data-route={current}>
-            <p className="text-sm font-semibold">
-              <span className="text-muted">{P.partOf.replace("{n}", String(shown.findIndex((p) => p.g === current) + 1)).replace("{total}", String(shown.length))}</span> {P.part[current]}
-            </p>
+        {all.length > 0 && (
+          <div className="sticky top-0 z-10 -mx-5 mt-6 border-b border-line bg-bg px-5 py-2.5" data-route={current ?? "done"}>
+            {current ? (
+              <p className="text-sm font-semibold">
+                <span className="text-muted">{P.partOf.replace("{n}", String(shown.findIndex((p) => p.g === current) + 1)).replace("{total}", String(shown.length))}</span> {P.part[current]}
+              </p>
+            ) : (
+              <p className="text-sm font-semibold text-ok">{P.barProgress.replace("{done}", String(all.length)).replace("{total}", String(all.length))}</p>
+            )}
             <div aria-hidden="true" className="mt-2 flex items-center gap-1.5">
               {shown.map((p, n) => {
-                const at = shown.findIndex((q) => q.g === current);
+                const at = current ? shown.findIndex((q) => q.g === current) : shown.length;
                 return (
                   <Fragment key={p.g}>
-                    <i className={`size-3 shrink-0 rounded-full ${n < at ? "bg-ok" : n === at ? "bg-accent ring-4 ring-tint" : "bg-line"}`} data-stop-of={p.g} />
+                    <i className={`size-3 shrink-0 rounded-full transition-colors duration-300 ${n < at ? "bg-ok" : n === at ? "bg-accent ring-4 ring-tint" : "bg-line"}`} data-stop-of={p.g} />
                     {n === at
-                      ? p.items.map((x) => <i key={x.id} className={`h-1.5 min-w-2 flex-1 rounded-full ${isDone(x.id) ? "bg-ok" : "bg-line"}`} data-mini={x.id} />)
-                      : n < shown.length - 1 && <i className={`h-0.5 w-3 shrink-0 ${n < at ? "bg-ok" : "bg-line"}`} />}
+                      ? p.items.map((x) => <i key={x.id} className={`h-1.5 min-w-2 flex-1 rounded-full transition-colors duration-300 ${isDone(x.id) ? "bg-ok" : "bg-line"}`} data-mini={x.id} />)
+                      : n < shown.length - 1 && <i className={`h-0.5 shrink-0 ${current ? "w-3" : "flex-1"} ${n < at ? "bg-ok" : "bg-line"}`} />}
                   </Fragment>
                 );
               })}
@@ -699,7 +705,7 @@ export default function PlanView({
           return (
             <section key={g} aria-labelledby={`plan-part-${g}`} className="mt-7" data-part={g} data-open={open ? "" : undefined}>
               <h3 id={`plan-part-${g}`} className="scroll-mt-20 text-xl font-bold">
-                <button type="button" aria-expanded={open} aria-controls={`plan-part-${g}-body`} onClick={() => setOpened((o) => ({ ...o, [g]: !open }))} className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 text-left" data-part-toggle>
+                <button type="button" aria-expanded={open} aria-controls={`plan-part-${g}-body`} onClick={() => setOpened((o) => ({ ...o, [g]: !open }))} className="press -mx-2 flex min-h-11 w-[calc(100%+1rem)] cursor-pointer items-center justify-between gap-3 rounded-xl px-2 text-left" data-part-toggle>
                   <span>{P.part[g]}</span>
                   <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-muted">
                     {items.length > 0 && counted && <span className={done === items.length ? "text-ok" : ""}>{done === items.length ? P.done : P.toDo.replace("{n}", String(items.length - done))}</span>}
@@ -716,7 +722,7 @@ export default function PlanView({
                   <ul className="mt-1 divide-y divide-line">
                     {[...deals.filter((d) => d.status === "in_force"), ...deals.filter((d) => d.status !== "in_force")].map((d) => (
                       <li key={d.slug} data-deal={d.slug} data-deal-status={d.status}>
-                        <Link href={`/${lang}/deals/${d.slug}/`} data-cta="plan_deal" className="flex min-h-11 items-center justify-between gap-3 py-2">
+                        <Link href={`/${lang}/deals/${d.slug}/`} data-cta="plan_deal" className="press -mx-2 flex min-h-11 items-center justify-between gap-3 rounded-xl px-2 py-2">
                           <span className="min-w-0">
                             <span className="block font-semibold text-accent underline underline-offset-4">{d.title}</span>
                             <span className={`block text-sm ${d.status === "in_force" ? "font-semibold text-ok" : "text-muted"}`}>{dealStatus(d)}</span>
@@ -782,7 +788,7 @@ export default function PlanView({
             <ul className="mt-3 space-y-3">
               {cards.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/${lang}/schemes/${s.slug}/`} onClick={() => track("scheme_opened", { slug: s.slug })} className="card block p-4 hover:border-accent" data-scheme-card={s.slug}>
+                  <Link href={`/${lang}/schemes/${s.slug}/`} onClick={() => track("scheme_opened", { slug: s.slug })} className="press card block p-4 hover:border-accent" data-scheme-card={s.slug}>
                     <span className="flex items-center justify-between gap-3">
                       <StatusBadge status={s.status} label={t.status[s.status]} />
                       {icon("M9 6l6 6-6 6", "size-5 shrink-0 text-accent")}
