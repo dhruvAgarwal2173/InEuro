@@ -335,7 +335,8 @@ export default function PlanView({
   const line = (x: Item, next: boolean) => {
     const done = isDone(x.id);
     const code = first ? (first.code ?? first.hs6) : "";
-    const wide = "btn -ml-10 mt-3 w-[calc(100%+2.5rem)] justify-between text-left"; // as wide as the card's text column and the tick box together
+    // On a phone: as wide as the card's text column and the tick box together. On a wider screen: its own width, under the text.
+    const wide = "btn -ml-10 mt-3 w-[calc(100%+2.5rem)] justify-between text-left sm:ml-0 sm:w-fit sm:min-w-64";
     return (
       <li
         key={x.id}

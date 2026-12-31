@@ -32,8 +32,8 @@ export interface FormText {
 }
 
 const quiet = "min-h-11 font-semibold text-accent underline underline-offset-4";
-const box = "mt-1 block min-h-12 w-full rounded-xl border border-edge bg-bg px-3";
-const row = "flex min-h-12 w-full items-center rounded-xl border border-edge bg-surface px-4 py-2 text-left font-semibold hover:border-accent";
+const box = "mt-1 block min-h-12 w-full rounded-xl sm:max-w-sm border border-edge bg-bg px-3";
+const row = "flex min-h-12 w-full items-center sm:max-w-sm rounded-xl border border-edge bg-surface px-4 py-2 text-left font-semibold hover:border-accent";
 
 // The legal form of the business, on the plan: one sentence that opens a dialog. In the dialog the
 // owner types a GST number or PAN, or picks the form from a list that can be searched. The number
