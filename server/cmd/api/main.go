@@ -25,6 +25,7 @@ import (
 	"sarvam-hackathon26/server/internal/events"
 	"sarvam-hackathon26/server/internal/iec"
 	"sarvam-hackathon26/server/internal/intake"
+	"sarvam-hackathon26/server/internal/lookup"
 	"sarvam-hackathon26/server/internal/plan"
 	"sarvam-hackathon26/server/internal/platform"
 	"sarvam-hackathon26/server/internal/sarvam"
@@ -343,6 +344,9 @@ func routes(pool *pgxpool.Pool, c config) (http.Handler, *visitor.Service) {
 	// "Check your IEC": a lookup on DGFT for the visitor. Each call reaches a government website,
 	// so the limit is tight. With the two API Setu values in .env the official API is used instead.
 	r.With(rateLimit(12, time.Minute)).Mount("/v1/iec", http.StripPrefix("/v1/iec", iec.New(os.Getenv("APISETU_API_KEY"), os.Getenv("APISETU_CLIENT_ID")).Handler()))
+	// The same for a drug licence (the national drugs licensing portal) and a Udyam number (the MSME
+	// registration site): /v1/lookup/{drug-licence|udyam}/start, /again and /check. No paid call is made.
+	r.With(rateLimit(12, time.Minute)).Mount("/v1/lookup", http.StripPrefix("/v1/lookup", lookup.New().Handler()))
 	r.Mount("/admin", admin.Routes(pool, c.adminToken, appSettings, spend.AdminRoutes, visitors.AdminRoutes))
 	return r, visitors
 }

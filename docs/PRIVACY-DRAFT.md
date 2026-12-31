@@ -10,7 +10,7 @@ Part 1 is now the website's privacy page, `/{lang}/privacy/`, and Part 2 its fir
 
 ### What this site keeps about you
 
-InEuro has no accounts. We never ask for your name, phone number, email or PAN, and we do not keep what you type or say: your words are sent to be answered and are not stored. The one exception is the export number (IEC) check: if you use it, your IEC and firm name are sent to the DGFT website to be looked up, and we do not keep them.
+InEuro has no accounts. We never ask for your name, phone number or email, and we do not keep what you type or say: your words are sent to be answered and are not stored. A GST number or PAN typed into the business type box is read on your device and is not sent anywhere. The exceptions are the three official lookups: your export number (IEC) and firm name, a drug licence number or a Udyam number. If you use one, what you type is sent to that official website to be looked up, and we do not keep it.
 
 We do keep a small record of each browser that uses the site:
 
@@ -42,6 +42,8 @@ We do not use it for advertising, we do not sell it, and we do not give it to an
 | Cloudflare | Every request, including your address | Delivers the site and protects it |
 | Sarvam AI | The sentences you send and the recordings you make with voice input. In the product search on a trade deal's page, a product name that our own list cannot match is sent as well. Not your address, cookie or device | Turns speech into text, understands the sentence, matches product names |
 | DGFT | Your IEC and firm name, only when you use the export number (IEC) check | Its website looks them up |
+| The national drugs licensing portal (statedrugs.gov.in) | A drug licence number, only when you use the licence check | Its website looks it up |
+| The Udyam registration site (udyamregistration.gov.in) | Your Udyam number, only when you use the Udyam check | Its website looks it up |
 | [Fly.io and Neon, if the site moves off our own computer] | The database, which holds everything listed above. Stored in [Singapore] | Hosting |
 
 ### How long

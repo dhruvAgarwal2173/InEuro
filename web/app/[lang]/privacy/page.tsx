@@ -73,23 +73,22 @@ export default async function Privacy({ params }: { params: Promise<{ lang: stri
         <li className={choice}>
           <strong className="font-semibold">{t.see.title}</strong> <PrivacyRecord label={t.see.link} />
         </li>
-        <li className={choice}>
-          <strong className="font-semibold">{t.erase.title}</strong> {before}
-          {CONTACT ? (
+        {/* Shown only when the build was given an address to write to (CONTACT_EMAIL). Without one the page
+            does not promise deletion by email: the record still goes after the retention period. */}
+        {CONTACT && (
+          <li className={choice}>
+            <strong className="font-semibold">{t.erase.title}</strong> {before}
             <a href={`mailto:${CONTACT}`} data-cta="privacy_email" className="break-all font-semibold text-accent underline underline-offset-4">
               {CONTACT}
             </a>
-          ) : (
-            // never on the public site: its build stops without a contact address
-            <mark data-no-contact>[no contact address: set CONTACT_EMAIL when building the public site]</mark>
-          )}
-          {after}
-        </li>
+            {after}
+          </li>
+        )}
         <li className={choice}>
           <strong className="font-semibold">{t.clear.title}</strong> {t.clear.text}
         </li>
         <li className={choice}>
-          <strong className="font-semibold">{t.complain.title}</strong> {t.complain.text}
+          <strong className="font-semibold">{t.complain.title}</strong> {CONTACT ? t.complain.text : t.complain.text.replace(/^[^.।]*[.।]\s+/, "")}
         </li>
       </ul>
 

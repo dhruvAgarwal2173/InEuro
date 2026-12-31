@@ -72,7 +72,9 @@ check() {
   # The browser calls the API on the same address, and shares plans with the address under the base path.
   grep -rqF "$BASE_PATH/api" "$out/_next/static" || die "The built scripts do not call $BASE_PATH/api. NEXT_PUBLIC_API_URL was not picked up by the build."
   # The privacy page names a real contact.
-  if grep -q 'data-no-contact' "$out/en/privacy/index.html" || ! grep -q 'href="mailto:[^"@]\+@[^"@]\+\.[^"@]\+"' "$out/en/privacy/index.html"; then
+  if [[ -n "${ALLOW_NO_CONTACT:-}" ]]; then
+    ! grep -q 'href="mailto:' "$out/en/privacy/index.html" || die "ALLOW_NO_CONTACT is set, but the privacy page prints an address."
+  elif ! grep -q 'href="mailto:[^"@]\+@[^"@]\+\.[^"@]\+"' "$out/en/privacy/index.html"; then
     die "The privacy page has no contact address. Build with CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
   fi
   # ...and not a made-up one. A build tried out with a test address must never be the one that goes live.
@@ -102,7 +104,9 @@ fi
 
 command -v bun >/dev/null || die "Please install bun (https://bun.sh)."
 CONTACT_EMAIL="${CONTACT_EMAIL:-}"
-[[ "$CONTACT_EMAIL" =~ ^[^[:space:]@\"\<\>]+@[^[:space:]@\"\<\>]+\.[^[:space:]@\"\<\>]+$ ]] ||
+# ALLOW_NO_CONTACT=1 builds a site whose privacy page gives no address to write to and so does not
+# offer deletion by email. The owner's choice; the record is still removed after the retention period.
+[[ -n "${ALLOW_NO_CONTACT:-}" && -z "$CONTACT_EMAIL" ]] || [[ "$CONTACT_EMAIL" =~ ^[^[:space:]@\"\<\>]+@[^[:space:]@\"\<\>]+\.[^[:space:]@\"\<\>]+$ ]] ||
   die "The privacy page needs a contact address, where a visitor writes to have their record deleted. Run:
        CONTACT_EMAIL=you@your-domain deploy/build-site.sh"
 # Said now, not after a build of some minutes.

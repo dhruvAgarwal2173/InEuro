@@ -8,7 +8,8 @@ sources:
     name: DGFT notifications
     url: https://www.dgft.gov.in/CP/?opt=notification
     adapter: dgft_list
-    interval_minutes: 2880
+    # daily: a change to the export policy of goods is published here, and a plan shows it (catalog.notice_product)
+    interval_minutes: 1440
     robots: allowed
   - id: dgft-public-notices
     name: DGFT public notices

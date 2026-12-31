@@ -30,8 +30,14 @@ export interface PlanResponse {
   schemes: { slug: string; status: "active" | "expiring" | "expired" | "announced"; valid_to: string | null; for_product: boolean }[];
   help: { name: string; phone: string; email: string; schemes: string[] }[];
   caveats: string[];
+  /** what the products need before export, beyond the IEC: ids of the licences catalogue */
+  /** null when the API that answered does not know about licences (an older build): never read that as "none needed" */
+  licences: { id: string; need: "law" | "benefits" | "buyer" | "policy"; hs6: string[] }[] | null;
+  /** official notices that changed the products' export policy in the last year, as published */
+  notices: { number: string; date: string; title: string; url: string; hs6: string[] }[];
 }
 
+const codes = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === "string" && /^\d{6}$/.test(x)) : []);
 const list = <T>(v: T[] | null | undefined): T[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
 
 /** A plan answer with every list present, or null when it is not a plan at all. Pure. */
@@ -49,6 +55,15 @@ export function cleanPlan(raw: unknown): PlanResponse | null {
     schemes: list(r.schemes).filter((s) => typeof s.slug === "string"),
     help: list(r.help).map((h) => ({ name: str(h.name), phone: str(h.phone), email: str(h.email), schemes: Array.isArray(h.schemes) ? h.schemes.filter((x) => typeof x === "string") : [] })),
     caveats: Array.isArray(r.caveats) ? r.caveats.filter((x) => typeof x === "string") : [],
+    licences: !Array.isArray(r.licences)
+      ? null
+      : list(r.licences)
+      .filter((l) => typeof l.id === "string" && /^[a-z0-9-]+$/.test(l.id) && ["law", "benefits", "buyer", "policy"].includes(l.need))
+      .map((l) => ({ id: l.id, need: l.need, hs6: codes(l.hs6) })),
+    notices: list(r.notices)
+      .filter((n) => typeof n.title === "string" && n.title && /^\d{4}-\d{2}-\d{2}$/.test(n.date) && /^https:\/\//.test(n.url))
+      .slice(0, 5)
+      .map((n) => ({ number: str(n.number), date: n.date, title: n.title, url: n.url, hs6: codes(n.hs6) })),
   };
 }
 

@@ -242,6 +242,15 @@ func Seed(ctx context.Context, pool *pgxpool.Pool, dir string) (schemes, newVers
 		return 0, 0, err
 	}
 	slog.Info("plan steps loaded", "actions", actions)
+	licences, err := seedLicences(ctx, tx, dir)
+	if err != nil {
+		return 0, 0, err
+	}
+	links, err := linkNotices(ctx, tx)
+	if err != nil {
+		return 0, 0, err
+	}
+	slog.Info("licences loaded", "licences", licences, "notice_links", links)
 	if err := tx.Commit(ctx); err != nil {
 		return 0, 0, err
 	}

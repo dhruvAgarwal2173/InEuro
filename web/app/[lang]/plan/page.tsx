@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import PlanView from "@/components/PlanView";
-import { getActions, getDealTariff, getDeals, getSchemes } from "@/lib/catalog";
+import { getActions, getLicences, getDealTariff, getDeals, getSchemes } from "@/lib/catalog";
 import { getDictionary } from "@/lib/i18n";
+import { preview } from "@/lib/preview";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
-  return { title: getDictionary((await params).lang).plan.title };
+  const { lang } = await params;
+  const t = getDictionary(lang);
+  return { title: t.plan.title, ...preview(t, `/${lang}/plan/`) };
 }
 
 // The plan is drawn in the browser, from the saved answers or the address. This page hands it the
@@ -19,6 +22,10 @@ export default async function Plan({ params }: { params: Promise<{ lang: string 
       lang={lang}
       locale={dict.locale}
       iec={dict.iec}
+      form={dict.form}
+      needs={dict.needs}
+      relay={dict.relay}
+      licences={getLicences(lang).map(({ id, need, name, body, text, link, check, relay, checked }) => ({ id, need, name, body, text, link, check, relay, checked }))}
       t={{
         plan: dict.plan,
         states: dict.intake.states,

@@ -17,7 +17,7 @@ seed:      ## load curated schemes and sources
 	cd server && go run ./cmd/ingest seed ../data/seed
 ingest:    ## one refresh run now, for the sources that are due
 	cd server && go run ./cmd/ingest run
-watch:     ## stay running and refresh every INGEST_EVERY (infra/dev.env, 48h); make watch INGEST_EVERY=6h overrides it
+watch:     ## stay running and refresh every INGEST_EVERY (infra/dev.env, 24h); make watch INGEST_EVERY=6h overrides it
 	cd server && go run ./cmd/ingest watch
 lookups:   ## download and load reference lists such as RoDTEP Appendix 4R (needs pdftotext)
 	cd server && go run ./cmd/ingest lookups ../data/seed

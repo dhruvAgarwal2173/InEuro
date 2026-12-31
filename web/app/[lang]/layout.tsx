@@ -10,6 +10,7 @@ import Track from "@/components/Track";
 import { Mark, Wordmark } from "@/components/Wordmark";
 import { catalogueUpdated, getGuides } from "@/lib/catalog";
 import { getDictionary, languageNames, languages } from "@/lib/i18n";
+import { preview } from "@/lib/preview";
 import "../globals.css";
 
 // The one web font: a single Latin-only weight for English headings and the plan's two numbers (15.7 KB, served
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: `${t.home.title} | ${t.appName}`, template: `%s | ${t.appName}` },
     description: t.home.promise,
     applicationName: t.appName,
-    openGraph: { siteName: t.appName, type: "website" },
+    ...preview(t),
   };
 }
 

@@ -15,6 +15,13 @@ export function trimBase(value: string | undefined): string {
 
 export const BASE = trimBase(process.env.NEXT_PUBLIC_BASE_PATH);
 
+/**
+ * The address the public site is on, without the base path: "https://www.dhruvagarwal.in". Only link previews
+ * need it (lib/preview.ts), because the apps that draw them take whole addresses. Set NEXT_PUBLIC_SITE_URL to
+ * build for another address.
+ */
+export const ORIGIN = trimBase(process.env.NEXT_PUBLIC_SITE_URL) || "https://www.dhruvagarwal.in";
+
 /** A path of this site ("/en/plan/") as the browser must ask for it. */
 export function base(path: string, at: string = BASE): string {
   return at + path;

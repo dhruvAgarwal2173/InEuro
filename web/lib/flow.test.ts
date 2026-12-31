@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   COMMON_STATES, GUARDS, STATES, TRANSITIONS, asks, complete, effect, hasSubject, initial, parseQuery, planRequest, prepares, progress,
-  readIntake, readSpent, safeName, savedRequest, shareQuery, spentScope, transition,
+  parseDone, readIntake, readSpent, safeName, savedRequest, shareQuery, spentScope, ticked, transition,
   type Draft, type Event, type Flow, type IntakeFacts, type IntakeResponse, type Query,
 } from "./flow";
 import { cleanPlan, summary } from "./planApi";
@@ -17,7 +17,7 @@ const hold: Saved = { stage: "no_business", products: [], done: {} };
 const planOk: Event = { type: "PLAN_OK", plan: { asOf: "2026-12-28", actions: ["dgft-account", "iec-apply", "eu-deal-read"], names: { "610910": "T-shirts, singlets and other vests; of cotton, knitted or crocheted" } } };
 
 const run = (events: Event[], from: Flow = initial) => events.reduce(transition, from);
-const init = (page: "home" | "plan", saved: Saved = none, query: Query = {}): Event => ({ type: "INIT", page, lang: "en", saved, query });
+const init = (page: "home" | "plan", saved: Saved = none, query: Query = {}): Event => ({ type: "INIT", page, lang: "en", saved, query, on: "2026-12-31" });
 const home = (saved: Saved = none, query: Query = {}) => run([init("home", saved, query)]);
 const plan = (saved: Saved = none, query: Query = {}) => run([init("plan", saved, query)]);
 const facts = (over: Partial<IntakeFacts> = {}): IntakeFacts => ({ isBusiness: true, products: [tshirt], pending: [], ...over });
@@ -104,9 +104,9 @@ describe("every row fires", () => {
     [30, failed, { type: "RETRY" }],
     [31, ready, tick],
     [32, failed, tick],
-    [33, sharedReady, { type: "ADOPT" }],
-    [34, sharedHold, { type: "ADOPT" }],
-    [35, sharedFailed, { type: "ADOPT" }],
+    [33, sharedReady, { type: "ADOPT", on: "2026-12-31" }],
+    [34, sharedHold, { type: "ADOPT", on: "2026-12-31" }],
+    [35, sharedFailed, { type: "ADOPT", on: "2026-12-31" }],
     [63, ready, planOk],
   ];
 
@@ -124,7 +124,7 @@ describe("every row fires", () => {
   }
 
   test("an event with no row returns the same object", () => {
-    const all: Event[] = [init("home"), { type: "GO" }, { type: "CONTINUE" }, { type: "START_AGAIN" }, { type: "ADOPT" }, tick, { type: "RETRY" }, planOk, { type: "INTAKE_FAIL" }, { type: "SET_STATE", state: "XX" }, { type: "CHOOSE", choice: 0 }];
+    const all: Event[] = [init("home"), { type: "GO" }, { type: "CONTINUE" }, { type: "START_AGAIN" }, { type: "ADOPT", on: "2026-12-31" }, tick, { type: "RETRY" }, planOk, { type: "INTAKE_FAIL" }, { type: "SET_STATE", state: "XX" }, { type: "CHOOSE", choice: 0 }];
     const start = home();
     for (const e of all) expect(transition(start, e)).toBe(start);
     expect(transition(initial, { type: "PICK", product: tshirt })).toBe(initial);
@@ -132,7 +132,7 @@ describe("every row fires", () => {
     expect(transition(asking, { type: "SET_STATE", state: "XX" })).toBe(asking);
     expect(transition(asking, { type: "CHOOSE", choice: 0 })).toBe(asking); // nothing pending
     expect(transition(unclear, { type: "CHOOSE", choice: 7 })).toBe(unclear);
-    expect(transition(ready, { type: "ADOPT" })).toBe(ready); // an own plan
+    expect(transition(ready, { type: "ADOPT", on: "2026-12-31" })).toBe(ready); // an own plan
     const gone = run([{ type: "SKIP_STATE" }, { type: "SET_EXPORTS", exports: true }], asking);
     expect(gone.at).toBe("to_plan");
     for (const e of [...all, { type: "BACK" } as Event, { type: "SKIP_STATE" } as Event]) expect(transition(gone, e)).toBe(gone);
@@ -211,11 +211,11 @@ describe("home: the sentence path", () => {
     expect(f.ctx.saved).toEqual({ stage: "not_exporting", state: "TN", products: [tshirt], done: {} });
     expect(effect(f)).toEqual({ type: "goto", path: "plan/" });
     // the plan page is told, and shows "This is what we understood" on its strip
-    const there = run([{ type: "INIT", page: "plan", lang: "en", saved: f.ctx.saved, query: {}, unchecked: true }]);
+    const there = run([{ type: "INIT", page: "plan", lang: "en", saved: f.ctx.saved, query: {}, on: "2026-12-31", unchecked: true }]);
     expect([there.at, there.ctx.unchecked]).toEqual(["plan_loading", true]);
     expect(plan(f.ctx.saved).ctx.unchecked).toBe(false);
     // a plan opened from someone else's link is never marked
-    expect(run([{ type: "INIT", page: "plan", lang: "en", saved: mine, query: { code: "030617", stage: "exporting" }, unchecked: true }]).ctx.unchecked).toBe(false);
+    expect(run([{ type: "INIT", page: "plan", lang: "en", saved: mine, query: { code: "030617", stage: "exporting" }, on: "2026-12-31", unchecked: true }]).ctx.unchecked).toBe(false);
   });
 
   test("all three facts, but a plan is saved: the answers are shown first, and nothing is replaced without a tap", () => {
@@ -459,6 +459,58 @@ describe("/plan entry", () => {
     expect(plan(mine, { code: "610910", stage: "not_exporting" }).ctx.shared).toBe(true);
   });
 
+  test("a link with ticks, nothing saved: the plan and its ticks become this device's, dated today", () => {
+    const f = plan(none, { ...q, done: "dgft-account,iec-apply" });
+    expect(f.ctx.shared).toBe(false);
+    expect(f.ctx.theirs).toEqual([]);
+    expect(f.ctx.saved.done).toEqual({ "dgft-account": "2026-12-31", "iec-apply": "2026-12-31" });
+    expect(progress(transition(f, planOk).ctx.saved)).toEqual({ done: 2, total: 3 });
+    // ticks that are not step ids are not read, and the plan still opens
+    expect(plan(none, { ...q, done: "Lakshmi Exports" }).ctx.saved.done).toEqual({});
+    expect(plan(none, { ...q, done: "Lakshmi Exports" }).at).toBe("plan_loading");
+  });
+
+  test("a link with ticks to the plan saved here: own plan when this device has every one of them", () => {
+    const f = plan(mine, { ...q, done: "dgft-account" });
+    expect(f.ctx.shared).toBe(false);
+    expect(f.ctx.saved).toBe(mine);
+    expect(f.ctx.theirs).toEqual([]);
+  });
+
+  test("a link with a tick this device does not have: shown as the sender's, nothing saved changes", () => {
+    const f = run([planOk], plan(mine, { ...q, done: "dgft-account,iec-apply" }));
+    expect(f.ctx.shared).toBe(true);
+    expect(f.ctx.theirs).toEqual(["dgft-account", "iec-apply"]);
+    expect(f.ctx.saved).toBe(mine);
+    expect(f.ctx.draft.products).toEqual([tshirt]); // the saved names
+    expect(shareQuery(f.ctx.draft, f.ctx.theirs)).toBe("code=610910&stage=not_exporting&state=TN&done=dgft-account,iec-apply");
+    expect(transition(f, { type: "TICK", id: "eu-deal-read", done: true, on: "2026-12-31" })).toBe(f);
+    const adopted = transition(f, { type: "ADOPT", on: "2026-12-31" });
+    expect(adopted.ctx.shared).toBe(false);
+    expect(adopted.ctx.theirs).toEqual([]);
+    expect(adopted.ctx.saved.done).toEqual({ "dgft-account": "2026-12-29", "iec-apply": "2026-12-31" }); // an own tick keeps its day
+    expect(adopted.ctx.saved.plan).toEqual(mine.plan);
+  });
+
+  test("a different plan with ticks: the sender's ticks are shown, and adopting adds them to the ticks kept here", () => {
+    const other: Event = { type: "PLAN_OK", plan: { asOf: "2026-12-28", actions: ["refund-rate", "trade-connect", "origin-proof"], names: {} } };
+    const f = run([other], plan(mine, { code: "030617", stage: "exporting", state: "AP", done: "trade-connect" }));
+    expect(f.ctx.shared).toBe(true);
+    expect(f.ctx.theirs).toEqual(["trade-connect"]);
+    expect(f.ctx.saved).toBe(mine);
+    const adopted = transition(f, { type: "ADOPT", on: "2026-12-31" });
+    expect(adopted.ctx.saved.done).toEqual({ "dgft-account": "2026-12-29", "trade-connect": "2026-12-31" });
+    expect(progress(adopted.ctx.saved)).toEqual({ done: 1, total: 3 });
+    // while the plan could not load (row 35) the ticks are taken all the same
+    const failed = run([{ type: "PLAN_FAIL", reason: "down" }, { type: "ADOPT", on: "2026-12-31" }], plan(mine, { code: "030617", stage: "exporting", done: "trade-connect" }));
+    expect(failed.ctx.saved.done["trade-connect"]).toBe("2026-12-31");
+  });
+
+  test("a no-business link carries no ticks", () => {
+    expect(plan(none, { stage: "no_business", done: "dgft-account" }).ctx.saved.done).toEqual({});
+    expect(plan(hold, { stage: "no_business", done: "dgft-account" }).ctx.shared).toBe(false);
+  });
+
   test("no valid link, a plan saved: the saved plan", () => {
     for (const query of [{}, { code: "61091", stage: "not_exporting" }, { code: "610910", stage: "selling" }, { stage: "exporting" }, { code: "610910,610990,620520,030617", stage: "exporting" }]) {
       const f = plan(mine, query);
@@ -486,7 +538,7 @@ describe("/plan entry", () => {
     const f = plan(mine, { stage: "no_business" });
     expect(f.at).toBe("plan_hold");
     expect(f.ctx.shared).toBe(true);
-    const adopted = transition(f, { type: "ADOPT" });
+    const adopted = transition(f, { type: "ADOPT", on: "2026-12-31" });
     expect(adopted.at).toBe("plan_hold");
     expect(adopted.ctx.shared).toBe(false);
     expect(adopted.ctx.saved).toEqual({ stage: "no_business", state: undefined, products: [], done: mine.done });
@@ -516,7 +568,7 @@ describe("on the plan", () => {
     const other: Event = { type: "PLAN_OK", plan: { asOf: "2026-12-28", actions: ["refund-rate", "trade-connect", "origin-proof"], names: { "030617": "Frozen shrimps and prawns" } } };
     const shared = run([other], plan(mine, { code: "030617", stage: "exporting", state: "AP" }));
     expect(shared.ctx.saved).toBe(mine);
-    const adopted = transition(shared, { type: "ADOPT" });
+    const adopted = transition(shared, { type: "ADOPT", on: "2026-12-31" });
     expect(adopted.at).toBe("plan_ready");
     expect(adopted.ctx.shared).toBe(false);
     expect(adopted.ctx.saved).toEqual({ stage: "exporting", state: "AP", products: [{ name: "Frozen shrimps and prawns", hs6: "030617" }], done: mine.done, plan: { asOf: "2026-12-28", actions: ["refund-rate", "trade-connect", "origin-proof"] } });
@@ -524,7 +576,7 @@ describe("on the plan", () => {
   });
 
   test("adopting while the plan could not load saves the answers without steps", () => {
-    const failed = run([{ type: "PLAN_FAIL", reason: "down" }, { type: "ADOPT" }], plan(mine, { code: "030617", stage: "exporting" }));
+    const failed = run([{ type: "PLAN_FAIL", reason: "down" }, { type: "ADOPT", on: "2026-12-31" }], plan(mine, { code: "030617", stage: "exporting" }));
     expect(failed.at).toBe("plan_error");
     expect(failed.ctx.saved.products).toEqual([{ name: "", hs6: "030617" }]);
     expect(failed.ctx.saved.plan).toBeUndefined();
@@ -735,11 +787,30 @@ describe("small pure functions", () => {
       { stage: "no_business", state: "KL", stateAnswered: true, products: [], pending: [] },
       { stage: "no_business", stateAnswered: true, products: [], pending: [] },
     ];
-    expect(drafts.map(shareQuery)).toEqual(["code=610910&stage=not_exporting&state=TN", "code=03061710,610910&stage=exporting", "stage=no_business&state=KL", "stage=no_business"]);
+    expect(drafts.map((d) => shareQuery(d))).toEqual(["code=610910&stage=not_exporting&state=TN", "code=03061710,610910&stage=exporting", "stage=no_business&state=KL", "stage=no_business"]);
     for (const d of drafts) expect(parseQuery(Object.fromEntries(new URLSearchParams(shareQuery(d))))).toEqual(d);
     expect(parseQuery({})).toBeNull();
     expect(parseQuery({ stage: "exporting", code: "" })).toBeNull();
     expect(parseQuery({ stage: "exporting", code: "6109100" })).toBeNull();
+  });
+
+  test("a link carries the ticked steps, and only step ids are read back", () => {
+    const d: Draft = { stage: "not_exporting", state: "TN", stateAnswered: true, products: [{ name: "", hs6: "610910" }], pending: [] };
+    expect(ticked(mine)).toEqual(["dgft-account"]);
+    expect(ticked({ ...mine, done: { "eu-deal-read": "2026-12-30", "dgft-account": "2026-12-29", other: "2026-12-29" } })).toEqual(["dgft-account", "eu-deal-read"]); // the plan's order, and only its steps
+    expect(ticked(none)).toEqual([]);
+    expect(shareQuery(d, ["dgft-account", "iec-apply"])).toBe("code=610910&stage=not_exporting&state=TN&done=dgft-account,iec-apply");
+    expect(shareQuery(d, [])).toBe("code=610910&stage=not_exporting&state=TN");
+    expect(shareQuery({ stage: "no_business", stateAnswered: true, products: [], pending: [] }, ["dgft-account"])).toBe("stage=no_business");
+    const back = Object.fromEntries(new URLSearchParams(shareQuery(d, ["dgft-account", "iec-apply"])));
+    expect(parseQuery(back)).toEqual(d);
+    expect(parseDone(back)).toEqual(["dgft-account", "iec-apply"]);
+    expect(parseDone({})).toEqual([]);
+    expect(parseDone({ done: "" })).toEqual([]);
+    expect(parseDone({ done: "iec-apply,iec-apply" })).toEqual(["iec-apply"]);
+    // anything that is not a step id drops the whole list: a name, a PAN, a space, a capital letter, markup
+    for (const bad of ["iec-apply,Lakshmi Exports", "ABCDE1234F", "iec apply", "iec-apply,", "<script>", "a".repeat(41), "a,b,c,d,e,f,g", "a,".repeat(400)]) expect(parseDone({ done: bad })).toEqual([]);
+    expect(parseDone({ done: "a,b,c,d,e,f" })).toHaveLength(6);
   });
 
   test("the state lists", () => {

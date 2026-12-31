@@ -48,6 +48,9 @@ func Export(ctx context.Context, pool *pgxpool.Pool, dir string) (int, error) {
 	if err := exportActions(ctx, pool, dir); err != nil {
 		return 0, err
 	}
+	if err := exportLicences(ctx, pool, dir); err != nil {
+		return 0, err
+	}
 	if _, err := exportLookups(ctx, pool, dir); err != nil {
 		return 0, err
 	}

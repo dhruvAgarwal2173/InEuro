@@ -1,0 +1,65 @@
+<html><body>
+    <form name="aspnetForm" method="post" action="./Udyam_Verify.aspx" onsubmit="javascript:return WebForm_OnSubmit();" id="aspnetForm">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="dmlld3N0YXRlLTE=" />
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="953070DD" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div id="contact-form" class="contact__form ">
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$hdnSetPassword" id="ctl00_ContentPlaceHolder1_hdnSetPassword" />
+                                <div class="form-section">
+                                    <h4 style="text-align: center; color: #38bdf8; margin-bottom: 25px; font-size: 24px;">Udyam Registration Online Verification</h4>
+                                    <hr />
+
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <b>Udyam Registration Number</b>
+                                                <input name="ctl00$ContentPlaceHolder1$txtUdyamNo" type="text" maxlength="19" id="ctl00_ContentPlaceHolder1_txtUdyamNo" class="form-control" AutoComplete="Off" placeholder="UDYAM-XX-00-0000000" />
+
+                                                <span id="ctl00_ContentPlaceHolder1_RequiredFieldValidator50" style="color:Red;display:none;">Required</span>
+                                                <span id="ctl00_ContentPlaceHolder1_revUamNo" class="validation-error" style="color:Red;display:none;">Udyam should have first 5 letters, followed by one (-) after that 2 letters, followed by one (-) 
+    after that 2 digits, followed by one (-) and last 7 of numeric.</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div id="ctl00_ContentPlaceHolder1_divcaptcha1" class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <div class="captcha-image">
+                                                    <img src="CaptchaControl.aspx" id="ctl00_ContentPlaceHolder1_imgCaptcha" alt="Verification code" />
+                                                    <input type="image" name="ctl00$ContentPlaceHolder1$ImgRefresh" id="ctl00_ContentPlaceHolder1_ImgRefresh" src="images/captcha.jpg" alt="Verification code" style="border-width:0px;border: 0px; height: 30px; width: 30px; vertical-align: middle;" />
+                                                   
+                                                    <br />
+                                                    <div>
+                                                        [Code is case sensitive]
+                                                    </div>
+                                                    
+                                                </div>
+                                                <input name="ctl00$ContentPlaceHolder1$txtCaptcha" type="text" maxlength="6" id="ctl00_ContentPlaceHolder1_txtCaptcha" class="form-control" placeholder="Verification Code" AutoComplete="Off" />
+                                                <span id="ctl00_ContentPlaceHolder1_RequiredFieldValidator1" style="color:Red;display:none;">Verification Code Required</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-lg-12">
+
+                                            <input type="submit" name="ctl00$ContentPlaceHolder1$btnVerify" value="Verify" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnVerify&quot;, &quot;&quot;, true, &quot;A&quot;, &quot;&quot;, false, false))" id="ctl00_ContentPlaceHolder1_btnVerify" class="btn btn-main btn-round-full" Default="true" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <div id="ctl00_ContentPlaceHolder1_divmgs">
+                                                    <span id="ctl00_ContentPlaceHolder1_lblMessage" style="color:Red;"></span>
+                                                    <span id="ctl00_ContentPlaceHolder1_Label1" style="color:Red;"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+</form></body></html>

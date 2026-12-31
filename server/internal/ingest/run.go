@@ -181,6 +181,12 @@ func checkSource(ctx context.Context, pool *pgxpool.Pool, hc *http.Client, s sou
 		}
 		reviews++
 	}
+	if newItems > 0 {
+		// a new notice may be about the export policy of goods a plan covers
+		if _, err = linkNotices(ctx, tx); err != nil {
+			return false, 0, 0, err
+		}
+	}
 	status := "changed"
 	if firstRun {
 		status = "baseline"

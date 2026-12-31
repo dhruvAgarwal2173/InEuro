@@ -57,7 +57,7 @@ One reading column:
 6. "More": other schemes that fit, "Show the working", the IEC check.
 7. Footer: "Checked on <date>" and the deal status.
 
-The page reads the saved profile, or `?code=&stage=&state=` so the address can be shared.
+The page reads the saved profile, or `?code=&stage=&state=` so the address can be shared. "Share my plan" gives that address with the ticked steps added (`&done=`), so the plan and the progress travel together (2.7).
 
 **No business yet:** chip, then state (or skip), then a holding screen on `/plan` with one link to the existing gains list. No idea cards in slice 1.
 
@@ -130,7 +130,7 @@ A Figma prototype has one frame per row of this table, named by the state id.
 
 | Event | Sent when | Carries |
 |---|---|---|
-| `INIT` | The page has mounted and read the profile. Sent before the first paint (2.13) | `page`, `lang`, `saved`, `query`, `unchecked?` (true when the plan was opened straight from a sentence or from a spoken last answer, rows 37, 47 and 50) |
+| `INIT` | The page has mounted and read the profile. Sent before the first paint (2.13) | `page`, `lang`, `saved`, `query`, `on` (today, `YYYY-MM-DD`: the day given to ticks taken from a link), `unchecked?` (true when the plan was opened straight from a sentence or from a spoken last answer, rows 37, 47 and 50) |
 | `PICK` | A match under the box is tapped | `product` |
 | `SEND` | Send is pressed, or a spoken sentence was written down | `text`, `spokenIn?` |
 | `INTAKE_OK` | `/v1/intake` answered 200 | `facts` (see `readIntake`) |
@@ -156,7 +156,7 @@ A Figma prototype has one frame per row of this table, named by the state id.
 | `PLAN_FAIL` | `/v1/plan` failed | `reason`: `bad` (HTTP 400) or `down` (anything else) |
 | `RETRY` | "Try again" | nothing |
 | `TICK` | A step's tick box changes | `id`, `done`, `on` (today, `YYYY-MM-DD`) |
-| `ADOPT` | "Use this as my plan" on a shared plan | nothing |
+| `ADOPT` | "Use this as my plan" on a shared plan | `on` (today, `YYYY-MM-DD`) |
 
 "Change" on the plan page is a link to `/{lang}/?change=1`, followed inside the site without a page load (2.13). It is not an event: the home page starts at `boot` and row 1 reads `change=1`.
 
@@ -172,6 +172,7 @@ interface Context {
   spokenIn: string;      // the language speech recognition heard, or ""
   problem: Problem | null;
   shared: boolean;       // the plan on screen came from a link and is not the saved one
+  theirs: string[];      // the steps ticked in that link: the sender's progress, shown and not saved. Empty unless shared
   loaded: PlanSummary | null;
   voice: boolean;        // the person started with the microphone: the questions that follow are listened for
   auto: boolean;         // the microphone was opened by the machine after an answer, not by a tap
@@ -318,8 +319,8 @@ For an event, the first row that matches the state, the event and the guard wins
 | 1 | `boot` | `INIT` | `onHome & wantsChange` | `asking` | `saved` ← event. `draft` ← the whole saved plan, state marked answered. Typed mode (below) |
 | 2 | `boot` | `INIT` | `onHome` | `start` | `saved` ← event. `draft` ← saved state and stage only (stage dropped if `no_business`), no product. State marked answered only if a plan is saved |
 | 3 | `boot` | `INIT` | `onPlan & noSubject` | `plan_empty` | `saved` ← event |
-| 4 | `boot` | `INIT` | `onPlan & noBusiness` | `plan_hold` | `saved`, `draft`, `shared` set by the entry rule below. `unchecked` ← event, unless shared |
-| 5 | `boot` | `INIT` | `onPlan` | `plan_loading` | `saved`, `draft`, `shared` set by the entry rule below. `unchecked` ← event, unless shared |
+| 4 | `boot` | `INIT` | `onPlan & noBusiness` | `plan_hold` | `saved`, `draft`, `shared`, `theirs` set by the entry rule below. `unchecked` ← event, unless shared |
+| 5 | `boot` | `INIT` | `onPlan` | `plan_loading` | `saved`, `draft`, `shared`, `theirs` set by the entry rule below. `unchecked` ← event, unless shared |
 | 6 | `start` | `PICK` | `always` | `asking` | `draft.products` ← [product]. Pending cleared. Stage dropped if it was `no_business`. `problem` cleared. Typed mode |
 | 7 | `start` | `SEND` | `canSend` | `sending` | `text`, `spokenIn` ← event. `problem` cleared. Typed mode |
 | 8 | `start` | `SEND` | `always` | `start` | `problem` ← `too_short` |
@@ -347,9 +348,9 @@ For an event, the first row that matches the state, the event and the guard wins
 | 30 | `plan_error` | `RETRY` | `always` | `plan_loading` | nothing |
 | 31 | `plan_ready` | `TICK` | `own` | `plan_ready` | `saved.done[id]` ← `on`, or removed when `done` is false |
 | 32 | `plan_error` | `TICK` | `own` | `plan_error` | The same |
-| 33 | `plan_ready` | `ADOPT` | `shared` | `plan_ready` | Commit, with `saved.plan` ← `loaded`. `shared` ← false |
-| 34 | `plan_hold` | `ADOPT` | `shared` | `plan_hold` | Commit. `shared` ← false |
-| 35 | `plan_error` | `ADOPT` | `shared` | `plan_error` | Commit. `shared` ← false |
+| 33 | `plan_ready` | `ADOPT` | `shared` | `plan_ready` | Commit, with `saved.plan` ← `loaded`. The steps in `theirs` are added to `saved.done`, dated `on`. `shared` ← false, `theirs` emptied |
+| 34 | `plan_hold` | `ADOPT` | `shared` | `plan_hold` | Commit. The steps in `theirs` are added to `saved.done`, dated `on`. `shared` ← false, `theirs` emptied |
+| 35 | `plan_error` | `ADOPT` | `shared` | `plan_error` | Commit. The steps in `theirs` are added to `saved.done`, dated `on`. `shared` ← false, `theirs` emptied |
 | 36 | `sending` | `INTAKE_OK` | `mustAsk` | `listening` | The same as row 14. `auto` ← true |
 | 37 | `sending` | `INTAKE_OK` | `always` | `to_plan` | The same as row 14. Commit. `unchecked` ← true |
 | 38 | `start` | `MIC` | `always` | `listening` | `voice` ← true. `auto` ← false. `problem` cleared |
@@ -407,13 +408,16 @@ If everything was already answered (a returning visitor's remembered answers, or
 
 | Query | Saved plan | Draft | `shared` | `saved` |
 |---|---|---|---|---|
-| valid | none | from the query | false | committed from the query (the link is adopted) |
-| valid | the same stage, state and codes | from `saved`, with its names | false | unchanged |
+| valid | none | from the query | false | committed from the query (the link is adopted), and the link's ticks are added to `saved.done`, dated `on` |
+| valid | the same stage, state and codes, and every tick in the link is ticked here | from `saved`, with its names | false | unchanged |
+| valid | the same, and the link has a tick this device does not | from `saved`, with its names | true | unchanged |
 | valid | a different one | from the query | true | unchanged |
 | not valid | present | from `saved` | false | unchanged |
 | not valid | none | none: `noSubject` | false | unchanged |
 
 Two plans are the same when stage, state and the ordered list of `code ?? hs6` are equal.
+
+**Ticks in a link.** `parseDone(query)` reads `done`: at most 6 step ids separated by commas, each at most 40 characters and matching `^[a-z0-9-]+$`, repeats removed. If one part is not an id, or there are too many, no tick is read; the plan still opens. A `no_business` link carries none. `theirs` is that list when `shared`, otherwise empty. Ticks from a link are only ever added: a tick saved on the device keeps its day and is never removed by a link.
 
 **Merging intake facts (rows 13 and 14).**
 
@@ -468,19 +472,21 @@ The full answer is never written to storage. A page opened cold (a bookmark, a r
 |---|---|
 | 17, 19, 21, 23, 25, 37, 47, 50 (commit on home) | `stage`, `state`, `products`; `plan` removed if the plan changed |
 | 11 (`START_AGAIN`) | `stage` and `state` removed; `products` `[]`; `done` `{}`; `plan` removed |
-| 4, 5 with an adopted link | `stage`, `state`, `products` |
+| 4, 5 with an adopted link | `stage`, `state`, `products`; `done` when the link carries ticks |
 | 27, 63 (`PLAN_OK`, own plan) | `plan`; product names filled if they were empty |
 | 31, 32 (`TICK`) | `done` |
-| 33, 34, 35 (`ADOPT`) | `stage`, `state`, `products`, `plan` |
+| 33, 34, 35 (`ADOPT`) | `stage`, `state`, `products`, `plan`; `done` when the link carries ticks |
 
-The machine never writes `iec` or `checked`. `IecCheck` owns those two keys.
+The machine never writes `iec`, `checked` or `form`. `IecCheck` owns the first two keys. `ProductNeeds` owns `held`, the licences the owner ticked as "I have this" (licence id → day). `RelayCheck` (a drug licence number inside `ProductNeeds`, the Udyam number in the plan's "More") owns no key: the number typed and the official site's answer stay in memory and are gone on reload. `BusinessForm` owns `form`, the legal form of the business (lib/businessForm.ts): picked by the owner, or read in the browser from a GST number or PAN that is not stored or sent.
 Nothing typed or spoken is ever written: not `text`, not `turns`, not the audio. See 3.1 for what a product name may be.
 
-**On `plan_ready` and `plan_hold`** it sets the address to `/{lang}/plan/?` + `shareQuery(draft)` with `history.replaceState`, so copying the address shares the plan. On the public site that address sits under the site's base path (`base()` in `web/lib/paths.ts`; Next.js adds the base path to its own links and router moves, never to an address written by hand). The page is reached at the bare `/{lang}/plan/`, which is the address the browser fetched ahead, and reads the plan from what was just saved.
+**On `plan_ready` and `plan_hold`**, and again when `shared` changes there, it sets the address to `/{lang}/plan/?` + `shareQuery(draft, theirs)` with `history.replaceState`, so copying the address shares the plan. For an own plan `theirs` is empty and the address carries no ticks: a reload after unticking a step must not read old ticks back. For a plan opened from a link the sender's ticks stay in the address, so a reload shows the same thing; after `ADOPT` they leave it. On the public site that address sits under the site's base path (`base()` in `web/lib/paths.ts`; Next.js adds the base path to its own links and router moves, never to an address written by hand). The page is reached at the bare `/{lang}/plan/`, which is the address the browser fetched ahead, and reads the plan from what was just saved.
 
 **Starting again on the same page.** `useFlow` also returns `again()`: the machine goes back to `boot` and `INIT` is sent with the address as it is now. The plan page uses it for "Back to my plan" and when the browser's Back or Forward changes the address without leaving `/plan`. It is not an event and has no row.
 
-`shareQuery(draft)` is `code=<codes joined by ",">&stage=<stage>&state=<state>`. `code` is left out for `no_business`. `state` is left out when skipped.
+`shareQuery(draft, done = [])` is `code=<codes joined by ",">&stage=<stage>&state=<state>&done=<step ids joined by ",">`. `code` is left out for `no_business`. `state` is left out when skipped. `done` is left out when the list is empty, and always for `no_business`.
+
+**"Share my plan"** (`PlanView`, on an own plan in `plan_ready` and `plan_hold`) is not an event: it changes nothing in the machine. It builds the page's origin + the base path + `/{lang}/plan/?` + `shareQuery(draft, ticked(saved))`, for example `https://www.dhruvagarwal.in/sarvam/ineuro/en/plan/?code=610910&stage=not_exporting&state=TN&done=dgft-account,iec-apply`. A tap always copies that link to the clipboard and says "Link copied" (`role="status"`). Where the device has a share sheet (`navigator.share`) it opens too, in the same tap, after the copy has started; closing the sheet shows no error, because the link is already copied. Where the copy fails it shows the link in a box to copy by hand. The link holds product codes, the stage, the state code and step ids. It never holds a product name, anything typed or said, or anything `IecCheck` keeps.
 
 ### 2.8 How people enter the machine
 
@@ -492,8 +498,9 @@ Nothing typed or spoken is ever written: not `text`, not `turns`, not the audio.
 | "Change" on the plan | `/{lang}/?change=1` | 1 | `asking`: the three facts, each with "Change", and "Show my plan" |
 | After the questions | `/{lang}/plan/` | 4 or 5 | The plan just saved. `unchecked` when it came straight from a sentence, or when the last answer was spoken |
 | "My plan" bar | `/{lang}/plan/` | 4 or 5 | From the saved plan |
-| Shared link, nothing saved | `/{lang}/plan/?code=…&stage=…` | 4 or 5 | The link becomes this device's plan |
-| Shared link, another plan saved | the same | 4 or 5 | `shared`: tick boxes are disabled, a bar offers "Use this as my plan" and "Back to my plan" |
+| Shared link, nothing saved | `/{lang}/plan/?code=…&stage=…`, with `&done=…` from "Share my plan" | 4 or 5 | The link becomes this device's plan, with the ticks it carries |
+| Shared link, another plan saved | the same | 4 or 5 | `shared`: tick boxes are disabled and show the sender's ticks, a bar offers "Use this as my plan" and "Back to my plan" |
+| Shared link to the plan saved here | the same | 4 or 5 | The own plan, if every tick in the link is ticked here. Otherwise `shared`, as above: the sender is further on |
 | `/plan` with nothing | `/{lang}/plan/` | 3 | `plan_empty` |
 
 ### 2.9 Errors and offline
@@ -531,7 +538,9 @@ These are pure functions in `flow.ts`. Components use them and add no rule of th
 | `progress(saved)` | `{done, total}` over `saved.plan.actions`, or `null` when there is no saved plan or it has no steps |
 | `readIntake(res)` | The facts of an intake answer (3.2) |
 | `planRequest(ctx)` | `{stage, codes: products.map(p => p.code ?? p.hs6), state: draft.state ?? "", lang}` |
-| `shareQuery(draft)` | See 2.7 |
+| `shareQuery(draft, done)` | See 2.7 |
+| `ticked(saved)` | The ids in `saved.plan.actions` that are in `saved.done`, in the plan's order: what "Share my plan" puts in `done` |
+| `parseDone(query)` | The step ids a link says are ticked (2.6) |
 
 **Already answered: do not ask.** `asking` has two parts.
 
@@ -768,7 +777,7 @@ export interface PlanSummary {
   names: Record<string, string>;   // hs6 -> product name
 }
 
-export interface Query { code?: string; stage?: string; state?: string; change?: string }
+export interface Query { code?: string; stage?: string; state?: string; change?: string; done?: string }
 
 export interface Context {
   lang: string;
@@ -779,6 +788,7 @@ export interface Context {
   spokenIn: string;
   problem: Problem | null;
   shared: boolean;
+  theirs: string[];
   loaded: PlanSummary | null;
   voice: boolean;
   auto: boolean;
@@ -789,7 +799,7 @@ export interface Context {
 export interface Flow { at: At; ctx: Context }
 
 export type Event =
-  | { type: "INIT"; page: Page; lang: string; saved: Saved; query: Query; unchecked?: boolean }
+  | { type: "INIT"; page: Page; lang: string; saved: Saved; query: Query; on: string; unchecked?: boolean }
   | { type: "PICK"; product: SavedProduct }
   | { type: "SEND"; text: string; spokenIn?: string }
   | { type: "INTAKE_OK"; facts: IntakeFacts }
@@ -807,7 +817,7 @@ export type Event =
   | { type: "PLAN_FAIL"; reason: "bad" | "down" }
   | { type: "RETRY" }
   | { type: "TICK"; id: string; done: boolean; on: string }
-  | { type: "ADOPT" }
+  | { type: "ADOPT"; on: string }
   | { type: "MIC" }
   | { type: "MIC_OFF" }
   | { type: "QUIET" }
@@ -848,7 +858,9 @@ export function hasSubject(saved: Saved): boolean;
 export function progress(saved: Saved): { done: number; total: number } | null;
 export function readIntake(res: IntakeResponse): IntakeFacts;
 export function planRequest(ctx: Context): PlanRequest;
-export function shareQuery(draft: Draft): string;
+export function ticked(saved: Saved): string[];
+export function shareQuery(draft: Draft, done?: string[]): string;
+export function parseDone(query: Query): string[];
 export function parseQuery(query: Query): Draft | null;
 export function safeName(name: string): string;
 
@@ -914,6 +926,8 @@ export interface PlanResponse {
   schemes: { slug: string; status: "active" | "expiring" | "expired" | "announced"; valid_to: string | null; for_product: boolean }[];
   help: { name: string; phone: string; email: string; schemes: string[] }[];
   caveats: string[];
+  licences: { id: string; need: "law" | "benefits" | "buyer" | "policy"; hs6: string[] }[];
+  notices: { number: string; date: string; title: string; url: string; hs6: string[] }[];
 }
 ```
 
@@ -972,6 +986,8 @@ A well-formed code that is in no table is not an error. Its insight has outcome 
 | `schemes` | `intake.ChooseSchemes` over the schemes that are current (below), with the facts below. At most 6, in its order |
 | `help` | The contacts of `schemes`, in that order, one entry per distinct phone and email pair, first 3. `schemes` lists the slugs that share the contact. `name` is the first one's |
 | `caveats` | Ids for "The catch", chosen from the first insight. See 6.3 |
+| `licences` | What the products need before export, beyond the IEC: `{id, need, hs6[]}` for each row of the licences catalogue (`catalog/<lang>/licences.json`) whose product codes cover a product of the plan. `need` is `law`, `buyer`, `benefits` or `policy`. Wording comes from the catalogue file |
+| `notices` | At most five DGFT notices from the last 12 months about the export policy of the plan's products, newest first: `{number, date, title, url, hs6[]}`, title as published |
 
 Arrays are never `null`. `scheme` and `ends_on` are left out when empty.
 
@@ -1426,6 +1442,11 @@ plan: {
   sharedNote: "This plan was opened from a link.",
   adopt: "Use this as my plan",
   backToMine: "Back to my plan",
+  sharedTicks: "The ticks show the steps the sender has done. If you use this plan, they are added to yours.",
+  share: "Share my plan",
+  shareNote: "The link shows your product, your state and the steps you have ticked. Nothing else.",
+  shareCopied: "Link copied. Paste it in a message.",
+  shareManual: "Copy this link:",
 },
 ```
 
@@ -1450,9 +1471,9 @@ Reused as they are: `home.search.speak`, `stop`, `listening`, `writing`, `micBlo
 | Strip | `draft`: first product name (one line, cut with an ellipsis, full name in `title`), `intake.states[state]` if set, `plan.stage[stage]`, link "Change" to `/{lang}/?change=1`. When `unchecked`: a border, "This is what we understood" above and "If something is not right, tap Change." below |
 | Insight | `insights[0]` and 6.2 |
 | The catch | `caveats` and 6.3 |
-| Next steps | `actions` joined to the build-time actions. A real tick box per step, ticked when `saved.done[id]` exists. One link per step. `ends_on` adds `plan.endsOn`. The link to `schemes/rodtep/list` gets `?q=<code or hs6>` |
+| Next steps | `actions` joined to the build-time actions. A real tick box per step, ticked when `saved.done[id]` exists; on a shared plan the boxes are disabled and ticked when the id is in `theirs`, and the count and meter are drawn only if the link carries a tick. Under the steps, on an own plan, "Share my plan" (2.7). One link per step. `ends_on` adds `plan.endsOn`. The link to `schemes/rodtep/list` gets `?q=<code or hs6>` |
 | Who can help | `help`: name, phone as a `tel:` link, email as a `mailto:` link, and "For: <scheme names>" from the build-time schemes |
-| More | Other insights; `schemes` as cards (name, summary and `needs` from the build-time schemes, link to `schemes/<slug>`); "Show the working" to `deals/eu/gains/?q=<hs6>`; `IecCheck` with `place="prompt"` for an own plan |
+| More | Other insights; `schemes` as cards (name, summary and `needs` from the build-time schemes, link to `schemes/<slug>`); "Show the working" to `deals/eu/gains/?q=<hs6>`; `IecCheck` with `place="prompt"` for an own plan; "Check your Udyam (MSME) registration" (`RelayCheck`) for an own plan |
 | Footer | `plan.checked` with `as_of`, and the deal status from `deal` with `deals.signed` or `deals.inForce` |
 | Holding screen | `plan.hold*`, one link to `deals/eu/gains/`, the strip, and the footer built from the build-time deal |
 
@@ -1582,7 +1603,8 @@ There is no file both sides edit.
    - `START_AGAIN` clears stage, state, products, ticks and plan;
    - `migrate`: v1 yes, v1 no, v1 without `exporting`, junk, and a v2 with bad parts;
    - `readIntake`: one line, several lines under one six-digit code, lines under two codes, more than four groups, a `related` product, an unknown state;
-   - `safeName` removes a PAN-shaped and a ten-digit string; `progress`; `shareQuery` and `parseQuery` round-trip.
+   - `safeName` removes a PAN-shaped and a ten-digit string; `progress`; `shareQuery` and `parseQuery` round-trip;
+   - ticks in a link: `ticked`, `shareQuery` with ticks and `parseDone` round-trip; a name, a PAN, a space or too many ids reads as no ticks; the entry rule's rows with ticks; `ADOPT` adds the sender's ticks and keeps the day of an own one.
 3. Browser, typed path, with the routes stubbed: type "cotton t-shirts", tap the first match, pick "Tamil Nadu" in the state box, tap "Not yet". The address is `/en/plan/?code=610910&stage=not_exporting&state=TN`. **No request went to `/v1/intake`.** The lookup request carried `words=1`. The page shows the strip, "€7 billion" and "10%", four lines under "The catch", three steps with tick boxes and one link each, "Who can help" with three entries, "More" with six schemes and "Show the working" pointing to `/en/deals/eu/gains/?q=610910`, and "Checked on 28 Dec 2026".
 4. Tick one step and reload: it is still ticked. Home shows "Your plan: 1 of 3 steps done" and "Continue". The plan bar shows on `/en/schemes/` and not on home or `/plan`.
 5. Sentence path, `/v1/intake` stubbed with a state and an export answer, nothing saved: the plan opens with no further tap, its strip says "This is what we understood", and exactly one request went to `/v1/intake`. With a state only: the export question alone is drawn, and one tap opens the plan. With a plan already saved: the three facts and "Show my plan", and the saved plan is untouched until the tap.
@@ -1635,7 +1657,7 @@ These go beyond the brief, or settle something it left open.
 12. **Schemes past `valid_to` are dropped in the plan.** `docs/SCHEMA.md` already states this rule; the plan handler enforces it without touching `ChooseSchemes`.
 13. **"Who can help" is the first three distinct helpdesks of the matched schemes**, labelled with the scheme they belong to.
 14. **The eight suggested states** are Maharashtra, Gujarat, Tamil Nadu, Karnataka, Uttar Pradesh, Delhi, West Bengal and Rajasthan. This is an editorial pick, not a measured ranking. They are shown only while the state box is empty; every state is found by typing (second pass: they were chips beside a select).
-15. **A shared link never replaces a saved plan by itself.** It is adopted only when nothing is saved, or when the person asks.
+15. **A shared link never replaces a saved plan by itself.** It is adopted only when nothing is saved, or when the person asks. The same holds for the ticks a link carries (31 Dec 2026): they become this device's ticks only where the plan does, at the same moment. They are added to the ticks already here, dated the day they were taken, and no tick is ever removed by a link.
 
 **Second pass, 29 Dec 2026.** Two read-only reports came first: a measurement of the jitter, and a design for the conversation by voice. Where this file differs from them, the reason is given.
 
@@ -1710,3 +1732,11 @@ These go beyond the brief, or settle something it left open.
 - Storage keys carry the prefix `ineuro:` (3.1). `lang` and `profile` saved under the old names are copied across once, where the site has the address to itself.
 - An allowance used up (the API's 402) is a `problem` value, `spent_visitor`, `spent_address` or `spent_site`, set by the same rows 15 and 55 that set `intake_down` and `voice_down` (2.2, 2.9, 6.4). No row, guard or state was added. `CLOSE` clears it like any microphone problem.
 - A first-visit notice (`web/components/Notice.tsx`) and a privacy page (`/{lang}/privacy/`) are outside the machine. The notice is in the static page and is hidden before the first paint on a device that has seen it, the same way as the plan bar (2.13).
+
+**31 Dec 2026, a link that carries progress**
+
+- "Share my plan" on the plan page gives a link with the ticked steps in `done=` (2.7). No row, guard or state was added: rows 4, 5, 33, 34 and 35 change more of the context (`theirs`, and `saved.done`), `INIT` and `ADOPT` carry today's date as `on`, and the entry rule has one more row (2.6).
+- The address in the address bar of an own plan still carries no ticks. Only the "Share my plan" link does.
+- A plan opened from a link shows the sender's ticks in disabled boxes. "Use this as my plan" adds them to the ticks on the device (decision 15).
+- The link preview (name, tagline, picture) is the same for every address of the site: the pages are static files, so the preview cannot say whose plan a link opens or how far it is.
+- "Share my plan" is not offered on a plan that was itself opened from a link; the person can pass on the message they were sent.

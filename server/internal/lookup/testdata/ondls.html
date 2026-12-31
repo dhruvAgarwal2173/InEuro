@@ -1,0 +1,60 @@
+<html><head>
+<meta name="_csrf_parameter" content="_csrf" /><meta name="_csrf_header" content="X-CSRF-TOKEN" /><meta name="_csrf" content="ed3ce1b6-c98c-46d5-937b-faa69a3f110f" />
+</head><body>
+	<form id="frm" name="frm" class="card" action="/SFDA/third-part-licence-verification.html" method="post">
+           <div class="card-body py-4 px-4">
+           		<div class="form-group input-group ">
+            		<h2 class="main-text">Third Party Licence Verification</h2>
+            	</div>
+             	<div class="form-group input-group ">
+             		<div class="row">
+	           			<div class="col-md-12">
+	           				<div class="form-group">
+	             				<label for="strDesigName">Licence Number<span style="color: red">*</span></label>
+								<input id="licenceNumber" name="licenceNumber" placeholder="Enter Licence Number for Verification" class="form-control" type="text" value=""/>
+	           				</div>
+	           			</div>
+	           			<div id="licenceNumberIf" class="invalid-feedback">
+							Please enter Valid Licence Number to Proceed further
+						</div>
+           			</div>
+				</div>
+				
+				<div class="form-group input-group">
+					<div class="row">
+						<div class="col-4" style="top: 18px; left: 247px">
+							<img src="jcaptcha.jpg" id="cimage" />
+						</div>
+						<div class="col-6">
+							<input class="form-control" type="text" name="j_captcha_response"
+								id="jcaptcha" />
+						</div>
+						<div class="col-2" style="top: 18px;">
+							<i style="cursor: pointer;" id="captcha_reload"
+								class="icon-refresh-cw" title="reload"></i>
+						</div>
+					</div>
+				</div>
+				<div id="jcaptchaIf" class="invalid-feedback" style="margin-left: 380px; margin-top: -14px;">Please enter captcha</div>
+				
+             	<div class="text-center text-sm-center">
+               		<button class="btn btn-primary margin-bottom-none" type="button" id="save" onclick="check_captcha_and_getLicData();" style="margin-top: 0px !important;">Get Licence Data</button>
+        		</div>
+        		<div id="licDetail" class="form-group input-group ">
+        		<fieldset>
+        			<legend>Licence Details</legend>
+        			
+        			
+        			<span style="color: #db3a09;font-size: 1.1em"> </span>
+        			
+           		</fieldset>
+        							<!-- start for table	 -->
+        		
+          		
+				<!-- close for table -->
+        		</div>
+		</div>
+	<div>
+<input type="hidden" name="_csrf" value="ed3ce1b6-c98c-46d5-937b-faa69a3f110f" />
+</div></form>
+</body></html>

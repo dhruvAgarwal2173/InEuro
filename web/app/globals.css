@@ -238,6 +238,33 @@ body {
     background: var(--surface);
     box-shadow: var(--sh-card);
   }
+  /* The business-type dialog: centred, and a sheet from the bottom edge on a phone. */
+  .form-dialog {
+    margin: auto;
+    width: min(32rem, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--sh-box);
+  }
+  .form-dialog::backdrop {
+    background: rgb(11 14 30 / 0.55);
+  }
+  @media (max-width: 30rem) {
+    .form-dialog {
+      margin: auto 0 0;
+      width: 100vw;
+      max-height: calc(100dvh - 2.5rem);
+      border-width: 1px 0 0;
+      border-radius: 1rem 1rem 0 0;
+    }
+  }
   /* Call and Email on the plan. */
   .act {
     display: inline-flex;
