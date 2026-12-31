@@ -748,7 +748,10 @@
   "Stay here": "यहीं रहें",
   "Prepare for the new trade deals": "नए व्यापार सौदों के लिए तैयारी करें",
   "What the deals with Europe ask of you and your buyer.": "यूरोप के साथ हुए सौदे आपसे और आपके ख़रीदार से क्या माँगते हैं।",
-  "Where each deal stands today": "आज हर सौदा कहाँ तक पहुँचा है"
+  "Where each deal stands today": "आज हर सौदा कहाँ तक पहुँचा है",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "यहाँ सब कुछ है, उसी क्रम में जिसमें आपके सामने आएगा। एक बार में एक ही भाग लें।",
+  "{n} to do": "{n} बाकी",
+  "Part {n} of {total}:": "{total} में से भाग {n}:"
  },
  "bn": {
   "Skip to main content": "এখানে মূল অংশে যান",
@@ -1499,7 +1502,10 @@
   "Stay here": "এখানেই থাকুন",
   "Prepare for the new trade deals": "নতুন বাণিজ্য চুক্তিগুলোর জন্য প্রস্তুত হন",
   "What the deals with Europe ask of you and your buyer.": "ইউরোপের সাথে চুক্তিগুলো আপনার আর আপনার ক্রেতার কাছে যা চায়।",
-  "Where each deal stands today": "আজ কোন চুক্তি কোন অবস্থায় আছে"
+  "Where each deal stands today": "আজ কোন চুক্তি কোন অবস্থায় আছে",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "এখানে সবকিছু আছে, যে ক্রমে আপনার সামনে আসবে সেই ক্রমেই। একবারে একটা করে ভাগ ধরুন।",
+  "{n} to do": "{n}টা বাকি",
+  "Part {n} of {total}:": "{total}টার মধ্যে {n} নম্বর ভাগ:"
  },
  "ta": {
   "Skip to main content": "சாதன உள்ளடக்கத்திற்குச் செல்",
@@ -2250,7 +2256,10 @@
   "Stay here": "இங்கேயே இரு",
   "Prepare for the new trade deals": "புதிய வர்த்தக ஒப்பந்தங்களுக்குத் தயாராகுங்கள்",
   "What the deals with Europe ask of you and your buyer.": "ஐரோப்பாவுடனான ஒப்பந்தங்கள் உங்களிடமும் உங்கள் வாங்குபவரிடமும் கேட்பவை.",
-  "Where each deal stands today": "ஒவ்வொரு ஒப்பந்தமும் இன்று எந்த நிலையில் உள்ளது"
+  "Where each deal stands today": "ஒவ்வொரு ஒப்பந்தமும் இன்று எந்த நிலையில் உள்ளது",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "எல்லாமே இங்கே உள்ளது, நீங்கள் எதிர்கொள்ளும் வரிசையிலேயே. ஒரு நேரத்தில் ஒரு பகுதியை மட்டும் எடுத்துக்கொள்ளுங்கள்.",
+  "{n} to do": "{n} பாக்கி",
+  "Part {n} of {total}:": "{total} பகுதிகளில் {n}-வது:"
  },
  "te": {
   "Skip to main content": "ప్రధాన విషయానికి వెళ్లండి",
@@ -3001,7 +3010,10 @@
   "Stay here": "ఇక్కడే ఉండండి",
   "Prepare for the new trade deals": "కొత్త వాణిజ్య ఒప్పందాలకు సిద్ధం కండి",
   "What the deals with Europe ask of you and your buyer.": "యూరప్‌తో ఒప్పందాలు మిమ్మల్ని, మీ కొనుగోలుదారును అడిగేవి.",
-  "Where each deal stands today": "ఈ రోజు ఏ ఒప్పందం ఏ దశలో ఉంది"
+  "Where each deal stands today": "ఈ రోజు ఏ ఒప్పందం ఏ దశలో ఉంది",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "అన్నీ ఇక్కడ ఉన్నాయి, మీకు ఎదురయ్యే వరుసలోనే. ఒకసారికి ఒక భాగాన్నే తీసుకోండి.",
+  "{n} to do": "{n} మిగిలి ఉంది",
+  "Part {n} of {total}:": "{total} భాగాల్లో {n}వ భాగం:"
  },
  "kn": {
   "Skip to main content": "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗು",
@@ -3752,7 +3764,10 @@
   "Stay here": "ಇಲ್ಲೇ ಇರಿ",
   "Prepare for the new trade deals": "ಹೊಸ ವ್ಯಾಪಾರ ಒಪ್ಪಂದಗಳಿಗೆ ಸಿದ್ಧರಾಗಿ",
   "What the deals with Europe ask of you and your buyer.": "ಯುರೋಪ್‌ನೊಂದಿಗಿನ ಒಪ್ಪಂದಗಳು ನಿಮ್ಮಿಂದ ಮತ್ತು ನಿಮ್ಮ ಖರೀದಿದಾರರಿಂದ ಕೇಳುವಂಥವು.",
-  "Where each deal stands today": "ಇಂದು ಪ್ರತಿ ಒಪ್ಪಂದ ಯಾವ ಹಂತದಲ್ಲಿದೆ"
+  "Where each deal stands today": "ಇಂದು ಪ್ರತಿ ಒಪ್ಪಂದ ಯಾವ ಹಂತದಲ್ಲಿದೆ",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "ಎಲ್ಲವೂ ಇಲ್ಲಿದೆ, ನಿಮಗೆ ಎದುರಾಗುವ ಕ್ರಮದಲ್ಲೇ. ಒಮ್ಮೆಗೆ ಒಂದೇ ಭಾಗವನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ.",
+  "{n} to do": "{n} ಬಾಕಿ",
+  "Part {n} of {total}:": "{total} ಭಾಗಗಳಲ್ಲಿ {n}ನೇ ಭಾಗ:"
  },
  "ml": {
   "Skip to main content": "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക",
@@ -4503,7 +4518,10 @@
   "Stay here": "ഇവിടെ തുടരുക",
   "Prepare for the new trade deals": "പുതിയ വ്യാപാര കരാറുകൾക്കായി ഒരുങ്ങുക",
   "What the deals with Europe ask of you and your buyer.": "യൂറോപ്പുമായുള്ള കരാറുകൾ നിങ്ങളോടും നിങ്ങളുടെ ബയറോടും ചോദിക്കുന്നത്.",
-  "Where each deal stands today": "ഓരോ കരാറും ഇന്ന് എവിടെ നിൽക്കുന്നു"
+  "Where each deal stands today": "ഓരോ കരാറും ഇന്ന് എവിടെ നിൽക്കുന്നു",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "എല്ലാം ഇവിടെയുണ്ട്, നിങ്ങളുടെ മുന്നിൽ വരുന്ന ക്രമത്തിൽ തന്നെ. ഒരു സമയം ഒരു ഭാഗം മാത്രം എടുക്കുക.",
+  "{n} to do": "{n} ബാക്കി",
+  "Part {n} of {total}:": "{total} ഭാഗങ്ങളിൽ {n}-ാം ഭാഗം:"
  },
  "mr": {
   "Skip to main content": "मुख्य सामग्रीवर जा",
@@ -5254,7 +5272,10 @@
   "Stay here": "इथेच थांबा",
   "Prepare for the new trade deals": "नवीन व्यापार करारांसाठी तयारी करा",
   "What the deals with Europe ask of you and your buyer.": "युरोपसोबतचे करार तुमच्याकडून आणि तुमच्या खरेदीदाराकडून जे मागतात ते.",
-  "Where each deal stands today": "आज प्रत्येक करार कुठपर्यंत आला आहे"
+  "Where each deal stands today": "आज प्रत्येक करार कुठपर्यंत आला आहे",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "इथे सगळे काही आहे, तुमच्यासमोर ज्या क्रमाने येईल त्याच क्रमाने. एका वेळी एकच भाग घ्या.",
+  "{n} to do": "{n} बाकी",
+  "Part {n} of {total}:": "{total} पैकी भाग {n}:"
  },
  "gu": {
   "Skip to main content": "મુખ્ય સામગ્રી પર જાઓ",
@@ -6005,7 +6026,10 @@
   "Stay here": "અહીં જ રહો",
   "Prepare for the new trade deals": "નવા વેપાર સોદા માટે તૈયારી કરો",
   "What the deals with Europe ask of you and your buyer.": "યુરોપ સાથેના સોદા તમારી પાસેથી અને તમારા ખરીદનાર પાસેથી જે માંગે છે તે.",
-  "Where each deal stands today": "આજે દરેક સોદો ક્યાં સુધી પહોંચ્યો છે"
+  "Where each deal stands today": "આજે દરેક સોદો ક્યાં સુધી પહોંચ્યો છે",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "અહીં બધું જ છે, જે ક્રમમાં તમારી સામે આવશે એ જ ક્રમમાં. એક સમયે એક જ ભાગ લો.",
+  "{n} to do": "{n} બાકી",
+  "Part {n} of {total}:": "{total} માંથી ભાગ {n}:"
  },
  "pa": {
   "Skip to main content": "ਮੁੱਖ ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
@@ -6756,7 +6780,10 @@
   "Stay here": "ਇੱਥੇ ਹੀ ਰਹੋ",
   "Prepare for the new trade deals": "ਨਵੇਂ ਵਪਾਰਕ ਸੌਦਿਆਂ ਲਈ ਤਿਆਰੀ ਕਰੋ",
   "What the deals with Europe ask of you and your buyer.": "ਜੋ ਯੂਰਪ ਨਾਲ ਹੋਏ ਸੌਦੇ ਤੁਹਾਡੇ ਤੋਂ ਅਤੇ ਤੁਹਾਡੇ ਖਰੀਦਦਾਰ ਤੋਂ ਮੰਗਦੇ ਹਨ।",
-  "Where each deal stands today": "ਅੱਜ ਹਰ ਸੌਦਾ ਕਿੱਥੇ ਤੱਕ ਪਹੁੰਚਿਆ ਹੈ"
+  "Where each deal stands today": "ਅੱਜ ਹਰ ਸੌਦਾ ਕਿੱਥੇ ਤੱਕ ਪਹੁੰਚਿਆ ਹੈ",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "ਇੱਥੇ ਸਭ ਕੁਝ ਹੈ, ਉਸੇ ਤਰਤੀਬ ਵਿੱਚ ਜਿਸ ਵਿੱਚ ਤੁਹਾਡੇ ਸਾਹਮਣੇ ਆਵੇਗਾ। ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਹੀ ਹਿੱਸਾ ਲਓ।",
+  "{n} to do": "{n} ਬਾਕੀ",
+  "Part {n} of {total}:": "{total} ਵਿੱਚੋਂ ਹਿੱਸਾ {n}:"
  },
  "od": {
   "Skip to main content": "ମୁଖ୍ୟ ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ",
@@ -7507,7 +7534,10 @@
   "Stay here": "ଏଠାରେ ରୁହନ୍ତୁ",
   "Prepare for the new trade deals": "ନୂଆ ବାଣିଜ୍ୟ ଚୁକ୍ତି ପାଇଁ ପ୍ରସ୍ତୁତ ହୁଅନ୍ତୁ",
   "What the deals with Europe ask of you and your buyer.": "ୟୁରୋପ ସହ ଚୁକ୍ତିଗୁଡ଼ିକ ଆପଣଙ୍କଠାରୁ ଓ ଆପଣଙ୍କ କ୍ରେତାଙ୍କଠାରୁ ଯାହା ମାଗେ।",
-  "Where each deal stands today": "ଆଜି କେଉଁ ଚୁକ୍ତି କେଉଁ ଅବସ୍ଥାରେ ଅଛି"
+  "Where each deal stands today": "ଆଜି କେଉଁ ଚୁକ୍ତି କେଉଁ ଅବସ୍ଥାରେ ଅଛି",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "ଏଠାରେ ସବୁକିଛି ଅଛି, ଯେଉଁ କ୍ରମରେ ଆପଣଙ୍କ ସାମ୍ନାକୁ ଆସିବ ସେହି କ୍ରମରେ। ଥରକେ ଗୋଟିଏ ଭାଗ ନିଅନ୍ତୁ।",
+  "{n} to do": "{n}ଟି ବାକି",
+  "Part {n} of {total}:": "{total}ଟିରୁ ଭାଗ {n}:"
  },
  "as": {
   "Skip to main content": "মূল বিষয়বস্তুলৈ যাওক",
@@ -8258,6 +8288,9 @@
   "Stay here": "ইয়াতে থাকক",
   "Prepare for the new trade deals": "নতুন বাণিজ্য চুক্তিবোৰৰ বাবে সাজু হওক",
   "What the deals with Europe ask of you and your buyer.": "ইউৰোপৰ সৈতে হোৱা চুক্তিবোৰে আপোনাৰ আৰু আপোনাৰ ক্ৰেতাৰ পৰা যি বিচাৰে।",
-  "Where each deal stands today": "আজি কোনখন চুক্তি কি অৱস্থাত আছে"
+  "Where each deal stands today": "আজি কোনখন চুক্তি কি অৱস্থাত আছে",
+  "Here is everything, in the order you will meet it. Take one part at a time.": "ইয়াত সকলো আছে, যি ক্ৰমত আপোনাৰ সন্মুখত আহিব সেই ক্ৰমতে। এবাৰত এটাকৈ ভাগ লওক।",
+  "{n} to do": "{n} টা বাকী",
+  "Part {n} of {total}:": "{total} টাৰ ভিতৰত ভাগ {n}:"
  }
 }
