@@ -352,6 +352,24 @@
       "checked": "31 Dec 2026"
     },
     {
+      "id": "export-authorisation",
+      "need": "law",
+      "name": "Export authorisation for restricted goods",
+      "body": "DGFT (Directorate General of Foreign Trade)",
+      "text": "Goods marked Restricted can be exported only with this authorisation. You apply online on the DGFT site with your IEC login, under Services, Export Management System, Restricted Exports. Keep the buyer's purchase order ready, signed and stamped by both of you. The application fee is Rs 1,000, and the authorisation is normally valid for 24 months.",
+      "products": null,
+      "link": {
+        "label": "Restricted Exports on the DGFT site",
+        "url": "https://www.dgft.gov.in/CP/?opt=export-management-system"
+      },
+      "when": "restricted",
+      "source": {
+        "title": "DGFT Handbook of Procedures, chapter 2 (paragraphs 2.16 and 2.68), and DGFT's Restricted Exports help file and FAQ",
+        "url": "https://content.dgft.gov.in/Website/Restricted_%20Exports_%20Version_3.0.pdf"
+      },
+      "checked": "31 Dec 2026"
+    },
+    {
       "id": "rice-rule",
       "need": "policy",
       "name": "Rice has export conditions",
@@ -369,9 +387,14 @@
         "url": "https://www.dgft.gov.in/CP/?opt=notification"
       },
       "status": "free_with_conditions",
+      "look": "Notification 47: page 1, paragraph 2, column 'Export Policy Condition'",
+      "conditions": [
+        "Register your export contract with APEDA before you ship non-basmati rice.",
+        "Get an Export Inspection Council Certificate of Inspection for rice going to the EU, UK, Iceland, Liechtenstein, Norway or Switzerland."
+      ],
       "source": {
         "title": "DGFT Notifications 33/2025-26 (24 Sep 2025) and 47/2026-27 (9 Nov 2026)",
-        "url": "https://www.dgft.gov.in/CP/?opt=notification"
+        "url": "https://content.dgft.gov.in/Website/dgftprod/cb4cd780-0df6-435b-a4dc-b7d8b7ef99d2/Nofication%2047,%20English.pdf"
       },
       "checked": "31 Dec 2026"
     },
@@ -392,9 +415,10 @@
         "url": "https://www.dgft.gov.in/CP/?opt=notification"
       },
       "status": "mixed",
+      "look": "Table rows for 10011900 and 10019910, column 'Revised Export Policy'",
       "source": {
         "title": "DGFT Notification 35/2026-27 (24 Aug 2026)",
-        "url": "https://www.dgft.gov.in/CP/?opt=notification"
+        "url": "https://content.dgft.gov.in/Website/dgftprod/464a6838-3987-4369-bd8a-3a810216bfbe/Scan%20wheat%20english.pdf"
       },
       "checked": "31 Dec 2026"
     },
@@ -415,9 +439,10 @@
         "url": "https://www.dgft.gov.in/CP/?opt=notification"
       },
       "status": "restricted",
+      "look": "Page 1 table, column 'Revised Policy'; page 2, paragraph 6",
       "source": {
         "title": "DGFT Notification 16/2026-27 (13 May 2026)",
-        "url": "https://www.dgft.gov.in/CP/?opt=notification"
+        "url": "https://content.dgft.gov.in/Website/dgftprod/39108932-5da7-4496-b3a6-d8d9c1c0865b/sugar%20notification.pdf"
       },
       "checked": "31 Dec 2026"
     },
@@ -439,9 +464,10 @@
         "url": "https://www.dgft.gov.in/CP/?opt=notification"
       },
       "status": "free",
+      "look": "Table row for 07031019, column 'Revised Policy Condition'",
       "source": {
         "title": "DGFT Notification 28/2024-25 (13 Sep 2024)",
-        "url": "https://www.dgft.gov.in/CP/?opt=notification"
+        "url": "https://content.dgft.gov.in/Website/dgftprod/4df9632c-d01e-42d7-bc41-ce3079db2f99/Notification%2028%202024-25%20-English.pdf"
       },
       "checked": "31 Dec 2026"
     },
@@ -464,6 +490,9 @@
         "url": "https://www.dgft.gov.in/CP/?opt=itchs-import-export"
       },
       "status": "mixed",
+      "conditions": [
+        "Pay into APEDA's Meat Export Development Fund and keep proof of the payment: boneless buffalo meat and offal are exported only with it."
+      ],
       "source": {
         "title": "ITC(HS) Schedule 2, chapter 2, and DGFT Notification 42/2025-26 (14 Oct 2025)",
         "url": "https://content.dgft.gov.in/Website/Notification_ITCHS.pdf"
@@ -487,9 +516,15 @@
         "url": "https://www.dgft.gov.in/CP/?opt=itchs-import-export"
       },
       "status": "restricted",
+      "look": "Page 1, paragraph 1 with (i) and (ii); page 2, (vi) for wild wood",
+      "conditions": [
+        "Only logs and roots of cultivated red sanders from private land (including patta land) qualify.",
+        "Attach attested copies of the Certificate of Origin from the State's Principal Chief Conservator of Forests, showing the date and quantity procured.",
+        "Attach a certificate of your current stock, issued after a physical check by the authority the Principal Chief Conservator of Forests names."
+      ],
       "source": {
         "title": "DGFT Notification 47/2025-26 (4 Nov 2025)",
-        "url": "https://www.dgft.gov.in/CP/?opt=notification"
+        "url": "https://content.dgft.gov.in/Website/dgftprod/c0c5f970-f643-45f7-bdd6-5e8b042e67cf/Notification%20no%2047%20English%20---.pdf"
       },
       "checked": "31 Dec 2026"
     }

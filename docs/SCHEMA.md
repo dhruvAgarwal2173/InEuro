@@ -525,6 +525,19 @@ What a DGFT notice about export policy decided, in plain words, read by hand fro
 | replaced_by | the number of a later notice that replaced this one for the same goods. A replaced notice is not shown |
 | checked | the day the notice was read |
 
+### catalog.notice_note: where to look, and what to do (migration 0021)
+
+Two columns added to `catalog.notice_note`, both from `data/seed/notices.yaml`:
+
+| Column | Type | Notes |
+|---|---|---|
+| `look` | text, at most 70 characters | Where in the notice the decision is printed ("Page 1 table, column 'Revised Policy'"). Shown in small print beside the link to the notice, so a reader can confirm our sentence at the source |
+| `conditions` | text[], at most 3 | Only when the notice makes the export depend on something the exporter must do: one short sentence for each thing |
+
+Policy rows of `data/seed/licences.yaml` carry the same two fields (`look`, `conditions`) in their JSON content, and their `source.url` is the notice itself where there is one. Both travel on each fact of `catalog.export_position` (`look`, `do`).
+
+A licence row with `when: restricted` and no products (today: `export-authorisation`) is not tied to tariff codes. The plan adds it for every product whose reconciled position is Restricted, and marks it "some kinds" when only a narrower fact restricts.
+
 ### catalog.export_position (migration 0020): the facts about a product, reconciled
 
 Facts about the export of one product come from different places: our own rule rows (`licence` with `need = 'policy'`, each with a `status`), and DGFT's notices, read (`notice_note`) or not yet. Shown side by side they can repeat or contradict each other. So they are reconciled once, when they are loaded, and the result is saved here: one row for each six- and eight-digit code of the schedule that any fact is about. The plan's box, its "Prepare your product" part and its "no licence of its own" sentence all read this table, so they cannot disagree.

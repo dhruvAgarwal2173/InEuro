@@ -25,6 +25,9 @@ type NoticeNote struct {
 	Codes      []string `yaml:"codes"`
 	ReplacedBy string   `yaml:"replaced_by"`
 	Checked    string   `yaml:"checked"`
+	// Look says where in the notice the decision is printed; Conditions, what it asks the exporter to do.
+	Look       string   `yaml:"look"`
+	Conditions []string `yaml:"conditions"`
 }
 
 var (
@@ -54,6 +57,9 @@ func checkNoticeNotes(list []NoticeNote) error {
 		seen[n.Number+"|"+n.Date] = true
 		if !oneOf(noteStatus, n.Status) {
 			return fmt.Errorf("%s: status %q is not one of %s", at, n.Status, strings.Join(noteStatus, ", "))
+		}
+		if err := checkPointer(at, n.Look, n.Conditions); err != nil {
+			return err
 		}
 		if c := utf8.RuneCountInString(n.Says); c < 20 || c > 320 || n.Says != strings.TrimSpace(n.Says) {
 			return fmt.Errorf("%s: says must be 20 to 320 characters, with no space at either end (it has %d)", at, c)
@@ -97,8 +103,8 @@ func seedNoticeNotes(ctx context.Context, tx pgx.Tx, dir string) (int, error) {
 	}
 	for _, n := range f.Notices {
 		if _, err := tx.Exec(ctx, `
-			INSERT INTO catalog.notice_note (number, item_date, status, says, codes, replaced_by, checked)
-			VALUES ($1,$2::date,$3,$4,$5,$6,$7)`, n.Number, n.Date, n.Status, n.Says, n.Codes, n.ReplacedBy, n.Checked); err != nil {
+			INSERT INTO catalog.notice_note (number, item_date, status, says, codes, replaced_by, checked, look, conditions)
+			VALUES ($1,$2::date,$3,$4,$5,$6,$7,$8,$9)`, n.Number, n.Date, n.Status, n.Says, n.Codes, n.ReplacedBy, n.Checked, n.Look, append([]string{}, n.Conditions...)); err != nil {
 			return 0, fmt.Errorf("notices.yaml: %s of %s: %w", n.Number, n.Date, err)
 		}
 	}
@@ -134,4 +140,21 @@ func joinNoticeNotes(ctx context.Context, tx pgx.Tx) (map[int64][]string, error)
 		out[id] = codes
 	}
 	return out, rows.Err()
+}
+
+// checkPointer keeps the small print small: where to look is one short phrase, and a rule sets
+// at most three things to do, each one sentence.
+func checkPointer(at, look string, conditions []string) error {
+	if utf8.RuneCountInString(look) > 70 || look != strings.TrimSpace(look) || strings.HasSuffix(look, ".") {
+		return fmt.Errorf("%s: look must be at most 70 characters, with no space at either end and no full stop", at)
+	}
+	if len(conditions) > 3 {
+		return fmt.Errorf("%s: at most 3 conditions", at)
+	}
+	for _, c := range conditions {
+		if n := utf8.RuneCountInString(c); n < 10 || n > 170 || c != strings.TrimSpace(c) {
+			return fmt.Errorf("%s: a condition must be 10 to 170 characters, with no space at either end", at)
+		}
+	}
+	return nil
 }

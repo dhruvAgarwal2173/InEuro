@@ -14,6 +14,8 @@ import (
 	"slices"
 	"time"
 
+	"github.com/jackc/pgx/v5"
+
 	"sarvam-hackathon26/server/internal/catalog"
 	"sarvam-hackathon26/server/internal/intake"
 )
@@ -166,17 +168,18 @@ func (r Request) Check() string {
 
 // Stored is everything a plan is built from, as read from the database.
 type Stored struct {
-	Deal        catalog.DealHead
-	TradeReadOn string                        // the newest day the deal's trade figures were read
-	Schemes     []catalog.Scheme              // every scheme
-	Actions     []catalog.Action              // every step, in file order
-	Lines       []catalog.ProductLine         // India's tariff lines under the request's codes
-	DealLines   map[string][]catalog.DealLine // the deal's lines, by six digits
-	Trade       map[string]catalog.Trade      // newest trade figures, by six digits
-	Names       map[string]string             // four and six-digit product names
-	Licences    []catalog.LicenceHit          // what the request's codes need, in file order
-	Notices     []catalog.PolicyNotice        // export-policy notices about the request's codes, newest first
-	Export      []catalog.ExportPosition      // the reconciled position of each of the request's codes that has one
+	Deal          catalog.DealHead
+	TradeReadOn   string                        // the newest day the deal's trade figures were read
+	Schemes       []catalog.Scheme              // every scheme
+	Actions       []catalog.Action              // every step, in file order
+	Lines         []catalog.ProductLine         // India's tariff lines under the request's codes
+	DealLines     map[string][]catalog.DealLine // the deal's lines, by six digits
+	Trade         map[string]catalog.Trade      // newest trade figures, by six digits
+	Names         map[string]string             // four and six-digit product names
+	Licences      []catalog.LicenceHit          // what the request's codes need, in file order
+	Notices       []catalog.PolicyNotice        // export-policy notices about the request's codes, newest first
+	Authorisation string                        // the id of the catalogue row for DGFT's export authorisation, "" when there is none
+	Export        []catalog.ExportPosition      // the reconciled position of each of the request's codes that has one
 }
 
 // Build puts a plan together from stored data by fixed rules. req must have passed Check.
@@ -199,12 +202,24 @@ func Build(req Request, s Stored, today time.Time) Response {
 			}
 		}
 	}
+	// Goods whose export is restricted need DGFT's export authorisation: the catalogue row that says
+	// how to get one joins the list, for the whole product or for the kinds a fact restricts.
+	permit := Licence{ID: s.Authorisation, Need: "law", HS6: []string{}}
 	placed := map[string]bool{} // one position for each product, as there is one product for each six digits
 	for _, p := range s.Export {
 		if hs6 := p.Code[:6]; !placed[hs6] {
 			placed[hs6] = true
 			res.Export = append(res.Export, Export{HS6: hs6, Status: p.Status, Facts: p.Facts, Pending: p.Pending})
+			if some := slices.ContainsFunc(p.Facts, func(f catalog.ExportFact) bool { return f.Status == "restricted" }); p.Status == "restricted" || some {
+				permit.HS6 = append(permit.HS6, hs6)
+				if p.Status != "restricted" {
+					permit.Some = append(permit.Some, hs6)
+				}
+			}
 		}
+	}
+	if permit.ID != "" && len(permit.HS6) > 0 {
+		res.Licences = append([]Licence{permit}, res.Licences...)
 	}
 	for _, n := range s.Notices {
 		i := len(res.Notices) - 1
@@ -402,7 +417,13 @@ func (h Handler) load(ctx context.Context, req Request, today time.Time) (Stored
 	if s.Notices, err = catalog.NoticesFor(ctx, h.DB, req.Codes, since); err != nil {
 		return s, err
 	}
-	s.Export, err = catalog.ExportPositions(ctx, h.DB, positionCodes(req.Codes), since)
+	if s.Export, err = catalog.ExportPositions(ctx, h.DB, positionCodes(req.Codes), since); err != nil {
+		return s, err
+	}
+	// no such row in the catalogue: no step, and "" is not an error
+	if err = h.DB.QueryRow(ctx, `SELECT id FROM catalog.licence WHERE content->>'when' = 'restricted' ORDER BY position LIMIT 1`).Scan(&s.Authorisation); errors.Is(err, pgx.ErrNoRows) {
+		err = nil
+	}
 	return s, err
 }
 

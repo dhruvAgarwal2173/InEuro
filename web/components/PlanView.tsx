@@ -11,7 +11,7 @@ import type { Dictionary } from "@/dictionaries/en";
 import type { Licence, Status } from "@/lib/catalog";
 import { dutyRange, euros } from "@/lib/money";
 import { base } from "@/lib/paths";
-import type { Insight, PlanResponse } from "@/lib/planApi";
+import type { ExportFact, ExportPosition, Insight, PlanResponse } from "@/lib/planApi";
 import { GROUPS, calm, groupOfLicence, groupOfStep, plainProducts, type Group } from "@/lib/readiness";
 import { track } from "@/lib/track";
 import { shareQuery, ticked } from "@/lib/flow";
@@ -30,7 +30,7 @@ export interface PlanScheme {
   needs: string;
 }
 /** What the plan page is handed of the licences catalogue. */
-export type NeedsLicence = Pick<Licence, "id" | "need" | "name" | "body" | "text" | "link" | "check" | "relay" | "checked">;
+export type NeedsLicence = Pick<Licence, "id" | "need" | "name" | "body" | "text" | "link" | "check" | "relay" | "checked" | "when">;
 export type NeedsText = Dictionary["needs"];
 type Helpdesk = PlanResponse["help"][number];
 /** One line of the list: a step (`a`) or a licence (`l`), never both. */
@@ -550,7 +550,9 @@ export default function PlanView({
   const needItems = matched
     .filter((r) => r.l.need !== "policy")
     .map((r): Item => ({ id: r.l.id, group: groupOfLicence(r.l.id, r.l.need), l: r.l, many: plan.products.length > 1 ? r.hs6.map(nameOf).join(", ") : "", partly: r.some.length > 0, help: [] }));
-  const parts = GROUPS.map((g) => ({ g, items: [...stepItems, ...needItems].filter((x) => x.group === g) }));
+  // a step the export rule itself sets (the export authorisation) comes before the other licences
+  const ruled = (x: Item) => (x.l && licences.find((c) => c.id === x.id)?.when ? 0 : 1);
+  const parts = GROUPS.map((g) => ({ g, items: [...stepItems, ...[...needItems].sort((a, b) => ruled(a) - ruled(b))].filter((x) => x.group === g) }));
   const all = parts.flatMap((p) => p.items);
   const next = nextOf(all);
   // The parts that have something to show, and the one being worked on: the first with a line not yet ticked.
@@ -576,6 +578,78 @@ export default function PlanView({
   // the label of a position or of one fact; nothing for a fact that is not about permission
   const policy = (status: string | undefined) => (status === "mixed" ? needs.status.varies : needs.status[status as keyof typeof needs.status]);
   const tone = (status: string | undefined) => (status === "free" ? "bg-ok-bg text-ok" : status === "free_with_conditions" ? "bg-soft text-ink" : "bg-warn-bg text-warn");
+  // what a position comes to, in a few words
+  const stand = (p: ExportPosition) => (p.status ? policy(p.status === "varies" ? "mixed" : p.status) : needs.unread);
+  // The export rule of one product, as the first thing in "Prepare your product": what it is, what to do, and,
+  // in small print, where the reader can check it at the source.
+  const rule = (p: ExportPosition) => {
+    const decides = p.facts.findIndex((x) => x.scope === "all" && !!x.status && x.status !== "other");
+    const source = (f: ExportFact) => (f.kind === "notice" ? (f.number ? needs.notice.replace("{date}", date(f.date)).replace("{number}", f.number) : date(f.date)) : f.title);
+    return (
+      <section key={p.hs6} aria-label={needs.ruleHead} className="card mt-3 px-4 py-3 text-[0.9375rem]" data-rule={p.hs6} data-needs-position={p.status || "none"}>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="font-bold">{placed.length > 1 ? nameOf(p.hs6) : needs.ruleHead}</span>
+          {p.status && <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${tone(p.status)}`}>{stand(p)}</span>}
+        </p>
+        <ul className="mt-2 space-y-3">
+          {p.facts.map((f, i) => {
+            const row = f.kind === "rule" ? licences.find((c) => c.id === f.licence) : undefined;
+            // A fact about some kinds carries its own label and names them, so nobody takes it for the whole product.
+            // The fact that decides needs none: its label is the one above. A wider fact beside it is background.
+            const label = f.scope === "some" || (decides < 0 && i === 0) ? policy(f.status) : "";
+            return (
+              <li key={f.kind + f.licence + f.number + f.date} data-fact={f.kind} data-fact-status={f.status} data-fact-scope={f.scope}>
+                {(label || (f.scope === "some" && f.goods.length > 0)) && (
+                  <p className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    {label && <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${tone(f.status)}`}>{label}</span>}
+                    {f.scope === "some" && f.goods.length > 0 && <span className="text-sm font-semibold">{needs.onlyFor.replace("{goods}", f.goods.join(", "))}</span>}
+                  </p>
+                )}
+                <p>{row?.text || f.says}</p>
+                {f.do.length > 0 && (
+                  <div className="mt-1.5" data-fact-do>
+                    <p className="font-semibold">{needs.toDo}</p>
+                    <ul className="list-disc space-y-0.5 pl-5">
+                      {f.do.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {f.url && source(f) && (
+                  <p className="mt-1 text-[0.8125rem] leading-snug text-muted" data-fact-source>
+                    {needs.verify}{" "}
+                    <OutLink href={f.url} cta={f.kind === "notice" ? "need_notice" : "need_link"} className="underline underline-offset-2">
+                      {source(f)}
+                    </OutLink>
+                    {f.look && ` · ${f.look}`}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {p.pending.length > 0 && (
+          // Notices nobody has read yet: the one place the reader is still asked to read one.
+          <div className={p.facts.length > 0 ? "mt-3 border-t border-line pt-2" : "mt-2"} data-pending>
+            <p>{needs.noticesLead}</p>
+            <ul className="mt-1 space-y-2">
+              {p.pending.map((f) => (
+                <li key={f.number + f.date}>
+                  <span className="font-semibold">{f.title}</span>{" "}
+                  <span className="text-[0.8125rem] text-muted">
+                    <OutLink href={f.url} cta="need_notice" className="underline underline-offset-2">
+                      {source(f)}
+                    </OutLink>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    );
+  };
   const cardDesk = (slug: string) => plan.help.filter((h) => !onStep(h) && h.schemes[0] === slug);
 
   return (
@@ -604,81 +678,22 @@ export default function PlanView({
         </section>
       )}
 
-      {placed.length > 0 && (
-        <section aria-labelledby="plan-stop" className={`card mt-7 p-5 ${quiet_ ? "" : "border-warn/45"}`} data-stop={quiet_ ? "calm" : "stop"}>
-          {quiet_ ? (
-            <h2 id="plan-stop" className="text-xl font-bold">
-              {P.ruleTitle}
-            </h2>
-          ) : (
-            <h2 id="plan-stop" className="flex items-center gap-2 text-xl font-bold text-warn">
-              {icon("M12 3.5l8.5 8.5-8.5 8.5L3.5 12 12 3.5zM12 8.5v4.5M12 15.8v.2", "size-[1.375rem] shrink-0")}
-              {P.stopTitle}
-            </h2>
-          )}
-          {placed.map((p) => (
-            <div key={p.hs6} className={placed.length > 1 ? "mt-4 border-t border-line pt-3" : "mt-3"} data-position={p.hs6} data-position-status={p.status || "none"}>
-              {/* with several products, each position says whose it is */}
-              {placed.length > 1 && <h3 className="font-bold">{nameOf(p.hs6)}</h3>}
-              <ul className={placed.length > 1 ? "mt-2 space-y-4" : "space-y-4"}>
-                {p.facts.map((f, i) => {
-                  const row = f.kind === "rule" ? licences.find((c) => c.id === f.licence) : undefined;
-                  // One label for the whole product: that of the fact that decides. A wider fact kept beside it
-                  // is background, and a label of its own would read as a second, different answer.
-                  const decides = p.facts.findIndex((x) => x.scope === "all" && !!x.status && x.status !== "other");
-                  const label = f.scope === "some" || decides < 0 || i === decides ? policy(f.status) : "";
-                  return (
-                    <li key={f.kind + f.licence + f.number + f.date} data-fact={f.kind} data-fact-status={f.status} data-fact-scope={f.scope}>
-                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        {label && <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${tone(f.status)}`}>{label}</span>}
-                        {/* a fact about some kinds of the product names them, so nobody takes it for the whole product */}
-                        {f.scope === "some" && f.goods.length > 0 && <span className="text-sm font-semibold">{needs.onlyFor.replace("{goods}", f.goods.join(", "))}</span>}
-                      </p>
-                      {row && <p className="mt-1 font-bold">{row.name}</p>}
-                      <p className="mt-1">{row?.text || f.says}</p>
-                      <p className="mt-0.5 text-sm text-muted">
-                        {f.kind === "notice" ? (
-                          <>
-                            {f.number ? needs.notice.replace("{date}", date(f.date)).replace("{number}", f.number) : date(f.date)} ·{" "}
-                            <OutLink href={f.url} cta="need_notice" className="underline underline-offset-2">
-                              {needs.readNotice}
-                            </OutLink>
-                          </>
-                        ) : (
-                          <>
-                            {needs.readOn.replace("{date}", row?.checked || date(f.date))}
-                            {row && (
-                              <>
-                                {" · "}
-                                <OutLink href={row.link.url} cta="need_link" className="underline underline-offset-2">
-                                  {row.link.label}
-                                </OutLink>
-                              </>
-                            )}
-                          </>
-                        )}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-              {p.pending.length > 0 && (
-                // Notices nobody has read yet: the one place the reader is still asked to read one.
-                <div className={p.facts.length > 0 ? "mt-4 border-t border-line pt-3" : ""} data-pending>
-                  <p>{needs.noticesLead}</p>
-                  <ul className="mt-2 space-y-3">
-                    {p.pending.map((f) => (
-                      <li key={f.number + f.date}>
-                        <p className="text-sm text-muted">{f.number ? needs.notice.replace("{date}", date(f.date)).replace("{number}", f.number) : date(f.date)}</p>
-                        <p className="font-semibold">{f.title}</p>
-                        {outside(f.url, needs.readNotice, "need_notice")}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          ))}
+      {/* A rule that limits the export is said once, in a line, here; what it is and what to do about it is the first thing in "Prepare your product". */}
+      {!quiet_ && (
+        <section aria-label={needs.ruleHead} className="card mt-7 border-warn/45 px-4 py-3" data-stop="stop">
+          <ul className="space-y-1">
+            {placed
+              .filter((p) => !calm([p]))
+              .map((p) => (
+                <li key={p.hs6} className="flex items-start gap-2 font-semibold text-warn" data-position={p.hs6} data-position-status={p.status || "none"}>
+                  {icon("M12 3.5l8.5 8.5-8.5 8.5L3.5 12 12 3.5zM12 8.5v4.5M12 15.8v.2", "mt-0.5 size-5 shrink-0")}
+                  <span>{placed.length > 1 ? `${nameOf(p.hs6)}: ${stand(p)}` : P.ruleLine.replace("{label}", stand(p))}</span>
+                </li>
+              ))}
+          </ul>
+          <button type="button" onClick={() => goTo("product")} data-cta="plan_rule_see" className={quiet}>
+            {P.ruleSee}
+          </button>
         </section>
       )}
 
@@ -783,21 +798,10 @@ export default function PlanView({
                   {deals[0].checked && <p className="mt-1 text-sm text-muted">{P.checked.replace("{date}", deals[0].checked)}</p>}
                 </div>
               )}
+              {product && placed.map(rule)}
               {items.length > 0 && <ol className="mt-3 space-y-3">{items.map((x) => line(x, x.id === next))}</ol>}
               {product && (
                 <div className="mt-3 text-[0.9375rem]" data-needs-foot>
-                  {placed.map((p) =>
-                    p.status ? (
-                      // the same label as in the box above: the two places read one position
-                      <p key={p.hs6} className={`mb-2 rounded-xl px-3 py-2 font-semibold ${tone(p.status)}`} data-needs-position={p.status}>
-                        {nameOf(p.hs6)}: {policy(p.status === "varies" ? "mixed" : p.status)}
-                      </p>
-                    ) : (
-                      <p key={p.hs6} className="mb-2" data-needs-position="none">
-                        {needs.seeAbove.replace("{product}", nameOf(p.hs6))}
-                      </p>
-                    ),
-                  )}
                   {plain.length > 0 && <p data-needs-none>{needs.none.replace("{products}", plain.map(nameOf).join(", "))}</p>}
                   <p>{outside(DGFT_POLICY, needs.confirm, "need_policy")}</p>
                   <p className="text-sm text-muted">{needs.note}</p>

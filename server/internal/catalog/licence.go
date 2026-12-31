@@ -29,7 +29,14 @@ type Licence struct {
 	// Status is for policy rows only: the export policy of the goods as the row describes it
 	// (free | free_with_conditions | restricted | prohibited | mixed). It is what the row brings to
 	// the reconciled position of a product (catalog.export_position).
-	Status  string     `json:"status,omitempty" yaml:"status,omitempty"`
+	Status string `json:"status,omitempty" yaml:"status,omitempty"`
+	// Policy rows only. Look: where in the source the rule is printed. Conditions: what the rule
+	// asks the exporter to do, at most three short sentences.
+	Look       string   `json:"look,omitempty" yaml:"look,omitempty"`
+	Conditions []string `json:"conditions,omitempty" yaml:"conditions,omitempty"`
+	// When is set on a row that is not tied to tariff codes: it applies to every product whose
+	// reconciled export position has this status ("restricted": the DGFT export authorisation).
+	When    string     `json:"when,omitempty" yaml:"when,omitempty"`
 	Source  SourceLink `json:"source" yaml:"source"`   // where the rule is written
 	Checked string     `json:"checked" yaml:"checked"` // the day the source was read, "31 Dec 2026"
 }

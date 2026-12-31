@@ -46,8 +46,17 @@ func checkLicences(list []catalog.Licence) error {
 		if strings.TrimSpace(l.Name) == "" || strings.TrimSpace(l.Text) == "" {
 			return fmt.Errorf("%s needs `name` and `text`", at)
 		}
-		if len(l.Products) == 0 {
+		if l.When != "" && (l.When != "restricted" || l.Need != "law" || len(l.Products) > 0) {
+			return fmt.Errorf("%s: `when` can only be restricted, on a row with need law and no products", at)
+		}
+		if len(l.Products) == 0 && l.When == "" {
 			return fmt.Errorf("%s needs `products`: the tariff codes it is for", at)
+		}
+		if (l.Look != "" || len(l.Conditions) > 0) && l.Need != "policy" {
+			return fmt.Errorf("%s: `look` and `conditions` are for policy rows", at)
+		}
+		if err := checkPointer(at, l.Look, l.Conditions); err != nil {
+			return err
 		}
 		for _, p := range l.Products {
 			if !rePrefix.MatchString(p) {

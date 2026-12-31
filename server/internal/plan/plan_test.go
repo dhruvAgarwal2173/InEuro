@@ -428,3 +428,24 @@ func TestPositionCodes(t *testing.T) {
 		}
 	}
 }
+
+// Goods whose export is restricted get the DGFT authorisation as a step: for the whole product,
+// or marked "some kinds" when only a narrower fact restricts.
+func TestRestrictedGoodsGetTheAuthorisationStep(t *testing.T) {
+	s := stored()
+	s.Authorisation = "export-authorisation"
+	s.Export = []catalog.ExportPosition{
+		{Code: "440131", Status: "restricted", Facts: []catalog.ExportFact{{Kind: "notice", Scope: "all", Status: "restricted"}}},
+		{Code: "440399", Status: "varies", Facts: []catalog.ExportFact{{Kind: "rule", Scope: "some", Status: "restricted"}}},
+		{Code: "110100", Status: "free", Facts: []catalog.ExportFact{{Kind: "notice", Scope: "all", Status: "free"}}},
+		{Code: "020230", Status: "varies", Facts: []catalog.ExportFact{{Kind: "rule", Scope: "all", Status: "mixed"}}},
+	}
+	res := Build(Request{Stage: "exporting", Codes: []string{"440131", "440399", "110100", "020230"}, State: "PB", Lang: "en"}, s, time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC))
+	if len(res.Licences) == 0 || res.Licences[0].ID != "export-authorisation" || !slices.Equal(res.Licences[0].HS6, []string{"440131", "440399"}) || !slices.Equal(res.Licences[0].Some, []string{"440399"}) {
+		t.Errorf("licences = %+v, want the authorisation first, for 440131 and (some kinds) 440399", res.Licences)
+	}
+	s.Authorisation = "" // a catalogue without the row: no step, nothing invented
+	if res := Build(Request{Stage: "exporting", Codes: []string{"440131"}, State: "PB", Lang: "en"}, s, time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC)); len(res.Licences) != 0 {
+		t.Errorf("without the row: licences = %+v", res.Licences)
+	}
+}

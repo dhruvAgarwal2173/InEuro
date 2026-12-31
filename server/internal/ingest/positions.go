@@ -155,11 +155,12 @@ func exportFacts(ctx context.Context, tx pgx.Tx) ([]Fact, error) {
 		if err != nil {
 			return nil, fmt.Errorf("licences.yaml: %s: checked %q is not a day like \"31 Dec 2026\"", l.ID, l.Checked)
 		}
-		facts = append(facts, Fact{Kind: "rule", Prefix: r.Prefix, Status: l.Status, Says: l.Text, Date: day.Format("2006-01-02"), LicenceID: l.ID})
+		facts = append(facts, Fact{Kind: "rule", Prefix: r.Prefix, Status: l.Status, Says: l.Text, Date: day.Format("2006-01-02"), LicenceID: l.ID, Look: l.Look, Do: l.Conditions, Title: l.Source.Title, URL: l.Source.URL})
 	}
 	rows, err = tx.Query(ctx, `
 		SELECT np.hs_prefix, coalesce(np.licence_id, ''), i.id, i.number, to_char(i.item_date, 'YYYY-MM-DD'), i.title, i.url,
-		       coalesce(nn.status, ''), coalesce(nn.says, ''), to_char(i.first_seen_at, 'YYYY-MM-DD')
+		       coalesce(nn.status, ''), coalesce(nn.says, ''), to_char(i.first_seen_at, 'YYYY-MM-DD'),
+		       coalesce(nn.look, ''), coalesce(nn.conditions, '{}')
 		FROM catalog.notice_product np
 		JOIN catalog.source_item i ON i.id = np.source_item_id
 		LEFT JOIN catalog.notice_note nn ON nn.source_item_id = i.id
@@ -170,7 +171,7 @@ func exportFacts(ctx context.Context, tx pgx.Tx) ([]Fact, error) {
 	}
 	notices, err := pgx.CollectRows(rows, func(r pgx.CollectableRow) (Fact, error) {
 		f := Fact{Kind: "notice"}
-		return f, r.Scan(&f.Prefix, &f.LicenceID, &f.ItemID, &f.Number, &f.Date, &f.Title, &f.URL, &f.Status, &f.Says, &f.Seen)
+		return f, r.Scan(&f.Prefix, &f.LicenceID, &f.ItemID, &f.Number, &f.Date, &f.Title, &f.URL, &f.Status, &f.Says, &f.Seen, &f.Look, &f.Do)
 	})
 	if err != nil {
 		return nil, err

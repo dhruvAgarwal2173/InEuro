@@ -40,6 +40,10 @@ export interface ExportFact {
   url: string;
   /** a rule row's id in the licences catalogue */
   licence: string;
+  /** where in the source the decision is printed, a short phrase; "" when not recorded */
+  look: string;
+  /** what it asks the exporter to do, when it sets conditions */
+  do: string[];
 }
 export const POSITIONS = ["", "free", "free_with_conditions", "restricted", "prohibited", "varies"] as const;
 /** Everything known about the export of one product, reconciled into one position. `status` "" : nothing read says whether it may be exported. */
@@ -88,6 +92,8 @@ function fact(raw: unknown): ExportFact | null {
     title: text(f.title, 400),
     url: typeof f.url === "string" && /^https:\/\//.test(f.url) ? f.url : "",
     licence: typeof f.licence_id === "string" && /^[a-z0-9-]+$/.test(f.licence_id) && f.kind === "rule" ? f.licence_id : "",
+    look: text(f.look, 70),
+    do: Array.isArray(f.do) ? f.do.filter((d): d is string => typeof d === "string" && d.length >= 10 && d.length <= 170).slice(0, 3) : [],
   };
   // the sentence and the status travel together: one without the other is a fact nobody has read
   const says = text(f.says, 600);

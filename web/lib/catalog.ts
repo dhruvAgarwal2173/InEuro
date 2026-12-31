@@ -264,6 +264,8 @@ export interface Licence {
   /** a lookup this site can run from its own page, or "" */
   relay: string;
   checked: string;
+  /** "restricted": not tied to tariff codes; for every product whose export needs DGFT's authorisation. "" otherwise */
+  when: string;
 }
 
 // Written by `make export`. English until a language has its own copy; with no file the plan has no such section.
@@ -287,7 +289,7 @@ export function getLicences(lang: string): Licence[] {
     if (!l || typeof l.id !== "string" || !/^[a-z0-9-]+$/.test(l.id) || typeof l.name !== "string" || !l.name || !link) return [];
     if (need !== "law" && need !== "benefits" && need !== "buyer" && need !== "policy") return [];
     const s = (v: unknown) => (typeof v === "string" ? v : "");
-    return [{ id: l.id, need, name: l.name, body: s(l.body), text: s(l.text), link, check: out(l.check), relay: s(l.relay), checked: s(l.checked) }];
+    return [{ id: l.id, need, name: l.name, body: s(l.body), text: s(l.text), link, check: out(l.check), relay: s(l.relay), checked: s(l.checked), when: s(l.when) }];
   });
 }
 

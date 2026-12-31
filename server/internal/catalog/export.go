@@ -20,8 +20,10 @@ type ExportFact struct {
 	Says      string   `json:"says,omitempty"`       // what it means, in one or two plain sentences; "" when not read
 	Date      string   `json:"date"`                 // YYYY-MM-DD: the notice's date, or the day the rule row was checked
 	Number    string   `json:"number,omitempty"`     // a notice's number
-	Title     string   `json:"title,omitempty"`      // a notice's title, as published
-	URL       string   `json:"url,omitempty"`        // a notice's address
+	Title     string   `json:"title,omitempty"`      // a notice's title, as published; a rule row's source, named
+	URL       string   `json:"url,omitempty"`        // where it is published: the notice, or a rule row's source
+	Look      string   `json:"look,omitempty"`       // where in the source the decision is printed, a short phrase
+	Do        []string `json:"do,omitempty"`         // what it asks the exporter to do, when it sets conditions
 	LicenceID string   `json:"licence_id,omitempty"` // a rule row's id; on a notice, the rule row its title points to
 	ItemID    int64    `json:"-"`                    // a notice's catalog.source_item id
 	Seen      string   `json:"-"`                    // YYYY-MM-DD: the day we first held a notice
