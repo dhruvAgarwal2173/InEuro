@@ -716,7 +716,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam नंबर UDYAM-XX-00-0000000 जैसा दिखता है। इसे अपने सर्टिफ़िकेट से मिलाएँ और दोबारा टाइप करें।",
   "Check your Udyam (MSME) registration": "अपना Udyam (MSME) रजिस्ट्रेशन जाँचें",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "छोटे कारोबारों की ज़्यादातर निर्यात योजनाएँ Udyam नंबर माँगती हैं। देखें कि आधिकारिक रजिस्टर में आपके नंबर पर क्या दिखता है।",
-  "Open the Udyam lookup": "Udyam खोज खोलें"
+  "Open the Udyam lookup": "Udyam खोज खोलें",
+  "Tell us your business type to see what changes for you": "आपके लिए क्या बदलता है, यह देखने के लिए अपने व्यवसाय का प्रकार बताएँ",
+  "Your business type": "आपके व्यवसाय का प्रकार",
+  "Close": "बंद करें",
+  "Prefer not to type it? Choose your business type": "टाइप नहीं करना चाहते? अपने व्यवसाय का प्रकार चुनें",
+  "Search the list": "सूची में खोजें",
+  "For example: pvt, partner, trust": "उदाहरण के लिए: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "सूची में इससे मेल खाता कुछ नहीं है। कोई छोटा शब्द आज़माएँ, या सभी प्रकार देखने के लिए बॉक्स खाली करें।"
  },
  "bn": {
   "Skip to main content": "এখানে মূল অংশে যান",
@@ -1435,7 +1442,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam নম্বর দেখতে UDYAM-XX-00-0000000-এর মতো। সার্টিফিকেটের সঙ্গে মিলিয়ে নিয়ে আবার টাইপ করুন।",
   "Check your Udyam (MSME) registration": "আপনার Udyam (MSME) রেজিস্ট্রেশন যাচাই করুন",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "ছোট ব্যবসার বেশিরভাগ রপ্তানি প্রকল্পে Udyam নম্বর চাওয়া হয়। দেখে নিন অফিসিয়াল রেজিস্টারে আপনার নম্বরে কী দেখাচ্ছে।",
-  "Open the Udyam lookup": "Udyam খোঁজ খুলুন"
+  "Open the Udyam lookup": "Udyam খোঁজ খুলুন",
+  "Tell us your business type to see what changes for you": "আপনার জন্য কী বদলায় তা দেখতে আপনার ব্যবসার ধরন জানান",
+  "Your business type": "আপনার ব্যবসার ধরন",
+  "Close": "বন্ধ করুন",
+  "Prefer not to type it? Choose your business type": "টাইপ করতে চান না? আপনার ব্যবসার ধরন বেছে নিন",
+  "Search the list": "তালিকায় খুঁজুন",
+  "For example: pvt, partner, trust": "যেমন: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "তালিকায় এর সঙ্গে কিছু মিলছে না। আরও ছোট শব্দ দিয়ে দেখুন, অথবা সব ধরন দেখতে বক্সটি খালি করুন।"
  },
  "ta": {
   "Skip to main content": "சாதன உள்ளடக்கத்திற்குச் செல்",
@@ -2154,7 +2168,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam எண் UDYAM-XX-00-0000000 போல இருக்கும். உங்கள் சான்றிதழுடன் ஒப்பிட்டுப் பார்த்து மீண்டும் டைப் செய்யுங்கள்.",
   "Check your Udyam (MSME) registration": "உங்கள் Udyam (MSME) பதிவைச் சரிபாருங்கள்",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "சிறு தொழில்களுக்கான பெரும்பாலான ஏற்றுமதித் திட்டங்கள் Udyam எண்ணைக் கேட்கின்றன. உங்கள் எண்ணுக்கு அதிகாரப்பூர்வ பதிவேடு என்ன காட்டுகிறது என்று பாருங்கள்.",
-  "Open the Udyam lookup": "Udyam தேடலைத் திற"
+  "Open the Udyam lookup": "Udyam தேடலைத் திற",
+  "Tell us your business type to see what changes for you": "உங்களுக்கு என்ன மாறுகிறது என்று பார்க்க, உங்கள் வணிக வகையைச் சொல்லுங்கள்",
+  "Your business type": "உங்கள் வணிக வகை",
+  "Close": "மூடு",
+  "Prefer not to type it? Choose your business type": "டைப் செய்ய விருப்பமில்லையா? உங்கள் வணிக வகையைத் தேர்ந்தெடுங்கள்",
+  "Search the list": "பட்டியலில் தேடுங்கள்",
+  "For example: pvt, partner, trust": "உதாரணமாக: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "பட்டியலில் அதற்குப் பொருந்துவது எதுவும் இல்லை. இன்னும் சிறிய வார்த்தையை முயன்று பாருங்கள், அல்லது எல்லா வகைகளையும் பார்க்க பெட்டியைக் காலி செய்யுங்கள்."
  },
  "te": {
   "Skip to main content": "ప్రధాన విషయానికి వెళ్లండి",
@@ -2873,7 +2894,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam నంబర్ UDYAM-XX-00-0000000 లాగా ఉంటుంది. మీ సర్టిఫికెట్‌తో సరిచూసుకుని మళ్లీ టైప్ చేయండి.",
   "Check your Udyam (MSME) registration": "మీ Udyam (MSME) రిజిస్ట్రేషన్ సరిచూసుకోండి",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "చిన్న వ్యాపారాల కోసం ఉన్న చాలా ఎగుమతి పథకాలు Udyam నంబర్ అడుగుతాయి. మీ నంబర్‌కు అధికారిక రిజిస్టర్ ఏమి చూపిస్తుందో చూడండి.",
-  "Open the Udyam lookup": "Udyam వెతుకులాట తెరవండి"
+  "Open the Udyam lookup": "Udyam వెతుకులాట తెరవండి",
+  "Tell us your business type to see what changes for you": "మీకు ఏమి మారుతుందో చూడటానికి మీ వ్యాపార రకం చెప్పండి",
+  "Your business type": "మీ వ్యాపార రకం",
+  "Close": "మూసివేయండి",
+  "Prefer not to type it? Choose your business type": "టైప్ చేయడం ఇష్టం లేదా? మీ వ్యాపార రకాన్ని ఎంచుకోండి",
+  "Search the list": "జాబితాలో వెతకండి",
+  "For example: pvt, partner, trust": "ఉదాహరణకు: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "జాబితాలో దానికి సరిపోయేది ఏదీ లేదు. ఇంకా చిన్న పదం ప్రయత్నించండి, లేదా అన్ని రకాలు చూడటానికి బాక్స్‌ను ఖాళీ చేయండి."
  },
  "kn": {
   "Skip to main content": "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗು",
@@ -3592,7 +3620,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam ಸಂಖ್ಯೆ UDYAM-XX-00-0000000 ರೀತಿ ಇರುತ್ತದೆ. ನಿಮ್ಮ ಪ್ರಮಾಣಪತ್ರದೊಂದಿಗೆ ಹೋಲಿಸಿ ನೋಡಿ, ಮತ್ತೆ ಟೈಪ್ ಮಾಡಿ.",
   "Check your Udyam (MSME) registration": "ನಿಮ್ಮ Udyam (MSME) ನೋಂದಣಿ ಪರಿಶೀಲಿಸಿ",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "ಸಣ್ಣ ವ್ಯಾಪಾರಗಳಿಗಿರುವ ಹೆಚ್ಚಿನ ರಫ್ತು ಯೋಜನೆಗಳು Udyam ಸಂಖ್ಯೆ ಕೇಳುತ್ತವೆ. ನಿಮ್ಮ ಸಂಖ್ಯೆಗೆ ಅಧಿಕೃತ ರಿಜಿಸ್ಟರ್ ಏನು ತೋರಿಸುತ್ತದೆ ಎಂದು ನೋಡಿ.",
-  "Open the Udyam lookup": "Udyam ಹುಡುಕಾಟ ತೆರೆಯಿರಿ"
+  "Open the Udyam lookup": "Udyam ಹುಡುಕಾಟ ತೆರೆಯಿರಿ",
+  "Tell us your business type to see what changes for you": "ನಿಮಗೆ ಏನು ಬದಲಾಗುತ್ತದೆ ಎಂದು ನೋಡಲು ನಿಮ್ಮ ವ್ಯವಹಾರದ ಬಗೆಯನ್ನು ತಿಳಿಸಿ",
+  "Your business type": "ನಿಮ್ಮ ವ್ಯವಹಾರದ ಬಗೆ",
+  "Close": "ಮುಚ್ಚಿ",
+  "Prefer not to type it? Choose your business type": "ಟೈಪ್ ಮಾಡಲು ಇಷ್ಟವಿಲ್ಲವೇ? ನಿಮ್ಮ ವ್ಯವಹಾರದ ಬಗೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+  "Search the list": "ಪಟ್ಟಿಯಲ್ಲಿ ಹುಡುಕಿ",
+  "For example: pvt, partner, trust": "ಉದಾಹರಣೆಗೆ: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ಪಟ್ಟಿಯಲ್ಲಿ ಅದಕ್ಕೆ ಹೊಂದುವುದು ಏನೂ ಇಲ್ಲ. ಚಿಕ್ಕ ಪದ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಎಲ್ಲಾ ಬಗೆಗಳನ್ನು ನೋಡಲು ಬಾಕ್ಸ್ ಖಾಲಿ ಮಾಡಿ."
  },
  "ml": {
   "Skip to main content": "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക",
@@ -4311,7 +4346,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam നമ്പർ UDYAM-XX-00-0000000 പോലെയിരിക്കും. നിങ്ങളുടെ സർട്ടിഫിക്കറ്റുമായി ഒത്തുനോക്കി വീണ്ടും ടൈപ്പ് ചെയ്യുക.",
   "Check your Udyam (MSME) registration": "നിങ്ങളുടെ Udyam (MSME) രജിസ്ട്രേഷൻ പരിശോധിക്കുക",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "ചെറുകിട ബിസിനസുകൾക്കുള്ള മിക്ക കയറ്റുമതി പദ്ധതികളും Udyam നമ്പർ ചോദിക്കുന്നു. നിങ്ങളുടെ നമ്പറിന് ഔദ്യോഗിക രജിസ്റ്റർ എന്ത് കാണിക്കുന്നുവെന്ന് നോക്കുക.",
-  "Open the Udyam lookup": "Udyam തിരയൽ തുറക്കുക"
+  "Open the Udyam lookup": "Udyam തിരയൽ തുറക്കുക",
+  "Tell us your business type to see what changes for you": "നിങ്ങൾക്ക് എന്താണ് മാറുന്നതെന്ന് കാണാൻ നിങ്ങളുടെ ബിസിനസ്സ് തരം പറയൂ",
+  "Your business type": "നിങ്ങളുടെ ബിസിനസ്സ് തരം",
+  "Close": "അടയ്ക്കുക",
+  "Prefer not to type it? Choose your business type": "ടൈപ്പ് ചെയ്യാൻ താൽപ്പര്യമില്ലേ? നിങ്ങളുടെ ബിസിനസ്സ് തരം തിരഞ്ഞെടുക്കൂ",
+  "Search the list": "ലിസ്റ്റിൽ തിരയുക",
+  "For example: pvt, partner, trust": "ഉദാഹരണത്തിന്: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ലിസ്റ്റിൽ ഇതിനോട് ചേരുന്ന ഒന്നുമില്ല. ചെറിയ വാക്ക് പരീക്ഷിക്കുക, അല്ലെങ്കിൽ എല്ലാ തരങ്ങളും കാണാൻ ബോക്സ് ശൂന്യമാക്കുക."
  },
  "mr": {
   "Skip to main content": "मुख्य सामग्रीवर जा",
@@ -5030,7 +5072,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam क्रमांक UDYAM-XX-00-0000000 असा दिसतो. तो तुमच्या प्रमाणपत्राशी जुळवून पहा आणि पुन्हा टाइप करा.",
   "Check your Udyam (MSME) registration": "तुमची Udyam (MSME) नोंदणी तपासा",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "लहान व्यवसायांसाठीच्या बहुतेक निर्यात योजना Udyam क्रमांक मागतात. तुमच्या क्रमांकासाठी अधिकृत नोंदवही काय दाखवते ते पहा.",
-  "Open the Udyam lookup": "Udyam शोध उघडा"
+  "Open the Udyam lookup": "Udyam शोध उघडा",
+  "Tell us your business type to see what changes for you": "तुमच्यासाठी काय बदलते ते पाहण्यासाठी तुमच्या व्यवसायाचा प्रकार सांगा",
+  "Your business type": "तुमच्या व्यवसायाचा प्रकार",
+  "Close": "बंद करा",
+  "Prefer not to type it? Choose your business type": "टाइप करायचे नाही? तुमच्या व्यवसायाचा प्रकार निवडा",
+  "Search the list": "यादीत शोधा",
+  "For example: pvt, partner, trust": "उदाहरणार्थ: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "यादीत त्याशी जुळणारे काही नाही. एखादा लहान शब्द वापरून पहा, किंवा सर्व प्रकार पाहण्यासाठी बॉक्स रिकामा करा."
  },
  "gu": {
   "Skip to main content": "મુખ્ય સામગ્રી પર જાઓ",
@@ -5749,7 +5798,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam નંબર UDYAM-XX-00-0000000 જેવો દેખાય છે. તેને તમારા સર્ટિફિકેટ સાથે સરખાવો અને ફરી લખો.",
   "Check your Udyam (MSME) registration": "તમારું Udyam (MSME) રજિસ્ટ્રેશન તપાસો",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "નાના વેપારો માટેની મોટા ભાગની નિકાસ યોજનાઓ Udyam નંબર માગે છે. જુઓ કે તમારા નંબર માટે સત્તાવાર રજિસ્ટર શું બતાવે છે.",
-  "Open the Udyam lookup": "Udyam શોધ ખોલો"
+  "Open the Udyam lookup": "Udyam શોધ ખોલો",
+  "Tell us your business type to see what changes for you": "તમારા માટે શું બદલાય છે તે જોવા તમારા વ્યવસાયનો પ્રકાર જણાવો",
+  "Your business type": "તમારા વ્યવસાયનો પ્રકાર",
+  "Close": "બંધ કરો",
+  "Prefer not to type it? Choose your business type": "ટાઇપ કરવું નથી? તમારા વ્યવસાયનો પ્રકાર પસંદ કરો",
+  "Search the list": "સૂચિમાં શોધો",
+  "For example: pvt, partner, trust": "દાખલા તરીકે: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "સૂચિમાં આની સાથે કંઈ મળતું નથી. ટૂંકો શબ્દ અજમાવો, અથવા બધા પ્રકાર જોવા બૉક્સ ખાલી કરો."
  },
  "pa": {
   "Skip to main content": "ਮੁੱਖ ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
@@ -6468,7 +6524,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam ਨੰਬਰ UDYAM-XX-00-0000000 ਵਰਗਾ ਦਿਖਦਾ ਹੈ। ਇਸ ਨੂੰ ਆਪਣੇ ਸਰਟੀਫਿਕੇਟ ਨਾਲ ਮਿਲਾਓ ਅਤੇ ਦੁਬਾਰਾ ਟਾਈਪ ਕਰੋ।",
   "Check your Udyam (MSME) registration": "ਆਪਣੀ Udyam (MSME) ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਚੈੱਕ ਕਰੋ",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "ਛੋਟੇ ਕਾਰੋਬਾਰਾਂ ਲਈ ਜ਼ਿਆਦਾਤਰ ਐਕਸਪੋਰਟ ਸਕੀਮਾਂ Udyam ਨੰਬਰ ਮੰਗਦੀਆਂ ਹਨ। ਦੇਖੋ ਕਿ ਅਧਿਕਾਰਤ ਰਜਿਸਟਰ ਤੁਹਾਡੇ ਨੰਬਰ ਲਈ ਕੀ ਦਿਖਾਉਂਦਾ ਹੈ।",
-  "Open the Udyam lookup": "Udyam ਖੋਜ ਖੋਲ੍ਹੋ"
+  "Open the Udyam lookup": "Udyam ਖੋਜ ਖੋਲ੍ਹੋ",
+  "Tell us your business type to see what changes for you": "ਤੁਹਾਡੇ ਲਈ ਕੀ ਬਦਲਦਾ ਹੈ, ਇਹ ਦੇਖਣ ਲਈ ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਦੱਸੋ",
+  "Your business type": "ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ",
+  "Close": "ਬੰਦ ਕਰੋ",
+  "Prefer not to type it? Choose your business type": "ਟਾਈਪ ਨਹੀਂ ਕਰਨਾ ਚਾਹੁੰਦੇ? ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਚੁਣੋ",
+  "Search the list": "ਸੂਚੀ ਵਿੱਚ ਖੋਜੋ",
+  "For example: pvt, partner, trust": "ਉਦਾਹਰਨ ਲਈ: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ਸੂਚੀ ਵਿੱਚ ਇਸ ਨਾਲ ਕੁਝ ਨਹੀਂ ਮਿਲਦਾ। ਕੋਈ ਛੋਟਾ ਸ਼ਬਦ ਵਰਤ ਕੇ ਦੇਖੋ, ਜਾਂ ਸਾਰੀਆਂ ਕਿਸਮਾਂ ਦੇਖਣ ਲਈ ਬਾਕਸ ਖਾਲੀ ਕਰੋ।"
  },
  "od": {
   "Skip to main content": "ମୁଖ୍ୟ ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ",
@@ -7187,7 +7250,14 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam ନମ୍ବର UDYAM-XX-00-0000000 ପରି ଦେଖାଯାଏ। ଆପଣଙ୍କ ସାର୍ଟିଫିକେଟ୍ ସହ ମିଳାଇ ଦେଖନ୍ତୁ ଓ ପୁଣି ଟାଇପ୍ କରନ୍ତୁ।",
   "Check your Udyam (MSME) registration": "ଆପଣଙ୍କ Udyam (MSME) ପଞ୍ଜୀକରଣ ଯାଞ୍ଚ କରନ୍ତୁ",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "ଛୋଟ ବ୍ୟବସାୟ ପାଇଁ ଥିବା ଅଧିକାଂଶ ରପ୍ତାନି ଯୋଜନା Udyam ନମ୍ବର ମାଗେ। ଆପଣଙ୍କ ନମ୍ବର ପାଇଁ ଅଫିସିଆଲ୍ ରେଜିଷ୍ଟର କ'ଣ ଦେଖାଉଛି ଦେଖନ୍ତୁ।",
-  "Open the Udyam lookup": "Udyam ଖୋଜା ଖୋଲନ୍ତୁ"
+  "Open the Udyam lookup": "Udyam ଖୋଜା ଖୋଲନ୍ତୁ",
+  "Tell us your business type to see what changes for you": "ଆପଣଙ୍କ ପାଇଁ କ’ଣ ବଦଳୁଛି ଦେଖିବାକୁ ଆପଣଙ୍କ ବ୍ୟବସାୟର ପ୍ରକାର ଜଣାନ୍ତୁ",
+  "Your business type": "ଆପଣଙ୍କ ବ୍ୟବସାୟର ପ୍ରକାର",
+  "Close": "ବନ୍ଦ କରନ୍ତୁ",
+  "Prefer not to type it? Choose your business type": "ଟାଇପ୍ କରିବାକୁ ଚାହୁଁନାହାନ୍ତି? ଆପଣଙ୍କ ବ୍ୟବସାୟର ପ୍ରକାର ବାଛନ୍ତୁ",
+  "Search the list": "ତାଲିକାରେ ଖୋଜନ୍ତୁ",
+  "For example: pvt, partner, trust": "ଉଦାହରଣ: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "ତାଲିକାରେ ସେଥିସହ କିଛି ମିଳୁନାହିଁ। ଆହୁରି ଛୋଟ ଶବ୍ଦ ଲେଖି ଦେଖନ୍ତୁ, କିମ୍ବା ସବୁ ପ୍ରକାର ଦେଖିବାକୁ ବାକ୍ସଟି ଖାଲି କରନ୍ତୁ।"
  },
  "as": {
   "Skip to main content": "মূল বিষয়বস্তুলৈ যাওক",
@@ -7906,6 +7976,13 @@
   "A Udyam number looks like UDYAM-XX-00-0000000. Check it against your certificate and type it again.": "Udyam নম্বৰ UDYAM-XX-00-0000000-ৰ দৰে দেখা যায়। আপোনাৰ প্ৰমাণপত্ৰৰ লগত মিলাই চাওক আৰু আকৌ টাইপ কৰক।",
   "Check your Udyam (MSME) registration": "আপোনাৰ Udyam (MSME) পঞ্জীয়ন পৰীক্ষা কৰক",
   "Most export schemes for small businesses ask for a Udyam number. See what the official register shows for yours.": "সৰু ব্যৱসায়ৰ বাবে থকা বেছিভাগ ৰপ্তানি আঁচনিয়ে Udyam নম্বৰ বিচাৰে। আপোনাৰ নম্বৰৰ বাবে অফিচিয়েল ৰেজিষ্টাৰে কি দেখুৱায় চাওক।",
-  "Open the Udyam lookup": "Udyam সন্ধান খোলক"
+  "Open the Udyam lookup": "Udyam সন্ধান খোলক",
+  "Tell us your business type to see what changes for you": "আপোনাৰ বাবে কি সলনি হয় চাবলৈ আপোনাৰ ব্যৱসায়ৰ ধৰণ জনাওক",
+  "Your business type": "আপোনাৰ ব্যৱসায়ৰ ধৰণ",
+  "Close": "বন্ধ কৰক",
+  "Prefer not to type it? Choose your business type": "টাইপ কৰিব নিবিচাৰে নেকি? আপোনাৰ ব্যৱসায়ৰ ধৰণ বাছি লওক",
+  "Search the list": "তালিকাত বিচাৰক",
+  "For example: pvt, partner, trust": "উদাহৰণস্বৰূপে: pvt, partner, trust",
+  "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.": "তালিকাত ইয়াৰ লগত একো নিমিলে। এটা চুটি শব্দ দি চাওক, অথবা সকলো ধৰণ চাবলৈ বাকচটো খালী কৰক।"
  }
 }
