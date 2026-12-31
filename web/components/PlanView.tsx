@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
-import BusinessForm, { type FormText } from "@/components/BusinessForm";
 import IecCheck, { type IecText } from "@/components/IecCheck";
 import ProductNeeds, { type NeedsLicence, type NeedsText } from "@/components/ProductNeeds";
 import StatusBadge from "@/components/StatusBadge";
+import BusinessForm, { type FormText } from "@/components/BusinessForm";
 import type { Dictionary } from "@/dictionaries/en";
 import type { Status } from "@/lib/catalog";
 import { dutyRange, euros } from "@/lib/money";
