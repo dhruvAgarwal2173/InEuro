@@ -40,6 +40,9 @@ export default async function Plan({ params }: { params: Promise<{ lang: string 
       actions={getActions(lang).map((a) => ({ id: a.id, title: a.title, text: a.text, link: a.link }))}
       schemes={getSchemes(lang).map((s) => ({ slug: s.slug, name: s.name, summary: s.summary, needs: s.needs }))}
       credit={trade ? { text: trade.credit, name: trade.name, page: trade.page } : null}
+      deals={getDeals(lang)
+        .filter((d) => d.status !== "guide")
+        .map((d) => ({ slug: d.slug, title: d.title, status: d.status, since: d.since, checked: d.checked }))}
       deal={deal ? { status: deal.status, since: deal.since, checked: deal.checked } : null}
     />
   );

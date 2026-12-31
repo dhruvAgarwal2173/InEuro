@@ -90,6 +90,7 @@ export default function PlanView({
   schemes,
   credit,
   deal,
+  deals,
 }: {
   lang: string;
   locale: string;
@@ -105,6 +106,8 @@ export default function PlanView({
   credit: { text: string; name: string; page: string } | null;
   /** the EU deal as published, for the screens that make no request */
   deal: { status: string; since: string; checked: string } | null;
+  /** every deal with Europe as published: where each one stands */
+  deals: { slug: string; title: string; status: string; since: string; checked: string }[];
 }) {
   const { flow, send, plan, again, arrived } = useFlow("plan", lang);
   const { at, ctx } = flow;
@@ -604,13 +607,34 @@ export default function PlanView({
         {parts.map(({ g, items }, n) => {
           const own = g === "business" && !shared; // the three checks of the business itself
           const product = g === "product" && !!found && plan.products.length > 0;
-          if (items.length === 0 && !own && !product) return null;
+          const europe = g === "europe" && deals.length > 0;
+          if (items.length === 0 && !own && !product && !europe) return null;
           return (
             <section key={g} aria-labelledby={`plan-part-${g}`} className={n === 0 ? "mt-6" : "mt-9"} data-part={g}>
               <h3 id={`plan-part-${g}`} className="text-xl font-bold">
                 {P.part[g]}
               </h3>
               <p className="mt-0.5 text-[0.9375rem] text-muted">{P.partLead[g]}</p>
+              {europe && (
+                // Where each deal stands, as published: the ones in force first.
+                <div className="card mt-3 px-4 py-3" data-deals-now>
+                  <h4 className="text-[0.9375rem] font-bold">{P.dealsNow}</h4>
+                  <ul className="mt-1 divide-y divide-line">
+                    {[...deals.filter((d) => d.status === "in_force"), ...deals.filter((d) => d.status !== "in_force")].map((d) => (
+                      <li key={d.slug} data-deal={d.slug} data-deal-status={d.status}>
+                        <Link href={`/${lang}/deals/${d.slug}/`} data-cta="plan_deal" className="flex min-h-11 items-center justify-between gap-3 py-2">
+                          <span className="min-w-0">
+                            <span className="block font-semibold text-accent underline underline-offset-4">{d.title}</span>
+                            <span className={`block text-sm ${d.status === "in_force" ? "font-semibold text-ok" : "text-muted"}`}>{dealStatus(d)}</span>
+                          </span>
+                          {icon("M9 6l6 6-6 6", "size-5 shrink-0 text-accent")}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {deals[0].checked && <p className="mt-1 text-sm text-muted">{P.checked.replace("{date}", deals[0].checked)}</p>}
+                </div>
+              )}
               {items.length > 0 && <ol className="mt-3 space-y-3">{items.map((x) => line(x, x.id === next))}</ol>}
               {product && (
                 <div className="mt-3 text-[0.9375rem]" data-needs-foot>
