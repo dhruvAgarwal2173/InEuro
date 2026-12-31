@@ -88,7 +88,7 @@ export default async function Privacy({ params }: { params: Promise<{ lang: stri
           <strong className="font-semibold">{t.clear.title}</strong> {t.clear.text}
         </li>
         <li className={choice}>
-          <strong className="font-semibold">{t.complain.title}</strong> {t.complain.text}
+          <strong className="font-semibold">{t.complain.title}</strong> {CONTACT ? t.complain.text : t.complain.text.replace(/^[^.।]*[.।]\s+/, "")}
         </li>
       </ul>
 
