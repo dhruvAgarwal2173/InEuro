@@ -538,6 +538,21 @@ Policy rows of `data/seed/licences.yaml` carry the same two fields (`look`, `con
 
 A licence row with `when: restricted` and no products (today: `export-authorisation`) is not tied to tariff codes. The plan adds it for every product whose reconciled position is Restricted, and marks it "some kinds" when only a narrower fact restricts.
 
+### catalog.notice_text (migration 0022): a notice's PDF, read on this machine
+
+One row for each notice linked to products whose PDF has been read. Filled by every ingest run (up to 10 notices a run, newest first) and by `ingest read`; the reader is `server/internal/pdfread`.
+
+| Column | Type | Notes |
+|---|---|---|
+| `source_item_id` | bigint PK | FK to `catalog.source_item`, removed with it |
+| `text` | text | The notice as compact text: `[page N]` markers, paragraphs as lines, tables as pipe rows with every cell in its row and column (rebuilt from the ruled lines of the page, tables that run over a page break joined). Words the OCR was unsure of, and words standing on pen ink, are wrapped as `[?: ...]` |
+| `pages`, `pages_unread` | int | Pages in the PDF, and how many could not be read |
+| `method` | text | `text` (every page had a usable text layer) or `ocr` |
+| `doubtful`, `confidence` | int, real | Words marked unsure; mean OCR confidence 0-100 |
+| `read_at` | timestamptz | |
+
+How a page is read: the PDF's text layer when it has a real one; otherwise the page is rendered, levelled, and read by a local OCR program (Indra OCR, with tesseract as fallback). A scanner's own hidden OCR layer is not trusted. The text is never shown to a visitor and decides nothing by itself: the sentence a plan shows comes from `data/seed/notices.yaml`. It exists so that the sentence is written from text, by a person or later by a language model, instead of from page images. Handwritten notice numbers and dates are the weak point of OCR; the number and date of a notice are taken from DGFT's list (`catalog.source_item`), not from this text. Public documents only; no personal data.
+
 ### catalog.export_position (migration 0020): the facts about a product, reconciled
 
 Facts about the export of one product come from different places: our own rule rows (`licence` with `need = 'policy'`, each with a `status`), and DGFT's notices, read (`notice_note`) or not yet. Shown side by side they can repeat or contradict each other. So they are reconciled once, when they are loaded, and the result is saved here: one row for each six- and eight-digit code of the schedule that any fact is about. The plan's box, its "Prepare your product" part and its "no licence of its own" sentence all read this table, so they cannot disagree.

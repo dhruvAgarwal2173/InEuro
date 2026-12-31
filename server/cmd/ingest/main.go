@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"sarvam-hackathon26/server/internal/ingest"
+	"sarvam-hackathon26/server/internal/pdfread"
 	"sarvam-hackathon26/server/internal/platform"
 	"sarvam-hackathon26/server/internal/sarvam"
 )
@@ -25,6 +26,7 @@ const usage = `usage:
   ingest seed <dir>      load curated sources.yaml and schemes.yaml
   ingest run [--force]   check every source that is due (--force: all of them)
   ingest watch           stay running and do a refresh run every INGEST_EVERY (default 48h); each source is still checked only when its own interval has passed
+  ingest read [file.pdf] read the PDFs of notices not read yet into catalog.notice_text (needs pdftotext; for scans a local OCR program, see docs/SETUP.md); with a file, print what the reader makes of it and store nothing
   ingest lookups <dir>   download and load the reference lists named in sources.yaml (needs pdftotext)
   ingest tariff          download India's tariff schedule from DGFT now and rebuild products (needs SARVAM_API_KEY)
   ingest products        rebuild the product table from what is already downloaded, link products to schemes, embed them
@@ -50,6 +52,18 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
+
+	if os.Args[1] == "read" && len(os.Args) > 2 { // try the reader on one file: no database needed
+		doc, err := pdfread.ReadFile(ctx, os.Args[2])
+		if err != nil {
+			fail(err)
+		}
+		fmt.Print(doc.Text())
+		if n := doc.Unread(); len(n) > 0 {
+			fail(fmt.Errorf("%d page(s) could not be read: %s", len(n), doc.Pages[n[0]-1].Note))
+		}
+		return
+	}
 
 	pool, err := platform.Connect(ctx, platform.MustEnv("INGEST_DATABASE_URL"))
 	if err != nil {
@@ -104,6 +118,15 @@ func main() {
 			"new_items", res.NewItems, "review_items", res.ReviewItems, "errors", len(res.Errors))
 		if len(res.Errors) > 0 {
 			os.Exit(1) // lets the scheduler alert on a failed source
+		}
+	case "read":
+		res, err := ingest.ReadNotices(ctx, pool, &http.Client{Timeout: 3 * time.Minute}, 100)
+		if err != nil {
+			fail(err)
+		}
+		slog.Info("notices read", "read", res.Read, "not_read", res.Failed)
+		if res.Failed > 0 {
+			os.Exit(1)
 		}
 	case "lookups":
 		counts, err := ingest.LoadLookups(ctx, pool, &http.Client{Timeout: 3 * time.Minute}, arg(2))

@@ -9,7 +9,9 @@
 | Bun | the website |
 | make | runs the single steps |
 
-Optional: `pdftotext` (package `poppler-utils`), only for `./run.sh --refresh`.
+Optional: `pdftotext` (package `poppler-utils`), only for `./run.sh --refresh` and for reading notices.
+
+Optional, for reading scanned notices (`make read`, and every `make ingest` run): a local OCR program. Most DGFT notices are scans. `make ocr` installs Indra OCR into `.ocr/` (Python 3.10 or newer; about 500 MB with its models, fetched once from Hugging Face). After that, reading runs on this machine's CPU and nothing is sent anywhere: the reader keeps the program offline. If `tesseract` is installed it is used when Indra is not there or fails. With neither, a scanned notice is left unread and tried again on the next run. `PDFREAD_OCR=indra|tesseract` forces one. Indra's default models are under a modified OpenRAIL-M licence: free for research, personal use and companies under $5M in funding or revenue, and not for a service that competes with Datalab's API.
 
 ## Start
 

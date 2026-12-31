@@ -35,3 +35,6 @@ go.work.sum
 
 # Local run files (certificates, logs, pids)
 .run/
+
+# the local OCR program installed by `make ocr`
+.ocr/
