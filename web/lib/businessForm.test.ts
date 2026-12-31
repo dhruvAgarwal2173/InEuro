@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { FITS, FORMS, gstCheck, readNumber } from "./businessForm";
+import { FITS, FORMS, gstCheck, readNumber, searchForms } from "./businessForm";
+import en from "../dictionaries/en";
 
 describe("reading the legal form from a PAN", () => {
   test("the fourth character decides", () => {
@@ -46,4 +47,30 @@ describe("reading the legal form from a GST number", () => {
 test("every form can be reached from some holder, once", () => {
   const all = Object.values(FITS).flat();
   expect([...all].sort()).toEqual([...FORMS].sort());
+});
+
+describe("searching the list of forms", () => {
+  const find = (q: string) => searchForms(q, en.form.forms);
+  test("nothing typed lists every form", () => {
+    expect(find("")).toEqual([...FORMS]);
+    expect(find("   ")).toEqual([...FORMS]);
+  });
+  test("common words reach the form", () => {
+    expect(find("pvt")).toEqual(["private_limited"]);
+    expect(find("Private")).toEqual(["private_limited"]);
+    expect(find("pvt ltd")).toEqual(["private_limited"]);
+    expect(find("proprietor")).toEqual(["proprietorship"]);
+    expect(find("SOLE")).toEqual(["proprietorship"]);
+    expect(find("partner")).toEqual(["partnership", "llp"]);
+    expect(find("llp")).toEqual(["llp"]);
+    expect(find("opc")).toEqual(["opc"]);
+    expect(find("one person")).toEqual(["opc"]);
+    expect(find("public")).toEqual(["public_limited"]);
+    expect(find("huf")).toEqual(["huf"]);
+    for (const q of ["trust", "society", "co-operative", "cooperative"]) expect(find(q)).toEqual(["other"]);
+  });
+  test("a word that fits nothing gives an empty list", () => {
+    expect(find("zzz")).toEqual([]);
+    expect(find("pvt huf")).toEqual([]);
+  });
 });

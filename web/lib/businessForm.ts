@@ -67,3 +67,24 @@ export function readNumber(typed: string): Read {
   }
   return { ok: false, why: "shape" };
 }
+
+/** Words an owner may type for a form that its label does not carry. Matched as typed, in lower case. */
+const WORDS: Record<Form, string> = {
+  proprietorship: "sole proprietor proprietorship prop individual single owner self",
+  partnership: "partner partners partnership firm deed",
+  llp: "llp limited liability partnership partner partners",
+  private_limited: "pvt ltd private limited company",
+  opc: "opc one person company single",
+  public_limited: "public limited ltd company listed",
+  huf: "huf hindu undivided family karta",
+  other: "trust society co-operative cooperative coop association ngo section 8 club",
+};
+
+/** The forms whose label or common words carry every word of what was typed. Nothing typed: all of them. */
+export function searchForms(typed: string, labels: Record<Form, string>): Form[] {
+  const words = typed.toLowerCase().split(/[\s,.()]+/).filter(Boolean);
+  return FORMS.filter((f) => {
+    const hay = `${labels[f]} ${WORDS[f]}`.toLowerCase();
+    return words.every((w) => hay.includes(w));
+  });
+}

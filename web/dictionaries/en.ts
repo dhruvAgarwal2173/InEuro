@@ -460,7 +460,8 @@ const en = {
     },
   },
   form: {
-    title: "What kind of business is yours?",
+    ask: "Tell us your business type to see what changes for you",
+    title: "Your business type",
     lead: "Every kind of business can export. A few things differ, such as whose PAN the export number uses and who answers for a claim.",
     forms: {
       proprietorship: "Sole proprietorship",
@@ -472,18 +473,21 @@ const en = {
       huf: "Hindu Undivided Family (HUF)",
       other: "Trust, society, co-operative or other",
     },
-    notSure: "Not sure? Read it from your GST number or PAN",
     numberLabel: "GST number or PAN of the business",
     numberHint: "A sole proprietor uses their own PAN.",
     read: "Read it",
     privacy: "The number is read on this device. It is not sent anywhere and it is not saved.",
     badShape: "That does not look like a GST number (15 characters) or a PAN (10 characters). Check it and type it again.",
     badCheck: "One character of that GST number is wrong. Check it against your GST certificate.",
-    readOne: "This number belongs to: {form}.",
     readFirm: "This number belongs to a partnership firm or an LLP. The number does not say which. Choose one:",
     readCompany: "This number belongs to a company. The number does not say which kind. Choose one:",
     yours: "Your business: {form}",
     change: "Change",
+    close: "Close",
+    orChoose: "Prefer not to type it? Choose your business type",
+    search: "Search the list",
+    searchHint: "For example: pvt, partner, trust",
+    noMatch: "Nothing in the list fits that. Try a shorter word, or clear the box to see every type.",
     notes: {
       proprietorship: [
         "Your export number (IEC) is issued on your own PAN. In law, you and the business are one person.",
