@@ -24,6 +24,7 @@ export default async function Plan({ params }: { params: Promise<{ lang: string 
       iec={dict.iec}
       form={dict.form}
       needs={dict.needs}
+      relay={dict.relay}
       licences={getLicences(lang).map(({ id, need, name, body, text, link, check, relay, checked }) => ({ id, need, name, body, text, link, check, relay, checked }))}
       t={{
         plan: dict.plan,

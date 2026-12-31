@@ -500,7 +500,7 @@ What a product needs before it can be exported, beyond the IEC. `catalog.licence
 | licence | id, PK | Never renamed or reused: "I have this" ticks on people's devices are stored under it |
 | | position | Order in the seed file, which is the order shown |
 | | need | `law` (cannot export without it), `buyer` (asked for by the importing country), `benefits` (only to claim scheme benefits), `policy` (no licence: the export rule changes often) |
-| | content | `{id, need, name, body, text, products[], watch[]?, link{label,url}, check{label,url}?, relay?, source{title,url}, checked}` (`catalog.Licence`) |
+| | content | `{id, need, name, body, text, products[], watch[]?, link{label,url}, check{label,url}?, relay?, source{title,url}, checked}` (`catalog.Licence`). `relay` names an official lookup the page can run itself (ARCHITECTURE.md, "Official lookups run from our page"); it needs `check`, which stays as the fallback link. Allowed today: `drug-licence` |
 | licence_product | licence_id | → `licence.id`, cascade |
 | | hs_prefix | → `tariff_line.code` (2, 4, 6 or 8 digits). The licence is for every code that starts with it. The foreign key is checked at commit, because the tariff refresh deletes and reloads `tariff_line` in one transaction: **a refresh that drops a code still named here fails** until `licences.yaml` is corrected |
 | notice_product | source_item_id | → `source_item.id`, cascade: a DGFT notice whose title says "export policy" |

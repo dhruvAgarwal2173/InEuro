@@ -3,6 +3,7 @@
 import type { Licence } from "@/lib/catalog";
 import type { PlanResponse } from "@/lib/planApi";
 import { readProfile, setProfile, useProfile } from "@/lib/profile";
+import RelayCheck, { type RelayKind, type RelayText } from "@/components/RelayCheck";
 
 export interface NeedsText {
   title: string;
@@ -29,6 +30,9 @@ export type NeedsLicence = Pick<Licence, "id" | "need" | "name" | "body" | "text
 // DGFT's own page for the export policy of a tariff code. Opened in a new tab; nothing is read from it here.
 const POLICY = "https://www.dgft.gov.in/CP/?opt=itchs-import-export";
 
+// The licences whose official lookup this page can run itself (the catalogue's `relay`).
+const relays: RelayKind[] = ["drug-licence"];
+
 const quiet = "inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4";
 const tagTone: Record<Licence["need"], string> = {
   law: "bg-tint text-tint-ink",
@@ -40,9 +44,11 @@ const tagTone: Record<Licence["need"], string> = {
 // What the plan's products need before they can be exported, beyond the IEC: the licences the
 // server matched to them (ids; the wording is the published catalogue's), the notices DGFT
 // published about their export policy, and a tick for each licence the owner already holds.
-// The ticks are kept on the device (lib/profile.ts, `held`). No licence number is asked for here.
+// The ticks are kept on the device (lib/profile.ts, `held`). A licence the catalogue marks with
+// `relay` can be looked up on its official site from here (RelayCheck); that number is not kept.
 export default function ProductNeeds({
   t,
+  relay,
   catalogue,
   found,
   notices,
@@ -52,6 +58,7 @@ export default function ProductNeeds({
   shared,
 }: {
   t: NeedsText;
+  relay: RelayText;
   catalogue: NeedsLicence[];
   found: PlanResponse["licences"];
   notices: PlanResponse["notices"];
@@ -118,6 +125,7 @@ export default function ProductNeeds({
                 {out(l.link.url, l.link.label, "need_link")}
                 {l.check && out(l.check.url, l.check.label, "need_check")}
               </p>
+              {!shared && l.check && relays.includes(l.relay as RelayKind) && <RelayCheck kind={l.relay as RelayKind} t={relay} official={l.check} />}
               {!shared && l.need !== "policy" && (
                 <label className="mt-2 flex min-h-11 w-fit cursor-pointer items-center gap-3 font-semibold">
                   <input type="checkbox" checked={Boolean(held[l.id])} onChange={(e) => tick(l.id, e.target.checked)} className="size-6 accent-[var(--accent)]" data-need-have />

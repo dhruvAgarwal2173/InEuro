@@ -84,6 +84,7 @@ Table-by-table detail is in [SCHEMA.md](SCHEMA.md). Source links are in [RESOURC
 | `GET /v1/deals/{deal}/lookup?q=` | find products in a deal's tariff schedule |
 | `POST /v1/plan` | facts for a plan; no model call |
 | `POST /v1/iec/start`, `/again`, `/check` | look up an IEC through DGFT's public form |
+| `POST /v1/lookup/{kind}/start`, `/again`, `/check` | look up a drug licence (`drug-licence`, the national drugs licensing portal) or a Udyam number (`udyam`) through the official public form |
 | `GET /v1/schemes`, `/v1/schemes/{slug}` | scheme data |
 | `GET /v1/settings` | settings the page needs, such as voice timings and the visitor's allowance |
 | `GET /v1/privacy/me` | what is held about the browser that asks, and how much of its allowance it has used |
@@ -92,6 +93,20 @@ Table-by-table detail is in [SCHEMA.md](SCHEMA.md). Source links are in [RESOURC
 | `/admin/*` | reviewer, settings, budget totals and visitor-data endpoints, behind `ADMIN_TOKEN`; never reachable through the public address |
 
 The four `/v1/intake*` routes spend credits and answer HTTP 402 when a spending cap is reached.
+
+## Official lookups run from our page
+
+Three official lookups are protected by a picture code and have no open API: DGFT's "View any IEC" (`server/internal/iec`), the drug licence check on the national drugs licensing portal and the Udyam number check on the MSME registration site (both `server/internal/lookup`). Each works the same way:
+
+1. `start`: the API opens the official page, keeps that site's session cookie and form token in memory, fetches the picture code and returns `{id, picture}` (the picture as a data address).
+2. The visitor reads the picture and types it with their number. **The picture is never read by a program.** `again` fetches a new picture.
+3. `check`: the API submits the official form once, as the page's own button would, and reads the answer into `{result, name, number, type, status, valid, issued}`. `result` is `found`, `not_found`, `wrong_code` (with a new `picture`), `expired`, `unreadable` or `unavailable`.
+
+A visit lives 5 minutes; at most 500 are open at once; a request body is at most 2 KB; the routes allow 12 calls a minute per address. The number is passed through and forgotten: not stored, not logged. The website keeps nothing either (`web/components/RelayCheck.tsx` holds the answer in memory only).
+
+Only a short list of labels is read from an answer page (name, number, type, status, validity, issue date). Any other answer is `unreadable`, and the page then offers the official lookup in a new tab; the same link is offered when the site cannot be reached. A row of the licences catalogue turns its lookup on with `relay: <kind>` (allowed names: `licenceRelays` in `server/internal/ingest/licences.go`); its `check` link stays as the fallback.
+
+REVIEW: the answer pages of the drug licence and Udyam lookups have not been seen, because reading one means submitting the form. Their readers are tested against stand-ins only. Check each with one real number before relying on it. `LOOKUP_LIVE=1 go test ./internal/lookup -run Live` fetches the two official pages and a picture from each, and submits nothing.
 
 ## Privacy
 
@@ -103,6 +118,7 @@ The four `/v1/intake*` routes spend credits and answer HTTP 402 when a spending 
 - **Kept for 90 days** (`visitor_retention_days`). The API then deletes the visitor's record and blanks the cookie id and address on events and ledger rows, leaving counts.
 - **Nothing personal is logged**, shared or put in the catalogue snapshot. An administrator can export or delete one visitor's data by cookie id or address.
 - The IEC check passes the person's entry to DGFT's public form and keeps nothing.
+- The drug licence and Udyam checks do the same with their official sites (see "Official lookups run from our page").
 - **Visitors are told.** A one-line notice under the header on a first visit says that the site sets one cookie and notes the device type and network address, and links to the privacy page, `/{lang}/privacy/`, which is also linked from every footer. The page says what is kept, why, who else handles it, for how long, and how to see or delete it (a link to `GET /v1/privacy/me`, and a contact address given when the site is built). The notice asks nothing; whether analytics needs a yes first is one of the lawyer's points.
 - The website's tracker sends six device fields and no more (`clientFields` in `web/lib/track.ts`): screen and window size, device memory, time zone.
 
