@@ -652,17 +652,18 @@ export default function PlanView({
               const left = p.items.filter((x) => !isDone(x.id)).length;
               return (
                 <li key={p.g}>
-                  <button type="button" onClick={() => goTo(p.g)} className="flex min-h-11 w-full items-center gap-3 py-2.5 text-left" data-overview-part={p.g}>
+                  <button type="button" onClick={() => goTo(p.g)} className="group -mx-2 flex min-h-11 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-xl px-2 py-2.5 text-left hover:bg-soft" data-overview-part={p.g}>
                     <span aria-hidden="true" className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${p.items.length > 0 && left === 0 ? "bg-ok-bg text-ok" : "bg-tint text-tint-ink"}`}>
                       {n + 1}
                     </span>
                     <span className="min-w-0 grow">
-                      <span className="block font-semibold">{P.part[p.g]}</span>
+                      <span className="block font-semibold text-accent group-hover:underline group-hover:underline-offset-4">{P.part[p.g]}</span>
                       <span className="block text-sm text-muted">{P.partLead[p.g]}</span>
                     </span>
                     {p.items.length > 0 && counted && (
                       <span className={`shrink-0 text-sm font-semibold ${left === 0 ? "text-ok" : "text-muted"}`}>{left === 0 ? P.done : P.toDo.replace("{n}", String(left))}</span>
                     )}
+                    {icon("M9 6l6 6-6 6", "size-5 shrink-0 text-accent")}
                   </button>
                 </li>
               );
@@ -698,7 +699,7 @@ export default function PlanView({
           return (
             <section key={g} aria-labelledby={`plan-part-${g}`} className="mt-7" data-part={g} data-open={open ? "" : undefined}>
               <h3 id={`plan-part-${g}`} className="scroll-mt-20 text-xl font-bold">
-                <button type="button" aria-expanded={open} aria-controls={`plan-part-${g}-body`} onClick={() => setOpened((o) => ({ ...o, [g]: !open }))} className="flex min-h-11 w-full items-center justify-between gap-3 text-left" data-part-toggle>
+                <button type="button" aria-expanded={open} aria-controls={`plan-part-${g}-body`} onClick={() => setOpened((o) => ({ ...o, [g]: !open }))} className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 text-left" data-part-toggle>
                   <span>{P.part[g]}</span>
                   <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-muted">
                     {items.length > 0 && counted && <span className={done === items.length ? "text-ok" : ""}>{done === items.length ? P.done : P.toDo.replace("{n}", String(items.length - done))}</span>}
