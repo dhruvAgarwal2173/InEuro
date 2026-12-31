@@ -617,6 +617,15 @@ export default function PlanView({
 
       <section aria-labelledby="plan-steps" className="mt-10" data-steps>
         {listHead(all, false)}
+        {/* On a plan from a link the tick boxes are off. Said here, beside them, with the way to turn them on. */}
+        {shared && (
+          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl bg-soft px-4 py-2" data-shared-ticks>
+            <span className="font-semibold">{P.sharedNote}</span>
+            <button type="button" onClick={() => send({ type: "ADOPT", on: today() })} data-cta="plan_adopt_list" className={quiet}>
+              {P.adopt}
+            </button>
+          </p>
+        )}
 
         {/* The whole job on one screen, before any of it: one plain sentence for each part. */}
         <div className="card mt-4 px-4 py-3" data-overview>
