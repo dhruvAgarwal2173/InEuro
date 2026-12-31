@@ -46,6 +46,7 @@ export interface IntakeFacts {
 export interface PlanSummary {
   asOf: string;
   actions: string[];
+  needs?: string[]; // the licences of the plan that can be ticked; absent when there are none
   names: Record<string, string>; // hs6 -> product name
 }
 
@@ -113,8 +114,9 @@ export const STATES = ["AN","AP","AR","AS","BR","CH","CG","DH","DL","GA","GJ","H
 /** The eight chips, in this order. */
 export const COMMON_STATES = ["MH","GJ","TN","KA","UP","DL","WB","RJ"] as const;
 export const MAX_PRODUCTS = 3;
-/** The most step ids a link may carry (a plan has at most 6 steps), and the longest one may be. */
-export const MAX_TICKS = 6;
+/** The most ticked ids a link may carry (a plan has at most 6 steps and MAX_NEEDS licences), and the longest one may be. */
+export const MAX_NEEDS = 12;
+export const MAX_TICKS = 18;
 const MAX_ID = 40;
 
 // Wire types, mirrored from docs/FLOW.md section 4.
@@ -175,8 +177,13 @@ export function asks(ctx: Pick<Context, "draft" | "editing">): Ask | "closest" |
   return "confirm";
 }
 
+/** Everything of the saved plan that has a tick box, in the plan's order: its steps, then its licences. */
+export function tickable(saved: Saved): string[] {
+  return [...new Set([...(saved.plan?.actions ?? []), ...(saved.plan?.needs ?? [])])];
+}
+
 export function progress(saved: Saved): { done: number; total: number } | null {
-  const ids = saved.plan?.actions ?? [];
+  const ids = tickable(saved);
   if (!ids.length) return null;
   return { done: ids.filter((id) => saved.done[id]).length, total: ids.length };
 }
@@ -251,9 +258,9 @@ export function prepares(flow: Flow): PlanRequest[] {
   return (["exporting", "not_exporting"] as const).map((stage) => planRequest({ ...ctx, draft: { ...draft, stage } }));
 }
 
-/** The steps of the saved plan that are ticked, in the plan's order: the progress a link can carry. */
+/** The steps and licences of the saved plan that are ticked, in the plan's order: the progress a link can carry. */
 export function ticked(saved: Saved): string[] {
-  return (saved.plan?.actions ?? []).filter((id) => saved.done[id]).slice(0, MAX_TICKS);
+  return tickable(saved).filter((id) => saved.done[id]).slice(0, MAX_TICKS);
 }
 
 /** The plan as a query string. `done` adds the ticked step ids. Codes, a stage, a state and step ids: nothing a person typed or said. */
@@ -474,7 +481,7 @@ export const GUARDS: Record<GuardName, (ctx: Context, event: Event) => boolean> 
   validState: (_, e) => e.type === "SET_STATE" && isState(e.state),
   asksExports: (ctx) => ctx.draft.stage !== "no_business",
   bad: (_, e) => e.type === "PLAN_FAIL" && e.reason === "bad",
-  own: (ctx, e) => e.type === "TICK" && !ctx.shared && !!ctx.saved.plan?.actions.includes(e.id),
+  own: (ctx, e) => e.type === "TICK" && !ctx.shared && tickable(ctx.saved).includes(e.id),
   shared: (ctx) => ctx.shared,
   answering: (ctx) => answering(ctx.draft),
   // something still has to be shown before a plan opens: an unclear product, a fact the sentence did not give, or a saved plan it would replace
@@ -534,7 +541,7 @@ const CHANGES: Record<number, (ctx: Context, event: Event) => Context> = {
   32: tick,
   33: (ctx, e) => {
     const next = adopt(ctx, e);
-    return ctx.loaded ? { ...next, saved: { ...next.saved, plan: { asOf: ctx.loaded.asOf, actions: ctx.loaded.actions } } } : next;
+    return ctx.loaded ? { ...next, saved: { ...next.saved, plan: kept(ctx.loaded) } } : next;
   },
   34: adopt,
   35: adopt,
@@ -600,13 +607,16 @@ function planOk(ctx: Context, e: Event): Context {
   if (e.type !== "PLAN_OK") return ctx;
   const draft = { ...ctx.draft, products: named(ctx.draft.products, e.plan.names) };
   if (ctx.shared) return { ...ctx, loaded: e.plan, draft };
-  return { ...ctx, loaded: e.plan, draft, saved: { ...ctx.saved, products: named(ctx.saved.products, e.plan.names), plan: { asOf: e.plan.asOf, actions: e.plan.actions } } };
+  return { ...ctx, loaded: e.plan, draft, saved: { ...ctx.saved, products: named(ctx.saved.products, e.plan.names), plan: kept(e.plan) } };
 }
 /** The microphone is closed and the state under it is back, with no message left over. */
 function closed(ctx: Context): Context {
   const mic: Problem[] = ["not_heard", "not_matched", "voice_down", "mic_off", "spent_visitor", "spent_address", "spent_site"];
   return { ...ctx, auto: false, problem: ctx.problem && mic.includes(ctx.problem) ? null : ctx.problem };
 }
+
+/** What is saved of a loaded plan. */
+const kept = (p: PlanSummary): NonNullable<Saved["plan"]> => (p.needs?.length ? { asOf: p.asOf, actions: p.actions, needs: p.needs.slice(0, MAX_NEEDS) } : { asOf: p.asOf, actions: p.actions });
 
 function enterPlan(ctx: Context, e: Event): Context {
   const found = e.type === "INIT" ? entry(e.saved, e.query, e.on) : null;
