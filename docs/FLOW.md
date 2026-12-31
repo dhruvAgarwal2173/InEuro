@@ -473,7 +473,7 @@ The full answer is never written to storage. A page opened cold (a bookmark, a r
 | 31, 32 (`TICK`) | `done` |
 | 33, 34, 35 (`ADOPT`) | `stage`, `state`, `products`, `plan` |
 
-The machine never writes `iec`, `checked` or `form`. `IecCheck` owns the first two keys. `ProductNeeds` owns `held`, the licences the owner ticked as "I have this" (licence id → day; no licence number is ever asked for). `BusinessForm` owns `form`, the legal form of the business (lib/businessForm.ts): picked by the owner, or read in the browser from a GST number or PAN that is not stored or sent.
+The machine never writes `iec`, `checked` or `form`. `IecCheck` owns the first two keys. `ProductNeeds` owns `held`, the licences the owner ticked as "I have this" (licence id → day). `RelayCheck` (a drug licence number inside `ProductNeeds`, the Udyam number in the plan's "More") owns no key: the number typed and the official site's answer stay in memory and are gone on reload. `BusinessForm` owns `form`, the legal form of the business (lib/businessForm.ts): picked by the owner, or read in the browser from a GST number or PAN that is not stored or sent.
 Nothing typed or spoken is ever written: not `text`, not `turns`, not the audio. See 3.1 for what a product name may be.
 
 **On `plan_ready` and `plan_hold`** it sets the address to `/{lang}/plan/?` + `shareQuery(draft)` with `history.replaceState`, so copying the address shares the plan. On the public site that address sits under the site's base path (`base()` in `web/lib/paths.ts`; Next.js adds the base path to its own links and router moves, never to an address written by hand). The page is reached at the bare `/{lang}/plan/`, which is the address the browser fetched ahead, and reads the plan from what was just saved.
@@ -1456,7 +1456,7 @@ Reused as they are: `home.search.speak`, `stop`, `listening`, `writing`, `micBlo
 | The catch | `caveats` and 6.3 |
 | Next steps | `actions` joined to the build-time actions. A real tick box per step, ticked when `saved.done[id]` exists. One link per step. `ends_on` adds `plan.endsOn`. The link to `schemes/rodtep/list` gets `?q=<code or hs6>` |
 | Who can help | `help`: name, phone as a `tel:` link, email as a `mailto:` link, and "For: <scheme names>" from the build-time schemes |
-| More | Other insights; `schemes` as cards (name, summary and `needs` from the build-time schemes, link to `schemes/<slug>`); "Show the working" to `deals/eu/gains/?q=<hs6>`; `IecCheck` with `place="prompt"` for an own plan |
+| More | Other insights; `schemes` as cards (name, summary and `needs` from the build-time schemes, link to `schemes/<slug>`); "Show the working" to `deals/eu/gains/?q=<hs6>`; `IecCheck` with `place="prompt"` for an own plan; "Check your Udyam (MSME) registration" (`RelayCheck`) for an own plan |
 | Footer | `plan.checked` with `as_of`, and the deal status from `deal` with `deals.signed` or `deals.inForce` |
 | Holding screen | `plan.hold*`, one link to `deals/eu/gains/`, the strip, and the footer built from the build-time deal |
 

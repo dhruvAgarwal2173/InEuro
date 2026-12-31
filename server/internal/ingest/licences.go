@@ -23,7 +23,7 @@ import (
 var (
 	licenceNeeds = []string{"law", "benefits", "buyer", "policy"}
 	// Relays are the official lookups the site can run from its own page (server/internal/lookup).
-	licenceRelays = []string{}
+	licenceRelays = []string{"drug-licence"}
 	rePrefix      = regexp.MustCompile(`^([0-9]{2}|[0-9]{4}|[0-9]{6}|[0-9]{8})$`)
 	reHTTPS       = regexp.MustCompile(`^https://[^\s]+$`)
 )

@@ -42,6 +42,8 @@ We do not use it for advertising, we do not sell it, and we do not give it to an
 | Cloudflare | Every request, including your address | Delivers the site and protects it |
 | Sarvam AI | The sentences you send and the recordings you make with voice input. In the product search on a trade deal's page, a product name that our own list cannot match is sent as well. Not your address, cookie or device | Turns speech into text, understands the sentence, matches product names |
 | DGFT | Your IEC and firm name, only when you use the export number (IEC) check | Its website looks them up |
+| The national drugs licensing portal (statedrugs.gov.in) | A drug licence number, only when you use the licence check | Its website looks it up |
+| The Udyam registration site (udyamregistration.gov.in) | Your Udyam number, only when you use the Udyam check | Its website looks it up |
 | [Fly.io and Neon, if the site moves off our own computer] | The database, which holds everything listed above. Stored in [Singapore] | Hosting |
 
 ### How long

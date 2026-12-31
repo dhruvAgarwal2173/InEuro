@@ -13,6 +13,7 @@ import { base } from "@/lib/paths";
 import type { Insight } from "@/lib/planApi";
 import { track } from "@/lib/track";
 import { useFlow } from "@/lib/useFlow";
+import RelayCheck, { UDYAM_SITE, type RelayText } from "@/components/RelayCheck";
 
 export interface PlanAction {
   id: string;
@@ -69,6 +70,7 @@ export default function PlanView({
   iec,
   form,
   needs,
+  relay,
   licences,
   actions,
   schemes,
@@ -81,6 +83,7 @@ export default function PlanView({
   iec: IecText;
   form: FormText;
   needs: NeedsText;
+  relay: RelayText;
   licences: NeedsLicence[];
   actions: PlanAction[];
   schemes: PlanScheme[];
@@ -454,7 +457,7 @@ export default function PlanView({
         </section>
       )}
 
-      <ProductNeeds t={needs} catalogue={licences} found={plan.licences} notices={plan.notices} products={plan.products.map((p) => p.hs6)} nameOf={nameOf} date={date} shared={shared} />
+      <ProductNeeds t={needs} relay={relay} catalogue={licences} found={plan.licences} notices={plan.notices} products={plan.products.map((p) => p.hs6)} nameOf={nameOf} date={date} shared={shared} />
 
       <section aria-labelledby="plan-more" className="mt-10" data-more>
         <h2 id="plan-more" className="text-2xl font-bold">
@@ -508,6 +511,15 @@ export default function PlanView({
 
         {!shared && <BusinessForm lang={lang} t={form} />}
         {!shared && <IecCheck lang={lang} locale={locale} t={iec} place="prompt" />}
+        {!shared && (
+          <section aria-labelledby="udyam-check" className="card mt-6 p-5">
+            <h2 id="udyam-check" className="text-lg font-bold">
+              {relay.udyam.title}
+            </h2>
+            <p className="mt-2">{relay.udyam.lead}</p>
+            <RelayCheck kind="udyam" t={relay} official={{ label: relay.udyam.openSite, url: UDYAM_SITE }} />
+          </section>
+        )}
       </section>
 
       {footer(date(plan.as_of), plan.deal)}

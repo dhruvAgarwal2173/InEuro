@@ -117,6 +117,7 @@ licences:
     products: ["30"]
     link: { label: Export rules on the CDSCO site, url: "https://www.cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadDocumentFiles/guidane_documents_export_noc.pdf" }
     check: { label: Look up a drug licence on the national portal, url: "https://statedrugs.gov.in/SFDA/third-part-licence-verification.html" }
+    relay: drug-licence
     source: { title: "Drugs Rules 1945, rule 94", url: "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules%201945_2024%2009.pdf" }
     checked: 31 Dec 2026
 
