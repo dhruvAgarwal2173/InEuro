@@ -112,23 +112,29 @@ export default function PlanView({
   };
   const first = draft.products[0];
 
-  // "Share my plan": the plan's address with the ticked steps added. The phone's own share sheet where there is
-  // one, otherwise the link is copied. Where neither works the link is shown, to be copied by hand.
+  // "Share my plan": the plan's address with the ticked steps added. A tap always copies the link and says so.
+  // Where the phone has its own share sheet, that opens as well. Where the copy fails the link is shown, to be
+  // copied by hand.
   const [sent, setSent] = useState<"" | "copied" | "manual">("");
   const link = () => location.origin + base(`/${lang}/plan/?${shareQuery(draft, ticked(saved))}`);
   const share = async () => {
     const url = link();
     setSent("");
+    // Both need the tap itself, so both are started before anything is waited for: the copy first, then the sheet.
+    let copy: Promise<void>;
+    try {
+      copy = navigator.clipboard.writeText(url);
+    } catch (e) {
+      copy = Promise.reject(e); // no clipboard here at all
+    }
     if (typeof navigator.share === "function") {
+      // A closed or refused share sheet is not an error: the link is already copied.
       try {
-        await navigator.share({ title: document.title, url });
-        return;
-      } catch (e) {
-        if ((e as Error)?.name === "AbortError") return; // the person closed the share sheet
-      }
+        navigator.share({ title: document.title, url }).catch(() => {});
+      } catch {}
     }
     try {
-      await navigator.clipboard.writeText(url);
+      await copy;
       setSent("copied");
     } catch {
       setSent("manual");
