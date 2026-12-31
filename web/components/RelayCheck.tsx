@@ -1,5 +1,6 @@
 "use client";
 
+import { OutLink } from "@/components/OutLink";
 import { useRef, useState, type FormEvent } from "react";
 import { apiBase } from "@/lib/api";
 
@@ -29,7 +30,6 @@ export interface RelayText {
   unavailable: string;
   another: string;
   retry: string;
-  newTab: string;
   kinds: Record<RelayKind, { begin: string; numberLabel: string; numberHint: string; badNumber: string }>;
   udyam: { title: string; lead: string; openSite: string };
 }
@@ -137,11 +137,9 @@ export default function RelayCheck({ kind, t, official }: { kind: RelayKind; t: 
   };
 
   const site = (
-    <a href={official.url} target="_blank" rel="noopener noreferrer" data-cta={`relay_site_${kind}`} className={`mt-3 ${solid}`}>
-      <span>
-        {official.label} <span className="font-normal">{t.newTab}</span>
-      </span>
-    </a>
+    <OutLink href={official.url} cta={`relay_site_${kind}`} className={`mt-3 ${solid}`}>
+      {official.label}
+    </OutLink>
   );
   const rows: [string, string | undefined][] = answer ? [[t.name, answer.name], [t.number, answer.number], [t.type, answer.type], [t.status, answer.status], [t.valid, answer.valid], [t.issued, answer.issued]] : [];
 

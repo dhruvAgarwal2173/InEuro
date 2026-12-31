@@ -69,9 +69,11 @@ export function cleanPlan(raw: unknown): PlanResponse | null {
 
 /** What the flow machine keeps of a plan: its date, its step ids and the product names. Pure. */
 export function summary(plan: PlanResponse): PlanSummary {
+  const needs = (plan.licences ?? []).filter((l) => l.need !== "policy").map((l) => l.id).slice(0, 12);
   return {
     asOf: plan.as_of,
     actions: plan.actions.map((a) => a.id),
+    ...(needs.length ? { needs } : {}),
     names: Object.fromEntries(plan.products.filter((p) => p.name).map((p) => [p.hs6, p.name])),
   };
 }
