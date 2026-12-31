@@ -38,6 +38,7 @@ action                                              (the steps a plan can show; 
 licence ──< licence_product >── tariff_line         (what a product needs before export, by tariff code prefix)
 source_item ──< notice_product                      (which products a DGFT export-policy notice is about)
 licence ──< notice_product                          (set when the link came from a policy row's watch words)
+source_item ──o notice_note                        (what the notice decided, read by hand; joined by number and date)
 analytics.event                                     (usage events; names the visitor and address for 90 days)
 usage.visitor ──< usage.ledger                      (browsers seen, and what each paid request cost; PERSONAL DATA)
 usage.visitor ──< analytics.event                   (by the visitor id; no foreign key, rows outlive the visitor)
@@ -507,7 +508,23 @@ What a product needs before it can be exported, beyond the IEC. `catalog.licence
 | | hs_prefix | The code the notice is about: printed in its title ("HS Code 1101", "HSN 1006", "Chapter 12"), or a product of the policy row whose `watch` word is in the title. No foreign key: a notice can name a code that has left the schedule |
 | | licence_id | → `licence.id`, null when the code was printed in the title |
 
-`notice_product` is rebuilt whole from the titles by every seed and whenever the watcher stores a new notice (`dgft-notifications` is checked daily). The codes in `licence_product` are our own reading of each rule: no official list maps these rules to tariff codes.
+`notice_product` is rebuilt whole from the titles by every seed and whenever the watcher stores a new notice (`dgft-notifications` is checked daily). A notice that has a row in `notice_note` is linked by that row's `codes` in place of the codes its title suggests.
+
+### catalog.notice_note (migration 0019)
+
+What a DGFT notice about export policy decided, in plain words, read by hand from the notice itself. Loaded from `data/seed/notices.yaml`, emptied and refilled by each seed. The plan shows `says` in place of the notice's title.
+
+| column | meaning |
+|---|---|
+| number, item_date | primary key: the notice as DGFT lists it |
+| source_item_id | → `source_item.id`, unique, set null on delete. Filled whenever the links are rebuilt, so a note written before its notice was seen is joined when the notice arrives |
+| status | the export policy of the goods after the notice: `free`, `free_with_conditions`, `restricted`, `prohibited`, `mixed`, `other` |
+| says | one or two plain sentences, 20 to 320 characters |
+| codes | the tariff codes the notice prints (our own reading where it prints none; the seed file says so) |
+| replaced_by | the number of a later notice that replaced this one for the same goods. A replaced notice is not shown |
+| checked | the day the notice was read |
+
+A new notice has no row until someone reads it: the plan then shows its title and asks the reader to read it. Most notices are scanned pages, so reading one needs a person or a model that reads images; the watcher files each new notice in `review_item`. The codes in `licence_product` are our own reading of each rule: no official list maps these rules to tariff codes.
 
 ```sql
 -- what a product needs

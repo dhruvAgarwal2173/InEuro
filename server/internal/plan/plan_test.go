@@ -266,6 +266,17 @@ func TestMockPlanFromTheRealTables(t *testing.T) {
 	if _, rice := ask(`{"stage":"exporting","codes":["100630"],"state":"PB","lang":"en"}`); needs(rice) != "fssai apeda eic phytosanitary rice-rule" || len(rice.Notices) == 0 || !strings.Contains(rice.Notices[0].Title, "1006") {
 		t.Errorf("rice needs %q, notices %+v", needs(rice), rice.Notices)
 	}
+	// a notice that has been read says what it decided (catalog.notice_note), is linked by the codes it prints,
+	// and is left out once a later notice replaced it
+	if _, pellets := ask(`{"stage":"exporting","codes":["440131"],"state":"PB","lang":"en"}`); len(pellets.Notices) != 1 || pellets.Notices[0].Status != "restricted" || !strings.Contains(pellets.Notices[0].Says, "Wood pellets") {
+		t.Errorf("wood pellets: %+v", pellets.Notices)
+	}
+	if _, wheat := ask(`{"stage":"exporting","codes":["100199"],"state":"PB","lang":"en"}`); len(wheat.Notices) != 1 || wheat.Notices[0].Number != "35/2026-27" || wheat.Notices[0].Status != "free" {
+		t.Errorf("wheat shows only the notice in force: %+v", wheat.Notices)
+	}
+	if _, soya := ask(`{"stage":"exporting","codes":["120190"],"state":"MP","lang":"en"}`); len(soya.Notices) != 0 {
+		t.Errorf("a notice about agarwood is not about soya beans: %+v", soya.Notices)
+	}
 	if _, shirts := ask(`{"stage":"not_exporting","codes":["610910"],"state":"TN","lang":"en"}`); len(shirts.Licences) != 0 || len(shirts.Notices) != 0 {
 		t.Errorf("cotton T-shirts need nothing of their own: %+v %+v", shirts.Licences, shirts.Notices)
 	}
@@ -346,6 +357,19 @@ func TestLicencesAndNoticesAreGroupedByRowWithTheirProducts(t *testing.T) {
 	want := `{"l":[{"id":"fssai","need":"law","hs6":["090411","100630"]},{"id":"spices-cres","need":"law","hs6":["090411"]},{"id":"rice-policy","need":"policy","hs6":["100630"]}],` +
 		`"n":[{"number":"47","date":"2026-11-09","title":"Amendment in Export Policy Condition under HSN 1006","url":"https://content.dgft.gov.in/a.pdf","hs6":["100630"]},` +
 		`{"number":"12","date":"2026-04-10","title":"Amendment in Export Policy Condition under HSN 1006","url":"https://content.dgft.gov.in/b.pdf","hs6":["100630"]}]}`
+	if string(got) != want {
+		t.Errorf("got  %s\nwant %s", got, want)
+	}
+}
+
+func TestANoticeCarriesWhatItDecidedOnlyWhenRead(t *testing.T) {
+	s := stored()
+	s.Notices = []catalog.PolicyNotice{
+		{Number: "04/2026-27", Date: "2026-04-06", Title: "Amendment in Export Policy of Wood Pellets", URL: "https://content.dgft.gov.in/a.pdf", Code: "440131", Status: "restricted", Says: "Wood pellets need an export authorisation."},
+		{Number: "9", Date: "2026-03-01", Title: "Amendment in export policy of wood chips", URL: "https://content.dgft.gov.in/b.pdf", Code: "440131"},
+	}
+	got, _ := json.Marshal(Build(Request{Stage: "exporting", Codes: []string{"440131"}}, s, on("2026-12-31")).Notices)
+	want := `[{"number":"04/2026-27","date":"2026-04-06","title":"Amendment in Export Policy of Wood Pellets","url":"https://content.dgft.gov.in/a.pdf","hs6":["440131"],"status":"restricted","says":"Wood pellets need an export authorisation."},{"number":"9","date":"2026-03-01","title":"Amendment in export policy of wood chips","url":"https://content.dgft.gov.in/b.pdf","hs6":["440131"]}]`
 	if string(got) != want {
 		t.Errorf("got  %s\nwant %s", got, want)
 	}

@@ -751,7 +751,13 @@
   "Where each deal stands today": "आज हर सौदा कहाँ तक पहुँचा है",
   "Here is everything, in the order you will meet it. Take one part at a time.": "यहाँ सब कुछ है, उसी क्रम में जिसमें आपके सामने आएगा। एक बार में एक ही भाग लें।",
   "{n} to do": "{n} बाकी",
-  "Part {n} of {total}:": "{total} में से भाग {n}:"
+  "Part {n} of {total}:": "{total} में से भाग {n}:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "निर्यात के सरकारी दफ़्तर DGFT ने आपके सामान का नियम बदल दिया है। हर नोटिस में यह तय हुआ है।",
+  "No licence needed": "लाइसेंस की ज़रूरत नहीं",
+  "Allowed, with conditions": "इजाज़त है, शर्तों के साथ",
+  "Needs an export licence": "निर्यात लाइसेंस चाहिए",
+  "Cannot be exported": "निर्यात नहीं हो सकता",
+  "The export rule for your goods changed": "आपके सामान का निर्यात नियम बदल गया है"
  },
  "bn": {
   "Skip to main content": "এখানে মূল অংশে যান",
@@ -1505,7 +1511,13 @@
   "Where each deal stands today": "আজ কোন চুক্তি কোন অবস্থায় আছে",
   "Here is everything, in the order you will meet it. Take one part at a time.": "এখানে সবকিছু আছে, যে ক্রমে আপনার সামনে আসবে সেই ক্রমেই। একবারে একটা করে ভাগ ধরুন।",
   "{n} to do": "{n}টা বাকি",
-  "Part {n} of {total}:": "{total}টার মধ্যে {n} নম্বর ভাগ:"
+  "Part {n} of {total}:": "{total}টার মধ্যে {n} নম্বর ভাগ:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "রপ্তানির সরকারি দপ্তর DGFT আপনার পণ্যের নিয়ম বদলেছে। প্রতিটি নোটিসে এটাই ঠিক হয়েছে।",
+  "No licence needed": "লাইসেন্স লাগে না",
+  "Allowed, with conditions": "শর্তসাপেক্ষে রপ্তানি করা যায়",
+  "Needs an export licence": "রপ্তানি লাইসেন্স লাগে",
+  "Cannot be exported": "রপ্তানি করা যায় না",
+  "The export rule for your goods changed": "আপনার পণ্যের রপ্তানির নিয়ম বদলেছে"
  },
  "ta": {
   "Skip to main content": "சாதன உள்ளடக்கத்திற்குச் செல்",
@@ -2259,7 +2271,13 @@
   "Where each deal stands today": "ஒவ்வொரு ஒப்பந்தமும் இன்று எந்த நிலையில் உள்ளது",
   "Here is everything, in the order you will meet it. Take one part at a time.": "எல்லாமே இங்கே உள்ளது, நீங்கள் எதிர்கொள்ளும் வரிசையிலேயே. ஒரு நேரத்தில் ஒரு பகுதியை மட்டும் எடுத்துக்கொள்ளுங்கள்.",
   "{n} to do": "{n} பாக்கி",
-  "Part {n} of {total}:": "{total} பகுதிகளில் {n}-வது:"
+  "Part {n} of {total}:": "{total} பகுதிகளில் {n}-வது:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "ஏற்றுமதிக்கான அரசு அலுவலகமான DGFT, உங்கள் பொருட்களுக்கான விதியை மாற்றியுள்ளது. ஒவ்வொரு அறிவிப்பும் முடிவு செய்தது இதுதான்.",
+  "No licence needed": "லைசென்ஸ் தேவையில்லை",
+  "Allowed, with conditions": "நிபந்தனைகளுடன் அனுமதி உண்டு",
+  "Needs an export licence": "ஏற்றுமதி லைசென்ஸ் தேவை",
+  "Cannot be exported": "ஏற்றுமதி செய்ய முடியாது",
+  "The export rule for your goods changed": "உங்கள் பொருட்களுக்கான ஏற்றுமதி விதி மாறியுள்ளது"
  },
  "te": {
   "Skip to main content": "ప్రధాన విషయానికి వెళ్లండి",
@@ -3013,7 +3031,13 @@
   "Where each deal stands today": "ఈ రోజు ఏ ఒప్పందం ఏ దశలో ఉంది",
   "Here is everything, in the order you will meet it. Take one part at a time.": "అన్నీ ఇక్కడ ఉన్నాయి, మీకు ఎదురయ్యే వరుసలోనే. ఒకసారికి ఒక భాగాన్నే తీసుకోండి.",
   "{n} to do": "{n} మిగిలి ఉంది",
-  "Part {n} of {total}:": "{total} భాగాల్లో {n}వ భాగం:"
+  "Part {n} of {total}:": "{total} భాగాల్లో {n}వ భాగం:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "ఎగుమతుల ప్రభుత్వ కార్యాలయం DGFT మీ వస్తువుల నియమాన్ని మార్చింది. ప్రతి నోటీసు నిర్ణయించినది ఇదే.",
+  "No licence needed": "లైసెన్స్ అవసరం లేదు",
+  "Allowed, with conditions": "షరతులతో అనుమతి ఉంది",
+  "Needs an export licence": "ఎగుమతి లైసెన్స్ కావాలి",
+  "Cannot be exported": "ఎగుమతి చేయలేరు",
+  "The export rule for your goods changed": "మీ వస్తువుల ఎగుమతి నియమం మారింది"
  },
  "kn": {
   "Skip to main content": "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗು",
@@ -3767,7 +3791,13 @@
   "Where each deal stands today": "ಇಂದು ಪ್ರತಿ ಒಪ್ಪಂದ ಯಾವ ಹಂತದಲ್ಲಿದೆ",
   "Here is everything, in the order you will meet it. Take one part at a time.": "ಎಲ್ಲವೂ ಇಲ್ಲಿದೆ, ನಿಮಗೆ ಎದುರಾಗುವ ಕ್ರಮದಲ್ಲೇ. ಒಮ್ಮೆಗೆ ಒಂದೇ ಭಾಗವನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ.",
   "{n} to do": "{n} ಬಾಕಿ",
-  "Part {n} of {total}:": "{total} ಭಾಗಗಳಲ್ಲಿ {n}ನೇ ಭಾಗ:"
+  "Part {n} of {total}:": "{total} ಭಾಗಗಳಲ್ಲಿ {n}ನೇ ಭಾಗ:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "ರಫ್ತಿನ ಸರ್ಕಾರಿ ಕಚೇರಿಯಾದ DGFT ನಿಮ್ಮ ಸರಕಿನ ನಿಯಮವನ್ನು ಬದಲಾಯಿಸಿದೆ. ಪ್ರತಿ ಸೂಚನೆ ತೀರ್ಮಾನಿಸಿದ್ದು ಇದು.",
+  "No licence needed": "ಲೈಸೆನ್ಸ್ ಬೇಕಿಲ್ಲ",
+  "Allowed, with conditions": "ಷರತ್ತುಗಳೊಂದಿಗೆ ಅವಕಾಶ ಇದೆ",
+  "Needs an export licence": "ರಫ್ತು ಲೈಸೆನ್ಸ್ ಬೇಕು",
+  "Cannot be exported": "ರಫ್ತು ಮಾಡಲು ಆಗುವುದಿಲ್ಲ",
+  "The export rule for your goods changed": "ನಿಮ್ಮ ಸರಕಿನ ರಫ್ತು ನಿಯಮ ಬದಲಾಗಿದೆ"
  },
  "ml": {
   "Skip to main content": "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക",
@@ -4521,7 +4551,13 @@
   "Where each deal stands today": "ഓരോ കരാറും ഇന്ന് എവിടെ നിൽക്കുന്നു",
   "Here is everything, in the order you will meet it. Take one part at a time.": "എല്ലാം ഇവിടെയുണ്ട്, നിങ്ങളുടെ മുന്നിൽ വരുന്ന ക്രമത്തിൽ തന്നെ. ഒരു സമയം ഒരു ഭാഗം മാത്രം എടുക്കുക.",
   "{n} to do": "{n} ബാക്കി",
-  "Part {n} of {total}:": "{total} ഭാഗങ്ങളിൽ {n}-ാം ഭാഗം:"
+  "Part {n} of {total}:": "{total} ഭാഗങ്ങളിൽ {n}-ാം ഭാഗം:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "കയറ്റുമതിക്കുള്ള സർക്കാർ ഓഫീസായ DGFT നിങ്ങളുടെ സാധനങ്ങളുടെ ചട്ടം മാറ്റി. ഓരോ അറിയിപ്പും തീരുമാനിച്ചത് ഇതാണ്.",
+  "No licence needed": "ലൈസൻസ് വേണ്ട",
+  "Allowed, with conditions": "നിബന്ധനകളോടെ അനുവദനീയം",
+  "Needs an export licence": "കയറ്റുമതി ലൈസൻസ് വേണം",
+  "Cannot be exported": "കയറ്റുമതി ചെയ്യാൻ പറ്റില്ല",
+  "The export rule for your goods changed": "നിങ്ങളുടെ സാധനങ്ങളുടെ കയറ്റുമതി ചട്ടം മാറി"
  },
  "mr": {
   "Skip to main content": "मुख्य सामग्रीवर जा",
@@ -5275,7 +5311,13 @@
   "Where each deal stands today": "आज प्रत्येक करार कुठपर्यंत आला आहे",
   "Here is everything, in the order you will meet it. Take one part at a time.": "इथे सगळे काही आहे, तुमच्यासमोर ज्या क्रमाने येईल त्याच क्रमाने. एका वेळी एकच भाग घ्या.",
   "{n} to do": "{n} बाकी",
-  "Part {n} of {total}:": "{total} पैकी भाग {n}:"
+  "Part {n} of {total}:": "{total} पैकी भाग {n}:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "DGFT या निर्यातीसाठीच्या सरकारी कार्यालयाने तुमच्या मालाचा नियम बदलला आहे. प्रत्येक सूचनेत हे ठरले आहे.",
+  "No licence needed": "लायसन्स लागत नाही",
+  "Allowed, with conditions": "अटींसह परवानगी आहे",
+  "Needs an export licence": "निर्यात लायसन्स लागते",
+  "Cannot be exported": "निर्यात करता येत नाही",
+  "The export rule for your goods changed": "तुमच्या मालाचा निर्यात नियम बदलला आहे"
  },
  "gu": {
   "Skip to main content": "મુખ્ય સામગ્રી પર જાઓ",
@@ -6029,7 +6071,13 @@
   "Where each deal stands today": "આજે દરેક સોદો ક્યાં સુધી પહોંચ્યો છે",
   "Here is everything, in the order you will meet it. Take one part at a time.": "અહીં બધું જ છે, જે ક્રમમાં તમારી સામે આવશે એ જ ક્રમમાં. એક સમયે એક જ ભાગ લો.",
   "{n} to do": "{n} બાકી",
-  "Part {n} of {total}:": "{total} માંથી ભાગ {n}:"
+  "Part {n} of {total}:": "{total} માંથી ભાગ {n}:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "નિકાસ માટેની સરકારી કચેરી DGFT એ તમારા માલનો નિયમ બદલ્યો છે. દરેક નોટિસમાં આ નક્કી થયું છે.",
+  "No licence needed": "લાઇસન્સની જરૂર નથી",
+  "Allowed, with conditions": "શરતો સાથે છૂટ છે",
+  "Needs an export licence": "નિકાસ લાઇસન્સ જોઈએ",
+  "Cannot be exported": "નિકાસ થઈ શકતી નથી",
+  "The export rule for your goods changed": "તમારા માલનો નિકાસ નિયમ બદલાયો છે"
  },
  "pa": {
   "Skip to main content": "ਮੁੱਖ ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
@@ -6783,7 +6831,13 @@
   "Where each deal stands today": "ਅੱਜ ਹਰ ਸੌਦਾ ਕਿੱਥੇ ਤੱਕ ਪਹੁੰਚਿਆ ਹੈ",
   "Here is everything, in the order you will meet it. Take one part at a time.": "ਇੱਥੇ ਸਭ ਕੁਝ ਹੈ, ਉਸੇ ਤਰਤੀਬ ਵਿੱਚ ਜਿਸ ਵਿੱਚ ਤੁਹਾਡੇ ਸਾਹਮਣੇ ਆਵੇਗਾ। ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਹੀ ਹਿੱਸਾ ਲਓ।",
   "{n} to do": "{n} ਬਾਕੀ",
-  "Part {n} of {total}:": "{total} ਵਿੱਚੋਂ ਹਿੱਸਾ {n}:"
+  "Part {n} of {total}:": "{total} ਵਿੱਚੋਂ ਹਿੱਸਾ {n}:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "DGFT, ਐਕਸਪੋਰਟ ਵਾਲੇ ਸਰਕਾਰੀ ਦਫ਼ਤਰ, ਨੇ ਤੁਹਾਡੇ ਮਾਲ ਦਾ ਨਿਯਮ ਬਦਲ ਦਿੱਤਾ ਹੈ। ਹਰ ਨੋਟਿਸ ਵਿੱਚ ਇਹ ਤੈਅ ਹੋਇਆ ਹੈ।",
+  "No licence needed": "ਲਾਇਸੈਂਸ ਦੀ ਲੋੜ ਨਹੀਂ",
+  "Allowed, with conditions": "ਇਜਾਜ਼ਤ ਹੈ, ਸ਼ਰਤਾਂ ਨਾਲ",
+  "Needs an export licence": "ਐਕਸਪੋਰਟ ਲਾਇਸੈਂਸ ਚਾਹੀਦਾ ਹੈ",
+  "Cannot be exported": "ਐਕਸਪੋਰਟ ਨਹੀਂ ਹੋ ਸਕਦਾ",
+  "The export rule for your goods changed": "ਤੁਹਾਡੇ ਮਾਲ ਦਾ ਐਕਸਪੋਰਟ ਨਿਯਮ ਬਦਲ ਗਿਆ ਹੈ"
  },
  "od": {
   "Skip to main content": "ମୁଖ୍ୟ ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ",
@@ -7537,7 +7591,13 @@
   "Where each deal stands today": "ଆଜି କେଉଁ ଚୁକ୍ତି କେଉଁ ଅବସ୍ଥାରେ ଅଛି",
   "Here is everything, in the order you will meet it. Take one part at a time.": "ଏଠାରେ ସବୁକିଛି ଅଛି, ଯେଉଁ କ୍ରମରେ ଆପଣଙ୍କ ସାମ୍ନାକୁ ଆସିବ ସେହି କ୍ରମରେ। ଥରକେ ଗୋଟିଏ ଭାଗ ନିଅନ୍ତୁ।",
   "{n} to do": "{n}ଟି ବାକି",
-  "Part {n} of {total}:": "{total}ଟିରୁ ଭାଗ {n}:"
+  "Part {n} of {total}:": "{total}ଟିରୁ ଭାଗ {n}:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "ରପ୍ତାନି ପାଇଁ ଥିବା ସରକାରୀ ଅଫିସ୍ DGFT ଆପଣଙ୍କ ଜିନିଷର ନିୟମ ବଦଳାଇଛି। ପ୍ରତ୍ୟେକ ନୋଟିସ୍‌ରେ ଏହା ସ୍ଥିର ହୋଇଛି।",
+  "No licence needed": "ଲାଇସେନ୍ସ ଦରକାର ନାହିଁ",
+  "Allowed, with conditions": "ସର୍ତ୍ତ ସହ ଅନୁମତି ଅଛି",
+  "Needs an export licence": "ରପ୍ତାନି ଲାଇସେନ୍ସ ଦରକାର",
+  "Cannot be exported": "ରପ୍ତାନି କରିହେବ ନାହିଁ",
+  "The export rule for your goods changed": "ଆପଣଙ୍କ ଜିନିଷର ରପ୍ତାନି ନିୟମ ବଦଳିଛି"
  },
  "as": {
   "Skip to main content": "মূল বিষয়বস্তুলৈ যাওক",
@@ -8291,6 +8351,12 @@
   "Where each deal stands today": "আজি কোনখন চুক্তি কি অৱস্থাত আছে",
   "Here is everything, in the order you will meet it. Take one part at a time.": "ইয়াত সকলো আছে, যি ক্ৰমত আপোনাৰ সন্মুখত আহিব সেই ক্ৰমতে। এবাৰত এটাকৈ ভাগ লওক।",
   "{n} to do": "{n} টা বাকী",
-  "Part {n} of {total}:": "{total} টাৰ ভিতৰত ভাগ {n}:"
+  "Part {n} of {total}:": "{total} টাৰ ভিতৰত ভাগ {n}:",
+  "DGFT, the government office for exports, changed the rule for your goods. This is what each notice decided.": "ৰপ্তানিৰ চৰকাৰী কাৰ্যালয় DGFT-এ আপোনাৰ সামগ্ৰীৰ নিয়ম সলনি কৰিছে। প্ৰতিখন জাননীয়ে এইটোৱেই ঠিক কৰিছে।",
+  "No licence needed": "লাইচেন্স নালাগে",
+  "Allowed, with conditions": "চৰ্ত সাপেক্ষে অনুমতি আছে",
+  "Needs an export licence": "ৰপ্তানি লাইচেন্স লাগে",
+  "Cannot be exported": "ৰপ্তানি কৰিব নোৱাৰি",
+  "The export rule for your goods changed": "আপোনাৰ সামগ্ৰীৰ ৰপ্তানিৰ নিয়ম সলনি হৈছে"
  }
 }

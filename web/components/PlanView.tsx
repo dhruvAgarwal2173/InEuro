@@ -569,6 +569,13 @@ export default function PlanView({
   // Rules that can stop the export altogether, and the official notices about them: shown before the list.
   const rules = matched.filter((r) => r.l.need === "policy");
   const notices = found ? plan.notices : [];
+  // Every notice shown has been read, so the page says what each decided. `calm`: nothing here stops an export
+  // (no rule of our own, and every notice either opened the export or changed something else), so it is told as news.
+  const allSaid = notices.length > 0 && notices.every((n) => n.says);
+  // Nothing but read notices: no heading or lead of ours above them. Decided from the server's answer, not from
+  // the rules this build can word: a rule the server names and this build lacks must never look like no rule.
+  const direct = allSaid && !(found ?? []).some((f) => f.need === "policy");
+  const calm = direct && notices.every((n) => n.status === "free" || n.status === "other");
   // Products with nothing of their own to get. Decided from the server's answer, not from the rows this build
   // can word: a licence the server names and this build's catalogue lacks must never turn into "nothing needed".
   const covered = new Set((found ?? []).filter((f) => f.need !== "benefits").flatMap((f) => f.hs6));
@@ -602,12 +609,21 @@ export default function PlanView({
       )}
 
       {(rules.length > 0 || notices.length > 0) && (
-        <section aria-labelledby="plan-stop" className="card mt-7 border-warn/45 p-5" data-stop>
-          <h2 id="plan-stop" className="flex items-center gap-2 text-xl font-bold text-warn">
-            {icon("M12 3.5l8.5 8.5-8.5 8.5L3.5 12 12 3.5zM12 8.5v4.5M12 15.8v.2", "size-[1.375rem] shrink-0")}
-            {P.stopTitle}
-          </h2>
-          <p className="mt-2">{P.stopLead}</p>
+        <section aria-labelledby="plan-stop" className={`card mt-7 p-5 ${calm ? "" : "border-warn/45"}`} data-stop={calm ? "calm" : "stop"}>
+          {calm ? (
+            <h2 id="plan-stop" className="text-xl font-bold">
+              {P.changedTitle}
+            </h2>
+          ) : (
+            <>
+              <h2 id="plan-stop" className="flex items-center gap-2 text-xl font-bold text-warn">
+                {icon("M12 3.5l8.5 8.5-8.5 8.5L3.5 12 12 3.5zM12 8.5v4.5M12 15.8v.2", "size-[1.375rem] shrink-0")}
+                {P.stopTitle}
+              </h2>
+              {/* With every notice read and no rule of our own, the sentences below say it all. */}
+              {!direct && <p className="mt-2">{P.stopLead}</p>}
+            </>
+          )}
           {rules.map(({ l }) => (
             <div key={l.id} className="mt-4 border-t border-line pt-3" data-rule={l.id}>
               <h3 className="font-bold">{l.name}</h3>
@@ -617,17 +633,32 @@ export default function PlanView({
             </div>
           ))}
           {notices.length > 0 && (
-            <div className="mt-4 border-t border-line pt-3" data-notices>
-              <h3 className="font-bold">{needs.noticesTitle}</h3>
-              <p className="mt-1">{needs.noticesLead}</p>
-              <ul className="mt-3 space-y-3">
-                {notices.map((n) => (
-                  <li key={n.date + n.number + n.title}>
-                    <p className="text-sm text-muted">{n.number ? needs.notice.replace("{date}", date(n.date)).replace("{number}", n.number) : date(n.date)}</p>
-                    <p className="font-semibold">{n.title}</p>
-                    {outside(n.url, needs.readNotice, "need_notice")}
-                  </li>
-                ))}
+            <div className={direct ? "" : "mt-4 border-t border-line pt-3"} data-notices>
+              {!direct && <h3 className="font-bold">{needs.noticesTitle}</h3>}
+              {!direct && <p className="mt-1">{allSaid ? needs.noticesSaid : needs.noticesLead}</p>}
+              <ul className="mt-3 space-y-4">
+                {notices.map((n) => {
+                  const when = n.number ? needs.notice.replace("{date}", date(n.date)).replace("{number}", n.number) : date(n.date);
+                  const label = n.status ? needs.status[n.status as keyof typeof needs.status] : undefined;
+                  // A notice that has been read: what it decided, in a sentence. The notice itself is only the source.
+                  return n.says ? (
+                    <li key={n.date + n.number + n.title} data-notice-said={n.status}>
+                      {label && (
+                        <p className={`mb-1 inline-block rounded-full px-2.5 py-0.5 text-sm font-semibold ${n.status === "free" ? "bg-ok-bg text-ok" : n.status === "free_with_conditions" ? "bg-soft text-ink" : "bg-warn-bg text-warn"}`}>{label}</p>
+                      )}
+                      <p>{n.says}</p>
+                      <p className="mt-0.5 text-sm text-muted">
+                        {when} · <OutLink href={n.url} cta="need_notice" className="underline underline-offset-2">{needs.readNotice}</OutLink>
+                      </p>
+                    </li>
+                  ) : (
+                    <li key={n.date + n.number + n.title} data-notice-title>
+                      <p className="text-sm text-muted">{when}</p>
+                      <p className="font-semibold">{n.title}</p>
+                      {outside(n.url, needs.readNotice, "need_notice")}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}

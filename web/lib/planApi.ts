@@ -21,6 +21,10 @@ export interface Insight {
   };
 }
 
+export const NOTICE_STATUS = ["free", "free_with_conditions", "restricted", "prohibited", "mixed", "other"] as const;
+/** The export policy of the goods after a notice. */
+export type NoticeStatus = (typeof NOTICE_STATUS)[number];
+
 export interface PlanResponse {
   as_of: string;
   deal: { id: string; title: string; status: "in_force" | "signed"; since: string; checked: string };
@@ -34,7 +38,8 @@ export interface PlanResponse {
   /** null when the API that answered does not know about licences (an older build): never read that as "none needed" */
   licences: { id: string; need: "law" | "benefits" | "buyer" | "policy"; hs6: string[] }[] | null;
   /** official notices that changed the products' export policy in the last year, as published */
-  notices: { number: string; date: string; title: string; url: string; hs6: string[] }[];
+  /** `says` and `status`: what the notice decided, where it has been read by hand. Absent: only its title is known. */
+  notices: { number: string; date: string; title: string; url: string; hs6: string[]; says?: string; status?: NoticeStatus }[];
 }
 
 const codes = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === "string" && /^\d{6}$/.test(x)) : []);
@@ -63,7 +68,12 @@ export function cleanPlan(raw: unknown): PlanResponse | null {
     notices: list(r.notices)
       .filter((n) => typeof n.title === "string" && n.title && /^\d{4}-\d{2}-\d{2}$/.test(n.date) && /^https:\/\//.test(n.url))
       .slice(0, 5)
-      .map((n) => ({ number: str(n.number), date: n.date, title: n.title, url: n.url, hs6: codes(n.hs6) })),
+      .map((n) => {
+        const base = { number: str(n.number), date: n.date, title: n.title, url: n.url, hs6: codes(n.hs6) };
+        // the sentence and the status travel together: one without the other is not shown
+        const said = typeof n.says === "string" && n.says.trim().length > 0 && n.says.length <= 320 && (NOTICE_STATUS as readonly string[]).includes(n.status as string);
+        return said ? { ...base, says: n.says!.trim(), status: n.status } : base;
+      }),
   };
 }
 

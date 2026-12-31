@@ -65,6 +65,11 @@ type Notice struct {
 	Title  string   `json:"title"`
 	URL    string   `json:"url"`
 	HS6    []string `json:"hs6"`
+	// What the notice decided, where it has been read by hand: the policy of the goods after it
+	// (free | free_with_conditions | restricted | prohibited | mixed | other) and one or two plain
+	// sentences. Left out when nobody has read the notice yet.
+	Status string `json:"status,omitempty"`
+	Says   string `json:"says,omitempty"`
 }
 
 type Product struct {
@@ -180,7 +185,7 @@ func Build(req Request, s Stored, today time.Time) Response {
 			if len(res.Notices) == maxNotices {
 				break
 			}
-			res.Notices = append(res.Notices, Notice{Number: n.Number, Date: n.Date, Title: n.Title, URL: n.URL})
+			res.Notices = append(res.Notices, Notice{Number: n.Number, Date: n.Date, Title: n.Title, URL: n.URL, Status: n.Status, Says: n.Says})
 			i++
 		}
 		if hs6 := n.Code[:6]; !has(res.Notices[i].HS6, hs6) {

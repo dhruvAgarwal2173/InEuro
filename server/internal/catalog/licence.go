@@ -83,19 +83,26 @@ type PolicyNotice struct {
 	Title  string `json:"title"`
 	URL    string `json:"url"`
 	Code   string `json:"-"`
+	// What the notice decided, read by hand (catalog.notice_note). Empty when nobody has read it yet.
+	Status string `json:"-"`
+	Says   string `json:"-"`
 }
 
 // NoticesFor returns the export-policy notices dated on or after `since` (YYYY-MM-DD) that are
 // about each code, newest first. A notice linked at a finer level than the code asked about
 // (an eight-digit item under a six-digit product) is included: it may be about that product.
+// A notice that a later one replaced (catalog.notice_note.replaced_by) is left out.
 func NoticesFor(ctx context.Context, db DB, codes []string, since string) ([]PolicyNotice, error) {
 	rows, err := db.Query(ctx, `
-		SELECT DISTINCT i.number, to_char(i.item_date, 'YYYY-MM-DD'), i.title, i.url, c.code, i.item_date
+		SELECT DISTINCT i.number, to_char(i.item_date, 'YYYY-MM-DD'), i.title, i.url, c.code, i.item_date,
+		       coalesce(nn.status, ''), coalesce(nn.says, '')
 		FROM unnest($1::text[]) AS c(code)
 		JOIN catalog.notice_product np
 		  ON left(c.code, length(np.hs_prefix)) = np.hs_prefix OR left(np.hs_prefix, length(c.code)) = c.code
 		JOIN catalog.source_item i ON i.id = np.source_item_id
+		LEFT JOIN catalog.notice_note nn ON nn.source_item_id = i.id
 		WHERE i.item_date >= $2::date AND i.url LIKE 'https://%'
+		  AND coalesce(nn.replaced_by, '') = '' -- a notice a later one replaced says nothing about today
 		ORDER BY i.item_date DESC, i.number DESC, i.title, c.code`, codes, since)
 	if err != nil {
 		return nil, err
@@ -103,6 +110,6 @@ func NoticesFor(ctx context.Context, db DB, codes []string, since string) ([]Pol
 	return pgx.CollectRows(rows, func(r pgx.CollectableRow) (PolicyNotice, error) {
 		var n PolicyNotice
 		var d any
-		return n, r.Scan(&n.Number, &n.Date, &n.Title, &n.URL, &n.Code, &d)
+		return n, r.Scan(&n.Number, &n.Date, &n.Title, &n.URL, &n.Code, &d, &n.Status, &n.Says)
 	})
 }

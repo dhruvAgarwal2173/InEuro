@@ -52,7 +52,7 @@ One reading column:
 1. Strip: "Cotton T-shirts · Tamil Nadu · Not exporting yet · Change".
 2. One insight: a headline with two numbers, one sentence on the duty, a caption with year and source.
 3. "The catch".
-4. "Check this first", only when India limits the export of the product: the rule, and DGFT's notices about it from the last 12 months.
+4. "Check this first", only when India limits the export of the product: the rule, and DGFT's notices about it from the last 12 months. A notice that has been read says what it decided, in a sentence, with a label for the policy after it; the notice is linked as the source. A notice not yet read shows its title. When every notice shown opened the export or changed something else, and there is no rule of our own, the box is headed "The export rule for your goods changed" and carries no warning.
 5. "Get ready to export": one list with one count and one meter. Its parts, in order, each shown only when it has something: "Prepare your business", "Prepare your product", "Prepare for Europe", "Prepare each shipment", "Claim your refunds" (`web/lib/readiness.ts` says which part a step or a licence belongs to). A line is a step of the catalogue or a licence the product needs; both have the same tick box. The first line not ticked is marked "Do this next" and carries the page's main button. A scheme's helpdesk sits on the step of that scheme. "Prepare your business" also holds the business type box, the IEC check and the Udyam check.
 6. "More": other products, schemes that fit (a helpdesk with no step of its own sits under its scheme's card), "Show the working".
 7. Footer: "Checked on <date>" and the deal status.
@@ -927,7 +927,8 @@ export interface PlanResponse {
   help: { name: string; phone: string; email: string; schemes: string[] }[];
   caveats: string[];
   licences: { id: string; need: "law" | "benefits" | "buyer" | "policy"; hs6: string[] }[];
-  notices: { number: string; date: string; title: string; url: string; hs6: string[] }[];
+  // says, status: what the notice decided, where it has been read by hand (catalog.notice_note). Absent: only the title is known
+  notices: { number: string; date: string; title: string; url: string; hs6: string[]; says?: string; status?: "free" | "free_with_conditions" | "restricted" | "prohibited" | "mixed" | "other" }[];
 }
 ```
 

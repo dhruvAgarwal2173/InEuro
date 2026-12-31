@@ -249,7 +249,19 @@ func linkNotices(ctx context.Context, tx pgx.Tx) (int, error) {
 		ID    int64
 		Title string
 	}
-	rows, err := tx.Query(ctx, `SELECT id, title FROM catalog.source_item WHERE title ~* 'export\s+policy'`)
+	// A notice that has been read by hand is about the codes it prints, not the ones its title suggests.
+	read, err := joinNoticeNotes(ctx, tx)
+	if err != nil {
+		return 0, err
+	}
+	// Every notice whose title says it is about export policy, and every notice that has been read by hand.
+	// When DGFT lists one number and date twice, the note is on one of the two; the other is left out
+	// altogether, so it cannot bring back a replaced notice or show the same notice without its sentence.
+	rows, err := tx.Query(ctx, `SELECT id, title FROM catalog.source_item i
+		WHERE (title ~* 'export\s+policy'
+		   OR EXISTS (SELECT 1 FROM catalog.notice_note nn WHERE nn.number = i.number AND nn.item_date = i.item_date AND i.source_id = 'dgft-notifications'))
+		  AND NOT EXISTS (SELECT 1 FROM catalog.notice_note nn WHERE i.source_id = 'dgft-notifications' AND nn.number = i.number
+		                  AND nn.item_date = i.item_date AND nn.source_item_id IS DISTINCT FROM i.id)`)
 	if err != nil {
 		return 0, err
 	}
@@ -281,6 +293,25 @@ func linkNotices(ctx context.Context, tx pgx.Tx) (int, error) {
 	}
 	n := 0
 	for _, it := range items {
+		if codes, ok := read[it.ID]; ok {
+			// keep the policy row the title points to, so the notice still shows with that rule
+			var row *string
+			for _, l := range policies {
+				if TitleWatches(it.Title, l.Watch) {
+					id := l.ID
+					row = &id
+					break
+				}
+			}
+			for _, code := range codes {
+				tag, err := tx.Exec(ctx, `INSERT INTO catalog.notice_product (source_item_id, hs_prefix, licence_id) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING`, it.ID, code, row)
+				if err != nil {
+					return 0, err
+				}
+				n += int(tag.RowsAffected())
+			}
+			continue
+		}
 		for _, code := range TitleCodes(it.Title) {
 			tag, err := tx.Exec(ctx, `INSERT INTO catalog.notice_product (source_item_id, hs_prefix) VALUES ($1,$2) ON CONFLICT DO NOTHING`, it.ID, code)
 			if err != nil {
