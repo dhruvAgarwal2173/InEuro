@@ -38,6 +38,8 @@ action                                              (the steps a plan can show; 
 licence ──< licence_product >── tariff_line         (what a product needs before export, by tariff code prefix)
 source_item ──< notice_product                      (which products a DGFT export-policy notice is about)
 licence ──< notice_product                          (set when the link came from a policy row's watch words)
+source_item ──o notice_note                        (what the notice decided, read by hand; joined by number and date)
+licence, notice_note ──> export_position           (the facts about each tariff code, reconciled into one position)
 analytics.event                                     (usage events; names the visitor and address for 90 days)
 usage.visitor ──< usage.ledger                      (browsers seen, and what each paid request cost; PERSONAL DATA)
 usage.visitor ──< analytics.event                   (by the visitor id; no foreign key, rows outlive the visitor)
@@ -507,7 +509,72 @@ What a product needs before it can be exported, beyond the IEC. `catalog.licence
 | | hs_prefix | The code the notice is about: printed in its title ("HS Code 1101", "HSN 1006", "Chapter 12"), or a product of the policy row whose `watch` word is in the title. No foreign key: a notice can name a code that has left the schedule |
 | | licence_id | → `licence.id`, null when the code was printed in the title |
 
-`notice_product` is rebuilt whole from the titles by every seed and whenever the watcher stores a new notice (`dgft-notifications` is checked daily). The codes in `licence_product` are our own reading of each rule: no official list maps these rules to tariff codes.
+`notice_product` is rebuilt whole from the titles by every seed and whenever the watcher stores a new notice (`dgft-notifications` is checked daily). A notice that has a row in `notice_note` is linked by that row's `codes` in place of the codes its title suggests.
+
+### catalog.notice_note (migration 0019)
+
+What a DGFT notice about export policy decided, in plain words, read by hand from the notice itself. Loaded from `data/seed/notices.yaml`, emptied and refilled by each seed. The plan shows `says` in place of the notice's title.
+
+| column | meaning |
+|---|---|
+| number, item_date | primary key: the notice as DGFT lists it |
+| source_item_id | → `source_item.id`, unique, set null on delete. Filled whenever the links are rebuilt, so a note written before its notice was seen is joined when the notice arrives |
+| status | the export policy of the goods after the notice: `free`, `free_with_conditions`, `restricted`, `prohibited`, `mixed`, `other` |
+| says | one or two plain sentences, 20 to 320 characters |
+| codes | the tariff codes the notice prints (our own reading where it prints none; the seed file says so) |
+| replaced_by | the number of a later notice that replaced this one for the same goods. A replaced notice is not shown |
+| checked | the day the notice was read |
+
+### catalog.notice_note: where to look, and what to do (migration 0021)
+
+Two columns added to `catalog.notice_note`, both from `data/seed/notices.yaml`:
+
+| Column | Type | Notes |
+|---|---|---|
+| `look` | text, at most 70 characters | Where in the notice the decision is printed ("Page 1 table, column 'Revised Policy'"). Shown in small print beside the link to the notice, so a reader can confirm our sentence at the source |
+| `conditions` | text[], at most 3 | Only when the notice makes the export depend on something the exporter must do: one short sentence for each thing |
+
+Policy rows of `data/seed/licences.yaml` carry the same two fields (`look`, `conditions`) in their JSON content, and their `source.url` is the notice itself where there is one. Both travel on each fact of `catalog.export_position` (`look`, `do`).
+
+A licence row with `when: restricted` and no products (today: `export-authorisation`) is not tied to tariff codes. The plan adds it for every product whose reconciled position is Restricted, and marks it "some kinds" when only a narrower fact restricts.
+
+### catalog.notice_text (migration 0022): a notice's PDF, read on this machine
+
+One row for each notice linked to products whose PDF has been read. Filled by every ingest run (up to 10 notices a run, newest first) and by `ingest read`; the reader is `server/internal/pdfread`.
+
+| Column | Type | Notes |
+|---|---|---|
+| `source_item_id` | bigint PK | FK to `catalog.source_item`, removed with it |
+| `text` | text | The notice as compact text: `[page N]` markers, paragraphs as lines, tables as pipe rows with every cell in its row and column (rebuilt from the ruled lines of the page, tables that run over a page break joined). Words the OCR was unsure of, and words standing on pen ink, are wrapped as `[?: ...]` |
+| `pages`, `pages_unread` | int | Pages in the PDF, and how many could not be read |
+| `method` | text | `text` (every page had a usable text layer) or `ocr` |
+| `doubtful`, `confidence` | int, real | Words marked unsure; mean OCR confidence 0-100 |
+| `read_at` | timestamptz | |
+
+How a page is read: the PDF's text layer when it has a real one; otherwise the page is rendered, levelled, and read by a local OCR program (Indra OCR, with tesseract as fallback). A scanner's own hidden OCR layer is not trusted. The text is never shown to a visitor and decides nothing by itself: the sentence a plan shows comes from `data/seed/notices.yaml`. It exists so that the sentence is written from text, by a person or later by a language model, instead of from page images. Handwritten notice numbers and dates are the weak point of OCR; the number and date of a notice are taken from DGFT's list (`catalog.source_item`), not from this text. Public documents only; no personal data.
+
+### catalog.export_position (migration 0020): the facts about a product, reconciled
+
+Facts about the export of one product come from different places: our own rule rows (`licence` with `need = 'policy'`, each with a `status`), and DGFT's notices, read (`notice_note`) or not yet. Shown side by side they can repeat or contradict each other. So they are reconciled once, when they are loaded, and the result is saved here: one row for each six- and eight-digit code of the schedule that any fact is about. The plan's box, its "Prepare your product" part and its "no licence of its own" sentence all read this table, so they cannot disagree.
+
+| column | meaning |
+|---|---|
+| code | primary key: six or eight digits |
+| status | `free`, `free_with_conditions`, `restricted`, `prohibited`, `varies` (it depends on the exact kind), or empty when nothing read says whether the goods may be exported |
+| content | `{"facts": [...], "pending": [...]}`: the reconciled facts, the one that decides first, and the notices nobody has read yet (`catalog.ExportFact`) |
+
+Rebuilt whole by every seed and whenever the watcher stores a new notice. The rules are in `server/internal/ingest/reconcile.go`, a pure function with a test for each:
+
+1. A notice a later one replaced is not a fact about today.
+2. A rule row is our summary of the notices about its goods up to the day it was checked: such a notice is folded into the row. A read notice about a narrower group of goods that says something different is the more exact fact and is kept. A notice newer than the row is shown before it and filed for review.
+3. A notice nobody has read never sets the status; if recent it is kept as pending.
+4. A fact for a wider group of goods covers the whole product; one for a narrower group covers some kinds of it, unless it names every item the product has.
+5. The most specific fact about the whole product decides, the newest when two are equally specific. If a narrower fact says something else the status is `varies`.
+6. Two facts about the same goods and day that disagree: the stricter is used and the disagreement is filed.
+
+Disagreements the rules cannot settle are filed in `review_item` with `kind = 'rule_conflict'`.
+
+A new notice has no row until someone reads it: the plan then shows its title and asks the reader to read it. Most notices are scanned pages, so reading one needs a person or a model that reads images; the watcher files each new notice in `review_item`. The codes in `licence_product` are our own reading of each rule: no official list maps these rules to tariff codes.
 
 ```sql
 -- what a product needs

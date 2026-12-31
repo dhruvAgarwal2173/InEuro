@@ -11,7 +11,10 @@ import (
 	"math"
 	"net/http"
 	"regexp"
+	"slices"
 	"time"
+
+	"github.com/jackc/pgx/v5"
 
 	"sarvam-hackathon26/server/internal/catalog"
 	"sarvam-hackathon26/server/internal/intake"
@@ -49,6 +52,10 @@ type Response struct {
 	// changed their export policy in the last year. Ids and official titles only.
 	Licences []Licence `json:"licences"`
 	Notices  []Notice  `json:"notices"`
+	// what is known about the export of each product, reconciled into one position (catalog.export_position).
+	// A product with nothing known is left out. The page reads this, not `notices` or the policy rows of `licences`:
+	// those stay for pages built before it.
+	Export []Export `json:"export"`
 }
 
 // Licence is a row of the licences catalogue by its id; the wording is in the exported licences.json.
@@ -56,6 +63,17 @@ type Licence struct {
 	ID   string   `json:"id"`
 	Need string   `json:"need"` // law | benefits | buyer | policy
 	HS6  []string `json:"hs6"`  // the products of the plan it is for
+	// The products of which it is for some kinds only: the licence is stated for narrower tariff
+	// lines than the product, and not for all of them.
+	Some []string `json:"some,omitempty"`
+}
+
+// Export is the reconciled position of one of the plan's products.
+type Export struct {
+	HS6     string               `json:"hs6"`
+	Status  string               `json:"status"` // free | free_with_conditions | restricted | prohibited | varies | ""
+	Facts   []catalog.ExportFact `json:"facts"`
+	Pending []catalog.ExportFact `json:"pending"`
 }
 
 // Notice is an official notice about the export policy of the plan's products, as published.
@@ -65,6 +83,11 @@ type Notice struct {
 	Title  string   `json:"title"`
 	URL    string   `json:"url"`
 	HS6    []string `json:"hs6"`
+	// What the notice decided, where it has been read by hand: the policy of the goods after it
+	// (free | free_with_conditions | restricted | prohibited | mixed | other) and one or two plain
+	// sentences. Left out when nobody has read the notice yet.
+	Status string `json:"status,omitempty"`
+	Says   string `json:"says,omitempty"`
 }
 
 type Product struct {
@@ -145,22 +168,24 @@ func (r Request) Check() string {
 
 // Stored is everything a plan is built from, as read from the database.
 type Stored struct {
-	Deal        catalog.DealHead
-	TradeReadOn string                        // the newest day the deal's trade figures were read
-	Schemes     []catalog.Scheme              // every scheme
-	Actions     []catalog.Action              // every step, in file order
-	Lines       []catalog.ProductLine         // India's tariff lines under the request's codes
-	DealLines   map[string][]catalog.DealLine // the deal's lines, by six digits
-	Trade       map[string]catalog.Trade      // newest trade figures, by six digits
-	Names       map[string]string             // four and six-digit product names
-	Licences    []catalog.LicenceHit          // what the request's codes need, in file order
-	Notices     []catalog.PolicyNotice        // export-policy notices about the request's codes, newest first
+	Deal          catalog.DealHead
+	TradeReadOn   string                        // the newest day the deal's trade figures were read
+	Schemes       []catalog.Scheme              // every scheme
+	Actions       []catalog.Action              // every step, in file order
+	Lines         []catalog.ProductLine         // India's tariff lines under the request's codes
+	DealLines     map[string][]catalog.DealLine // the deal's lines, by six digits
+	Trade         map[string]catalog.Trade      // newest trade figures, by six digits
+	Names         map[string]string             // four and six-digit product names
+	Licences      []catalog.LicenceHit          // what the request's codes need, in file order
+	Notices       []catalog.PolicyNotice        // export-policy notices about the request's codes, newest first
+	Authorisation string                        // the id of the catalogue row for DGFT's export authorisation, "" when there is none
+	Export        []catalog.ExportPosition      // the reconciled position of each of the request's codes that has one
 }
 
 // Build puts a plan together from stored data by fixed rules. req must have passed Check.
 // today is the date in India; it decides which schemes are still current.
 func Build(req Request, s Stored, today time.Time) Response {
-	res := Response{AsOf: asOf(s), Deal: s.Deal, Products: []Product{}, Insights: []Insight{}, Actions: []Action{}, Schemes: []Scheme{}, Help: []Help{}, Caveats: []string{}, Licences: []Licence{}, Notices: []Notice{}}
+	res := Response{AsOf: asOf(s), Deal: s.Deal, Products: []Product{}, Insights: []Insight{}, Actions: []Action{}, Schemes: []Scheme{}, Help: []Help{}, Caveats: []string{}, Licences: []Licence{}, Notices: []Notice{}, Export: []Export{}}
 	if req.Stage == "no_business" {
 		return res
 	}
@@ -172,7 +197,29 @@ func Build(req Request, s Stored, today time.Time) Response {
 		}
 		if hs6 := h.Code[:6]; !has(res.Licences[i].HS6, hs6) {
 			res.Licences[i].HS6 = append(res.Licences[i].HS6, hs6)
+			if h.Some {
+				res.Licences[i].Some = append(res.Licences[i].Some, hs6)
+			}
 		}
+	}
+	// Goods whose export is restricted need DGFT's export authorisation: the catalogue row that says
+	// how to get one joins the list, for the whole product or for the kinds a fact restricts.
+	permit := Licence{ID: s.Authorisation, Need: "law", HS6: []string{}}
+	placed := map[string]bool{} // one position for each product, as there is one product for each six digits
+	for _, p := range s.Export {
+		if hs6 := p.Code[:6]; !placed[hs6] {
+			placed[hs6] = true
+			res.Export = append(res.Export, Export{HS6: hs6, Status: p.Status, Facts: p.Facts, Pending: p.Pending})
+			if some := slices.ContainsFunc(p.Facts, func(f catalog.ExportFact) bool { return f.Status == "restricted" }); p.Status == "restricted" || some {
+				permit.HS6 = append(permit.HS6, hs6)
+				if p.Status != "restricted" {
+					permit.Some = append(permit.Some, hs6)
+				}
+			}
+		}
+	}
+	if permit.ID != "" && len(permit.HS6) > 0 {
+		res.Licences = append([]Licence{permit}, res.Licences...)
 	}
 	for _, n := range s.Notices {
 		i := len(res.Notices) - 1
@@ -180,7 +227,7 @@ func Build(req Request, s Stored, today time.Time) Response {
 			if len(res.Notices) == maxNotices {
 				break
 			}
-			res.Notices = append(res.Notices, Notice{Number: n.Number, Date: n.Date, Title: n.Title, URL: n.URL})
+			res.Notices = append(res.Notices, Notice{Number: n.Number, Date: n.Date, Title: n.Title, URL: n.URL, Status: n.Status, Says: n.Says})
 			i++
 		}
 		if hs6 := n.Code[:6]; !has(res.Notices[i].HS6, hs6) {
@@ -367,6 +414,36 @@ func (h Handler) load(ctx context.Context, req Request, today time.Time) (Stored
 		return s, err
 	}
 	since := today.In(india).AddDate(0, -noticeMonths, 0).Format("2006-01-02")
-	s.Notices, err = catalog.NoticesFor(ctx, h.DB, req.Codes, since)
+	if s.Notices, err = catalog.NoticesFor(ctx, h.DB, req.Codes, since); err != nil {
+		return s, err
+	}
+	if s.Export, err = catalog.ExportPositions(ctx, h.DB, positionCodes(req.Codes), since); err != nil {
+		return s, err
+	}
+	// no such row in the catalogue: no step, and "" is not an error
+	if err = h.DB.QueryRow(ctx, `SELECT id FROM catalog.licence WHERE content->>'when' = 'restricted' ORDER BY position LIMIT 1`).Scan(&s.Authorisation); errors.Is(err, pgx.ErrNoRows) {
+		err = nil
+	}
 	return s, err
+}
+
+// positionCodes is the code to read the export position of each product by. A product asked
+// about through one code is read by that code. One asked about through several (two of its
+// eight-digit lines, or a line and the six digits) is read by its six digits: that position
+// already weighs every kind of it, and says which kinds each fact is about.
+func positionCodes(codes []string) []string {
+	asked := map[string]string{}
+	var out []string
+	for _, c := range codes {
+		hs6 := c[:6]
+		switch first, ok := asked[hs6]; {
+		case !ok:
+			asked[hs6] = c
+			out = append(out, c)
+		case first != c && first != hs6:
+			asked[hs6] = hs6
+			out[slices.Index(out, first)] = hs6
+		}
+	}
+	return out
 }

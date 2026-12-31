@@ -23,10 +23,13 @@ const (
 	userAgent   = "catalogue-refresh/0.1 (scheme catalogue updater; honours robots.txt)"
 	maxBody     = 16 << 20
 	perHostWait = 2 * time.Second
+	// how many notice PDFs one refresh run reads; `ingest read` reads more at once
+	noticesPerRun = 10
 )
 
 type Result struct {
 	Checked, Changed, NewItems, ReviewItems int
+	NoticesRead                             int // notice PDFs read into catalog.notice_text this run
 	Errors                                  []string
 }
 
@@ -97,6 +100,17 @@ func Run(ctx context.Context, pool *pgxpool.Pool, hc *http.Client, emb Embedder,
 		res.NewItems += newItems
 		res.ReviewItems += reviews
 		slog.Info("source checked", "source", s.id, "changed", changed, "new_items", newItems, "review_items", reviews)
+	}
+
+	// The notices found so far that nobody has opened yet: read a few of them each run, so a first
+	// run over a long list does not sit on DGFT's server. A notice that cannot be read is tried again.
+	if read, err := ReadNotices(ctx, pool, hc, noticesPerRun); err != nil {
+		res.Errors = append(res.Errors, "reading notices: "+err.Error())
+	} else {
+		res.NoticesRead = read.Read
+		if read.Read+read.Failed > 0 {
+			slog.Info("notices read", "read", read.Read, "not_read", read.Failed)
+		}
 	}
 
 	errs, _ := json.Marshal(append([]string{}, res.Errors...))
@@ -184,6 +198,10 @@ func checkSource(ctx context.Context, pool *pgxpool.Pool, hc *http.Client, s sou
 	if newItems > 0 {
 		// a new notice may be about the export policy of goods a plan covers
 		if _, err = linkNotices(ctx, tx); err != nil {
+			return false, 0, 0, err
+		}
+		// and so may change what the plan says about them: the facts are put in order again
+		if _, _, err = reconcilePositions(ctx, tx); err != nil {
 			return false, 0, 0, err
 		}
 	}

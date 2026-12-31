@@ -52,7 +52,7 @@ One reading column:
 1. Strip: "Cotton T-shirts · Tamil Nadu · Not exporting yet · Change".
 2. One insight: a headline with two numbers, one sentence on the duty, a caption with year and source.
 3. "The catch".
-4. "Check this first", only when India limits the export of the product: the rule, and DGFT's notices about it from the last 12 months.
+4. One line, only when something limits the export of a product or a notice about it has not been read: "The export rule for your goods: Needs an export licence" (one line for each such product when there are several), with "See what to do", which opens "Prepare your product". Nothing when every position is free. The rule itself is the first thing in "Prepare your product": for each product a card with the label of its position, the facts that survive reconciliation (the one that decides first, a fact about some kinds named with "Only for: …"), "What to do:" with the conditions a fact sets, and in small print "Check the official source:" with a link to the notice and where in it to look. A product whose position is Restricted also gets the tickable step "Export authorisation for restricted goods". A notice nobody has read is listed by title, the only place the reader is asked to read one.
 5. "Get ready to export": one list with one count and one meter. Its parts, in order, each shown only when it has something: "Prepare your business", "Prepare your product", "Prepare for Europe", "Prepare each shipment", "Claim your refunds" (`web/lib/readiness.ts` says which part a step or a licence belongs to). A line is a step of the catalogue or a licence the product needs; both have the same tick box. The first line not ticked is marked "Do this next" and carries the page's main button. A scheme's helpdesk sits on the step of that scheme. "Prepare your business" also holds the business type box, the IEC check and the Udyam check.
 6. "More": other products, schemes that fit (a helpdesk with no step of its own sits under its scheme's card), "Show the working".
 7. Footer: "Checked on <date>" and the deal status.
@@ -926,8 +926,14 @@ export interface PlanResponse {
   schemes: { slug: string; status: "active" | "expiring" | "expired" | "announced"; valid_to: string | null; for_product: boolean }[];
   help: { name: string; phone: string; email: string; schemes: string[] }[];
   caveats: string[];
-  licences: { id: string; need: "law" | "benefits" | "buyer" | "policy"; hs6: string[] }[];
-  notices: { number: string; date: string; title: string; url: string; hs6: string[] }[];
+  licences: { id: string; need: "law" | "benefits" | "buyer" | "policy"; hs6: string[]; some?: string[] }[];
+  // The reconciled position of each product that has one (catalog.export_position, docs/SCHEMA.md). The page reads this
+  // for its box, its "Prepare your product" line and its "no licence of its own" sentence. `notices` and the policy rows
+  // of `licences` stay for pages built before it.
+  export: { hs6: string; status: "" | "free" | "free_with_conditions" | "restricted" | "prohibited" | "varies";
+            facts: ExportFact[]; pending: ExportFact[] }[];
+  // says, status: what the notice decided, where it has been read by hand (catalog.notice_note). Absent: only the title is known
+  notices: { number: string; date: string; title: string; url: string; hs6: string[]; says?: string; status?: "free" | "free_with_conditions" | "restricted" | "prohibited" | "mixed" | "other" }[];
 }
 ```
 
@@ -986,7 +992,7 @@ A well-formed code that is in no table is not an error. Its insight has outcome 
 | `schemes` | `intake.ChooseSchemes` over the schemes that are current (below), with the facts below. At most 6, in its order |
 | `help` | The contacts of `schemes`, in that order, one entry per distinct phone and email pair, first 3. `schemes` lists the slugs that share the contact. `name` is the first one's |
 | `caveats` | Ids for "The catch", chosen from the first insight. See 6.3 |
-| `licences` | What the products need before export, beyond the IEC: `{id, need, hs6[]}` for each row of the licences catalogue (`catalog/<lang>/licences.json`) whose product codes cover a product of the plan. `need` is `law`, `buyer`, `benefits` or `policy`. Wording comes from the catalogue file |
+| `licences` | What the products need before export, beyond the IEC: `{id, need, hs6[], some[]?}` (`some`: the products of which the licence is for some kinds only, shown as a note beside it; the row `export-authorisation` is added by the plan itself for products whose export position is Restricted) for each row of the licences catalogue (`catalog/<lang>/licences.json`) whose product codes cover a product of the plan. `need` is `law`, `buyer`, `benefits` or `policy`. Wording comes from the catalogue file |
 | `notices` | At most five DGFT notices from the last 12 months about the export policy of the plan's products, newest first: `{number, date, title, url, hs6[]}`, title as published |
 
 Arrays are never `null`. `scheme` and `ends_on` are left out when empty.

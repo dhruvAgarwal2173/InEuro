@@ -1,0 +1,121 @@
+# What DGFT's notices about export policy decided, in plain words. Loaded by `make seed`.
+# A plan shows `says` in place of the notice's title, so the reader is told the outcome and is
+# not sent to read a scanned PDF. The notice stays linked as the source.
+# Voice: the reader is a small-business owner. Short sentences. State what the notice says and
+# nothing more: no advice, no guess about what later notices did.
+#
+# number, date:  as DGFT lists the notice (the watcher's catalog.source_item). The date in quotes.
+# status:        the export policy of the goods after the notice:
+#                free | free_with_conditions | restricted | prohibited | mixed | other
+# codes:         the tariff codes the notice prints, in quotes. They replace the guess the watcher
+#                makes from the title. Where the notice prints none, OUR OWN READING of India's
+#                schedule, marked "ours" in a comment.
+# replaced_by:   the number of a later notice in this file that replaced this one for the same
+#                goods. A replaced notice is not shown: it says nothing about today.
+# look:          where in the notice the decision is printed, in a few words (at most 70 characters,
+#                no full stop): the page shows it in small print beside the link to the notice, so
+#                a reader can confirm the sentence at the source in seconds.
+# conditions:    only when the notice makes the export depend on something the exporter must do:
+#                at most 3 short sentences, each saying one thing to do, and nothing the notice does not say.
+# checked:       the day the notice was read. Each was read twice, from the PDF, by two readers.
+#
+# A NEW NOTICE HAS NO ROW HERE until someone reads it. Until then the plan shows its title and
+# asks the reader to read it. The watcher files every new notice for review (catalog.review_item).
+notices:
+  - number: "47"
+    date: "2026-11-09"
+    status: free_with_conditions
+    codes: ["10062000", "10063011", "10063012", "10063019", "10063091", "10063092", "10063099", "10064000"]
+    says: Rice going to EU countries, the UK, Iceland, Liechtenstein, Norway or Switzerland needs a Certificate of Inspection from the Export Inspection Council or its agencies. For other European countries the certificate is not needed until 1 April 2027.
+    look: "Page 1, paragraph 2, table column 'Export Policy Condition'"
+    conditions:
+      - "Get an Export Inspection Council Certificate of Inspection for rice going to the EU, UK, Iceland, Liechtenstein, Norway or Switzerland."
+    checked: 31 Dec 2026
+
+  - number: "46/2026-27"
+    date: "2026-10-30"
+    status: other
+    codes: ["12119054", "33013010"] # ours: the notice names agarwood oil and chips under Chapter 12 and prints no code
+    says: Agarwood oil, agarwood chips and related products can now also be exported from Guwahati airport, besides the 12 ports already named. For species listed under CITES, a CITES export permit is still needed.
+    look: "Page 1, table row 'Note – 3', column 'Revised Entry', points i and ii"
+    conditions:
+      - "For species listed under CITES, get a CITES export permit."
+      - "Ship only through Mumbai, Nhava Sheva, Kolkata, Cochin, Delhi, Chennai, Tuticorin, Amritsar, Calicut, Thiruvananthapuram, Kandla or Mundra."
+    checked: 31 Dec 2026
+
+  - number: "34/2026-27"
+    date: "2026-08-24"
+    status: free
+    codes: ["11010000"]
+    says: Wheat flour (atta), maida, semolina (rava) and wholemeal atta can be exported again without a licence. The notice changed the policy from Prohibited to Free on 24 August 2026.
+    look: "Table row for 1101 0000, column 'Revised Policy'"
+    checked: 31 Dec 2026
+
+  - number: "35/2026-27"
+    date: "2026-08-24"
+    status: free
+    codes: ["10011900", "10019910"]
+    says: Wheat can be exported again without a licence. The notice changed the policy from Prohibited to Free on 24 August 2026.
+    look: "Table rows for 10011900 and 10019910, column 'Revised Export Policy'"
+    checked: 31 Dec 2026
+
+  - number: "16"
+    date: "2026-05-13"
+    status: restricted
+    codes: ["17011490", "17019990"]
+    says: Sugar export was prohibited from 13 May 2026 until 30 September 2026, with some exceptions such as sugar sent to the EU and the USA under their quotas. The notice says that after 30 September sugar again needs an export licence from DGFT, unless a later notice extends the ban.
+    look: "Page 1 table, column 'Revised Policy'; page 2, paragraph 6"
+    checked: 31 Dec 2026
+
+  - number: "13/2026-27"
+    date: "2026-04-27"
+    status: prohibited
+    codes: ["10011900", "10019910"]
+    says: Wheat export stayed prohibited. A further 25 lakh tonnes could be exported under a procedure DGFT was to announce separately.
+    replaced_by: "35/2026-27"
+    look: "Paragraph 2, 'Effect of this Notification', and table's last column"
+    checked: 31 Dec 2026
+
+  - number: "07/2026-27"
+    date: "2026-04-10"
+    status: free_with_conditions
+    codes: ["10062000", "10063011", "10063012", "10063019", "10063091", "10063092", "10063099", "10064000"]
+    says: Rice going to EU countries, the UK, Iceland, Liechtenstein, Norway or Switzerland needs a Certificate of Inspection from the Export Inspection Council or its agencies. Other European countries were exempt until 1 October 2026.
+    replaced_by: "47"
+    look: "Paragraph 2, table column 'Export Policy Condition', points i and ii"
+    checked: 31 Dec 2026
+
+  - number: "04/2026-27"
+    date: "2026-04-06"
+    status: restricted
+    codes: ["44013100", "44013200"]
+    says: Wood pellets and wood briquettes can be exported only with an export authorisation, the licence for restricted goods. Before 6 April 2026 pellets could not be exported at all and briquettes needed no licence.
+    look: "Page 1 row 44013100, page 2 row 44013200: 'Revised Export Policy'"
+    checked: 31 Dec 2026
+
+  - number: "61/2025-26"
+    date: "2026-02-24"
+    status: prohibited
+    codes: ["11010000"]
+    says: Export of wheat flour and related products stayed prohibited. A further 5 lakh tonnes could be exported under a procedure DGFT was to announce separately.
+    replaced_by: "34/2026-27"
+    look: "Paragraph 2, 'Effect of this Notification', and table's last column"
+    checked: 31 Dec 2026
+
+  - number: "62/2025-26"
+    date: "2026-02-24"
+    status: prohibited
+    codes: ["10011900", "10019910"]
+    says: Wheat export stayed prohibited. A total of 25 lakh tonnes could be exported under a procedure DGFT was to announce separately.
+    replaced_by: "35/2026-27"
+    look: "Paragraph 2, 'Effect of this Notification', and table's last column"
+    checked: 31 Dec 2026
+
+  - number: "55/2025-26"
+    date: "2026-01-16"
+    status: prohibited
+    codes: ["11010000"]
+    says: Export of wheat flour and related products stayed prohibited. Up to 5 lakh tonnes could be exported with an export authorisation from DGFT.
+    replaced_by: "34/2026-27"
+    look: "Page 1, table's last column; paragraph 2 runs from page 1 to page 2"
+    checked: 31 Dec 2026

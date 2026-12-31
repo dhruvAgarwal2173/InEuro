@@ -2,6 +2,10 @@
 include infra/dev.env
 -include .env   # your own secrets (SARVAM_API_KEY); never committed
 export
+# the local OCR program, when `make ocr` has installed it; without it scanned notices need tesseract, or stay unread
+ifneq ($(wildcard .ocr/bin/indra-ocr),)
+PDFREAD_INDRA ?= $(CURDIR)/.ocr/bin/indra-ocr
+endif
 
 COMPOSE = docker compose -f infra/docker-compose.yml
 
@@ -19,6 +23,11 @@ ingest:    ## one refresh run now, for the sources that are due
 	cd server && go run ./cmd/ingest run
 watch:     ## stay running and refresh every INGEST_EVERY (infra/dev.env, 24h); make watch INGEST_EVERY=6h overrides it
 	cd server && go run ./cmd/ingest watch
+read:      ## read the PDFs of official notices not read yet into catalog.notice_text; make read FILE=notice.pdf prints what the reader makes of one file
+	cd server && go run ./cmd/ingest read $(FILE)
+ocr:       ## one-time: install the local OCR program for scanned notices (Indra OCR, runs on this machine's CPU) into .ocr/ and fetch its models (about 500 MB in all)
+	python3 -m venv .ocr && .ocr/bin/pip install --quiet indra-ocr==1.3.1
+	HF_HUB_OFFLINE=0 .ocr/bin/python -c "import indra_ocr; indra_ocr.load(math=False)"
 lookups:   ## download and load reference lists such as RoDTEP Appendix 4R (needs pdftotext)
 	cd server && go run ./cmd/ingest lookups ../data/seed
 tariff:    ## download India's full tariff schedule from DGFT now and rebuild products (normally weekly, see sources.yaml)

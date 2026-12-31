@@ -25,7 +25,7 @@ export default async function Plan({ params }: { params: Promise<{ lang: string 
       form={dict.form}
       needs={dict.needs}
       relay={dict.relay}
-      licences={getLicences(lang).map(({ id, need, name, body, text, link, check, relay, checked }) => ({ id, need, name, body, text, link, check, relay, checked }))}
+      licences={getLicences(lang).map(({ id, need, name, body, text, link, check, relay, checked, when }) => ({ id, need, name, body, text, link, check, relay, checked, when }))}
       t={{
         plan: dict.plan,
         states: dict.intake.states,

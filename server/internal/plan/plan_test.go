@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -177,7 +178,7 @@ func TestNoBusinessGetsTheDateAndTheDealAndEmptyLists(t *testing.T) {
 	s.Deal.Checked = "not a date"
 	res := Build(Request{Stage: "no_business", Codes: []string{"junk"}}, s, on("2026-12-29"))
 	raw, _ := json.Marshal(res)
-	want := `{"as_of":"2026-12-20","deal":{"id":"eu","title":"India–EU trade deal","status":"signed","since":"16 Dec 2026","checked":"not a date"},"products":[],"insights":[],"actions":[],"schemes":[],"help":[],"caveats":[],"licences":[],"notices":[]}`
+	want := `{"as_of":"2026-12-20","deal":{"id":"eu","title":"India–EU trade deal","status":"signed","since":"16 Dec 2026","checked":"not a date"},"products":[],"insights":[],"actions":[],"schemes":[],"help":[],"caveats":[],"licences":[],"notices":[],"export":[]}`
 	if string(raw) != want {
 		t.Errorf("got  %s\nwant %s", raw, want)
 	}
@@ -249,7 +250,7 @@ func TestMockPlanFromTheRealTables(t *testing.T) {
 			if err := json.Unmarshal(w.Body.Bytes(), &res); err != nil {
 				t.Fatalf("%s: %v", body, err)
 			}
-			for _, list := range []string{`"products":null`, `"insights":null`, `"actions":null`, `"schemes":null`, `"help":null`, `"caveats":null`, `"licences":null`, `"notices":null`} {
+			for _, list := range []string{`"products":null`, `"insights":null`, `"actions":null`, `"schemes":null`, `"help":null`, `"caveats":null`, `"licences":null`, `"notices":null`, `"export":null`} {
 				if strings.Contains(w.Body.String(), list) {
 					t.Errorf("%s: %s", body, list)
 				}
@@ -260,11 +261,50 @@ func TestMockPlanFromTheRealTables(t *testing.T) {
 
 	// what the product needs, from catalog.licence_product, and the notices about it, from catalog.notice_product
 	needs := func(r Response) string { return join(r.Licences, func(l Licence) string { return l.ID }) }
-	if _, pepper := ask(`{"stage":"not_exporting","codes":["09041110"],"state":"KL","lang":"en"}`); needs(pepper) != "fssai spices-cres eic" {
+	if _, pepper := ask(`{"stage":"not_exporting","codes":["09041110"],"state":"KL","lang":"en"}`); needs(pepper) != "fssai spices-cres" {
 		t.Errorf("black pepper needs %q", needs(pepper))
 	}
-	if _, rice := ask(`{"stage":"exporting","codes":["100630"],"state":"PB","lang":"en"}`); needs(rice) != "fssai apeda eic phytosanitary rice-rule" || len(rice.Notices) == 0 || !strings.Contains(rice.Notices[0].Title, "1006") {
+	if _, rice := ask(`{"stage":"exporting","codes":["100630"],"state":"PB","lang":"en"}`); needs(rice) != "fssai apeda phytosanitary rice-rule" || len(rice.Notices) == 0 || !strings.Contains(rice.Notices[0].Title, "1006") {
 		t.Errorf("rice needs %q, notices %+v", needs(rice), rice.Notices)
+	}
+	// every product has one reconciled position (catalog.export_position), whatever the facts came from
+	position := func(body string) string {
+		_, res := ask(body)
+		out := []string{}
+		for _, e := range res.Export {
+			line := e.HS6 + "=" + e.Status
+			for _, f := range e.Facts {
+				line += " " + f.Kind + ":" + f.LicenceID + f.Number + ":" + f.Scope
+			}
+			out = append(out, line)
+		}
+		return strings.Join(out, "; ")
+	}
+	for body, want := range map[string]string{
+		`{"stage":"exporting","codes":["440131"],"state":"PB","lang":"en"}`:          "440131=restricted notice:04/2026-27:all",                            // the notice names the product's only item
+		`{"stage":"exporting","codes":["100630"],"state":"PB","lang":"en"}`:          "100630=free_with_conditions rule:rice-rule:all",                     // the rice notices are folded into our row
+		`{"stage":"exporting","codes":["100199"],"state":"PB","lang":"en"}`:          "100199=varies rule:wheat-rule:all notice:wheat-rule35/2026-27:some", // wheat is open, meslin is not
+		`{"stage":"exporting","codes":["10019910"],"state":"PB","lang":"en"}`:        "100199=free notice:wheat-rule35/2026-27:all rule:wheat-rule:all",    // the notice about exactly this item decides
+		`{"stage":"exporting","codes":["110100"],"state":"PB","lang":"en"}`:          "110100=free notice:wheat-rule34/2026-27:all",
+		`{"stage":"not_exporting","codes":["440399"],"state":"AP","lang":"en"}`:      "440399=varies rule:red-sanders-rule:some", // one kind of the product is restricted
+		`{"stage":"exporting","codes":["070320"],"state":"MP","lang":"en"}`:          "",                                         // garlic is not onions
+		`{"stage":"exporting","codes":["610910"],"state":"TN","lang":"en"}`:          "",
+		`{"stage":"exporting","codes":["440131","610910"],"state":"TN","lang":"en"}`: "440131=restricted notice:04/2026-27:all",
+	} {
+		if got := position(body); got != want {
+			t.Errorf("%s:\n got  %q\n want %q", body, got, want)
+		}
+	}
+	// a notice that has been read says what it decided (catalog.notice_note), is linked by the codes it prints,
+	// and is left out once a later notice replaced it
+	if _, pellets := ask(`{"stage":"exporting","codes":["440131"],"state":"PB","lang":"en"}`); len(pellets.Notices) != 1 || pellets.Notices[0].Status != "restricted" || !strings.Contains(pellets.Notices[0].Says, "Wood pellets") {
+		t.Errorf("wood pellets: %+v", pellets.Notices)
+	}
+	if _, wheat := ask(`{"stage":"exporting","codes":["100199"],"state":"PB","lang":"en"}`); len(wheat.Notices) != 1 || wheat.Notices[0].Number != "35/2026-27" || wheat.Notices[0].Status != "free" {
+		t.Errorf("wheat shows only the notice in force: %+v", wheat.Notices)
+	}
+	if _, soya := ask(`{"stage":"exporting","codes":["120190"],"state":"MP","lang":"en"}`); len(soya.Notices) != 0 {
+		t.Errorf("a notice about agarwood is not about soya beans: %+v", soya.Notices)
 	}
 	if _, shirts := ask(`{"stage":"not_exporting","codes":["610910"],"state":"TN","lang":"en"}`); len(shirts.Licences) != 0 || len(shirts.Notices) != 0 {
 		t.Errorf("cotton T-shirts need nothing of their own: %+v %+v", shirts.Licences, shirts.Notices)
@@ -351,6 +391,19 @@ func TestLicencesAndNoticesAreGroupedByRowWithTheirProducts(t *testing.T) {
 	}
 }
 
+func TestANoticeCarriesWhatItDecidedOnlyWhenRead(t *testing.T) {
+	s := stored()
+	s.Notices = []catalog.PolicyNotice{
+		{Number: "04/2026-27", Date: "2026-04-06", Title: "Amendment in Export Policy of Wood Pellets", URL: "https://content.dgft.gov.in/a.pdf", Code: "440131", Status: "restricted", Says: "Wood pellets need an export authorisation."},
+		{Number: "9", Date: "2026-03-01", Title: "Amendment in export policy of wood chips", URL: "https://content.dgft.gov.in/b.pdf", Code: "440131"},
+	}
+	got, _ := json.Marshal(Build(Request{Stage: "exporting", Codes: []string{"440131"}}, s, on("2026-12-31")).Notices)
+	want := `[{"number":"04/2026-27","date":"2026-04-06","title":"Amendment in Export Policy of Wood Pellets","url":"https://content.dgft.gov.in/a.pdf","hs6":["440131"],"status":"restricted","says":"Wood pellets need an export authorisation."},{"number":"9","date":"2026-03-01","title":"Amendment in export policy of wood chips","url":"https://content.dgft.gov.in/b.pdf","hs6":["440131"]}]`
+	if string(got) != want {
+		t.Errorf("got  %s\nwant %s", got, want)
+	}
+}
+
 func TestAtMostFiveNotices(t *testing.T) {
 	s := stored()
 	for i := 0; i < 8; i++ {
@@ -358,5 +411,41 @@ func TestAtMostFiveNotices(t *testing.T) {
 	}
 	if n := len(Build(Request{Stage: "exporting", Codes: []string{"170199"}}, s, on("2026-12-31")).Notices); n != maxNotices {
 		t.Errorf("%d notices, want %d", n, maxNotices)
+	}
+}
+
+func TestPositionCodes(t *testing.T) {
+	for _, c := range []struct{ asked, want []string }{
+		{[]string{"440131"}, []string{"440131"}},
+		{[]string{"10019910"}, []string{"10019910"}},
+		{[]string{"10019910", "10019910"}, []string{"10019910"}},
+		{[]string{"10019910", "610910", "10019920"}, []string{"100199", "610910"}},
+		{[]string{"100199", "10019910"}, []string{"100199"}},
+		{[]string{"10019910", "100199", "10019920"}, []string{"100199"}},
+	} {
+		if got := positionCodes(c.asked); !slices.Equal(got, c.want) {
+			t.Errorf("positionCodes(%v) = %v, want %v", c.asked, got, c.want)
+		}
+	}
+}
+
+// Goods whose export is restricted get the DGFT authorisation as a step: for the whole product,
+// or marked "some kinds" when only a narrower fact restricts.
+func TestRestrictedGoodsGetTheAuthorisationStep(t *testing.T) {
+	s := stored()
+	s.Authorisation = "export-authorisation"
+	s.Export = []catalog.ExportPosition{
+		{Code: "440131", Status: "restricted", Facts: []catalog.ExportFact{{Kind: "notice", Scope: "all", Status: "restricted"}}},
+		{Code: "440399", Status: "varies", Facts: []catalog.ExportFact{{Kind: "rule", Scope: "some", Status: "restricted"}}},
+		{Code: "110100", Status: "free", Facts: []catalog.ExportFact{{Kind: "notice", Scope: "all", Status: "free"}}},
+		{Code: "020230", Status: "varies", Facts: []catalog.ExportFact{{Kind: "rule", Scope: "all", Status: "mixed"}}},
+	}
+	res := Build(Request{Stage: "exporting", Codes: []string{"440131", "440399", "110100", "020230"}, State: "PB", Lang: "en"}, s, time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC))
+	if len(res.Licences) == 0 || res.Licences[0].ID != "export-authorisation" || !slices.Equal(res.Licences[0].HS6, []string{"440131", "440399"}) || !slices.Equal(res.Licences[0].Some, []string{"440399"}) {
+		t.Errorf("licences = %+v, want the authorisation first, for 440131 and (some kinds) 440399", res.Licences)
+	}
+	s.Authorisation = "" // a catalogue without the row: no step, nothing invented
+	if res := Build(Request{Stage: "exporting", Codes: []string{"440131"}, State: "PB", Lang: "en"}, s, time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC)); len(res.Licences) != 0 {
+		t.Errorf("without the row: licences = %+v", res.Licences)
 	}
 }
