@@ -58,7 +58,7 @@ const shape: Record<RelayKind, RegExp> = {
 
 const quiet = "min-h-11 font-semibold text-accent underline underline-offset-4";
 const solid = "flex min-h-12 w-fit items-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-ink disabled:opacity-60";
-const box = "mt-1 block min-h-12 w-full rounded-xl border border-edge bg-bg px-3 text-lg";
+const box = "mt-1 block min-h-12 w-full rounded-xl sm:max-w-sm border border-edge bg-bg px-3 text-lg";
 
 // A lookup on an official site, run from this page: a drug licence on the national drugs licensing
 // portal, or a Udyam number on the MSME registration site. Both sites protect their form with a
