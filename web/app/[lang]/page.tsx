@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { getDealTariff } from "@/lib/catalog";
 import Link from "next/link";
 import Intake from "@/components/Intake";
 import { getDictionary } from "@/lib/i18n";
 import { base } from "@/lib/paths";
+import { preview } from "@/lib/preview";
+
+// The title and description come from the layout. This adds the page's own address to the link preview.
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return preview(getDictionary(lang), `/${lang}/`);
+}
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

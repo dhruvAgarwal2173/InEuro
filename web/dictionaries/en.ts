@@ -260,6 +260,11 @@ const en = {
     sharedNote: "This plan was opened from a link.",
     adopt: "Use this as my plan",
     backToMine: "Back to my plan",
+    sharedTicks: "The ticks show the steps the sender has done. If you use this plan, they are added to yours.",
+    share: "Share my plan",
+    shareNote: "The link shows your product, your state and the steps you have ticked. Nothing else.",
+    shareCopied: "Link copied. Paste it in a message.",
+    shareManual: "Copy this link:",
   },
   deals: {
     nav: "Deals",
